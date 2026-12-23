@@ -33,7 +33,13 @@ public class MenuController : MonoBehaviour
     {
         if (_menuModel.IsOpen && _playerStateModel.CurrentPlayerState != PlayerState.Intro)
             Close();
-        else if (CanPause)
+        else
+            OpenPause();
+    }
+
+    public void OpenPause()
+    {
+        if (CanPause)
             _menuModel.Open(MenuScreen.Pause);
     }
 

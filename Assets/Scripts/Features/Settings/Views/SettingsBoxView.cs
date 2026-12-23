@@ -184,7 +184,7 @@ public class SettingsBoxView : MonoBehaviour
         transform.localScale = Vector3.zero;
         _box.localRotation = Quaternion.identity;
         _visuals.SetActive(true);
-        _botController.HoldSettings(_handle, BotHand.Left);
+        _botController.Bring(_handle, BotHand.Left);
 
         _movement = DOTween.Sequence()
             .Append(transform.DOFly(place, FlightDuration))
@@ -200,7 +200,7 @@ public class SettingsBoxView : MonoBehaviour
 
     private void Stow()
     {
-        _botController.PutSettingsAway(_handle);
+        _botController.PutAway(_handle);
         _movement = transform.DOScale(0, StowDuration)
             .SetEase(Ease.InQuad)
             .OnComplete(() => _visuals.SetActive(false))

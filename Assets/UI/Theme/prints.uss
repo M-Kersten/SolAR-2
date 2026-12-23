@@ -33,6 +33,8 @@
 .print-key__icon--settings { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Settings.png"); }
 .print-key__icon--tutorial { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Tutorial.png"); }
 .print-key__icon--done { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Done.png"); }
+.print-key__icon--sun { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Sun.png"); }
+.print-key__icon--kiosk { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Kiosk.png"); }
 .print-key__text { margin: 0; padding: 0; color: #ffffff; font-size: 25px; }
 .print-key--sound { width: 60px; height: 50px; font-size: 25px; }
 .print-rocker { flex-direction: row; width: 168px; height: 50px; }
@@ -117,12 +119,19 @@
 .print-card__text { font-size: 22px; -unity-text-align: middle-center; }
 
 .print-frame { width: 164px; height: 44px; font-size: 36px; }
-.print-passport { width: 84px; height: 118px; }
-.print-passport__globe,
-.print-passport__orbit { position: absolute; border-width: 1.6px; border-color: #ffffff; border-radius: 50%; }
-.print-passport__globe { left: 27px; top: 35px; width: 30px; height: 30px; }
-.print-passport__orbit { left: 15px; top: 43px; width: 54px; height: 14px; rotate: -20deg; }
-.print-passport__name { position: absolute; left: 0; top: 85px; width: 84px; height: 20px; font-size: 13px; }
+
+/* The passport. The player reads it from close by, so its keys and its name plate are printed 2.3 times as large. */
+.print-passport {
+    width: 112px;
+    height: 158px;
+    background-image: url("project://database/Assets/Art/Props/Textures/Passport_Cover.png");
+}
+.print-passport__name { position: absolute; left: 0; top: 104px; width: 112px; height: 24px; font-size: 16.5px; }
+.print-passport__business { position: absolute; left: 0; top: 125px; width: 113px; height: 14px; margin: 0; padding: 0; color: #ffffff; font-size: 8px; letter-spacing: 7px; -unity-text-align: middle-center; }
+.print-key--passport { width: 253px; height: 64.4px; padding-left: 15px; justify-content: flex-start; }
+.print-key--passport .print-key__icon { width: 37px; height: 37px; margin-right: 12px; }
+.print-key--passport .print-key__text { font-size: 27.6px; }
+.print-passport-plate { width: 253px; height: 41.4px; font-size: 29px; }
 
 /* Everything that is painted on the board of the settings box. The keys have their own words. */
 .print-settings { width: 395px; height: 284px; }

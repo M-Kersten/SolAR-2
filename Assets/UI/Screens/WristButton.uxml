@@ -1,9 +1,0 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:VisualElement name="panel" class="panel--hidden wrist">
-        <ui:Button name="menu" class="control button wrist-button">
-            <ui:VisualElement picking-mode="Ignore" class="wrist-button__line" />
-            <ui:VisualElement picking-mode="Ignore" class="wrist-button__line" />
-            <ui:VisualElement picking-mode="Ignore" class="wrist-button__line" />
-        </ui:Button>
-    </ui:VisualElement>
-</ui:UXML>

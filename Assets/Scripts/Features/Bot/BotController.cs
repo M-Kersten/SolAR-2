@@ -4,7 +4,8 @@ public class BotController : MonoBehaviour
 {
     private BotModel _botModel;
     private PlanetModel _planetModel;
-    private (BotState State, Transform Handle, BotHand Hand) _beforeSettings;
+    private Transform _brought;
+    private (BotState State, Transform Handle, BotHand Hand) _beforeBringing;
 
     private void Awake()
     {
@@ -41,21 +42,29 @@ public class BotController : MonoBehaviour
         _botModel.Hold(handle, hand, false);
     }
 
-    /// <summary>The robot lets go of what it has, and brings the settings box.</summary>
-    public void HoldSettings(Transform handle, BotHand hand)
+    /// <summary>The robot lets go of what it has, and brings something for a moment: the settings box or a stamp.</summary>
+    public void Bring(Transform handle, BotHand hand)
     {
-        _beforeSettings = (_botModel.CurrentBotState, _botModel.Handle, _botModel.Hand);
+        // What it already brings is not what it goes back to
+        if (_brought == null)
+            _beforeBringing = (_botModel.CurrentBotState, _botModel.Handle, _botModel.Hand);
+
+        _brought = handle;
         _botModel.UpdateBotState(BotState.Idle);
         _botModel.Hold(handle, hand, false);
     }
 
     /// <summary>The robot goes on with what it did before, unless it already does something else.</summary>
-    public void PutSettingsAway(Transform settingsHandle)
+    public void PutAway(Transform broughtHandle)
     {
-        if (_botModel.Handle != settingsHandle)
+        if (_brought != broughtHandle)
             return;
 
-        var (state, handle, hand) = _beforeSettings;
+        _brought = null;
+        if (_botModel.Handle != broughtHandle)
+            return;
+
+        var (state, handle, hand) = _beforeBringing;
         if (handle == null)
         {
             BackToPlayer();
@@ -68,6 +77,7 @@ public class BotController : MonoBehaviour
 
     public void BackToPlayer()
     {
+        _brought = null;
         _botModel.BackToPlayer();
         _botModel.UpdateBotState(BotState.Idle);
     }

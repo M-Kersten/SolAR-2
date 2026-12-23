@@ -8,6 +8,7 @@ public class DialogController : MonoBehaviour
 
     private DialogModel _dialogModel;
     private MenuModel _menuModel;
+    private PassportModel _passportModel;
     private PlanetModel _planetModel;
     private PlayerStateModel _playerStateModel;
     private Tween _menuHint;
@@ -17,6 +18,7 @@ public class DialogController : MonoBehaviour
     {
         _dialogModel = App.Get<DialogModel>();
         _menuModel = App.Get<MenuModel>();
+        _passportModel = App.Get<PassportModel>();
         _planetModel = App.Get<PlanetModel>();
         _playerStateModel = App.Get<PlayerStateModel>();
 
@@ -50,7 +52,7 @@ public class DialogController : MonoBehaviour
         if (_knowsMenu)
             return;
 
-        if (_playerStateModel.CurrentPlayerState != PlayerState.Space || _planetModel.Visited != null)
+        if (_playerStateModel.CurrentPlayerState != PlayerState.Space || _planetModel.Visited != null || _menuModel.IsOpen)
         {
             WaitToExplainMenu();
             return;
@@ -60,8 +62,13 @@ public class DialogController : MonoBehaviour
         Talk(_dialogModel.MenuDialog);
     }
 
-    /// <summary>A player who opened the pause menu without help needs no explanation.</summary>
-    private void RememberMenu(MenuScreen screen) => _knowsMenu |= screen == MenuScreen.Pause;
+    /// <summary>
+    /// A player who opened the pause menu without help needs no explanation. For a new stamp it opens by itself.
+    /// </summary>
+    private void RememberMenu(MenuScreen screen)
+    {
+        _knowsMenu |= screen == MenuScreen.Pause && _passportModel.Waiting == null;
+    }
 
     public void Visit(string planetName)
     {

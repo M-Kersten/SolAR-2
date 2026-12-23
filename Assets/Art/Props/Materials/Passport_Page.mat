@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Passport_Page
+  m_Shader: {fileID: 4800000, guid: b85398aab9d3848f09f2d3f2fa9b77d9, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Pages:
+        m_Texture: {fileID: 8400000, guid: f09fd84b00a2b44aab7ed2fa3d2efae5, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Stamp:
+        m_Texture: {fileID: 2800000, guid: b2a9e04510b1e49efae4962834f5b192, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Change: 0
+    - _StampAngle: 0
+    - _StampInk: 0
+    - _StampWear: 0.24
+    - _Wet: 0
+    m_Colors:
+    - _GroundColor: {r: 0.15, g: 0.12, b: 0.1, a: 1}
+    - _KeyColor: {r: 0.98, g: 0.92, b: 0.83, a: 1}
+    - _NextPageOnSheet: {r: 0, g: 0, b: 1, a: 1}
+    - _PageOnSheet: {r: 0, g: 0, b: 1, a: 1}
+    - _PaperColor: {r: 0.9372549, g: 0.8509804, b: 0.67058825, a: 1}
+    - _Size: {r: 116, g: 154, b: 0, a: 0}
+    - _SkyColor: {r: 0.3, g: 0.33, b: 0.4, a: 1}
+    - _StampColor: {r: 0.6117647, g: 0.14117648, b: 0.09411765, a: 1}
+    - _StampPlace: {r: 58, g: 89, b: 54, a: 0}
+    - _SunColor: {r: 0.3, g: 0.15, b: 0.05, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

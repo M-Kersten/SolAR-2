@@ -29,6 +29,8 @@ Shader "SolAR/Prop"
         _WordsSplit("Second Ink Below", Range(0, 1)) = 0
         _WordsWear("Wear", Range(0, .5)) = .22
         _WordsDepth("Cut In", Range(0, 1)) = 0
+        _WordsFoil("Gold Foil", Range(0, 1)) = 0
+        [Toggle] _WordsOnBack("On The Side Away From The Player", Float) = 0
 
         [HideInInspector] _Cutoff("Alpha Cutoff", Float) = .5
     }
@@ -57,6 +59,8 @@ Shader "SolAR/Prop"
             half _WordsSplit;
             half _WordsWear;
             half _WordsDepth;
+            half _WordsFoil;
+            half _WordsOnBack;
             half _Metal;
             half _Faded;
             half _Cutoff;
@@ -120,7 +124,9 @@ Shader "SolAR/Prop"
                 output.tangentWS = float4(TransformObjectToWorldDir(input.tangentOS.xyz), input.tangentOS.w * GetOddNegativeScale());
                 output.fogFactor = ComputeFogFactor(output.positionCS.z);
                 // The player sees a prop from the side of -Z, like a panel
-                output.words = float3((input.positionOS.xy - _WordsOnProp.xy) / _WordsOnProp.zw + .5, -input.normalOS.z);
+                float side = _WordsOnBack > .5 ? -1 : 1;
+                float2 place = float2(input.positionOS.x * side, input.positionOS.y);
+                output.words = float3((place - _WordsOnProp.xy) / _WordsOnProp.zw + .5, -input.normalOS.z * side);
                 return output;
             }
 
@@ -146,6 +152,9 @@ Shader "SolAR/Prop"
                 surface.albedo = lerp(surface.albedo, half3(1, .92, .78), saturate(above - ink) * _WordsDepth * .5h);
                 half3 inkColor = place.y < _WordsSplit ? _WordsColorBelow.rgb : _WordsColor.rgb;
                 surface.albedo = lerp(surface.albedo, inkColor, ink * worn);
+                half foil = ink * worn * _WordsFoil;
+                surface.metal = lerp(surface.metal, .55h, foil);
+                surface.roughness = lerp(surface.roughness, .32h, foil);
                 #endif
 
                 half gray = dot(surface.albedo, half3(.3, .59, .11));

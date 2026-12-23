@@ -47,10 +47,9 @@
                 <ui:Label text="SolAR" class="print-headline print-board__name" />
                 <ui:Label text="TRAVEL AGENCY" class="print-board__business" />
             </ui:VisualElement>
-            <ui:VisualElement name="passport" class="print print-passport">
-                <ui:VisualElement class="print-passport__globe" />
-                <ui:VisualElement class="print-passport__orbit" />
+            <ui:VisualElement name="passport-cover" class="print print-passport">
                 <ui:Label text="PASSPORT" class="print-headline print-passport__name" />
+                <ui:Label text="SolAR TRAVEL" class="print-passport__business" />
             </ui:VisualElement>
             <ui:VisualElement name="card" class="print print-card">
                 <ui:VisualElement class="print-card__arrow">
@@ -83,6 +82,28 @@
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:Label name="frame" text="MARS" class="print print-headline print-frame" />
+            <ui:VisualElement name="passport-continue" class="print print-key print-key--passport">
+                <ui:VisualElement class="print-key__icon print-key__icon--explore" />
+                <ui:Label text="Continue" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="passport-to-space" class="print print-key print-key--passport">
+                <ui:VisualElement class="print-key__icon print-key__icon--back" />
+                <ui:Label text="To space" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="passport-move-sun" class="print print-key print-key--passport">
+                <ui:VisualElement class="print-key__icon print-key__icon--sun" />
+                <ui:Label text="Move Sun" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="passport-settings" class="print print-key print-key--passport">
+                <ui:VisualElement class="print-key__icon print-key__icon--settings" />
+                <ui:Label text="Settings" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="passport-to-kiosk" class="print print-key print-key--passport">
+                <ui:VisualElement class="print-key__icon print-key__icon--kiosk" />
+                <ui:Label text="To the kiosk" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:Label name="passport-in-space" text="IN SPACE" class="print print-headline print-passport-plate" />
+            <ui:Label name="passport-at-home" text="AT HOME" class="print print-headline print-passport-plate" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

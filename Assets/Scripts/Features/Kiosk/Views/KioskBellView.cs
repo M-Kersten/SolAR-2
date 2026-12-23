@@ -13,14 +13,6 @@ public class KioskBellView : MonoBehaviour
     private const float RockSpeed = 40;
     private const float RockDuration = .7f;
 
-    private const float SoftGlow = .28f;
-    private const float GlowBreath = .22f;
-    private const float BreathSpeed = 2.6f;
-    private const float PointedAtGlow = .9f;
-    private const float GlowSpeed = 14;
-
-    private static readonly int Strength = Shader.PropertyToID("_Strength");
-
     [SerializeField]
     private PropButton _target;
 
@@ -28,45 +20,29 @@ public class KioskBellView : MonoBehaviour
     private Transform _button;
 
     [SerializeField]
-    private Renderer _glow;
+    private PropGlow _glow;
 
     [SerializeField]
     private AudioClip _sound;
 
     private AudioSource _audioSource;
-    private Material _glowMaterial;
     private Sequence _press;
     private float _buttonHeight;
-    private float _strength;
-    private bool _isPointedAt;
-    private bool _isWaiting;
 
     public event Action OnRung;
 
     private void Awake()
     {
         _audioSource = GetComponent<AudioSource>();
-        _glowMaterial = _glow.material;
         _buttonHeight = _button.localPosition.y;
-        _target.OnPointedAtChanged += isPointedAt => _isPointedAt = isPointedAt;
+        _target.OnPointedAtChanged += isPointedAt => _glow.IsPointedAt = isPointedAt;
         _target.OnPressed += Ring;
     }
-
-    private void OnDestroy() => Destroy(_glowMaterial);
 
     public void SetEnabled(bool isEnabled) => _target.SetEnabled(isEnabled);
 
     /// <summary>Whether the bell asks for attention.</summary>
-    public void SetWaiting(bool isWaiting) => _isWaiting = isWaiting;
-
-    private void Update()
-    {
-        var breath = SoftGlow + GlowBreath * Mathf.Sin(Time.time * BreathSpeed);
-        var goal = _isPointedAt ? PointedAtGlow : _isWaiting ? breath : 0;
-        _strength = Mathf.Lerp(_strength, goal, Smoothing.Step(GlowSpeed));
-        _glow.enabled = _strength > .005f;
-        _glowMaterial.SetFloat(Strength, _strength);
-    }
+    public void SetWaiting(bool isWaiting) => _glow.IsWaiting = isWaiting;
 
     private void Ring()
     {

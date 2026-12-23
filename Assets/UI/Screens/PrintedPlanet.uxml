@@ -12,5 +12,6 @@
                 <ui:Label name="ticket" class="print print-ticket" />
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:Label name="passport-on-planet" class="print print-headline print-passport-plate" />
     </ui:VisualElement>
 </ui:UXML>

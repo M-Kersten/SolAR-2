@@ -1,0 +1,115 @@
+/* The pages of the passport. 1 px is 1 mm on the paper. Colours are here and not in the material, because a page has more
+   than one ink. The stamp is not here: the guide puts it on the paper (see PassportPage.shader). */
+.page {
+    flex-shrink: 0;
+    width: 116px;
+    height: 154px;
+    overflow: hidden;
+    background-color: #efd9ab;
+    color: #1d2a29;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Medium.ttf");
+    -unity-font-style: normal;
+}
+
+.page Label { margin: 0; padding: 0; }
+
+.page__waves {
+    position: absolute;
+    width: 116px;
+    height: 154px;
+    background-image: url("project://database/Assets/Art/Props/Textures/Page_Waves.png");
+    -unity-background-image-tint-color: #a2472b;
+    opacity: .34;
+}
+.page--even .page__waves { -unity-background-image-tint-color: #2d6a6a; }
+
+.page__frame {
+    position: absolute;
+    left: 5px;
+    top: 19px;
+    width: 106px;
+    height: 114px;
+    border-width: .5px;
+    border-color: #7d5a37;
+}
+
+.page__title {
+    position: absolute;
+    left: 0;
+    top: 17.5px;
+    width: 116px;
+    height: 20px;
+    color: #9c2418;
+    font-size: 16px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Righteous/Righteous-Regular.ttf");
+}
+.page__title--long { font-size: 11.4px; }
+
+.page__empty {
+    position: absolute;
+    left: 30px;
+    top: 37px;
+    width: 56px;
+    height: 56px;
+    justify-content: center;
+    background-image: url("project://database/Assets/Art/Props/Textures/Page_Circle.png");
+    -unity-background-image-tint-color: #7d6a4c;
+}
+.page__invitation { height: 10.5px; color: #6b5836; font-size: 9px; -unity-text-align: middle-center; }
+
+/* Up to three lines, in the middle of their place */
+.page__learned { position: absolute; left: 0; top: 95.6px; width: 116px; height: 34.8px; justify-content: center; }
+.page__line { height: 11.6px; font-size: 10.6px; -unity-text-align: middle-center; }
+
+.page__time { position: absolute; left: 41.5px; top: 41px; width: 1px; height: 86px; background-color: #1d2a29; }
+.page__visits { position: absolute; left: 0; top: 38.3px; width: 116px; }
+.page__visit { flex-direction: row; align-items: center; height: 9.35px; }
+.page__visit--next { position: absolute; left: 0; top: 122.5px; width: 116px; }
+.page__year {
+    width: 36px;
+    height: 9.35px;
+    font-size: 9px;
+    -unity-text-align: middle-right;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf");
+}
+.page__dot {
+    width: 5.5px;
+    height: 5.5px;
+    margin: 0 3.25px;
+    border-width: .9px;
+    border-radius: 2.75px;
+    border-color: #1d2a29;
+    background-color: #efd9ab;
+}
+.page__visit--known .page__dot { border-color: #9c2418; background-color: #9c2418; }
+.page__visit--next .page__dot { border-color: #9c2418; }
+/* A dotted line, as long as the player doesn't know which spacecraft it was */
+.page__craft {
+    width: 46px;
+    height: 9.35px;
+    font-size: 9px;
+    white-space: nowrap;
+    -unity-text-align: middle-left;
+    background-image: url("project://database/Assets/Art/Props/Textures/Page_Dots.png");
+    -unity-background-image-tint-color: #7d6a4c;
+}
+.page__visit--known .page__craft,
+.page__visit--next .page__craft { background-image: none; }
+.page__visit--next .page__craft {
+    color: #9c2418;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf");
+}
+
+.page__arrow {
+    position: absolute;
+    top: 137px;
+    width: 16px;
+    height: 13px;
+    background-image: url("project://database/Assets/Art/Props/Textures/Page_Arrow.png");
+    -unity-background-image-tint-color: #1d2a29;
+}
+.page__arrow--back { left: 9px; scale: -1 1; }
+.page__arrow--next { left: 91px; }
+
+.page__number { position: absolute; left: 0; top: 138.6px; width: 116px; height: 10px; font-size: 9px; -unity-text-align: middle-center; }

@@ -175,15 +175,6 @@ def card():
     return k.finish("RingCard")
 
 
-def passport():
-    k = Shape()
-    k.slab(rounded(.090, .126, .004), .0034, -.0034, "card", .0004, 1)
-    for y in (.0034, -.0050):
-        k.slab(rounded(.094, .130, .006), y + .0016, y, "leatherTeal", .0006, 2)
-    k.box(-.0485, -.0450, -.0050, .0050, -.065, .065, "leatherTeal", .0012)
-    return k.finish("Passport")
-
-
 # --- Settings box -------------------------------------------------------------------------------------------------
 TOP = -.066  # Upper edge of the enamel plate. The origin is the rail or rod that the box hangs on.
 
@@ -251,10 +242,10 @@ bpy.context.scene.world = bpy.data.worlds.new("World")
 os.makedirs(OUT, exist_ok=True)
 random.seed(7)
 kit.KINDS["woodHandleZ"] = lambda n: kit.wood(n, "X", "9c6232", "4e2b14", rough=(.24, .38))
-parts = {"Kiosk": [kiosk(), awning(), *legs(), *lamp(), *sign_lamps()], "Bell": bell(), "RingCard": [card()], "Passport": [passport()],
+parts = {"Kiosk": [kiosk(), awning(), *legs(), *lamp(), *sign_lamps()], "Bell": bell(), "RingCard": [card()],
          "SettingsBox": [settings_box(), sound_key(), rocker()]}
 everything = [thing for things in parts.values() for thing in things]
-near = parts["SettingsBox"] + parts["Bell"] + parts["RingCard"] + parts["Passport"]
+near = parts["SettingsBox"] + parts["Bell"] + parts["RingCard"]
 kit.unwrap(everything, [(near, 1.7), (parts["Kiosk"][2:4], .7)])
 kit.bake(everything, "Kiosk", TEXTURES, SIZE, SAMPLES)
 kit.one_material(everything, "Kiosk")

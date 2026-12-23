@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 
 /// <summary>Changes the settings and applies the ones that belong to the whole app.</summary>
 public class SettingsController : MonoBehaviour
@@ -11,12 +10,12 @@ public class SettingsController : MonoBehaviour
     private const float BuzzPause = .15f;
 
     private SettingsModel _settingsModel;
-    private HapticImpulsePlayer[] _controllerMotors;
+    private PlayerRig _playerRig;
 
     private void Awake()
     {
         _settingsModel = App.Get<SettingsModel>();
-        _controllerMotors = App.Get<PlayerRig>().GetComponentsInChildren<HapticImpulsePlayer>(true);
+        _playerRig = App.Get<PlayerRig>();
     }
 
     private void Start()
@@ -41,9 +40,7 @@ public class SettingsController : MonoBehaviour
         for (var i = 0; i < Buzzes; i++)
         {
             yield return new WaitForSeconds(BuzzPause);
-            foreach (var motor in _controllerMotors)
-                if (motor.isActiveAndEnabled)
-                    motor.SendHapticImpulse(BuzzStrength, BuzzDuration);
+            _playerRig.Vibrate(BuzzStrength, BuzzDuration);
         }
     }
 
@@ -56,7 +53,6 @@ public class SettingsController : MonoBehaviour
     private void Apply()
     {
         AudioListener.volume = _settingsModel.Volume;
-        foreach (var motor in _controllerMotors)
-            motor.enabled = _settingsModel.Vibration;
+        _playerRig.SetVibration(_settingsModel.Vibration);
     }
 }

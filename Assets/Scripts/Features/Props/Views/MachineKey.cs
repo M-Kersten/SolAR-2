@@ -11,7 +11,6 @@ using UnityEngine;
 public class MachineKey : MonoBehaviour
 {
     // Along Z, away from the player
-    private const float LitDepth = -.002f;
     private const float StuckDepth = .003f;
     private const float LampDuration = .14f;
     private const float SinkDuration = .07f;
@@ -32,6 +31,9 @@ public class MachineKey : MonoBehaviour
 
     [SerializeField, Tooltip("How the lamp colours the key itself")]
     private Color _glow = Color.white;
+
+    [SerializeField, Tooltip("How far it comes up while the player points at it, in metres")]
+    private float _lift = .002f;
 
     [SerializeField, Tooltip("How far it goes in while the player presses it, in metres")]
     private float _pressedDepth = .0125f;
@@ -133,7 +135,7 @@ public class MachineKey : MonoBehaviour
     private void Settle(float duration)
     {
         var isLit = _isPointedAt && _isWorking;
-        Move((_isDown ? _downDepth : 0) + (isLit ? LitDepth : 0), duration).SetEase(Ease.OutQuad);
+        Move((_isDown ? _downDepth : 0) - (isLit ? _lift : 0), duration).SetEase(Ease.OutQuad);
 
         _fade.Kill();
         _fade = DOVirtual.Float(_light, isLit ? 1 : _isLampOn ? RestingLight : 0, duration, ShowLight).SetLink(gameObject);

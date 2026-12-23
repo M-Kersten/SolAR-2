@@ -13,7 +13,8 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _WORDS
-  m_InvalidKeywords: []
+  m_InvalidKeywords:
+  - _WORDSONBACK_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -25,15 +26,15 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: b13fe1a713d55478b88c31f66ee44b36, type: 3}
+        m_Texture: {fileID: 2800000, guid: d37397de921ad4bc1a1a9d898bba9db1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalMap:
-        m_Texture: {fileID: 2800000, guid: d6973a4f35bc4480d948109838503142, type: 3}
+        m_Texture: {fileID: 2800000, guid: 51aacc77457df46e0b9f48c5e6d262ad, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SurfaceMap:
-        m_Texture: {fileID: 2800000, guid: 16e4969cf8d004419b6456439775c275, type: 3}
+        m_Texture: {fileID: 2800000, guid: f0e32a514d6a54cd9a203488bdb3a92b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Words:
@@ -48,8 +49,10 @@ Material:
     - _HasWords: 1
     - _Metal: 1
     - _WordsDepth: 0
+    - _WordsFoil: 1
+    - _WordsOnBack: 1
     - _WordsSplit: 0
-    - _WordsWear: 0.2
+    - _WordsWear: 0.22
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _GlowColor: {r: 0, g: 0, b: 0, a: 1}
@@ -59,7 +62,7 @@ Material:
     - _SunColor: {r: 1, g: 0.7411765, b: 0.45490196, a: 1}
     - _WordsColor: {r: 0.8862745, g: 0.7176471, b: 0.36078432, a: 1}
     - _WordsColorBelow: {r: 0.11399997, g: 0.16499996, b: 0.16099995, a: 1}
-    - _WordsOnProp: {r: 0, g: 0, b: 0.084, a: 0.118}
+    - _WordsOnProp: {r: 0.069, g: 0, b: 0.112, a: 0.158}
     - _WordsOnSheet: {r: 0, g: 0, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
