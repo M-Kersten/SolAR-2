@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:VisualElement name="panel" class="panel panel--settings panel--hidden">
-        <ui:Label text="Settings" class="title" />
+        <ui:Label text="SETTINGS" class="title" />
         <ui:Slider name="volume" label="Sound" low-value="0" high-value="1" fill="true" class="control setting" />
         <ui:Toggle name="vibration" label="Controller vibration" class="control setting" />
         <ui:Toggle name="comfort" label="Darken edges while moving" class="control setting" />

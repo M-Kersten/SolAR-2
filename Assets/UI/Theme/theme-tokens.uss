@@ -49,9 +49,11 @@
     --size-stub: 56px;
     --size-icon: 32px;
 
+    /* Titles: Righteous. Body and caption: Poppins. */
     --text-title: 72px;
-    --text-body: 28px;
-    --text-caption: 20px;
+    --text-title-small: 48px;
+    --text-body: 24px;
+    --text-caption: 18px;
 
     --motion-fast: 140ms;
     --motion-normal: 260ms;

@@ -1,3 +1,22 @@
+/* ---- Fonts ---- */
+/* Real bold letters come from their own font file, so -unity-font-style stays normal: Unity would thicken them again. */
+.panel,
+.bubble-panel,
+.name-tag {
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Medium.ttf");
+    -unity-font-style: normal;
+}
+
+.title {
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Righteous/Righteous-Regular.ttf");
+}
+
+.button,
+.name-tag__text {
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf");
+    -unity-font-style: normal;
+}
+
 /* ---- Panels ---- */
 .panel {
     background-color: var(--color-surface);
@@ -23,7 +42,6 @@
 .title {
     color: var(--color-text);
     font-size: var(--text-title);
-    -unity-font-style: bold;
     -unity-text-align: middle-center;
     margin: 0 0 var(--space-3) 0;
     padding: 0;
@@ -51,11 +69,14 @@
     border-radius: var(--radius-control);
     color: var(--color-on-paper);
     font-size: var(--text-body);
-    -unity-font-style: bold;
     -unity-text-align: middle-center;
     transition-property: background-color, border-color, scale;
     transition-duration: var(--motion-fast);
 }
+
+/* Without these two, Unity draws a blue edge around the last pressed button. */
+.button:focus:enabled { border-color: var(--color-paper); }
+.button.button--primary:focus:enabled { border-color: var(--color-accent); }
 
 .button:hover:enabled {
     background-color: var(--color-paper-hover);
@@ -235,8 +256,7 @@
 
 .name-tag__text {
     color: var(--color-on-paper);
-    font-size: 34px;
-    -unity-font-style: bold;
+    font-size: var(--text-body);
     white-space: nowrap;
     margin: 0;
     padding: 0;

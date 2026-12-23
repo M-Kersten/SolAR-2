@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:VisualElement name="panel" class="panel panel--menu panel--hidden">
-        <ui:Label text="Menu" class="title" />
+        <ui:Label text="MENU" class="title" />
         <ui:Button name="resume" text="Continue" class="control button button--primary" />
         <ui:Button name="back-to-space" text="Back to space" class="control button" />
         <ui:Button name="move-sun" text="Move the solar system" class="control button" />

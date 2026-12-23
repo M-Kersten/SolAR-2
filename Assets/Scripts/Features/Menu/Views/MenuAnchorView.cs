@@ -35,11 +35,19 @@ public class MenuAnchorView : MonoBehaviour
     private void Place(MenuScreen screen)
     {
         if (screen == MenuScreen.Main)
-            Place(_mainMenuPose, 1);
+            Place(_mainMenuPose, MainMenuScale());
         else if (screen != MenuScreen.None && !_wasOpen)
             PlaceInFront();
 
         _wasOpen = screen != MenuScreen.None;
+    }
+
+    /// <summary>Larger when further away, so its text looks as big as in the other menus.</summary>
+    private float MainMenuScale()
+    {
+        // Without the height, because the headset may not know yet how tall the player is.
+        var toMenu = Vector3.ProjectOnPlane(_mainMenuPose.position - _playerRig.Camera.transform.position, Vector3.up);
+        return Mathf.Max(1, toMenu.magnitude);
     }
 
     private void PlaceInFront()
@@ -49,7 +57,7 @@ public class MenuAnchorView : MonoBehaviour
         var isBlocked = Physics.SphereCast(eyes, FreeRadius, direction, out var hit, Distance + FreeRadius);
         var distance = isBlocked ? Mathf.Clamp(hit.distance - Clearance, ClosestDistance, Distance) : Distance;
 
-        // Smaller when closer, so the menu always looks the same size.
+        // Smaller when closer, for the same reason.
         Place(_playerRig.InFront(distance, Drop), distance);
     }
 

@@ -46,7 +46,7 @@ public class PlanetCardView : MonoBehaviour
         if (_planetModel.Visited != null)
         {
             var info = _planetModel.CurrentPlanetInfo;
-            _title.text = info.Name.ToString();
+            _title.text = info.Name.ToString().ToUpperInvariant();
             _summary.text = info.Summary;
             _summary.style.display = string.IsNullOrEmpty(info.Summary) ? DisplayStyle.None : DisplayStyle.Flex;
             Place(_planetModel.Visited.transform.position);
