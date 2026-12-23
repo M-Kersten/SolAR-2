@@ -774,6 +774,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2218496723442559054, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
       insertIndex: -1
       addedObject: {fileID: 41864406}
+    - targetCorrespondingSourceObject: {fileID: 2218496723442559054, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 41864412}
     - targetCorrespondingSourceObject: {fileID: 657184242118504722, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
       insertIndex: -1
       addedObject: {fileID: 41864411}
@@ -890,6 +893,20 @@ MonoBehaviour:
   m_LightEstimation: 0
   m_FacingDirection: 1
   m_RenderMode: 0
+--- !u!114 &41864412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 41864402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ce9cbb374c244707beae10930c6505d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeadsetDisplayView
+  _foveation: 0.67
+  _refreshRate: 72
 --- !u!1 &48883682
 GameObject:
   m_ObjectHideFlags: 0
@@ -1921,13 +1938,34 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 713134569040973346, guid: f36ff91d431ed46818c157a38426b6dc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 999010233}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 713134569691134276, guid: f36ff91d431ed46818c157a38426b6dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 157398894}
   m_SourcePrefab: {fileID: 100100000, guid: f36ff91d431ed46818c157a38426b6dc, type: 3}
 --- !u!4 &157398892 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 713134569040973346, guid: f36ff91d431ed46818c157a38426b6dc, type: 3}
   m_PrefabInstance: {fileID: 157398891}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &157398893 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 713134569691134276, guid: f36ff91d431ed46818c157a38426b6dc, type: 3}
+  m_PrefabInstance: {fileID: 157398891}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &157398894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 157398893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fd380264ceba49f5909c3e376c1afcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GalaxyZoomFadeView
+  _fadePart: 0.4
 --- !u!1 &159324387
 GameObject:
   m_ObjectHideFlags: 0
@@ -6894,8 +6932,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8863a269b71432196c1111604c543e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SettingsButton: {fileID: 1875751200}
-  BuyButton: {fileID: 879178483}
   BackButtons:
   - {fileID: 1897026224}
   - {fileID: 339974628}

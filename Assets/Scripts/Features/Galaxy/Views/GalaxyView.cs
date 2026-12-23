@@ -9,6 +9,8 @@ public class GalaxyView : MonoBehaviour
 
     private GalaxyController _galaxyController;
     private GalaxyModel _galaxyModel;
+    private Vector3 _overviewPosition;
+    private float _overviewScale;
 
     private void Awake()
     {
@@ -36,18 +38,31 @@ public class GalaxyView : MonoBehaviour
 
     private void ZoomIn(Vector3 pivot)
     {
-        ScaleTo(transform.localScale.x * _galaxyModel.ScaleAmount, pivot, _galaxyController.ZoomedIn);
+        _overviewPosition = transform.position;
+        _overviewScale = transform.localScale.x;
+        var zoomedPosition = pivot + (_overviewPosition - pivot) * _galaxyModel.ScaleAmount;
+        MoveTo(zoomedPosition, _overviewScale * _galaxyModel.ScaleAmount, _galaxyController.ZoomedIn);
     }
 
-    private void ZoomOut(Vector3 pivot)
+    /// <summary>
+    /// Goes back to where the zoom started. The button that was the pivot cannot tell: it turns along with the galaxy.
+    /// </summary>
+    private void ZoomOut()
     {
-        ScaleTo(transform.localScale.x / _galaxyModel.ScaleAmount, pivot, _galaxyController.ZoomedOut);
+        MoveTo(_overviewPosition, _overviewScale, _galaxyController.ZoomedOut);
     }
 
-    private void ScaleTo(float scale, Vector3 pivot, TweenCallback onComplete)
+    private void MoveTo(Vector3 position, float scale, TweenCallback onComplete)
     {
-        DOVirtual.Float(transform.localScale.x, scale, _galaxyModel.ZoomInDuration,
-                value => gameObject.ScaleFromPivot(pivot, Vector3.one * value))
+        var startPosition = transform.position;
+        var startScale = transform.localScale.x;
+
+        // Moving in step with the scale is the same as scaling around a fixed point.
+        DOVirtual.Float(0, 1, _galaxyModel.ZoomInDuration, progress =>
+            {
+                transform.position = Vector3.Lerp(startPosition, position, progress);
+                transform.localScale = Vector3.one * Mathf.Lerp(startScale, scale, progress);
+            })
             .SetEase(Ease.InOutQuart)
             .OnComplete(onComplete)
             .SetLink(gameObject);

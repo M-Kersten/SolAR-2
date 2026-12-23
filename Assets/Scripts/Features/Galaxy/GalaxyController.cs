@@ -41,8 +41,8 @@ public class GalaxyController : MonoBehaviour
         _galaxyModel.StartZooming(zoomLocation.position);
     }
 
-    public void ZoomOutGalaxy(Transform zoomLocation)
+    public void ZoomOutGalaxy()
     {
-        _galaxyModel.StartZoomingOut(zoomLocation.position);
+        _galaxyModel.StartZoomingOut();
     }
 }

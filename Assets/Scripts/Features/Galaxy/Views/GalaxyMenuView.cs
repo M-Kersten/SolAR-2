@@ -4,8 +4,6 @@ using UnityEngine.UI;
 
 public class GalaxyMenuView : MonoBehaviour
 {
-    public Button SettingsButton;
-    public Button BuyButton;
     public Button[] BackButtons;
 
     public ModalWindowManager SettingsWindow;
@@ -46,6 +44,6 @@ public class GalaxyMenuView : MonoBehaviour
     {
         var openedBuyWindow = _galaxyModel.SelectedGalaxyButtonType == GalaxyButtonType.Buy;
         (openedBuyWindow ? BuyWindow : SettingsWindow).CloseWindow();
-        _galaxyController.ZoomOutGalaxy((openedBuyWindow ? BuyButton : SettingsButton).transform);
+        _galaxyController.ZoomOutGalaxy();
     }
 }

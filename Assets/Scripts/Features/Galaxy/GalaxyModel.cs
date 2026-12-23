@@ -4,7 +4,7 @@ using UnityEngine;
 public class GalaxyModel : MonoBehaviour
 {
     public event Action<Vector3> OnZoomInStart;
-    public event Action<Vector3> OnZoomOutStart;
+    public event Action OnZoomOutStart;
     public event Action OnZoomInComplete;
     public event Action OnZoomOutComplete;
     public event Action OnStartGame;
@@ -25,9 +25,9 @@ public class GalaxyModel : MonoBehaviour
         OnZoomInStart?.Invoke(pivot);
     }
 
-    internal void StartZoomingOut(Vector3 pivot)
+    internal void StartZoomingOut()
     {
-        OnZoomOutStart?.Invoke(pivot);
+        OnZoomOutStart?.Invoke();
     }
 
     internal void FinishZoomingIn()
