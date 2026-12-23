@@ -10,7 +10,7 @@ using UnityEngine.XR.ARFoundation;
 public class PassthroughView : MonoBehaviour
 {
     [SerializeField, Tooltip("States that show the real room. Every other state shows the skybox")]
-    private PlayerState[] _passthroughStates = { PlayerState.Placing };
+    private PlayerState[] _passthroughStates = { PlayerState.Intro, PlayerState.Placing };
 
     private Camera _camera;
     private ARCameraManager _cameraManager;

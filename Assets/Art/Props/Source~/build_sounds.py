@@ -38,6 +38,12 @@ def knock(pitch, volume, seconds):
     return body * volume * np.exp(-6.2 * t / seconds) * click
 
 
+def ring(pitch, volume, seconds):
+    """A pure tone of metal that dies out slowly."""
+    t = np.arange(int(seconds * RATE)) / RATE
+    return np.sin(2 * np.pi * pitch * t) * volume * np.exp(-6.4 * t / seconds) * np.minimum(t / .001, 1)
+
+
 def save(name, *parts):
     """Every part is a sound and the moment that it starts."""
     total = np.zeros(max(int(at * RATE) + len(sound) for sound, at in parts) + 200)
@@ -61,3 +67,13 @@ save("Unroll", (noise(.42, 900, 2600, .7, 90), 0), (knock(240, .5, .12), .40))
 save("Roll_Up", (noise(.30, 2400, 900, .7, 90), 0))
 save("Wood", (knock(310, .9, .14), 0), (knock(250, .4, .12), .07))
 save("Tag", (noise(.10, 1800, 3000, .7, 120), 0))
+
+# The travel kiosk
+save("Bell", (ring(2093, .5, 1.5), 0), (ring(2101, .2, 1.3), 0), (ring(4210, .22, .9), 0), (ring(6320, .1, .5), 0), (noise(.02, 5000, 3000, .4), 0))
+save("Jump", (noise(.30, 500, 1700, .5), 0), (knock(300, .3, .10), .02))
+save("Land", (knock(190, .8, .09), 0), (knock(260, .3, .06), .015))
+save("Card", (noise(.24, 1500, 3000, .7, 140), 0), (noise(.10, 2600, 1300, .4, 200), .34))
+save("Sound_Key", (knock(260, .8, .07), 0), (noise(.03, 3000, 1500, .7), 0), (knock(420, .4, .05), .06), (noise(.02, 3600, 2000, .35), .06))
+save("Rocker", (knock(180, .9, .09), 0), (noise(.025, 2200, 1000, .8), 0))
+save("Box_Down", (noise(.40, 500, 900, .55, 60), 0), (knock(170, .9, .15), .45), (knock(120, .6, .18), .50))
+save("Box_Up", (noise(.34, 900, 500, .35, 60), 0), (knock(200, .5, .11), .40))

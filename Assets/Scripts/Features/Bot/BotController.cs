@@ -4,6 +4,7 @@ public class BotController : MonoBehaviour
 {
     private BotModel _botModel;
     private PlanetModel _planetModel;
+    private (BotState State, Transform Handle, BotHand Hand) _beforeSettings;
 
     private void Awake()
     {
@@ -37,6 +38,31 @@ public class BotController : MonoBehaviour
     public void OfferTrip(Transform handle, BotHand hand)
     {
         _botModel.UpdateBotState(BotState.OfferTrip);
+        _botModel.Hold(handle, hand, false);
+    }
+
+    /// <summary>The robot lets go of what it has, and brings the settings box.</summary>
+    public void HoldSettings(Transform handle, BotHand hand)
+    {
+        _beforeSettings = (_botModel.CurrentBotState, _botModel.Handle, _botModel.Hand);
+        _botModel.UpdateBotState(BotState.Idle);
+        _botModel.Hold(handle, hand, false);
+    }
+
+    /// <summary>The robot goes on with what it did before, unless it already does something else.</summary>
+    public void PutSettingsAway(Transform settingsHandle)
+    {
+        if (_botModel.Handle != settingsHandle)
+            return;
+
+        var (state, handle, hand) = _beforeSettings;
+        if (handle == null)
+        {
+            BackToPlayer();
+            return;
+        }
+
+        _botModel.UpdateBotState(state);
         _botModel.Hold(handle, hand, false);
     }
 

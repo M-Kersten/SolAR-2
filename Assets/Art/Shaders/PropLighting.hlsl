@@ -7,7 +7,8 @@
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
-/// The sun in the middle of the solar system, set by SolarSystemView. W is 0 when there is none.
+/// Something that glows close to the props: the sun in the middle of the solar system, set by SolarSystemView, or the
+/// lamp of the kiosk, set by KioskView. W is how bright it is, 0 when there is none.
 float4 _ModelSun;
 
 struct PropSurface

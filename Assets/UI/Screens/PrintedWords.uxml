@@ -17,6 +17,72 @@
                 <ui:Label text="Let's go!" class="print-key__text" />
             </ui:VisualElement>
             <ui:Label name="hint" text="See something far away? Point at it!" class="print print-sign print-sign--wide" />
+            <ui:Label name="space" text="SPACE" class="print print-ticket" />
+            <ui:VisualElement name="explore" class="print print-key">
+                <ui:VisualElement class="print-key__icon print-key__icon--explore" />
+                <ui:Label text="Explore" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="settings" class="print print-key">
+                <ui:VisualElement class="print-key__icon print-key__icon--settings" />
+                <ui:Label text="Settings" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="tutorial" class="print print-key">
+                <ui:VisualElement class="print-key__icon print-key__icon--tutorial" />
+                <ui:Label text="Tutorial" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="done" class="print print-key">
+                <ui:VisualElement class="print-key__icon print-key__icon--done" />
+                <ui:Label text="Done" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="rocker" class="print print-rocker">
+                <ui:Label text="Off" class="print-rocker__side" />
+                <ui:Label text="On" class="print-rocker__side" />
+            </ui:VisualElement>
+            <ui:Label name="sound-0" text="Off" class="print print-key--sound" />
+            <ui:Label name="sound-1" text="1" class="print print-key--sound" />
+            <ui:Label name="sound-2" text="2" class="print print-key--sound" />
+            <ui:Label name="sound-3" text="3" class="print print-key--sound" />
+            <ui:Label name="sound-4" text="4" class="print print-key--sound" />
+            <ui:VisualElement name="board" class="print print-board">
+                <ui:Label text="SolAR" class="print-headline print-board__name" />
+                <ui:Label text="TRAVEL AGENCY" class="print-board__business" />
+            </ui:VisualElement>
+            <ui:VisualElement name="passport" class="print print-passport">
+                <ui:VisualElement class="print-passport__globe" />
+                <ui:VisualElement class="print-passport__orbit" />
+                <ui:Label text="PASSPORT" class="print-headline print-passport__name" />
+            </ui:VisualElement>
+            <ui:VisualElement name="card" class="print print-card">
+                <ui:VisualElement class="print-card__arrow">
+                    <ui:VisualElement class="print-card__stroke print-card__stroke--middle" />
+                    <ui:VisualElement class="print-card__stroke print-card__stroke--left" />
+                    <ui:VisualElement class="print-card__stroke print-card__stroke--right" />
+                </ui:VisualElement>
+                <ui:VisualElement>
+                    <ui:Label text="RING THE BELL" class="print-headline print-card__title" />
+                    <ui:Label text="and your travel guide comes up" class="print-line print-card__text" />
+                </ui:VisualElement>
+                <ui:VisualElement class="print-card__arrow">
+                    <ui:VisualElement class="print-card__stroke print-card__stroke--middle" />
+                    <ui:VisualElement class="print-card__stroke print-card__stroke--left" />
+                    <ui:VisualElement class="print-card__stroke print-card__stroke--right" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="settings-board" class="print print-settings">
+                <ui:Label text="SETTINGS" class="print-headline print-settings__title" />
+                <ui:VisualElement class="print-settings__label print-settings__label--sound">
+                    <ui:Label text="Sound" class="print-line" />
+                </ui:VisualElement>
+                <ui:VisualElement class="print-settings__label print-settings__label--vibration">
+                    <ui:Label text="Controller" class="print-line" />
+                    <ui:Label text="vibration" class="print-line" />
+                </ui:VisualElement>
+                <ui:VisualElement class="print-settings__label print-settings__label--edges">
+                    <ui:Label text="Darken edges" class="print-line" />
+                    <ui:Label text="while moving" class="print-line" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="frame" text="MARS" class="print print-headline print-frame" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

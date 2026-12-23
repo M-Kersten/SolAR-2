@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,6 +26,9 @@ public class PrintedWords : MonoBehaviour
 
     [SerializeField]
     private VisualTreeAsset _landmarkPrints;
+
+    /// <summary>From now on the props can show their words.</summary>
+    public event Action OnPrinted;
 
     private readonly Dictionary<(string Print, ScriptableObject About), Vector4> _places = new();
 
@@ -61,6 +65,7 @@ public class PrintedWords : MonoBehaviour
         _sheet.GenerateMips();
         // The picture stays, the panel is not needed any more
         document.enabled = false;
+        OnPrinted?.Invoke();
     }
 
     /// <summary>Where a piece of text is on the sheet: X, Y, width and height in texture coordinates.</summary>

@@ -13,6 +13,7 @@ using UnityEngine.XR;
 public class PlayerRig : MonoBehaviour
 {
     private const float TrackingTimeout = 2;
+    private const float Clearance = .1f;
 
     // Between a landmark and the middle of a sign, in degrees: half a sign, the width of the pointer, and the hand that
     // points is not between the eyes but beside them
@@ -79,7 +80,7 @@ public class PlayerRig : MonoBehaviour
     }
 
     /// <summary>
-    /// The galaxy, menu and tutorial are laid out around the scene origin at eye level, so put the player's eyes there.
+    /// The kiosk stands in front of the scene origin, which is at eye level, so put the player's eyes there.
     /// </summary>
     private void FaceIntro()
     {
@@ -89,7 +90,7 @@ public class PlayerRig : MonoBehaviour
 
     private void OnRecentered(XRInputSubsystem subsystem)
     {
-        if (_playerStateModel.CurrentPlayerState is PlayerState.Intro or PlayerState.Tutorial)
+        if (_playerStateModel.CurrentPlayerState == PlayerState.Intro)
             StartCoroutine(FaceIntroNextFrame());
     }
 
@@ -154,6 +155,25 @@ public class PlayerRig : MonoBehaviour
         return new Pose(Camera.transform.position + forward * distance + Vector3.down * drop, Quaternion.LookRotation(forward));
     }
 
+    /// <summary>
+    /// How far away something can hang from the player before a planet or the robot is in front of it. It is less than the
+    /// distance when something is in the way.
+    /// </summary>
+    public float FreeDistance(Vector3 direction, float distance, float radius, Transform ignored = null)
+    {
+        var free = distance;
+        foreach (var hit in Physics.SphereCastAll(Camera.transform.position, radius, direction, distance + radius))
+        {
+            // What touches the player from the start has no distance. A panel makes room for what comes next.
+            var isInTheWay = hit.distance > 0 && !hit.collider.TryGetComponent<WorldPanel>(out _)
+                && !(ignored != null && hit.transform.IsChildOf(ignored));
+            if (isInTheWay)
+                free = Mathf.Min(free, hit.distance - Clearance);
+        }
+
+        return free;
+    }
+
     private void LandOn(Vector3 ground)
     {
         _poseInSpace = transform.GetWorldPose();
@@ -176,7 +196,7 @@ public class PlayerRig : MonoBehaviour
             transform.SetPositionAndRotation(_poseInSpace.position, _poseInSpace.rotation);
         }
 
-        if (state is PlayerState.Intro or PlayerState.Tutorial)
+        if (state == PlayerState.Intro)
             FaceIntro();
     }
 }

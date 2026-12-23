@@ -40,7 +40,7 @@ public class SolarPlacementController : MonoBehaviour
                 _solarSystem.StopPlacing();
                 _dialogController.WellDone();
                 break;
-            case PlayerState.Intro or PlayerState.Tutorial when _solarSystem != null:
+            case PlayerState.Intro when _solarSystem != null:
                 Destroy(_solarSystem.gameObject);
                 _solarSystem = null;
                 break;

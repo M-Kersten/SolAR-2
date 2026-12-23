@@ -12,6 +12,9 @@ public class BotModel : MonoBehaviour
     public event Action OnBotStateChanged;
 
     public BotState CurrentBotState { get; private set; }
+    /// <summary>What the robot holds, or null.</summary>
+    public Transform Handle { get; private set; }
+    public BotHand Hand { get; private set; }
 
     public StateIconPreset CurrentStateInfo()
     {
@@ -26,11 +29,14 @@ public class BotModel : MonoBehaviour
 
     internal void Hold(Transform handle, BotHand hand, bool immediate)
     {
+        Handle = handle;
+        Hand = hand;
         OnHold?.Invoke(handle, hand, immediate);
     }
 
     internal void BackToPlayer()
     {
+        Handle = null;
         OnBackToPlayer?.Invoke();
     }
 }

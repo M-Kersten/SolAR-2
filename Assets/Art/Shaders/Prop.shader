@@ -1,5 +1,5 @@
 // Real, used objects: wood, brass, enamel and paper, with baked pictures for colour, surface and relief. Words are drawn
-// by UI Toolkit into a texture (see WordsPrinter) and laid on the object, so they get the same light and wear.
+// by UI Toolkit into a texture (see PrintedWords) and laid on the object, so they get the same light and wear.
 Shader "SolAR/Prop"
 {
     Properties
@@ -11,6 +11,7 @@ Shader "SolAR/Prop"
         _Metal("Metal", Range(0, 1)) = 1
         _Faded("Faded (not available)", Range(0, 1)) = 0
         _GlowColor("Lamp Behind It", Color) = (0, 0, 0, 1)
+        _GlowFrom("Lamp Starts At X, In Metres", Float) = -100
 
         [Header(Light)]
         _KeyColor("Lamp", Color) = (1, .94, .87, 1)
@@ -24,6 +25,8 @@ Shader "SolAR/Prop"
         _WordsOnProp("Place On The Prop (X Y Width Height)", Vector) = (0, 0, .1, .1)
         _WordsOnSheet("Place On The Sheet (X Y Width Height)", Vector) = (0, 0, 1, 1)
         _WordsColor("Ink", Color) = (.114, .165, .161, 1)
+        _WordsColorBelow("Second Ink", Color) = (.114, .165, .161, 1)
+        _WordsSplit("Second Ink Below", Range(0, 1)) = 0
         _WordsWear("Wear", Range(0, .5)) = .22
         _WordsDepth("Cut In", Range(0, 1)) = 0
 
@@ -49,6 +52,9 @@ Shader "SolAR/Prop"
             half4 _GroundColor;
             half4 _SunColor;
             half4 _WordsColor;
+            half4 _WordsColorBelow;
+            float _GlowFrom;
+            half _WordsSplit;
             half _WordsWear;
             half _WordsDepth;
             half _Metal;
@@ -138,7 +144,8 @@ Shader "SolAR/Prop"
                 // Cut letters catch the light on their lower edge
                 half above = SAMPLE_TEXTURE2D(_Words, sampler_Words, onSheet + float2(0, .0011 / _WordsOnProp.w * _WordsOnSheet.w)).r * inside;
                 surface.albedo = lerp(surface.albedo, half3(1, .92, .78), saturate(above - ink) * _WordsDepth * .5h);
-                surface.albedo = lerp(surface.albedo, _WordsColor.rgb, ink * worn);
+                half3 inkColor = place.y < _WordsSplit ? _WordsColorBelow.rgb : _WordsColor.rgb;
+                surface.albedo = lerp(surface.albedo, inkColor, ink * worn);
                 #endif
 
                 half gray = dot(surface.albedo, half3(.3, .59, .11));
@@ -153,7 +160,9 @@ Shader "SolAR/Prop"
                 lamps.sky = _SkyColor.rgb;
                 lamps.ground = _GroundColor.rgb;
                 lamps.sun = _SunColor.rgb;
-                half3 color = PropShade(surface, input.positionWS, lamps) + surface.albedo * _GlowColor.rgb;
+                float x = (input.words.x - .5) * _WordsOnProp.z + _WordsOnProp.x;
+                half3 glow = _GlowColor.rgb * smoothstep(_GlowFrom - .003, _GlowFrom + .004, x);
+                half3 color = PropShade(surface, input.positionWS, lamps) + surface.albedo * glow;
                 return half4(MixFog(color, input.fogFactor), 1);
             }
             ENDHLSL

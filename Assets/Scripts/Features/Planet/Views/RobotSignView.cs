@@ -204,7 +204,12 @@ public class RobotSignView : MonoBehaviour
         _stayKey.SetEnabled(_isAsking && !_menuModel.IsOpen);
     }
 
-    private void OnMenuChanged(MenuScreen screen) => UpdateKeys();
+    private void OnMenuChanged(MenuScreen screen)
+    {
+        UpdateKeys();
+        // The robot has one hand for this: it puts its sign away while it holds the settings box
+        transform.localScale = screen == MenuScreen.Settings ? Vector3.zero : Vector3.one;
+    }
 
     private void PutAway(PlayerState state) => PutAway();
 
