@@ -9,5 +9,6 @@ EditorBuildSettings:
     path: Assets/Scenes/MainScene.unity
     guid: c9e090d272b5d416f89f470261bb0d90
   m_configObjects:
-    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: b3108584834734cb7905731452b731dd,
-      type: 2}
+    com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 5f1cc7eb4440341bf8219d0eb78fb480, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 3c2e328c4c98545a78c2efc8e1144010, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 3fa1ed83e77444ec0aa1faf02c74835a, type: 2}
