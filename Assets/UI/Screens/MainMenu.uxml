@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="panel" class="panel panel--menu panel--hidden">
+        <ui:Label text="SolAR" class="title" />
+        <ui:Button name="explore" text="Explore" class="control button button--primary" />
+        <ui:Button name="settings" text="Settings" class="control button" />
+    </ui:VisualElement>
+</ui:UXML>

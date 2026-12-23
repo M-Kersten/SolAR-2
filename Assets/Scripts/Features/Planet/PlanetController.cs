@@ -3,58 +3,67 @@ using UnityEngine;
 public class PlanetController : MonoBehaviour
 {
     private BotController _botController;
-    private BotModel _botModel;
     private DialogController _dialogController;
-    private FaderModel _faderModel;
     private PlanetModel _planetModel;
+    private PlayerStateController _playerStateController;
     private PlayerStateModel _playerStateModel;
 
     private void Awake()
     {
         _botController = App.Get<BotController>();
-        _botModel = App.Get<BotModel>();
         _dialogController = App.Get<DialogController>();
-        _faderModel = App.Get<FaderModel>();
         _planetModel = App.Get<PlanetModel>();
+        _playerStateController = App.Get<PlayerStateController>();
         _playerStateModel = App.Get<PlayerStateModel>();
+
+        _playerStateModel.OnStateChanged += ForgetPlanets;
     }
 
-    /// <summary>Sends the robot to a planet. Selecting the planet or the robot after that lands on it.</summary>
-    public void Visit(PlanetName planet, Vector3 position)
+    private void OnDestroy()
     {
-        _planetModel.UpdatePlanetInfo(planet);
-        _dialogController.Visit(planet.ToString());
-        _botController.FlyToPlanet(position);
+        _playerStateModel.OnStateChanged -= ForgetPlanets;
     }
 
-    public void Leave(PlanetName planet)
+    private void ForgetPlanets(PlayerState state)
     {
-        if (IsVisiting(planet))
-            _botController.BackToPlayer();
+        _planetModel.PointAt(null);
+        _planetModel.Visit(null);
     }
 
-    public bool IsVisiting(PlanetName planet)
+    public void PointAt(PlanetView planet)
     {
-        return _botModel.CurrentBotState == BotState.Visit && _planetModel.CurrentPlanetInfo.Name == planet;
+        _planetModel.PointAt(planet);
     }
 
-    public void LandOnPlanet()
+    public void StopPointingAt(PlanetView planet)
     {
-        _faderModel.FadeThrough(() =>
+        // The other hand may already point at the next planet.
+        if (_planetModel.PointedAt == planet)
+            _planetModel.PointAt(null);
+    }
+
+    /// <summary>Sends the robot to a planet. Selecting the same planet again lands on it.</summary>
+    public void Select(PlanetView planet)
+    {
+        if (_planetModel.Visited == planet)
         {
-            _playerStateModel.UpdateState(PlayerState.Surface);
-            RenderSettings.skybox = _planetModel.CurrentPlanetInfo.Skybox;
-            RenderSettings.fog = true;
-        });
+            Land();
+            return;
+        }
+
+        _planetModel.Visit(planet);
+        _dialogController.Visit(planet.PlanetName.ToString());
+        _botController.FlyToPlanet(planet.transform.position);
     }
 
-    public void BackToSpace()
+    public void Leave()
     {
-        _faderModel.FadeThrough(() =>
-        {
-            _playerStateModel.UpdateState(PlayerState.Space);
-            RenderSettings.skybox = _planetModel.SpaceSkybox;
-            RenderSettings.fog = false;
-        });
+        _planetModel.Visit(null);
+        _botController.BackToPlayer();
+    }
+
+    public void Land()
+    {
+        _playerStateController.Land();
     }
 }

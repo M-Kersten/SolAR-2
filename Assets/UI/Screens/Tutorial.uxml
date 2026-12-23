@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="panel" class="panel panel--settings panel--compact panel--hidden">
+        <ui:Label name="text" class="body body--centered" style="min-height: 120px; margin-bottom: 16px;" />
+        <ui:VisualElement class="button-row">
+            <ui:Button name="skip" text="Skip" class="control button" />
+            <ui:Button name="next" text="Next" class="control button button--primary" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

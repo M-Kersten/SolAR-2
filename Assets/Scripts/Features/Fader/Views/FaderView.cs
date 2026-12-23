@@ -1,52 +1,58 @@
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.Rendering;
-using UnityEngine.UI;
 
-/// <summary>A black image right in front of the player's eyes.</summary>
+/// <summary>A black quad right in front of the player's eyes. Starts black, so the player never sees the app set itself up.</summary>
+[RequireComponent(typeof(MeshRenderer))]
 public class FaderView : MonoBehaviour
 {
-    private static readonly int ZTestMode = Shader.PropertyToID("unity_GUIZTestMode");
-
-    public Image FadeImage;
+    private static readonly int Color = Shader.PropertyToID("_BaseColor");
 
     private FaderModel _faderModel;
+    private PlayerStateModel _playerStateModel;
+    private MeshRenderer _renderer;
 
     private void Awake()
     {
         _faderModel = App.Get<FaderModel>();
-        _faderModel.OnFadeStart += Fade;
+        _playerStateModel = App.Get<PlayerStateModel>();
+        _renderer = GetComponent<MeshRenderer>();
+        _renderer.enabled = true;
 
-        // Without this, hands and anything else closer than the image would stay visible.
-        FadeImage.material = new Material(FadeImage.material);
-        FadeImage.material.SetInt(ZTestMode, (int)CompareFunction.Always);
-        SetVisible(false);
+        _faderModel.OnFadeStart += Fade;
+        _playerStateModel.OnStateChanged += FadeInFirstTime;
     }
 
     private void OnDestroy()
     {
         _faderModel.OnFadeStart -= Fade;
-        Destroy(FadeImage.material);
+        _playerStateModel.OnStateChanged -= FadeInFirstTime;
+        // Asking a renderer for its material makes a copy that Unity doesn't clean up.
+        Destroy(_renderer.material);
+    }
+
+    private void FadeInFirstTime(PlayerState state)
+    {
+        _playerStateModel.OnStateChanged -= FadeInFirstTime;
+        FadeTo(0).OnComplete(() => _renderer.enabled = false);
     }
 
     private void Fade()
     {
-        SetVisible(true);
-        var halfDuration = _faderModel.FadeDuration / 2;
+        _renderer.enabled = true;
         DOTween.Sequence()
-            .Append(FadeImage.DOFade(1, halfDuration))
+            .Append(FadeTo(1))
             .AppendCallback(_faderModel.ReachBlack)
-            .Append(FadeImage.DOFade(0, halfDuration))
+            .Append(FadeTo(0))
             .OnComplete(() =>
             {
-                SetVisible(false);
+                _renderer.enabled = false;
                 _faderModel.CompleteFade();
             })
             .SetLink(gameObject);
     }
 
-    private void SetVisible(bool visible)
+    private Tween FadeTo(float alpha)
     {
-        FadeImage.enabled = visible;
+        return _renderer.material.DOFade(alpha, Color, _faderModel.FadeDuration / 2).SetLink(gameObject);
     }
 }

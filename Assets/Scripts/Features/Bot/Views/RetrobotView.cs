@@ -5,10 +5,18 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 [RequireComponent(typeof(Animator), typeof(XRSimpleInteractable))]
 public class RetrobotView : MonoBehaviour
 {
-    private const float SpawnDuration = 2;
+    private const float SpawnDuration = 1.5f;
+    private const float TurnSpeed = 12;
+    private const float FollowSpeed = 2.5f;
+    private const float MoveSpeed = 7;
 
-    [Tooltip("Where the robot floats when it stays with the player. A child of the headset camera")]
-    public Transform PlayerPosition;
+    // Its spot next to the player: beside whatever the player looks at, not in front of it.
+    private const float CompanionDistance = 1.1f;
+    private const float CompanionDrop = .25f;
+    private const float CompanionAngle = 26;
+    // The robot waits until the player has clearly turned or walked away, so it doesn't stick to every head movement.
+    private const float MaxCompanionOffset = .45f;
+
     public GameObject Thruster;
     public SkinnedMeshRenderer BotRenderer;
     public Renderer BellyIconRenderer;
@@ -19,16 +27,18 @@ public class RetrobotView : MonoBehaviour
     private Vector3 _destination;
     private Vector3 _planetPosition;
     private Vector3 _originalScale;
+    private Vector3 _companionSpot;
     private bool _stickToPlayer;
     private bool _stickToPlanet;
+    private bool _isPresent;
 
     private BotController _botController;
     private BotModel _botModel;
     private DialogController _dialogController;
     private DialogModel _dialogModel;
-    private GalaxyModel _galaxyModel;
     private PlanetController _planetController;
     private PlayerRig _playerRig;
+    private PlayerStateController _playerStateController;
     private PlayerStateModel _playerStateModel;
 
     private static readonly int MotionX = Animator.StringToHash("Motion_X");
@@ -44,9 +54,9 @@ public class RetrobotView : MonoBehaviour
         _botModel = App.Get<BotModel>();
         _dialogController = App.Get<DialogController>();
         _dialogModel = App.Get<DialogModel>();
-        _galaxyModel = App.Get<GalaxyModel>();
         _planetController = App.Get<PlanetController>();
         _playerRig = App.Get<PlayerRig>();
+        _playerStateController = App.Get<PlayerStateController>();
         _playerStateModel = App.Get<PlayerStateModel>();
 
         _dialogModel.OnTalk += AnimateTalk;
@@ -54,7 +64,6 @@ public class RetrobotView : MonoBehaviour
         _botModel.OnBackToPlayer += BackToPlayer;
         _botModel.OnBotStateChanged += UpdateLooks;
         _botModel.OnGoToPosition += GoToPosition;
-        _galaxyModel.OnStartGame += Spawn;
         _playerStateModel.OnStateChanged += CheckState;
 
         _animator = GetComponent<Animator>();
@@ -73,14 +82,21 @@ public class RetrobotView : MonoBehaviour
         _botModel.OnBackToPlayer -= BackToPlayer;
         _botModel.OnBotStateChanged -= UpdateLooks;
         _botModel.OnGoToPosition -= GoToPosition;
-        _galaxyModel.OnStartGame -= Spawn;
         _playerStateModel.OnStateChanged -= CheckState;
     }
 
     private void CheckState(PlayerState state)
     {
-        if (state is PlayerState.Surface or PlayerState.Space)
-            _botController.BackToPlayer();
+        if (state is PlayerState.Intro or PlayerState.Tutorial)
+        {
+            Disappear();
+            return;
+        }
+
+        if (!_isPresent)
+            Appear();
+
+        _botController.BackToPlayer();
     }
 
     private void AnimateTalk(DialogItem dialog)
@@ -96,9 +112,12 @@ public class RetrobotView : MonoBehaviour
         BellyIconRenderer.gameObject.SetActive(stateInfo.Icon != null);
     }
 
-    private void Spawn()
+    private void Appear()
     {
-        transform.position = PlayerPosition.position;
+        _isPresent = true;
+        _companionSpot = CompanionSpot();
+        transform.position = _companionSpot;
+        _previousPosition = _companionSpot;
         _animator.SetTrigger(Flip);
         transform.DOScale(_originalScale, SpawnDuration)
             .SetEase(Ease.InOutSine)
@@ -108,6 +127,14 @@ public class RetrobotView : MonoBehaviour
                 _dialogController.Greet();
             })
             .SetLink(gameObject);
+    }
+
+    private void Disappear()
+    {
+        _isPresent = false;
+        transform.DOKill();
+        transform.localScale = Vector3.zero;
+        Thruster.SetActive(false);
     }
 
     private void GoToPosition(Vector3 location, bool immediate)
@@ -124,6 +151,7 @@ public class RetrobotView : MonoBehaviour
     {
         _stickToPlanet = false;
         _stickToPlayer = true;
+        _companionSpot = CompanionSpot();
     }
 
     private void FlyToPlanet(Vector3 location, bool immediate)
@@ -138,10 +166,10 @@ public class RetrobotView : MonoBehaviour
         switch (_botModel.CurrentBotState)
         {
             case BotState.Visit:
-                _planetController.LandOnPlanet();
+                _planetController.Land();
                 break;
             case BotState.PlanetIdle:
-                _planetController.BackToSpace();
+                _playerStateController.BackToSpace();
                 break;
             default:
                 _animator.SetTrigger(Giggle);
@@ -155,15 +183,26 @@ public class RetrobotView : MonoBehaviour
 
         var cameraTransform = _playerRig.Camera.transform;
         var lookRotation = Quaternion.LookRotation(cameraTransform.position - transform.position);
-        transform.rotation = Quaternion.Lerp(transform.rotation, lookRotation, .5f);
+        transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Smoothing.Step(TurnSpeed));
 
         if (_stickToPlayer)
-            MoveTo(PlayerPosition.position, .1f, 2);
+            FollowPlayer();
         else if (_stickToPlanet)
-            MoveTo(_planetPosition + cameraTransform.right * .2f, .01f, 2);
+            MoveTo(_planetPosition + cameraTransform.right * .2f, FollowSpeed);
         else
-            MoveTo(_destination, .01f, 7);
+            MoveTo(_destination, MoveSpeed);
     }
+
+    private void FollowPlayer()
+    {
+        var spot = CompanionSpot();
+        if (Vector3.Distance(spot, _companionSpot) > MaxCompanionOffset)
+            _companionSpot = spot;
+
+        MoveTo(_companionSpot, FollowSpeed);
+    }
+
+    private Vector3 CompanionSpot() => _playerRig.InFront(CompanionDistance, CompanionDrop, CompanionAngle).position;
 
     private void AnimateMotion()
     {
@@ -177,10 +216,9 @@ public class RetrobotView : MonoBehaviour
         _animator.SetFloat(MotionY, Mathf.Lerp(_animator.GetFloat(MotionY), _velocity.z * .75f, .5f));
     }
 
-    private void MoveTo(Vector3 target, float tolerance, float speed)
+    private void MoveTo(Vector3 target, float speed)
     {
-        if ((transform.position - target).magnitude > tolerance)
-            transform.position = Vector3.Lerp(transform.position, target, Time.deltaTime * speed);
+        transform.position = Vector3.Lerp(transform.position, target, Smoothing.Step(speed));
     }
 
     // RetroBot's own demo scene uses these.

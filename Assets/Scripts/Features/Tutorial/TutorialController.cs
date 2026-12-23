@@ -32,6 +32,11 @@ public class TutorialController : MonoBehaviour
         _tutorialModel.NextTutorialStep();
     }
 
+    public void SkipTutorial()
+    {
+        _tutorialModel.SkipToEnd();
+    }
+
     public void EndTutorial()
     {
         _faderModel.FadeThrough(() =>
@@ -40,6 +45,7 @@ public class TutorialController : MonoBehaviour
             PlayerPrefs.Save();
             _tutorialModel.UpdateTutorialSeen(true);
             _tutorialModel.FinishTutorial();
+            _playerStateModel.UpdateState(PlayerState.Intro);
         });
     }
 }

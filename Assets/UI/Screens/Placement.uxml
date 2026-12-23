@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="panel" class="panel panel--prompt panel--hidden">
+        <ui:Label name="hint" class="body body--centered" style="margin-bottom: 16px;" />
+        <ui:Button name="place" text="Place it here" class="control button button--primary" />
+    </ui:VisualElement>
+</ui:UXML>

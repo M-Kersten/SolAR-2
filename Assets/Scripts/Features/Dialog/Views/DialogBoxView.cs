@@ -1,47 +1,68 @@
 using DG.Tweening;
-using TMPro;
 using UnityEngine;
+using UnityEngine.UIElements;
 
+/// <summary>The robot's speech bubble. Floats above its head and stays readable when the robot is far away.</summary>
+[RequireComponent(typeof(WorldPanel))]
 public class DialogBoxView : MonoBehaviour
 {
-    private const float FadeDuration = .5f;
-    private const float SecondsPerCharacter = .1f;
+    private const float SecondsToRead = 1.5f;
+    private const float SecondsPerCharacter = .08f;
 
-    public CanvasGroup TalkBox;
-    public TMP_Text DialogueText;
+    public Transform Robot;
 
+    [Tooltip("Height above the robot's middle, in metres")]
+    public float Height = .2f;
+
+    private WorldPanel _panel;
+    private TypedText _text;
     private DialogModel _dialogModel;
-    private PlayerRig _playerRig;
-    private Sequence _talk;
+    private MenuModel _menuModel;
+    private PlayerStateModel _playerStateModel;
+    private Tween _hide;
 
     private void Awake()
     {
+        _panel = GetComponent<WorldPanel>();
+        _text = new TypedText(_panel.Find<Label>("text"), gameObject);
         _dialogModel = App.Get<DialogModel>();
-        _playerRig = App.Get<PlayerRig>();
+        _menuModel = App.Get<MenuModel>();
+        _playerStateModel = App.Get<PlayerStateModel>();
+
         _dialogModel.OnTalk += Talk;
-        TalkBox.alpha = 0;
+        _playerStateModel.OnStateChanged += StopTalking;
+        _menuModel.OnScreenChanged += StopTalking;
     }
 
     private void OnDestroy()
     {
         _dialogModel.OnTalk -= Talk;
-        _talk.Kill();
+        _playerStateModel.OnStateChanged -= StopTalking;
+        _menuModel.OnScreenChanged -= StopTalking;
     }
 
     private void Talk(DialogItem dialog)
     {
-        // A new line replaces the one that is still on screen, or the old fade-out would hide it too early.
-        _talk.Kill();
-        TalkBox.alpha = 0;
-        DialogueText.text = dialog.Text;
-        _talk = DOTween.Sequence()
-            .Append(TalkBox.DOFade(1, FadeDuration))
-            .AppendInterval(dialog.Text.Length * SecondsPerCharacter)
-            .Append(TalkBox.DOFade(0, FadeDuration));
+        // A new line replaces the one that is still on screen, or the old one would hide it too early.
+        _hide.Kill();
+        _text.Type(dialog.Text);
+        _panel.SetVisible(true);
+        _hide = DOVirtual.DelayedCall(SecondsToRead + dialog.Text.Length * SecondsPerCharacter, () => _panel.SetVisible(false))
+            .SetLink(gameObject);
+    }
+
+    private void StopTalking(PlayerState state) => Hide();
+
+    private void StopTalking(MenuScreen screen) => Hide();
+
+    private void Hide()
+    {
+        _hide.Kill();
+        _panel.SetVisible(false);
     }
 
     private void Update()
     {
-        transform.FacePlayer(_playerRig.Camera);
+        transform.position = Robot.position + Vector3.up * Height;
     }
 }

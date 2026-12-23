@@ -26,6 +26,9 @@ public class PlayerRig : MonoBehaviour
     /// <summary>World height of the real floor: the rig uses floor-level tracking.</summary>
     public float FloorHeight => transform.position.y;
 
+    /// <summary>What headset, hand and controller positions are relative to.</summary>
+    public Pose TrackingSpace => _origin.CameraFloorOffsetObject.transform.GetWorldPose();
+
     /// <summary>Where the player is heading, without looking up or down.</summary>
     public Vector3 FlatForward => Vector3.ProjectOnPlane(Camera.transform.forward, Vector3.up).normalized;
 
@@ -86,6 +89,15 @@ public class PlayerRig : MonoBehaviour
         FaceIntro();
     }
 
+    /// <summary>
+    /// A spot around the player, a bit below eye level and turned to them. The angle goes to the right.
+    /// </summary>
+    public Pose InFront(float distance, float drop, float angle = 0)
+    {
+        var forward = Quaternion.AngleAxis(angle, Vector3.up) * FlatForward;
+        return new Pose(Camera.transform.position + forward * distance + Vector3.down * drop, Quaternion.LookRotation(forward));
+    }
+
     private void LandOn(Vector3 ground)
     {
         _poseInSpace = transform.GetWorldPose();
@@ -97,10 +109,13 @@ public class PlayerRig : MonoBehaviour
 
     private void OnStateChanged(PlayerState state)
     {
-        if (!_onSurface || state == PlayerState.Surface)
-            return;
+        if (_onSurface && state != PlayerState.Surface)
+        {
+            _onSurface = false;
+            transform.SetPositionAndRotation(_poseInSpace.position, _poseInSpace.rotation);
+        }
 
-        _onSurface = false;
-        transform.SetPositionAndRotation(_poseInSpace.position, _poseInSpace.rotation);
+        if (state is PlayerState.Intro or PlayerState.Tutorial)
+            FaceIntro();
     }
 }

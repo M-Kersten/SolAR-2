@@ -25,14 +25,16 @@ public class SolarPlacementView : MonoBehaviour
     private ARRaycastManager _raycastManager;
     private PlayerRig _playerRig;
 
+    /// <summary>The first time the player grabs the sun, and again each time they come back to move it.</summary>
     public event Action OnFirstGrabbed;
+
+    public bool IsPlacing => enabled;
 
     private void Awake()
     {
         _raycastManager = App.Get<ARRaycastManager>();
         _playerRig = App.Get<PlayerRig>();
         _grabInteractable = GetComponent<XRGrabInteractable>();
-        _grabInteractable.selectEntered.AddListener(OnGrabbed);
         Cursor.SetActive(true);
     }
 
@@ -43,7 +45,7 @@ public class SolarPlacementView : MonoBehaviour
         transform.DOScale(transform.localScale, AppearDuration)
             .From(0)
             .SetEase(Ease.InOutQuad)
-            .OnComplete(() => _grabInteractable.enabled = true)
+            .OnComplete(StartPlacing)
             .SetLink(gameObject);
     }
 
@@ -64,12 +66,26 @@ public class SolarPlacementView : MonoBehaviour
             : new Vector3(sun.x, _playerRig.FloorHeight, sun.z);
     }
 
+    public void StartPlacing()
+    {
+        SetPlacing(true);
+        _grabInteractable.selectEntered.AddListener(OnGrabbed);
+    }
+
     public void StopPlacing()
     {
-        // The sun's collider would otherwise block pointing at the planets behind it.
-        _grabInteractable.enabled = false;
-        _sunCollider.enabled = false;
-        Cursor.SetActive(false);
-        enabled = false;
+        // The player can also confirm while the sun still appears.
+        transform.DOKill(true);
+        _grabInteractable.selectEntered.RemoveListener(OnGrabbed);
+        SetPlacing(false);
+    }
+
+    private void SetPlacing(bool placing)
+    {
+        _grabInteractable.enabled = placing;
+        // Otherwise the sun would block pointing at the planets behind it.
+        _sunCollider.enabled = placing;
+        Cursor.SetActive(placing);
+        enabled = placing;
     }
 }

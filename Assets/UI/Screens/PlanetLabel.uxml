@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="panel" picking-mode="Ignore" class="name-tag panel--hidden">
+        <ui:Label name="name" picking-mode="Ignore" class="name-tag__text" />
+    </ui:VisualElement>
+</ui:UXML>

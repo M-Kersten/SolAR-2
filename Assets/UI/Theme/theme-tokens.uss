@@ -1,0 +1,30 @@
+/* The look of the game in one place. 1 px is 1 mm in the world, so --text-body: 30px is 3 cm tall.
+   Neutral placeholder until the style in Docs/UI/ is ready: replace this file, the names stay the same. */
+:root {
+    --color-surface: rgba(16, 22, 38, 0.94);
+    --color-surface-raised: rgb(38, 48, 76);
+    --color-accent: rgb(122, 196, 255);
+    --color-accent-hover: rgb(176, 220, 255);
+    --color-on-accent: rgb(10, 16, 30);
+    --color-text: rgb(240, 244, 255);
+    --color-text-muted: rgb(172, 184, 212);
+    --color-positive: rgb(126, 226, 168);
+    --color-danger: rgb(255, 138, 128);
+    --color-outline: rgb(74, 90, 134);
+
+    --radius-panel: 36px;
+    --radius-control: 24px;
+    --border-width: 2px;
+
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 28px;
+    --space-4: 44px;
+
+    --text-title: 52px;
+    --text-body: 30px;
+    --text-caption: 24px;
+
+    --motion-fast: 0.12s;
+    --motion-normal: 0.25s;
+}

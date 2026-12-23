@@ -27,12 +27,8 @@ public class BotController : MonoBehaviour
     /// <summary>Puts the robot in front of the player, just below eye level.</summary>
     public void WaitOnSurface()
     {
-        var position = _playerRig.Camera.transform.position
-            + _playerRig.FlatForward * SurfaceDistance
-            + Vector3.down * SurfaceDrop;
-
         _botModel.UpdateBotState(BotState.PlanetIdle);
-        _botModel.GoToPosition(position, true);
+        _botModel.GoToPosition(_playerRig.InFront(SurfaceDistance, SurfaceDrop).position, true);
     }
 
     public void BackToPlayer()

@@ -26,6 +26,7 @@ public class TutorialModel : MonoBehaviour
 
     internal void StartTutorial()
     {
+        _activeStep = 0;
         OnTutorialStart?.Invoke();
     }
 
@@ -40,6 +41,16 @@ public class TutorialModel : MonoBehaviour
             OnNextTutorialStep?.Invoke();
         else
             OnAllStepsCompleted?.Invoke();
+    }
+
+    /// <summary>Goes straight to the end. Does nothing when the tutorial is already ending.</summary>
+    internal void SkipToEnd()
+    {
+        if (_activeStep >= TutorialDialogs.Length)
+            return;
+
+        _activeStep = TutorialDialogs.Length;
+        OnAllStepsCompleted?.Invoke();
     }
 
     internal void FinishTutorial()

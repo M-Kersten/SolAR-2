@@ -22,32 +22,27 @@ public class GalaxyZoomFadeView : MonoBehaviour
         _clouds = GetComponent<SgtStarfield>();
         _brightness = _clouds.Brightness;
         _galaxyModel = App.Get<GalaxyModel>();
-        _galaxyModel.OnZoomInStart += FadeOut;
-        _galaxyModel.OnZoomOutStart += FadeIn;
+        _galaxyModel.OnZoomStarted += FadeOut;
+        _galaxyModel.OnReset += Restore;
     }
 
     private void OnDestroy()
     {
-        _galaxyModel.OnZoomInStart -= FadeOut;
-        _galaxyModel.OnZoomOutStart -= FadeIn;
+        _galaxyModel.OnZoomStarted -= FadeOut;
+        _galaxyModel.OnReset -= Restore;
     }
 
-    private void FadeOut(Vector3 pivot)
+    private void FadeOut()
     {
-        FadeTo(0, 0).OnComplete(() => _clouds.enabled = false);
+        _fade = DOVirtual.Float(_brightness, 0, _galaxyModel.ZoomInDuration * _fadePart, value => _clouds.Brightness = value)
+            .OnComplete(() => _clouds.enabled = false)
+            .SetLink(gameObject);
     }
 
-    private void FadeIn()
-    {
-        FadeTo(_brightness, _galaxyModel.ZoomInDuration * (1 - _fadePart)).OnStart(() => _clouds.enabled = true);
-    }
-
-    private Tween FadeTo(float brightness, float delay)
+    private void Restore()
     {
         _fade.Kill();
-        _fade = DOVirtual.Float(_clouds.Brightness, brightness, _galaxyModel.ZoomInDuration * _fadePart, value => _clouds.Brightness = value)
-            .SetDelay(delay)
-            .SetLink(gameObject);
-        return _fade;
+        _clouds.Brightness = _brightness;
+        _clouds.enabled = true;
     }
 }

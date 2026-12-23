@@ -8,6 +8,7 @@ public class TutorialBotView : MonoBehaviour
     private const float EnterDuration = 1.5f;
     private const float StepDuration = .5f;
     private const float LeaveDuration = 1;
+    private const float TurnSpeed = 12;
 
     private PlayerRig _playerRig;
     private TutorialController _tutorialController;
@@ -17,6 +18,7 @@ public class TutorialBotView : MonoBehaviour
     private Vector3 _velocity;
     private Vector3 _previousPosition;
     private Vector3 _originalPosition;
+    private Vector3 _originalScale;
 
     private static readonly int MotionX = Animator.StringToHash("Motion_X");
     private static readonly int MotionY = Animator.StringToHash("Motion_Y");
@@ -34,6 +36,7 @@ public class TutorialBotView : MonoBehaviour
         GetComponent<XRSimpleInteractable>().selectEntered.AddListener(_ => _tutorialController.NextTutorialStep());
 
         _originalPosition = transform.position;
+        _originalScale = transform.localScale;
         gameObject.SetActive(false);
     }
 
@@ -52,7 +55,7 @@ public class TutorialBotView : MonoBehaviour
             _velocity = Vector3.zero;
 
         var lookRotation = Quaternion.LookRotation(_playerRig.Camera.transform.position - transform.position);
-        transform.rotation = Quaternion.Lerp(transform.rotation, lookRotation, .5f);
+        transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Smoothing.Step(TurnSpeed));
 
         _previousPosition = transform.position;
         _animator.SetFloat(MotionX, _velocity.x * .2f);
@@ -61,7 +64,9 @@ public class TutorialBotView : MonoBehaviour
 
     private void Enter()
     {
+        transform.DOKill();
         gameObject.SetActive(true);
+        transform.localScale = _originalScale;
         transform.position = _originalPosition + Vector3.right * 3;
         _previousPosition = transform.position;
         ShowStep(EnterDuration);

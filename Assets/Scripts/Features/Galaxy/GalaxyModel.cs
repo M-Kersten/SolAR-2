@@ -3,45 +3,31 @@ using UnityEngine;
 
 public class GalaxyModel : MonoBehaviour
 {
-    public event Action<Vector3> OnZoomInStart;
-    public event Action OnZoomOutStart;
-    public event Action OnZoomInComplete;
-    public event Action OnZoomOutComplete;
-    public event Action OnStartGame;
-    public event Action OnUncoupleStar;
+    public event Action OnZoomStarted;
+    public event Action OnZoomCompleted;
+    /// <summary>The player is back in the menu: everything about the galaxy goes back to how it was.</summary>
+    public event Action OnReset;
 
     public float ScaleAmount;
     public float ZoomInDuration;
 
-    public GalaxyButtonType SelectedGalaxyButtonType { get; internal set; }
+    public bool IsZooming { get; private set; }
 
-    internal void StartGame()
+    internal void StartZoom()
     {
-        OnStartGame?.Invoke();
+        IsZooming = true;
+        OnZoomStarted?.Invoke();
     }
 
-    internal void StartZooming(Vector3 pivot)
+    internal void CompleteZoom()
     {
-        OnZoomInStart?.Invoke(pivot);
+        IsZooming = false;
+        OnZoomCompleted?.Invoke();
     }
 
-    internal void StartZoomingOut()
+    internal void Reset()
     {
-        OnZoomOutStart?.Invoke();
-    }
-
-    internal void FinishZoomingIn()
-    {
-        OnZoomInComplete?.Invoke();
-    }
-
-    internal void FinishZoomingOut()
-    {
-        OnZoomOutComplete?.Invoke();
-    }
-
-    internal void UnCoupleStar()
-    {
-        OnUncoupleStar?.Invoke();
+        IsZooming = false;
+        OnReset?.Invoke();
     }
 }

@@ -11,6 +11,7 @@ public class GalaxyZoomVignetteView : MonoBehaviour, ITunnelingVignetteProvider
     private TunnelingVignetteController _vignette;
     private MeshRenderer _renderer;
     private GalaxyModel _galaxyModel;
+    private SettingsModel _settingsModel;
 
     // Null makes the controller use its own default parameters.
     public VignetteParameters vignetteParameters => null;
@@ -20,18 +21,15 @@ public class GalaxyZoomVignetteView : MonoBehaviour, ITunnelingVignetteProvider
         _vignette = GetComponent<TunnelingVignetteController>();
         _renderer = GetComponent<MeshRenderer>();
         _galaxyModel = App.Get<GalaxyModel>();
-        _galaxyModel.OnZoomInStart += ShowZoomingIn;
-        _galaxyModel.OnZoomOutStart += Show;
-        _galaxyModel.OnZoomInComplete += Hide;
-        _galaxyModel.OnZoomOutComplete += Hide;
+        _settingsModel = App.Get<SettingsModel>();
+        _galaxyModel.OnZoomStarted += Show;
+        _galaxyModel.OnZoomCompleted += Hide;
     }
 
     private void OnDestroy()
     {
-        _galaxyModel.OnZoomInStart -= ShowZoomingIn;
-        _galaxyModel.OnZoomOutStart -= Show;
-        _galaxyModel.OnZoomInComplete -= Hide;
-        _galaxyModel.OnZoomOutComplete -= Hide;
+        _galaxyModel.OnZoomStarted -= Show;
+        _galaxyModel.OnZoomCompleted -= Hide;
     }
 
     private void LateUpdate()
@@ -40,9 +38,11 @@ public class GalaxyZoomVignetteView : MonoBehaviour, ITunnelingVignetteProvider
         _renderer.enabled = _vignette.currentParameters.apertureSize < 1;
     }
 
-    private void ShowZoomingIn(Vector3 pivot) => Show();
-
-    private void Show() => _vignette.BeginTunnelingVignette(this);
+    private void Show()
+    {
+        if (_settingsModel.ComfortVignette)
+            _vignette.BeginTunnelingVignette(this);
+    }
 
     private void Hide() => _vignette.EndTunnelingVignette(this);
 }
