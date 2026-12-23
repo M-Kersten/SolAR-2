@@ -3,5 +3,6 @@ public enum BotState
 {
     Idle,
     Visit,
-    PlanetIdle
+    PlanetIdle,
+    OfferTrip
 }

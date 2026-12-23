@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Camp
+  m_Shader: {fileID: 4800000, guid: 75beef6cb8d7f47d08285e30d1013d8b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 2b45f3b0d012a468e9607b6330490f4c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 2800000, guid: 4ccbf57c431e1467896f9b2723c89ee4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SurfaceMap:
+        m_Texture: {fileID: 2800000, guid: 20b0a75125207499aa88a3f7d3b9914f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Words:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Cutoff: 0.5
+    - _Faded: 0
+    - _HasWords: 0
+    - _Metal: 1
+    - _WordsDepth: 0
+    - _WordsWear: 0.22
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 0, g: 0, b: 0, a: 1}
+    - _GroundColor: {r: 0.19999996, g: 0.11999995, b: 0.07999996, a: 1}
+    - _KeyColor: {r: 1, g: 0.86, b: 0.74, a: 1}
+    - _SkyColor: {r: 0.33999997, g: 0.26999995, b: 0.24999997, a: 1}
+    - _SunColor: {r: 0, g: 0, b: 0, a: 1}
+    - _WordsColor: {r: 0.11399997, g: 0.16499996, b: 0.16099995, a: 1}
+    - _WordsOnProp: {r: 0, g: 0, b: 0.1, a: 0.1}
+    - _WordsOnSheet: {r: 0, g: 0, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -14,8 +14,15 @@ public class PlayerRig : MonoBehaviour
 {
     private const float TrackingTimeout = 2;
 
+    // Between a landmark and the middle of a sign, in degrees: half a sign, the width of the pointer, and the hand that
+    // points is not between the eyes but beside them
+    private const float EnoughRoom = 30;
+    private const float FurthestAside = 60;
+    private const float AsideStep = 1;
+
     private readonly List<XRInputSubsystem> _inputSubsystems = new();
     private XROrigin _origin;
+    private LandmarkModel _landmarkModel;
     private PlanetModel _planetModel;
     private PlayerStateModel _playerStateModel;
     private Pose _poseInSpace;
@@ -35,9 +42,11 @@ public class PlayerRig : MonoBehaviour
     private void Awake()
     {
         _origin = GetComponent<XROrigin>();
+        _landmarkModel = App.Get<LandmarkModel>();
         _planetModel = App.Get<PlanetModel>();
         _playerStateModel = App.Get<PlayerStateModel>();
         _planetModel.OnSpawnedOnPlanet += LandOn;
+        _landmarkModel.OnTravelled += StandOn;
         _playerStateModel.OnStateChanged += OnStateChanged;
     }
 
@@ -57,6 +66,7 @@ public class PlayerRig : MonoBehaviour
     private void OnDestroy()
     {
         _planetModel.OnSpawnedOnPlanet -= LandOn;
+        _landmarkModel.OnTravelled -= StandOn;
         _playerStateModel.OnStateChanged -= OnStateChanged;
         foreach (var subsystem in _inputSubsystems)
             subsystem.trackingOriginUpdated -= OnRecentered;
@@ -92,9 +102,55 @@ public class PlayerRig : MonoBehaviour
     /// <summary>
     /// A spot around the player, a bit below eye level and turned to them. The angle goes to the right.
     /// </summary>
-    public Pose InFront(float distance, float drop, float angle = 0)
+    public Pose InFront(float distance, float drop, float angle = 0) => Around(FlatForward, distance, drop, angle);
+
+    /// <summary>The same, but for a player who looks at the target.</summary>
+    public Pose Toward(Vector3 target, float distance, float drop, float angle)
     {
-        var forward = Quaternion.AngleAxis(angle, Vector3.up) * FlatForward;
+        return Around(FlatDirectionTo(target), distance, drop, angle);
+    }
+
+    /// <summary>
+    /// A spot for a sign beside what the player looks at. It moves further to the side when it is in front of a landmark,
+    /// because then the player can't point at that landmark. It never goes so far that the player doesn't see it.
+    /// </summary>
+    public Pose Beside(Vector3 ahead, float distance, float drop, float angle)
+    {
+        var best = angle;
+        var mostRoom = 0f;
+        for (var aside = Mathf.Abs(angle); aside <= FurthestAside && mostRoom < EnoughRoom; aside += AsideStep)
+        {
+            var candidate = aside * Mathf.Sign(angle);
+            var room = RoomAround(Quaternion.AngleAxis(candidate, Vector3.up) * ahead);
+            if (room <= mostRoom)
+                continue;
+
+            best = candidate;
+            mostRoom = room;
+        }
+
+        return Around(ahead, distance, drop, best);
+    }
+
+    /// <summary>The angle to the nearest landmark that the player can go to.</summary>
+    private float RoomAround(Vector3 direction)
+    {
+        var room = 180f;
+        foreach (var landmark in _landmarkModel.All)
+        {
+            if (landmark != _landmarkModel.Current)
+                room = Mathf.Min(room, Vector3.Angle(direction, FlatDirectionTo(landmark.Middle)));
+        }
+
+        return room;
+    }
+
+    /// <summary>Without looking up or down.</summary>
+    public Vector3 FlatDirectionTo(Vector3 target) => Vector3.ProjectOnPlane(target - Camera.transform.position, Vector3.up).normalized;
+
+    private Pose Around(Vector3 middle, float distance, float drop, float angle)
+    {
+        var forward = Quaternion.AngleAxis(angle, Vector3.up) * middle;
         return new Pose(Camera.transform.position + forward * distance + Vector3.down * drop, Quaternion.LookRotation(forward));
     }
 
@@ -102,7 +158,12 @@ public class PlayerRig : MonoBehaviour
     {
         _poseInSpace = transform.GetWorldPose();
         _onSurface = true;
+        StandOn(ground);
+    }
 
+    /// <summary>Only the ground changes: the player keeps looking in the same direction, or they lose their bearings.</summary>
+    private void StandOn(Vector3 ground)
+    {
         var head = Camera.transform.position;
         transform.position += new Vector3(ground.x - head.x, ground.y - FloorHeight, ground.z - head.z);
     }

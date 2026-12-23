@@ -1,0 +1,83 @@
+using DG.Tweening;
+using UnityEngine;
+
+/// <summary>Point at a landmark, the robot offers to go there, say yes, and the player stands in front of it.</summary>
+public class LandmarkController : MonoBehaviour
+{
+    /// <summary>A hand that only passes by doesn't mean anything.</summary>
+    private const float PointingTime = .7f;
+
+    private DialogController _dialogController;
+    private FaderModel _faderModel;
+    private LandmarkModel _landmarkModel;
+    private PlayerStateModel _playerStateModel;
+    private Tween _pointing;
+
+    private void Awake()
+    {
+        _dialogController = App.Get<DialogController>();
+        _faderModel = App.Get<FaderModel>();
+        _landmarkModel = App.Get<LandmarkModel>();
+        _playerStateModel = App.Get<PlayerStateModel>();
+
+        _playerStateModel.OnStateChanged += ForgetLandmarks;
+    }
+
+    private void OnDestroy()
+    {
+        _playerStateModel.OnStateChanged -= ForgetLandmarks;
+    }
+
+    private void ForgetLandmarks(PlayerState state)
+    {
+        _pointing.Kill();
+        _landmarkModel.Forget();
+    }
+
+    public void PointAt(LandmarkView landmark)
+    {
+        _landmarkModel.PointAt(landmark);
+        _pointing.Kill();
+        _pointing = DOVirtual.DelayedCall(PointingTime, () => Invite(landmark)).SetLink(gameObject);
+    }
+
+    public void StopPointingAt(LandmarkView landmark)
+    {
+        // The other hand may already point at the next landmark.
+        if (_landmarkModel.PointedAt != landmark)
+            return;
+
+        _pointing.Kill();
+        _landmarkModel.PointAt(null);
+    }
+
+    /// <summary>The robot goes in the direction of the landmark and asks if the player wants to go there.</summary>
+    public void Invite(LandmarkView landmark)
+    {
+        if (_faderModel.IsFading || _landmarkModel.Invited == landmark)
+            return;
+
+        _landmarkModel.Invite(landmark);
+        _dialogController.Talk(landmark.Info.InvitationDialog);
+    }
+
+    /// <summary>The robot comes back, and the player stays where they are.</summary>
+    public void Decline()
+    {
+        if (!_faderModel.IsFading)
+            _landmarkModel.Invite(null);
+    }
+
+    public void Travel()
+    {
+        var landmark = _landmarkModel.Invited;
+        if (landmark != null)
+            _faderModel.FadeThrough(() => Arrive(landmark));
+    }
+
+    private void Arrive(LandmarkView landmark)
+    {
+        _landmarkModel.Arrive(landmark);
+        _dialogController.Talk(landmark.Info.WelcomeDialog);
+    }
+}

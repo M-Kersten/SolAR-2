@@ -46,6 +46,7 @@ public class RetrobotView : MonoBehaviour
     private BotModel _botModel;
     private DialogController _dialogController;
     private DialogModel _dialogModel;
+    private LandmarkController _landmarkController;
     private PlanetController _planetController;
     private PlayerRig _playerRig;
     private PlayerStateController _playerStateController;
@@ -64,6 +65,7 @@ public class RetrobotView : MonoBehaviour
         _botModel = App.Get<BotModel>();
         _dialogController = App.Get<DialogController>();
         _dialogModel = App.Get<DialogModel>();
+        _landmarkController = App.Get<LandmarkController>();
         _planetController = App.Get<PlanetController>();
         _playerRig = App.Get<PlayerRig>();
         _playerStateController = App.Get<PlayerStateController>();
@@ -173,6 +175,9 @@ public class RetrobotView : MonoBehaviour
                 break;
             case BotState.PlanetIdle:
                 _playerStateController.BackToSpace();
+                break;
+            case BotState.OfferTrip:
+                _landmarkController.Travel();
                 break;
             default:
                 _animator.SetTrigger(Giggle);

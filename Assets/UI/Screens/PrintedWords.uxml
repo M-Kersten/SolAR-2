@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:VisualElement name="sheet" class="print-sheet">
-        <ui:VisualElement name="everywhere" class="print-row">
+        <ui:VisualElement name="everywhere" class="print-row print-row--wrap">
             <ui:VisualElement name="land" class="print print-key">
                 <ui:VisualElement class="print-key__icon print-key__icon--land" />
                 <ui:Label text="Land here" class="print-key__text" />
@@ -13,6 +13,10 @@
                 <ui:Label text="Coming soon" class="print-key__text" />
             </ui:VisualElement>
             <ui:Label name="arrow" text="Back to space" class="print print-arrow" />
+            <ui:VisualElement name="go" class="print print-key">
+                <ui:Label text="Let's go!" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:Label name="hint" text="See something far away? Point at it!" class="print print-sign print-sign--wide" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

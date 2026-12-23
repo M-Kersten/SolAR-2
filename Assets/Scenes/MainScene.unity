@@ -1085,6 +1085,7 @@ GameObject:
   - component: {fileID: 329930638}
   - component: {fileID: 329930645}
   - component: {fileID: 329930644}
+  - component: {fileID: 329930646}
   m_Layer: 0
   m_Name: Controllers
   m_TagString: Untagged
@@ -1227,6 +1228,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88793845853b9473da8dfa5b379d0fd9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuController
+--- !u!114 &329930646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 329930631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c761b7fdbfd44a0b97c1f01bac841e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LandmarkController
 --- !u!1 &378296616
 GameObject:
   m_ObjectHideFlags: 0
@@ -3098,6 +3111,7 @@ GameObject:
   - component: {fileID: 1675386815}
   - component: {fileID: 1675386826}
   - component: {fileID: 1675386825}
+  - component: {fileID: 1675386827}
   m_Layer: 0
   m_Name: Models
   m_TagString: Untagged
@@ -3223,6 +3237,9 @@ MonoBehaviour:
   - State: 2
     Icon: {fileID: 2800000, guid: 82e4858e22dc742188feaa05324075d2, type: 3}
     Color: {r: 0.42, g: 1, b: 0.45, a: 1}
+  - State: 3
+    Icon: {fileID: 2800000, guid: c9a2fd1279e824bdbb8efe4dc0bcf54c, type: 3}
+    Color: {r: 0.42, g: 1, b: 0.45, a: 1}
 --- !u!114 &1675386822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3289,6 +3306,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c43bd083ef9d54829a63fb8a07ccbf43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuModel
+--- !u!114 &1675386827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1675386813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e57a2679d9c1a41c2b403e81d4b54020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LandmarkModel
 --- !u!1001 &1679315822
 PrefabInstance:
   m_ObjectHideFlags: 0

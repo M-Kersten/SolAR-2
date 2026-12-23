@@ -7,6 +7,8 @@ public class SignpostView : MonoBehaviour
 {
     private const float Distance = 1.04f;
     private const float Angle = 16;
+    // At a landmark it stands further to the side, so the player can see what they came for
+    private const float AngleAtLandmark = 42;
     private const float ArrowBelowEyes = .24f;
     // How far the pole of the model reaches below the arrow, and how much of it is in the ground
     private const float PoleLength = 1.45f;
@@ -46,6 +48,7 @@ public class SignpostView : MonoBehaviour
     private AudioClip _pressSound;
 
     private AudioSource _audioSource;
+    private LandmarkModel _landmarkModel;
     private MenuModel _menuModel;
     private PlanetModel _planetModel;
     private PlayerRig _playerRig;
@@ -57,13 +60,15 @@ public class SignpostView : MonoBehaviour
     private void Awake()
     {
         _audioSource = GetComponent<AudioSource>();
+        _landmarkModel = App.Get<LandmarkModel>();
         _menuModel = App.Get<MenuModel>();
         _planetModel = App.Get<PlanetModel>();
         _playerRig = App.Get<PlayerRig>();
         _playerStateController = App.Get<PlayerStateController>();
         _playerStateModel = App.Get<PlayerStateModel>();
 
-        _planetModel.OnLanded += Place;
+        _planetModel.OnLanded += PlaceNearPlayer;
+        _landmarkModel.OnArrived += PlaceNearLandmark;
         _playerStateModel.OnStateChanged += OnStateChanged;
         _menuModel.OnScreenChanged += OnMenuChanged;
         _button.OnPointedAtChanged += Loosen;
@@ -74,14 +79,19 @@ public class SignpostView : MonoBehaviour
 
     private void OnDestroy()
     {
-        _planetModel.OnLanded -= Place;
+        _planetModel.OnLanded -= PlaceNearPlayer;
+        _landmarkModel.OnArrived -= PlaceNearLandmark;
         _playerStateModel.OnStateChanged -= OnStateChanged;
         _menuModel.OnScreenChanged -= OnMenuChanged;
     }
 
-    private void Place()
+    private void PlaceNearPlayer() => Place(_playerRig.FlatForward, Angle);
+
+    private void PlaceNearLandmark() => Place(_playerRig.FlatDirectionTo(_landmarkModel.Current.Middle), AngleAtLandmark);
+
+    private void Place(Vector3 ahead, float angle)
     {
-        transform.position = _playerRig.InFront(Distance, ArrowBelowEyes, Angle).position;
+        transform.position = _playerRig.Beside(ahead, Distance, ArrowBelowEyes, angle).position;
         transform.FacePlayerUpright(_playerRig.Camera);
 
         var terrain = Terrain.activeTerrain;

@@ -33,6 +33,13 @@ public class BotController : MonoBehaviour
         _botModel.Hold(handle, hand, true);
     }
 
+    /// <summary>The robot floats with its sign in the direction of a landmark. A tap on the robot is a yes.</summary>
+    public void OfferTrip(Transform handle, BotHand hand)
+    {
+        _botModel.UpdateBotState(BotState.OfferTrip);
+        _botModel.Hold(handle, hand, false);
+    }
+
     public void BackToPlayer()
     {
         _botModel.BackToPlayer();
