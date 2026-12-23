@@ -1,5 +1,0 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:VisualElement name="panel" class="panel panel--compact panel--hidden">
-        <ui:Button name="back-to-space" text="Back to space" class="control button button--primary" style="margin: 0;" />
-    </ui:VisualElement>
-</ui:UXML>

@@ -13,8 +13,17 @@ MonoBehaviour:
   m_Name: Earth
   m_EditorClassIdentifier: 
   Name: 3
-  PlanetSurface: {fileID: 1602176215604058852, guid: 04926333278ce42daa5eaa8782feab90,
-    type: 3}
-  Skybox: {fileID: 2100000, guid: 23916da3af1104b4abeb3b9be53334b1, type: 2}
-  PlanetWelcomeDialog: {fileID: 11400000, guid: dcf70dc92c0ac40dba91304cd6fb9b28,
-    type: 2}
+  Picture: 1
+  Poster: {fileID: 2800000, guid: 10d43d759b3124940a1afd5ceaf74be0, type: 3}
+  LightInk: {r: 0.7490196, g: 0.8784314, b: 0.8117647, a: 1}
+  DarkInk: {r: 0.105882354, g: 0.3529412, b: 0.41960785, a: 1}
+  Facts:
+  - Label: A day
+    Value: 24 hours
+  - Label: A year
+    Value: 365 days
+  - Label: Gravity
+    Value: 100%
+  PlanetSurface: {fileID: 0}
+  Skybox: {fileID: 0}
+  PlanetWelcomeDialog: {fileID: 0}

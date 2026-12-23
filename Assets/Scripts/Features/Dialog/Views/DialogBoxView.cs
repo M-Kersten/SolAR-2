@@ -2,7 +2,10 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-/// <summary>The robot's speech bubble. Floats above its head and stays readable when the robot is far away.</summary>
+/// <summary>
+/// The robot's speech bubble. Floats above its head and stays readable when the robot is far away. There is no bubble
+/// when the robot has something in its hand that already says it: a poster in space or a sign on a planet.
+/// </summary>
 [RequireComponent(typeof(WorldPanel))]
 public class DialogBoxView : MonoBehaviour
 {
@@ -18,6 +21,7 @@ public class DialogBoxView : MonoBehaviour
     private TypedText _text;
     private DialogModel _dialogModel;
     private MenuModel _menuModel;
+    private PlanetModel _planetModel;
     private PlayerStateModel _playerStateModel;
     private Tween _hide;
 
@@ -27,9 +31,11 @@ public class DialogBoxView : MonoBehaviour
         _text = new TypedText(_panel.Find<Label>("text"), gameObject);
         _dialogModel = App.Get<DialogModel>();
         _menuModel = App.Get<MenuModel>();
+        _planetModel = App.Get<PlanetModel>();
         _playerStateModel = App.Get<PlayerStateModel>();
 
         _dialogModel.OnTalk += Talk;
+        _planetModel.OnVisitChanged += Hide;
         _playerStateModel.OnStateChanged += StopTalking;
         _menuModel.OnScreenChanged += StopTalking;
     }
@@ -37,12 +43,18 @@ public class DialogBoxView : MonoBehaviour
     private void OnDestroy()
     {
         _dialogModel.OnTalk -= Talk;
+        _planetModel.OnVisitChanged -= Hide;
         _playerStateModel.OnStateChanged -= StopTalking;
         _menuModel.OnScreenChanged -= StopTalking;
     }
 
+    private bool RobotHoldsText => _planetModel.Visited != null || _playerStateModel.CurrentPlayerState == PlayerState.Surface;
+
     private void Talk(DialogItem dialog)
     {
+        if (RobotHoldsText)
+            return;
+
         // A new line replaces the one that is still on screen, or the old one would hide it too early.
         _hide.Kill();
         _text.Type(dialog.Text);

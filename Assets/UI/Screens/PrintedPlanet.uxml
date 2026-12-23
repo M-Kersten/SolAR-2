@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="print-planet">
+        <ui:VisualElement name="poster" class="print print-poster">
+            <ui:Label name="poster-title" class="print-poster__title" />
+            <ui:VisualElement name="poster-facts" class="print-row" />
+        </ui:VisualElement>
+        <ui:VisualElement class="print-row">
+            <ui:Label name="sign" class="print print-sign" />
+            <ui:VisualElement class="print-column">
+                <ui:Label name="plate" class="print print-plate" />
+                <ui:Label name="tag" class="print print-tag" />
+                <ui:Label name="ticket" class="print print-ticket" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,8 +1,7 @@
 /* ---- Fonts ---- */
 /* Real bold letters come from their own font file, so -unity-font-style stays normal: Unity would thicken them again. */
 .panel,
-.bubble-panel,
-.name-tag {
+.bubble-panel {
     -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Medium.ttf");
     -unity-font-style: normal;
 }
@@ -11,8 +10,7 @@
     -unity-font-definition: url("project://database/Assets/Art/Fonts/Righteous/Righteous-Regular.ttf");
 }
 
-.button,
-.name-tag__text {
+.button {
     -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf");
     -unity-font-style: normal;
 }
@@ -241,25 +239,6 @@
     transition-timing-function: ease-out;
     transform-origin: bottom;
     padding-bottom: 10px;
-}
-
-/* ---- Planet name ---- */
-.name-tag {
-    padding: var(--space-1) var(--space-3);
-    background-color: var(--color-paper);
-    border-color: var(--color-paper);
-    border-width: var(--border-width);
-    border-radius: var(--radius-control);
-    transition-property: opacity, scale;
-    transition-duration: var(--motion-fast);
-}
-
-.name-tag__text {
-    color: var(--color-on-paper);
-    font-size: var(--text-body);
-    white-space: nowrap;
-    margin: 0;
-    padding: 0;
 }
 
 /* ---- Wrist button ---- */

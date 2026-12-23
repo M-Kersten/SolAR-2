@@ -16,7 +16,6 @@ public class PlanetSurfaceView : MonoBehaviour
         ground.y = _terrain.transform.position.y + _terrain.SampleHeight(ground);
         planetModel.SpawnOnPlanet(ground);
 
-        App.Get<BotController>().WaitOnSurface();
         App.Get<DialogController>().Talk(planetModel.CurrentPlanetInfo.PlanetWelcomeDialog);
     }
 }

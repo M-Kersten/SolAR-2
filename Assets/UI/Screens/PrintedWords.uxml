@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="sheet" class="print-sheet">
+        <ui:VisualElement name="everywhere" class="print-row">
+            <ui:VisualElement name="land" class="print print-key">
+                <ui:VisualElement class="print-key__icon print-key__icon--land" />
+                <ui:Label text="Land here" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="back" class="print print-key">
+                <ui:VisualElement class="print-key__icon print-key__icon--back" />
+                <ui:Label text="Not now" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="soon" class="print print-key">
+                <ui:Label text="Coming soon" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:Label name="arrow" text="Back to space" class="print print-arrow" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

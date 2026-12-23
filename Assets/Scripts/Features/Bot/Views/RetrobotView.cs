@@ -1,14 +1,17 @@
+using System.Linq;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
+/// <summary>The robot in space and on the planets. Moves its arm before MascotShoulderView puts the shoulder in place.</summary>
+[DefaultExecutionOrder(-10)]
 [RequireComponent(typeof(Animator), typeof(XRSimpleInteractable))]
 public class RetrobotView : MonoBehaviour
 {
     private const float SpawnDuration = 1.5f;
     private const float TurnSpeed = 12;
     private const float FollowSpeed = 2.5f;
-    private const float MoveSpeed = 7;
+    private const float ReachDuration = .3f;
 
     // Its spot next to the player: beside whatever the player looks at, not in front of it.
     private const float CompanionDistance = 1.1f;
@@ -17,6 +20,11 @@ public class RetrobotView : MonoBehaviour
     // The robot waits until the player has clearly turned or walked away, so it doesn't stick to every head movement.
     private const float MaxCompanionOffset = .45f;
 
+    // How the robot holds something with its left hand: where the arm points when the robot faces along Z, and where the
+    // hand is on the bone of the arm. For the right hand it is mirrored.
+    private static readonly Vector3 HoldDirection = new(-.9f, .42f, .16f);
+    private static readonly Vector3 HandOnArm = new(-.0004f, .0027f, .0006f);
+
     public GameObject Thruster;
     public SkinnedMeshRenderer BotRenderer;
     public Renderer BellyIconRenderer;
@@ -24,12 +32,14 @@ public class RetrobotView : MonoBehaviour
     private Animator _animator;
     private Vector3 _velocity;
     private Vector3 _previousPosition;
-    private Vector3 _destination;
-    private Vector3 _planetPosition;
     private Vector3 _originalScale;
     private Vector3 _companionSpot;
-    private bool _stickToPlayer;
-    private bool _stickToPlanet;
+    private Transform _leftArm;
+    private Transform _rightArm;
+    private Transform _handle;
+    private BotHand _hand;
+    /// <summary>From 0 to 1: the arm goes from what the animation does to the handle.</summary>
+    private float _reach;
     private bool _isPresent;
 
     private BotController _botController;
@@ -60,16 +70,16 @@ public class RetrobotView : MonoBehaviour
         _playerStateModel = App.Get<PlayerStateModel>();
 
         _dialogModel.OnTalk += AnimateTalk;
-        _botModel.OnGoToPlanet += FlyToPlanet;
+        _botModel.OnHold += Hold;
         _botModel.OnBackToPlayer += BackToPlayer;
         _botModel.OnBotStateChanged += UpdateLooks;
-        _botModel.OnGoToPosition += GoToPosition;
         _playerStateModel.OnStateChanged += CheckState;
 
         _animator = GetComponent<Animator>();
+        _leftArm = BotRenderer.bones.Single(bone => bone.name == "Arm_L");
+        _rightArm = BotRenderer.bones.Single(bone => bone.name == "Arm_R");
         GetComponent<XRSimpleInteractable>().selectEntered.AddListener(_ => Select());
 
-        _stickToPlayer = true;
         Thruster.SetActive(false);
         _originalScale = transform.localScale;
         transform.localScale = Vector3.zero;
@@ -78,10 +88,9 @@ public class RetrobotView : MonoBehaviour
     private void OnDestroy()
     {
         _dialogModel.OnTalk -= AnimateTalk;
-        _botModel.OnGoToPlanet -= FlyToPlanet;
+        _botModel.OnHold -= Hold;
         _botModel.OnBackToPlayer -= BackToPlayer;
         _botModel.OnBotStateChanged -= UpdateLooks;
-        _botModel.OnGoToPosition -= GoToPosition;
         _playerStateModel.OnStateChanged -= CheckState;
     }
 
@@ -132,33 +141,27 @@ public class RetrobotView : MonoBehaviour
     private void Disappear()
     {
         _isPresent = false;
+        _handle = null;
         transform.DOKill();
         transform.localScale = Vector3.zero;
         Thruster.SetActive(false);
     }
 
-    private void GoToPosition(Vector3 location, bool immediate)
-    {
-        _stickToPlanet = false;
-        _stickToPlayer = false;
-        _destination = location;
-
-        if (immediate)
-            transform.position = _destination;
-    }
-
     private void BackToPlayer()
     {
-        _stickToPlanet = false;
-        _stickToPlayer = true;
+        _handle = null;
         _companionSpot = CompanionSpot();
     }
 
-    private void FlyToPlanet(Vector3 location, bool immediate)
+    private void Hold(Transform handle, BotHand hand, bool immediate)
     {
-        _planetPosition = location;
-        _stickToPlanet = true;
-        _stickToPlayer = false;
+        if (_handle != handle)
+            _reach = immediate ? 1 : 0;
+
+        _handle = handle;
+        _hand = hand;
+        if (immediate)
+            transform.rotation = LookAtPlayer();
     }
 
     private void Select()
@@ -181,17 +184,32 @@ public class RetrobotView : MonoBehaviour
     {
         AnimateMotion();
 
-        var cameraTransform = _playerRig.Camera.transform;
-        var lookRotation = Quaternion.LookRotation(cameraTransform.position - transform.position);
-        transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Smoothing.Step(TurnSpeed));
+        transform.rotation = Quaternion.Slerp(transform.rotation, LookAtPlayer(), Smoothing.Step(TurnSpeed));
 
-        if (_stickToPlayer)
+        if (_handle == null)
             FollowPlayer();
-        else if (_stickToPlanet)
-            MoveTo(_planetPosition + cameraTransform.right * .2f, FollowSpeed);
-        else
-            MoveTo(_destination, MoveSpeed);
     }
+
+    /// <summary>
+    /// After the Animator. What the robot holds stays where it is, so the robot itself moves until its hand is on it.
+    /// </summary>
+    private void LateUpdate()
+    {
+        _reach = Mathf.MoveTowards(_reach, _handle != null ? 1 : 0, Time.deltaTime / ReachDuration);
+        if (_reach == 0)
+            return;
+
+        var isLeft = _hand == BotHand.Left;
+        var arm = isLeft ? _leftArm : _rightArm;
+        var mirror = new Vector3(isLeft ? 1 : -1, 1, 1);
+        var turn = Quaternion.FromToRotation(arm.up, transform.TransformDirection(Vector3.Scale(HoldDirection, mirror)));
+        arm.rotation = Quaternion.Slerp(Quaternion.identity, turn, Mathf.SmoothStep(0, 1, _reach)) * arm.rotation;
+
+        if (_handle != null)
+            transform.position += (_handle.position - arm.TransformPoint(Vector3.Scale(HandOnArm, mirror))) * _reach;
+    }
+
+    private Quaternion LookAtPlayer() => Quaternion.LookRotation(_playerRig.Camera.transform.position - transform.position);
 
     private void FollowPlayer()
     {

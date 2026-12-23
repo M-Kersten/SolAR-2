@@ -1,0 +1,74 @@
+/* Words that are painted or printed on the props. Everything is white here: the material of the prop has the ink.
+   1 px is 1 mm on the prop, so the size of a print has to be the same as in the material (Place On The Prop). */
+.print-sheet {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    width: 100%;
+    height: 100%;
+}
+
+.print-row { flex-direction: row; }
+
+.print {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #ffffff;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf");
+    -unity-font-style: normal;
+}
+
+/* The keys of the machine, and the arrow of the signpost */
+.print-key { flex-direction: row; width: 196px; height: 56px; }
+.print-key__icon { width: 30px; height: 30px; margin-right: 9px; }
+.print-key__icon--land { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Land.png"); }
+.print-key__icon--back { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Back.png"); }
+.print-key__text { margin: 0; padding: 0; color: #ffffff; font-size: 25px; }
+.print-arrow { width: 300px; height: 56px; font-size: 29px; }
+
+/* One block for every planet */
+.print-planet { width: 480px; }
+.print-column { width: 180px; }
+
+.print-poster { width: 480px; height: 134px; }
+.print-poster__title {
+    height: 90px;
+    margin: 0;
+    padding: 0;
+    color: #ffffff;
+    font-size: 90px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Righteous/Righteous-Regular.ttf");
+}
+.print-fact { width: 146px; align-items: center; }
+.print-fact__label,
+.print-fact__value { height: 21px; margin: 0; padding: 0; color: #ffffff; font-size: 18px; -unity-text-align: middle-center; }
+.print-fact__label { -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Medium.ttf"); }
+
+.print-sign {
+    width: 300px;
+    height: 120px;
+    /* Narrow, so that a short sentence gives two lines of about the same length */
+    padding: 0 55px;
+    white-space: normal;
+    font-size: 25px;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Medium.ttf");
+}
+.print-plate {
+    width: 180px;
+    height: 50px;
+    font-size: 36px;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Righteous/Righteous-Regular.ttf");
+}
+.print-tag { width: 120px; height: 40px; font-size: 24px; }
+.print-ticket {
+    width: 96px;
+    height: 30px;
+    font-size: 17px;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Righteous/Righteous-Regular.ttf");
+}

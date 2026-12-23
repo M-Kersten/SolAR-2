@@ -2,16 +2,13 @@ using UnityEngine;
 
 public class BotController : MonoBehaviour
 {
-    private const float SurfaceDistance = 1;
-    private const float SurfaceDrop = .15f;
-
     private BotModel _botModel;
-    private PlayerRig _playerRig;
+    private PlanetModel _planetModel;
 
     private void Awake()
     {
         _botModel = App.Get<BotModel>();
-        _playerRig = App.Get<PlayerRig>();
+        _planetModel = App.Get<PlanetModel>();
     }
 
     private void Start()
@@ -19,16 +16,21 @@ public class BotController : MonoBehaviour
         _botModel.UpdateBotState(BotState.Idle);
     }
 
-    public void FlyToPlanet(Vector3 location)
+    /// <summary>
+    /// The robot takes the poster of a planet by its handle and goes wherever the poster goes. A tap on the robot lands on
+    /// the planet, so it only shows that when there is something to land on.
+    /// </summary>
+    public void HoldPoster(Transform handle, BotHand hand)
     {
-        _botModel.GoToPlanet(location);
+        _botModel.UpdateBotState(_planetModel.CurrentPlanetInfo.CanLand ? BotState.Visit : BotState.Idle);
+        _botModel.Hold(handle, hand, false);
     }
 
-    /// <summary>Puts the robot in front of the player, just below eye level.</summary>
-    public void WaitOnSurface()
+    /// <summary>The robot waits next to the player with a sign in its hand.</summary>
+    public void WaitOnSurface(Transform handle, BotHand hand)
     {
         _botModel.UpdateBotState(BotState.PlanetIdle);
-        _botModel.GoToPosition(_playerRig.InFront(SurfaceDistance, SurfaceDrop).position, true);
+        _botModel.Hold(handle, hand, true);
     }
 
     public void BackToPlayer()

@@ -6,9 +6,8 @@ public class BotModel : MonoBehaviour
 {
     public StateIconPreset[] StatePresets;
 
-    /// <summary>The position, and whether to jump there instead of flying.</summary>
-    public event Action<Vector3, bool> OnGoToPlanet;
-    public event Action<Vector3, bool> OnGoToPosition;
+    /// <summary>The handle to hold, with which hand, and whether to jump there instead of flying.</summary>
+    public event Action<Transform, BotHand, bool> OnHold;
     public event Action OnBackToPlayer;
     public event Action OnBotStateChanged;
 
@@ -25,15 +24,9 @@ public class BotModel : MonoBehaviour
         OnBotStateChanged?.Invoke();
     }
 
-    internal void GoToPlanet(Vector3 location)
+    internal void Hold(Transform handle, BotHand hand, bool immediate)
     {
-        UpdateBotState(BotState.Visit);
-        OnGoToPlanet?.Invoke(location, false);
-    }
-
-    internal void GoToPosition(Vector3 location, bool immediate)
-    {
-        OnGoToPosition?.Invoke(location, immediate);
+        OnHold?.Invoke(handle, hand, immediate);
     }
 
     internal void BackToPlayer()

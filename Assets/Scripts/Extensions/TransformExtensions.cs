@@ -7,4 +7,11 @@ public static class TransformExtensions
     {
         target.rotation = Quaternion.LookRotation(target.position - camera.transform.position, Vector3.up);
     }
+
+    /// <summary>Turns a prop to the player like a panel, but upright: things that hang or stand don't lean over.</summary>
+    public static void FacePlayerUpright(this Transform prop, Camera camera)
+    {
+        var fromPlayer = Vector3.ProjectOnPlane(prop.position - camera.transform.position, Vector3.up);
+        prop.rotation = Quaternion.LookRotation(fromPlayer, Vector3.up);
+    }
 }

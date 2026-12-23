@@ -13,8 +13,17 @@ MonoBehaviour:
   m_Name: Mars
   m_EditorClassIdentifier: 
   Name: 2
-  PlanetSurface: {fileID: 1602176215604058852, guid: 04926333278ce42daa5eaa8782feab90,
-    type: 3}
+  Picture: 0
+  Poster: {fileID: 2800000, guid: d00650988eabf49f1bd13f9058266005, type: 3}
+  LightInk: {r: 0.96862745, g: 0.8117647, b: 0.5254902, a: 1}
+  DarkInk: {r: 0.56078434, g: 0.1764706, b: 0.105882354, a: 1}
+  Facts:
+  - Label: A day
+    Value: 24 h 40 min
+  - Label: A year
+    Value: 687 days
+  - Label: Gravity
+    Value: 38% of Earth
+  PlanetSurface: {fileID: 1602176215604058852, guid: 04926333278ce42daa5eaa8782feab90, type: 3}
   Skybox: {fileID: 2100000, guid: 23916da3af1104b4abeb3b9be53334b1, type: 2}
-  PlanetWelcomeDialog: {fileID: 11400000, guid: dcf70dc92c0ac40dba91304cd6fb9b28,
-    type: 2}
+  PlanetWelcomeDialog: {fileID: 11400000, guid: dcf70dc92c0ac40dba91304cd6fb9b28, type: 2}
