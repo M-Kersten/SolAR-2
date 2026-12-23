@@ -7,23 +7,17 @@ public class GalaxyButtonView : MonoBehaviour
     public GalaxyButtonType ButtonType;
 
     private GalaxyController _galaxyController;
-    private Camera _arCamera;
-    
-    private void Start()
+    private PlayerRig _playerRig;
+
+    private void Awake()
     {
-        // camera is disabled so Camera.main won't work here
-        _arCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
-        _galaxyController = FindObjectOfType<GalaxyController>();
-        GetComponent<Button>().onClick.AddListener(ButtonAction);
+        _galaxyController = App.Get<GalaxyController>();
+        _playerRig = App.Get<PlayerRig>();
+        GetComponent<Button>().onClick.AddListener(() => _galaxyController.ZoomInGalaxy(transform, ButtonType));
     }
 
-    void ButtonAction()
+    private void Update()
     {
-        _galaxyController.ZoomInGalaxy(transform, ButtonType);
-    }
-
-    void Update()
-    {
-        transform.rotation = _arCamera.transform.rotation;
+        transform.FacePlayer(_playerRig.Camera);
     }
 }

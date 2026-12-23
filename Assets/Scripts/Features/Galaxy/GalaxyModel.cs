@@ -1,45 +1,41 @@
-using Niantic.ARDK.Extensions;
-
+using System;
 using UnityEngine;
 
-
-public class GalaxyModel: MonoBehaviour
+public class GalaxyModel : MonoBehaviour
 {
-    public delegate void PivotEventhandler(Vector3 scalePivot);
-    public delegate void Eventhandler();
-    public event PivotEventhandler OnZoomInStart;
-    public event PivotEventhandler OnZoomOutStart;
-    public event Eventhandler OnZoomInComplete;
-    public event Eventhandler OnZoomOutComplete;
-    public event Eventhandler OnStartGame;
-    public event Eventhandler OnUncoupleStar;
+    public event Action<Vector3> OnZoomInStart;
+    public event Action<Vector3> OnZoomOutStart;
+    public event Action OnZoomInComplete;
+    public event Action OnZoomOutComplete;
+    public event Action OnStartGame;
+    public event Action OnUncoupleStar;
 
-    public ARRenderingManager RenderingManager;
     public float ScaleAmount;
     public float ZoomInDuration;
-    public GalaxyButtonType SelectedGalaxyButtonType;
+
+    public GalaxyButtonType SelectedGalaxyButtonType { get; internal set; }
 
     internal void StartGame()
     {
         OnStartGame?.Invoke();
     }
-    
-    public void StartZooming(Vector3 value)
+
+    internal void StartZooming(Vector3 pivot)
     {
-        OnZoomInStart?.Invoke(value);
+        OnZoomInStart?.Invoke(pivot);
     }
 
-    public void StartZoomingOut(Vector3 value)
+    internal void StartZoomingOut(Vector3 pivot)
     {
-        OnZoomOutStart?.Invoke(value);
+        OnZoomOutStart?.Invoke(pivot);
     }
 
-    public void FinishZoomingIn()
+    internal void FinishZoomingIn()
     {
         OnZoomInComplete?.Invoke();
     }
 
-    public void FinishZoomingOut()
+    internal void FinishZoomingOut()
     {
         OnZoomOutComplete?.Invoke();
     }

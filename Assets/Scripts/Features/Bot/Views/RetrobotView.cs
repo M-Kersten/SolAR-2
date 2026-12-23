@@ -1,67 +1,67 @@
-﻿using System;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
-[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(Animator), typeof(XRSimpleInteractable))]
 public class RetrobotView : MonoBehaviour
 {
-    public Camera PlayerCamera;
+    private const float SpawnDuration = 2;
+
+    [Tooltip("Where the robot floats when it stays with the player. A child of the headset camera")]
     public Transform PlayerPosition;
     public GameObject Thruster;
     public SkinnedMeshRenderer BotRenderer;
     public Renderer BellyIconRenderer;
-    public Transform LookAtTransform;
-    
-    private Animator animator;
-    private Vector3 velocity;
-    private Vector3 objectPosition;
-    private Vector3 Destination;
-    private bool stickToPlayer;
-    private bool stickToPlanet;
-    private Vector3 _originalScale;
-    private Vector3 _planetPosition;
 
-    private DialogController _dialogController;
-    private PlanetController _planetController;
+    private Animator _animator;
+    private Vector3 _velocity;
+    private Vector3 _previousPosition;
+    private Vector3 _destination;
+    private Vector3 _planetPosition;
+    private Vector3 _originalScale;
+    private bool _stickToPlayer;
+    private bool _stickToPlanet;
+
     private BotController _botController;
-    private DialogModel _dialogModel;
     private BotModel _botModel;
+    private DialogController _dialogController;
+    private DialogModel _dialogModel;
     private GalaxyModel _galaxyModel;
+    private PlanetController _planetController;
+    private PlayerRig _playerRig;
     private PlayerStateModel _playerStateModel;
 
-    private static readonly int _motionX = Animator.StringToHash("Motion_X");
-    private static readonly int _motionY = Animator.StringToHash("Motion_Y");
-    private static readonly int _idlePattern = Animator.StringToHash("Idle_Pattern");
-    private static readonly int _isFighting = Animator.StringToHash("Is_Fighting");
-    private static readonly int _flip = Animator.StringToHash("Do_Flip_Happy");
-    private static readonly int _giggle = Animator.StringToHash("Do_Giggle");
-    
-    void Start()
+    private static readonly int MotionX = Animator.StringToHash("Motion_X");
+    private static readonly int MotionY = Animator.StringToHash("Motion_Y");
+    private static readonly int IdlePattern = Animator.StringToHash("Idle_Pattern");
+    private static readonly int IsFighting = Animator.StringToHash("Is_Fighting");
+    private static readonly int Flip = Animator.StringToHash("Do_Flip_Happy");
+    private static readonly int Giggle = Animator.StringToHash("Do_Giggle");
+
+    private void Awake()
     {
-        _planetController = FindObjectOfType<PlanetController>();
-        _dialogController = FindObjectOfType<DialogController>();
-        _botController = FindObjectOfType<BotController>();
-        _dialogModel = FindObjectOfType<DialogModel>();
-        _botModel = FindObjectOfType<BotModel>();
-        _galaxyModel = FindObjectOfType<GalaxyModel>();
-        _playerStateModel = FindObjectOfType<PlayerStateModel>();
-        
+        _botController = App.Get<BotController>();
+        _botModel = App.Get<BotModel>();
+        _dialogController = App.Get<DialogController>();
+        _dialogModel = App.Get<DialogModel>();
+        _galaxyModel = App.Get<GalaxyModel>();
+        _planetController = App.Get<PlanetController>();
+        _playerRig = App.Get<PlayerRig>();
+        _playerStateModel = App.Get<PlayerStateModel>();
+
         _dialogModel.OnTalk += AnimateTalk;
-        
         _botModel.OnGoToPlanet += FlyToPlanet;
         _botModel.OnBackToPlayer += BackToPlayer;
-        _botModel.OnBotStateChanged += StateChange;
+        _botModel.OnBotStateChanged += UpdateLooks;
         _botModel.OnGoToPosition += GoToPosition;
-        
         _galaxyModel.OnStartGame += Spawn;
-        
         _playerStateModel.OnStateChanged += CheckState;
-        
-        stickToPlayer = true;
+
+        _animator = GetComponent<Animator>();
+        GetComponent<XRSimpleInteractable>().selectEntered.AddListener(_ => Select());
+
+        _stickToPlayer = true;
         Thruster.SetActive(false);
-        animator = GetComponent<Animator>();
-        animator.SetFloat(_motionX, 0);
-        animator.SetFloat(_motionY, 0);
         _originalScale = transform.localScale;
         transform.localScale = Vector3.zero;
     }
@@ -71,120 +71,121 @@ public class RetrobotView : MonoBehaviour
         _dialogModel.OnTalk -= AnimateTalk;
         _botModel.OnGoToPlanet -= FlyToPlanet;
         _botModel.OnBackToPlayer -= BackToPlayer;
-        _botModel.OnBotStateChanged -= StateChange;
+        _botModel.OnBotStateChanged -= UpdateLooks;
         _botModel.OnGoToPosition -= GoToPosition;
         _galaxyModel.OnStartGame -= Spawn;
         _playerStateModel.OnStateChanged -= CheckState;
     }
 
-    void CheckState(PlayerState state)
+    private void CheckState(PlayerState state)
     {
-        if (state == PlayerState.Surface)
+        if (state is PlayerState.Surface or PlayerState.Space)
             _botController.BackToPlayer();
     }
 
-    void AnimateTalk(DialogItem dialog)
+    private void AnimateTalk(DialogItem dialog)
     {
-        animator.SetTrigger(dialog.AnimationId());
+        _animator.SetTrigger(dialog.AnimationId());
     }
 
-    void StateChange()
+    private void UpdateLooks()
     {
         var stateInfo = _botModel.CurrentStateInfo();
-        BotRenderer.material.SetColor("_EmissionColor" ,stateInfo.Color);
+        BotRenderer.material.SetColor("_EmissionColor", stateInfo.Color);
         BellyIconRenderer.material.mainTexture = stateInfo.Icon;
         BellyIconRenderer.gameObject.SetActive(stateInfo.Icon != null);
     }
 
-    void Spawn()
+    private void Spawn()
     {
         transform.position = PlayerPosition.position;
-        animator.SetTrigger(_flip);
-        transform.DOScale(_originalScale, 2f)
+        _animator.SetTrigger(Flip);
+        transform.DOScale(_originalScale, SpawnDuration)
             .SetEase(Ease.InOutSine)
             .OnComplete(() =>
             {
                 Thruster.SetActive(true);
                 _dialogController.Greet();
-            });
+            })
+            .SetLink(gameObject);
     }
 
-    void GoToPosition(Vector3 location, bool immediate)
+    private void GoToPosition(Vector3 location, bool immediate)
     {
-        stickToPlanet = false;
-        stickToPlayer = false;
-        Destination = location;
-        
+        _stickToPlanet = false;
+        _stickToPlayer = false;
+        _destination = location;
+
         if (immediate)
-            transform.position = Destination;
+            transform.position = _destination;
     }
-    
-    public void BackToPlayer()
+
+    private void BackToPlayer()
     {
-        stickToPlanet = false;
-        stickToPlayer = true;
+        _stickToPlanet = false;
+        _stickToPlayer = true;
     }
-    
-    void FlyToPlanet(Vector3 location, bool immediate)
+
+    private void FlyToPlanet(Vector3 location, bool immediate)
     {
         _planetPosition = location;
-        stickToPlanet = true;
-        stickToPlayer = false;
+        _stickToPlanet = true;
+        _stickToPlayer = false;
     }
-    
-    void OnMouseDown()
+
+    private void Select()
     {
-        if (_botModel.CurrentBotState == BotState.Visit)
+        switch (_botModel.CurrentBotState)
         {
-            _planetController.LandOnPlanet();
-            return;
+            case BotState.Visit:
+                _planetController.LandOnPlanet();
+                break;
+            case BotState.PlanetIdle:
+                _planetController.BackToSpace();
+                break;
+            default:
+                _animator.SetTrigger(Giggle);
+                break;
         }
-        if (_botModel.CurrentBotState == BotState.PlanetIdle)
-        {
-            _planetController.BackToSpace();
-            return;
-        }
-        animator.SetTrigger(_giggle);
     }
 
     private void Update()
     {
-        var newVelocity = transform.InverseTransformDirection(transform.position - objectPosition) / Time.deltaTime;
-        velocity = Vector3.Lerp(velocity, newVelocity, Time.deltaTime * 5);
-        if (velocity.magnitude < .01f)
-            velocity = Vector3.zero;
-        
-        objectPosition = transform.position;
-        SetMotionXState(Mathf.Lerp(animator.GetFloat(_motionX), velocity.x * .75f, .5f));
-        SetMotionYState(Mathf.Lerp(animator.GetFloat(_motionY), velocity.z * .75f, .5f));
+        AnimateMotion();
 
-        LookAtTransform.position = transform.position;
-        LookAtTransform.LookAt(PlayerCamera.transform);
-        transform.rotation = Quaternion.Lerp(transform.rotation, LookAtTransform.rotation, .5f);
-        
-        if (stickToPlayer)
-        {
-            var distance = transform.position - PlayerPosition.position;
-            if (distance.magnitude > .1f)
-                transform.position = Vector3.Lerp(transform.position, PlayerPosition.position, Time.deltaTime * 2);
-        }
-        else if (stickToPlanet)
-        {
-            Destination = _planetPosition + PlayerCamera.transform.right * .2f;
-            var distance = transform.position - Destination;
-            if (distance.magnitude > .01f)
-                transform.position = Vector3.Lerp(transform.position, Destination, Time.deltaTime * 2);
-        }
+        var cameraTransform = _playerRig.Camera.transform;
+        var lookRotation = Quaternion.LookRotation(cameraTransform.position - transform.position);
+        transform.rotation = Quaternion.Lerp(transform.rotation, lookRotation, .5f);
+
+        if (_stickToPlayer)
+            MoveTo(PlayerPosition.position, .1f, 2);
+        else if (_stickToPlanet)
+            MoveTo(_planetPosition + cameraTransform.right * .2f, .01f, 2);
         else
-        {
-            var distance = transform.position - Destination;
-            if (distance.magnitude > .01f)
-                transform.position = Vector3.Lerp(transform.position, Destination, Time.deltaTime * 7);
-        }
+            MoveTo(_destination, .01f, 7);
     }
 
-    public void SetMotionXState(float value) => animator.SetFloat(_motionX, value);
-    public void SetMotionYState(float value) => animator.SetFloat(_motionY, value);
-    public void SetIdleState(float value) => animator.SetFloat(_idlePattern, value);
-    public void SetFightIdle(bool isFighting) => animator.SetBool(_isFighting, isFighting);
+    private void AnimateMotion()
+    {
+        var newVelocity = transform.InverseTransformDirection(transform.position - _previousPosition) / Time.deltaTime;
+        _velocity = Vector3.Lerp(_velocity, newVelocity, Time.deltaTime * 5);
+        if (_velocity.magnitude < .01f)
+            _velocity = Vector3.zero;
+
+        _previousPosition = transform.position;
+        _animator.SetFloat(MotionX, Mathf.Lerp(_animator.GetFloat(MotionX), _velocity.x * .75f, .5f));
+        _animator.SetFloat(MotionY, Mathf.Lerp(_animator.GetFloat(MotionY), _velocity.z * .75f, .5f));
+    }
+
+    private void MoveTo(Vector3 target, float tolerance, float speed)
+    {
+        if ((transform.position - target).magnitude > tolerance)
+            transform.position = Vector3.Lerp(transform.position, target, Time.deltaTime * speed);
+    }
+
+    // RetroBot's own demo scene uses these.
+    public void SetMotionXState(float value) => _animator.SetFloat(MotionX, value);
+    public void SetMotionYState(float value) => _animator.SetFloat(MotionY, value);
+    public void SetIdleState(float value) => _animator.SetFloat(IdlePattern, value);
+    public void SetFightIdle(bool isFighting) => _animator.SetBool(IsFighting, isFighting);
 }

@@ -1,58 +1,36 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PlacementCanvasView: MonoBehaviour
+public class PlacementCanvasView : MonoBehaviour
 {
     public CanvasGroup CanvasGroup;
     public Button PlaceButton;
-    
+
     private GalaxyModel _galaxyModel;
     private PlacementModel _placementModel;
 
-    private void Start()
+    private void Awake()
     {
-        _galaxyModel = FindObjectOfType<GalaxyModel>();
-        if (_galaxyModel)
-            _galaxyModel.OnStartGame += EnableCanvas;
+        _galaxyModel = App.Get<GalaxyModel>();
+        _placementModel = App.Get<PlacementModel>();
+        _galaxyModel.OnStartGame += Show;
+        _placementModel.OnSolarSystemMoved += ShowPlaceButton;
+        _placementModel.OnSolarSystemPlaced += Hide;
 
-        _placementModel = FindObjectOfType<PlacementModel>();
-        if (_placementModel)
-        {
-            _placementModel.OnSolarSystemPlaced += DisableCanvas;
-            _placementModel.OnSolarSystemMoved += EnablePlaceButton;
-        }
-        
-        DisableCanvas();
+        Hide();
         PlaceButton.gameObject.SetActive(false);
     }
 
     private void OnDestroy()
     {
-        if (_galaxyModel)
-            _galaxyModel.OnStartGame -= EnableCanvas;
-
-        if (_placementModel)
-        {
-            _placementModel.OnSolarSystemPlaced -= DisableCanvas;
-            _placementModel.OnSolarSystemMoved -= EnablePlaceButton;
-        }
+        _galaxyModel.OnStartGame -= Show;
+        _placementModel.OnSolarSystemMoved -= ShowPlaceButton;
+        _placementModel.OnSolarSystemPlaced -= Hide;
     }
 
-    void EnablePlaceButton()
-    {
-        PlaceButton.gameObject.SetActive(true);
-    }
+    private void Show() => CanvasGroup.SetVisible(true);
 
-    void EnableCanvas()
-    {
-        CanvasGroup.interactable = true;
-        CanvasGroup.alpha = 1;
-    }
-    
-    void DisableCanvas()
-    {
-        CanvasGroup.interactable = false;
-        CanvasGroup.alpha = 0;
-    }
+    private void Hide() => CanvasGroup.SetVisible(false);
+
+    private void ShowPlaceButton() => PlaceButton.gameObject.SetActive(true);
 }

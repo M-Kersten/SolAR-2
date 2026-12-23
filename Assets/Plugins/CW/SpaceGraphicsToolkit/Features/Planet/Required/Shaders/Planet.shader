@@ -915,7 +915,7 @@ ZWrite On
 		o.Metallic   = _Metallic;
 		o.Smoothness = _GlossMapScale * texMain.a;
 		o.Occlusion  = 1.0f;
-		o.Alpha      = 0.0f;
+		o.Alpha      = 1.0f;
 
 		d.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);
 		d.blackboard.detailMask    = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);
@@ -2515,7 +2515,7 @@ ZWrite On
 		o.Metallic   = _Metallic;
 		o.Smoothness = _GlossMapScale * texMain.a;
 		o.Occlusion  = 1.0f;
-		o.Alpha      = 0.0f;
+		o.Alpha      = 1.0f;
 
 		d.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);
 		d.blackboard.detailMask    = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);
@@ -4030,7 +4030,7 @@ ZWrite On
 		o.Metallic   = _Metallic;
 		o.Smoothness = _GlossMapScale * texMain.a;
 		o.Occlusion  = 1.0f;
-		o.Alpha      = 0.0f;
+		o.Alpha      = 1.0f;
 
 		d.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);
 		d.blackboard.detailMask    = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);
@@ -5467,7 +5467,7 @@ ZWrite On
 		o.Metallic   = _Metallic;
 		o.Smoothness = _GlossMapScale * texMain.a;
 		o.Occlusion  = 1.0f;
-		o.Alpha      = 0.0f;
+		o.Alpha      = 1.0f;
 
 		d.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);
 		d.blackboard.detailMask    = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);
@@ -6904,7 +6904,7 @@ ZWrite On
 		o.Metallic   = _Metallic;
 		o.Smoothness = _GlossMapScale * texMain.a;
 		o.Occlusion  = 1.0f;
-		o.Alpha      = 0.0f;
+		o.Alpha      = 1.0f;
 
 		d.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);
 		d.blackboard.detailMask    = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);
@@ -8348,7 +8348,7 @@ ZWrite On
 		o.Metallic   = _Metallic;
 		o.Smoothness = _GlossMapScale * texMain.a;
 		o.Occlusion  = 1.0f;
-		o.Alpha      = 0.0f;
+		o.Alpha      = 1.0f;
 
 		d.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);
 		d.blackboard.detailMask    = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);

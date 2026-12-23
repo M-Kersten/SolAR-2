@@ -1,43 +1,47 @@
-using System;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
 public class DialogBoxView : MonoBehaviour
 {
+    private const float FadeDuration = .5f;
+    private const float SecondsPerCharacter = .1f;
+
     public CanvasGroup TalkBox;
     public TMP_Text DialogueText;
-    
-    private DialogModel _dialogModel;
-    private Camera _arCamera;
 
-    private void Start()
+    private DialogModel _dialogModel;
+    private PlayerRig _playerRig;
+    private Sequence _talk;
+
+    private void Awake()
     {
-        _arCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
+        _dialogModel = App.Get<DialogModel>();
+        _playerRig = App.Get<PlayerRig>();
+        _dialogModel.OnTalk += Talk;
         TalkBox.alpha = 0;
-        _dialogModel = FindObjectOfType<DialogModel>();
-        if (_dialogModel)
-            _dialogModel.OnTalk += Talk;
     }
 
     private void OnDestroy()
     {
-        if (_dialogModel)
-            _dialogModel.OnTalk -= Talk;
+        _dialogModel.OnTalk -= Talk;
+        _talk.Kill();
     }
 
-    public void Talk(DialogItem dialog)
+    private void Talk(DialogItem dialog)
     {
+        // A new line replaces the one that is still on screen, or the old fade-out would hide it too early.
+        _talk.Kill();
         TalkBox.alpha = 0;
         DialogueText.text = dialog.Text;
-        DOTween.Sequence()
-            .Append(TalkBox.DOFade(1, .5f))
-            .AppendInterval(dialog.Text.Length * .1f)
-            .Append(TalkBox.DOFade(0, .5f));
+        _talk = DOTween.Sequence()
+            .Append(TalkBox.DOFade(1, FadeDuration))
+            .AppendInterval(dialog.Text.Length * SecondsPerCharacter)
+            .Append(TalkBox.DOFade(0, FadeDuration));
     }
 
-    void Update()
+    private void Update()
     {
-        transform.rotation = _arCamera.transform.rotation;
+        transform.FacePlayer(_playerRig.Camera);
     }
 }

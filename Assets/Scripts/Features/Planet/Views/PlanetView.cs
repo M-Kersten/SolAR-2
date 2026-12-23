@@ -1,47 +1,34 @@
-using System;
-
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
-[RequireComponent(typeof(SphereCollider))]
+[RequireComponent(typeof(SphereCollider), typeof(XRSimpleInteractable))]
 public class PlanetView : MonoBehaviour
 {
     public PlanetName PlanetName;
 
-    private BotController _botController;
-    private DialogController _dialogController;
-    private PlanetModel _planetModel;
     private PlanetController _planetController;
 
-    private void Start()
+    private void Awake()
     {
-        _botController = FindObjectOfType<BotController>();
-        _dialogController = FindObjectOfType<DialogController>();
-        _planetModel = FindObjectOfType<PlanetModel>();
-        _planetController = FindObjectOfType<PlanetController>();
+        _planetController = App.Get<PlanetController>();
+        GetComponent<XRSimpleInteractable>().selectEntered.AddListener(_ => Select());
     }
 
-    void OnTriggerEnter(Collider collision)
+    public void Visit()
     {
-        if (collision.gameObject.CompareTag(_planetModel.VisitorColliderTag))
-            VisitPlanet();
-    }
-    
-    void VisitPlanet()
-    {
-        _dialogController.Visit(PlanetName.ToString());
-        _botController.FlyToPlanet(transform.position);
-        _planetModel.UpdatePlanetInfo(PlanetName);
+        _planetController.Visit(PlanetName, transform.position);
     }
 
-    private void OnTriggerExit(Collider other)
+    public void Leave()
     {
-        if (other.gameObject.CompareTag(_planetModel.VisitorColliderTag))
-            _botController.BackToPlayer();
+        _planetController.Leave(PlanetName);
     }
 
-    private void OnMouseDown()
+    private void Select()
     {
-        if (_planetModel.CurrentPlanetInfo.Name == PlanetName)
+        if (_planetController.IsVisiting(PlanetName))
             _planetController.LandOnPlanet();
+        else
+            Visit();
     }
 }

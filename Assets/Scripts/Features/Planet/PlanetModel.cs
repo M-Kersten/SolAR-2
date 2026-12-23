@@ -1,26 +1,25 @@
+using System;
 using System.Linq;
-
 using UnityEngine;
 
-public class PlanetModel: MonoBehaviour
+public class PlanetModel : MonoBehaviour
 {
     public Material SpaceSkybox;
     public PlanetInfo[] PlanetInfos;
 
-    public readonly string VisitorColliderTag = "VisitCollider";
-    
-    public delegate void Eventhandler(Transform position);
-    public event Eventhandler OnSpawnedOnPlanet;
-    
+    /// <summary>Passes the point on the ground where the player lands.</summary>
+    public event Action<Vector3> OnSpawnedOnPlanet;
+
+    /// <summary>The planet that the player visited last. Null until the first visit.</summary>
     public PlanetInfo CurrentPlanetInfo { get; private set; }
 
-    internal void SpawnOnPlanet(Transform position)
+    internal void SpawnOnPlanet(Vector3 ground)
     {
-        OnSpawnedOnPlanet?.Invoke(position);
+        OnSpawnedOnPlanet?.Invoke(ground);
     }
-    
-    public void UpdatePlanetInfo(PlanetName name)
+
+    internal void UpdatePlanetInfo(PlanetName planetName)
     {
-        CurrentPlanetInfo = PlanetInfos.Single(item => item.Name == name);
+        CurrentPlanetInfo = PlanetInfos.Single(item => item.Name == planetName);
     }
 }

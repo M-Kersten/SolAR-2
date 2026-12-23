@@ -2,47 +2,47 @@ using UnityEngine;
 
 public class GalaxyController : MonoBehaviour
 {
-    public GalaxyModel GalaxyModel;
-    public PlayerStateModel PlayerStateModel;
-    
+    private GalaxyModel _galaxyModel;
+    private PlayerStateModel _playerStateModel;
+
+    private void Awake()
+    {
+        _galaxyModel = App.Get<GalaxyModel>();
+        _playerStateModel = App.Get<PlayerStateModel>();
+    }
+
     public void ZoomedIn()
     {
-        GalaxyModel.FinishZoomingIn();
+        _galaxyModel.FinishZoomingIn();
     }
 
     public void ZoomedOut()
     {
-        GalaxyModel.FinishZoomingOut();
+        _galaxyModel.FinishZoomingOut();
     }
 
-    public void UnCoupleStar()
-    {
-        GalaxyModel.UnCoupleStar();
-    }
-    
     public void StartGame(Transform location)
     {
-        GalaxyModel.OnZoomInComplete += SwitchGameMode;
-        GalaxyModel.StartZooming(location.position);
-        ZoomInGalaxy(location.transform, GalaxyButtonType.Play);
+        _galaxyModel.UnCoupleStar();
+        _galaxyModel.OnZoomInComplete += SwitchGameMode;
+        ZoomInGalaxy(location, GalaxyButtonType.Play);
     }
 
-    void SwitchGameMode()
+    private void SwitchGameMode()
     {
-        GalaxyModel.StartGame();
-        GalaxyModel.OnZoomInComplete -= SwitchGameMode;
-        GalaxyModel.RenderingManager.enabled = true;
-        PlayerStateModel.UpdateState(PlayerState.Placing);
+        _galaxyModel.OnZoomInComplete -= SwitchGameMode;
+        _galaxyModel.StartGame();
+        _playerStateModel.UpdateState(PlayerState.Placing);
     }
 
     public void ZoomInGalaxy(Transform zoomLocation, GalaxyButtonType type)
     {
-        GalaxyModel.SelectedGalaxyButtonType = type;
-        GalaxyModel.StartZooming(zoomLocation.position);
+        _galaxyModel.SelectedGalaxyButtonType = type;
+        _galaxyModel.StartZooming(zoomLocation.position);
     }
 
     public void ZoomOutGalaxy(Transform zoomLocation)
     {
-        GalaxyModel.StartZoomingOut(zoomLocation.position);
+        _galaxyModel.StartZoomingOut(zoomLocation.position);
     }
 }

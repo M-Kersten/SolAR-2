@@ -1,65 +1,45 @@
-using System;
-
 using UnityEngine;
 
-
-public class TutorialController: MonoBehaviour
+public class TutorialController : MonoBehaviour
 {
-    public TutorialModel TutorialModel;
-    public PlayerStateModel PlayerStateModel;
-    public FaderModel FaderModel;
+    private FaderModel _faderModel;
+    private PlayerStateModel _playerStateModel;
+    private TutorialModel _tutorialModel;
 
     private void Awake()
     {
-        PlayerStateModel.OnStateChanged += CheckForTutorialState;
-        TutorialModel.UpdateTutorialSeen(PlayerPrefs.HasKey(TutorialModel.TutorialKey) && PlayerPrefs.GetInt(TutorialModel.TutorialKey) == 1);
-    }
+        _faderModel = App.Get<FaderModel>();
+        _playerStateModel = App.Get<PlayerStateModel>();
+        _tutorialModel = App.Get<TutorialModel>();
 
-    private void Start()
-    {
-        PlayerStateModel.UpdateState(TutorialModel.TutorialSeen ? PlayerState.Intro : PlayerState.Tutorial);
+        _playerStateModel.OnStateChanged += CheckForTutorialState;
+        _tutorialModel.UpdateTutorialSeen(PlayerPrefs.GetInt(TutorialModel.TutorialKey) == 1);
     }
 
     private void OnDestroy()
     {
-        PlayerStateModel.OnStateChanged -= CheckForTutorialState;
+        _playerStateModel.OnStateChanged -= CheckForTutorialState;
     }
 
-    void CheckForTutorialState(PlayerState state)
+    private void CheckForTutorialState(PlayerState state)
     {
         if (state == PlayerState.Tutorial)
-            StartTutorial();
+            _tutorialModel.StartTutorial();
     }
 
-    public void StartTutorial()
-    {
-        TutorialModel.StartTutorial();
-    }
-    
-    public void EndTutorial()
-    {
-        FaderModel.OnFullyFaded += FinishTutorial;
-        FaderModel.StartFading();
-    }
-
-    void FinishTutorial()
-    {
-        FaderModel.OnFullyFaded -= FinishTutorial;
-        PlayerPrefs.SetInt(TutorialModel.TutorialKey, 1);
-        TutorialModel.UpdateTutorialSeen(true);
-        TutorialModel.FinishTutorial();
-    }
-    
     public void NextTutorialStep()
     {
-        TutorialModel.ActiveTutorialStep++;
-        if (TutorialModel.TutorialDialogs.Length <= TutorialModel.ActiveTutorialStep)
+        _tutorialModel.NextTutorialStep();
+    }
+
+    public void EndTutorial()
+    {
+        _faderModel.FadeThrough(() =>
         {
-            TutorialModel.AllStepsCompleted();
-        }
-        else
-        {
-            TutorialModel.NextTutorialStep();
-        }
+            PlayerPrefs.SetInt(TutorialModel.TutorialKey, 1);
+            PlayerPrefs.Save();
+            _tutorialModel.UpdateTutorialSeen(true);
+            _tutorialModel.FinishTutorial();
+        });
     }
 }

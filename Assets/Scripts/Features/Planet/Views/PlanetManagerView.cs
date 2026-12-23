@@ -1,40 +1,28 @@
-using System;
 using UnityEngine;
 
 public class PlanetManagerView : MonoBehaviour
 {
     private PlanetModel _planetModel;
-    private PlayerStateModel _stateModel;
+    private PlayerStateModel _playerStateModel;
+    private PlanetSurfaceView _activeSurface;
 
-    private PlanetSurfaceView ActiveSurface;
-    private Camera _arCamera;
-    
-    void Start()
+    private void Awake()
     {
-        _arCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
-        _planetModel = FindObjectOfType<PlanetModel>();
-        _stateModel = FindObjectOfType<PlayerStateModel>();
-        _stateModel.OnStateChanged += UpdateSurface;
+        _planetModel = App.Get<PlanetModel>();
+        _playerStateModel = App.Get<PlayerStateModel>();
+        _playerStateModel.OnStateChanged += UpdateSurface;
     }
 
     private void OnDestroy()
     {
-        _stateModel.OnStateChanged -= UpdateSurface;
+        _playerStateModel.OnStateChanged -= UpdateSurface;
     }
 
-    void UpdateSurface(PlayerState state)
+    private void UpdateSurface(PlayerState state)
     {
         if (state == PlayerState.Surface)
-        {
-            var planetInfo = _planetModel.CurrentPlanetInfo;
-            
-            ActiveSurface = Instantiate(planetInfo.PlanetSurface,
-                Vector3.zero, 
-                Quaternion.identity, transform);
-        }
-        else if (ActiveSurface != null)
-        {
-            Destroy(ActiveSurface.gameObject);
-        }
+            _activeSurface = Instantiate(_planetModel.CurrentPlanetInfo.PlanetSurface, transform);
+        else if (_activeSurface != null)
+            Destroy(_activeSurface.gameObject);
     }
 }

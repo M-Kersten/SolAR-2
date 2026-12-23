@@ -1,49 +1,53 @@
-using System;
 using UnityEngine;
-using Niantic.ARDK.Extensions;
+using UnityEngine.Android;
+using UnityEngine.XR.ARFoundation;
 
+/// <summary>
+/// Looks for tables and floors while the player places the solar system. The headset only shares its room scan after
+/// the player allows it. Without that, the placement cursor stays on the floor.
+/// </summary>
+[RequireComponent(typeof(ARPlaneManager))]
 public class SolarPlaneView : MonoBehaviour
 {
-    public ARPlaneManager PlaneManager;
+    private const string ScenePermission = "com.oculus.permission.USE_SCENE";
 
+    private ARPlaneManager _planeManager;
     private GalaxyModel _galaxyModel;
     private PlacementModel _placementModel;
-    
-    private void Start()
-    {
-        _galaxyModel = FindObjectOfType<GalaxyModel>();
-        if (_galaxyModel)
-        {
-            PlaneManager.enabled = false;
-            _galaxyModel.OnStartGame += SetPlanesActive;
-        }
+    private PlayerStateModel _playerStateModel;
 
-        _placementModel = FindObjectOfType<PlacementModel>();
-        if (_placementModel)
-        {
-            _placementModel.OnSolarSystemPlaced += SetPlanesInactive;
-        }
-        
-        SetPlanesInactive();
+    private void Awake()
+    {
+        _planeManager = GetComponent<ARPlaneManager>();
+        _galaxyModel = App.Get<GalaxyModel>();
+        _placementModel = App.Get<PlacementModel>();
+        _playerStateModel = App.Get<PlayerStateModel>();
+        _galaxyModel.OnStartGame += FindPlanes;
+        _placementModel.OnSolarSystemPlaced += StopFindingPlanes;
     }
 
     private void OnDestroy()
     {
-        if (_galaxyModel)
-            _galaxyModel.OnStartGame -= SetPlanesActive;
-        
-        if (_placementModel)
-            _placementModel.OnSolarSystemPlaced -= SetPlanesInactive;
+        _galaxyModel.OnStartGame -= FindPlanes;
+        _placementModel.OnSolarSystemPlaced -= StopFindingPlanes;
     }
 
-    void SetPlanesActive()
+    private void FindPlanes()
     {
-        PlaneManager.enabled = true;
+        if (Permission.HasUserAuthorizedPermission(ScenePermission))
+        {
+            _planeManager.enabled = true;
+            return;
+        }
+
+        var callbacks = new PermissionCallbacks();
+        // The player may answer after placing the solar system, when planes are no longer needed.
+        callbacks.PermissionGranted += _ => _planeManager.enabled = _playerStateModel.CurrentPlayerState == PlayerState.Placing;
+        Permission.RequestUserPermission(ScenePermission, callbacks);
     }
 
-    void SetPlanesInactive()
+    private void StopFindingPlanes()
     {
-        PlaneManager.ClearAllPlanes();
-        PlaneManager.enabled = false;
+        _planeManager.enabled = false;
     }
 }

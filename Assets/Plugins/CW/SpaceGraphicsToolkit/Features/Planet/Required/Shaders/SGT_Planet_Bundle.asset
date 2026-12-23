@@ -1506,7 +1506,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -3334,7 +3334,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -5173,7 +5173,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -6953,7 +6953,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -8702,7 +8702,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -9376,7 +9376,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -10023,7 +10023,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -10642,7 +10642,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -11260,7 +11260,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -11877,7 +11877,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -12561,7 +12561,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -13224,7 +13224,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -13847,7 +13847,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -14469,7 +14469,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -15095,7 +15095,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -15794,7 +15794,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -16498,7 +16498,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -17168,7 +17168,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -17798,7 +17798,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -18428,7 +18428,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -19061,7 +19061,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -19835,7 +19835,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -20782,7 +20782,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -21632,7 +21632,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -22500,7 +22500,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -23353,7 +23353,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -24226,7 +24226,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -25221,7 +25221,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -26237,7 +26237,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -27155,7 +27155,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -28115,7 +28115,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -29059,7 +29059,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -29979,7 +29979,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -30893,7 +30893,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -31829,7 +31829,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -32776,7 +32776,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -33803,7 +33803,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -34803,7 +34803,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -35701,7 +35701,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -36641,7 +36641,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -37565,7 +37565,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -38465,7 +38465,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -39359,7 +39359,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -40275,7 +40275,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 
@@ -41202,7 +41202,7 @@ MonoBehaviour:
       = ShiftColor(texMain.rgb, _AlbedoShift) * _Color.rgb;\n\t\to.Normal     = UnpackScaleNormal(SAMPLE_TEXTURE2D(_BumpMap,
       sampler_BumpMap, d.texcoord0.xy), _BumpScale);\n\t\to.Metallic   = _Metallic;\n\t\to.Smoothness
       = _GlossMapScale * texMain.a;\n\t\to.Occlusion  = 1.0f;\n\t\to.Alpha      =
-      0.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
+      1.0f;\n\n\t\td.blackboard.worldDistance = distance(_WorldSpaceCameraPos, d.worldSpacePosition);\n\t\td.blackboard.detailMask   
       = SAMPLE_TEXTURE2D(_DetailMaskMap, sampler_DetailMaskMap, d.texcoord0.xy);\n\t}\n\n\n\tvoid
       Ext_SurfaceFunction1 (inout Surface o, inout ShaderData d)\n\t{\n\t\t#if __SGT_PLANET_BASE\n\t\t\t#if
       _DETAIL_ON\n\t\t\t\tfloat4 coords     = d.extraV2F1 * _DetailTiling;\n\t\t\t\tfloat 

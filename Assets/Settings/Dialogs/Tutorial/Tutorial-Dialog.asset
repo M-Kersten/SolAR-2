@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b7e3f11c2214e8db70f92a832dd6d7d, type: 3}
   m_Name: Tutorial-Dialog
   m_EditorClassIdentifier: 
-  Text: Hey There! Tap me!
+  Text: Hey there! Point at me and pinch, or pull the trigger!
   Animation: 0
   Sound: {fileID: 0}
   CustomDuration: 0

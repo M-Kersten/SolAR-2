@@ -1,40 +1,26 @@
-using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Canvas))]
-public class GalaxyCanvasView: MonoBehaviour
+public class GalaxyCanvasView : MonoBehaviour
 {
     public CanvasGroup CanvasGroup;
-    
+
     private GalaxyModel _galaxyModel;
-    
+
     private void Awake()
     {
-        _galaxyModel = FindObjectOfType<GalaxyModel>();
-        _galaxyModel.OnZoomInStart += OnZoomInStart;
-        _galaxyModel.OnZoomOutComplete += EnableCanvas;
+        _galaxyModel = App.Get<GalaxyModel>();
+        _galaxyModel.OnZoomInStart += Hide;
+        _galaxyModel.OnZoomOutComplete += Show;
     }
 
     private void OnDestroy()
     {
-        _galaxyModel.OnZoomOutComplete -= EnableCanvas;
-        _galaxyModel.OnZoomInStart -= OnZoomInStart;
+        _galaxyModel.OnZoomInStart -= Hide;
+        _galaxyModel.OnZoomOutComplete -= Show;
     }
 
-    void OnZoomInStart(Vector3 value)
-    {
-        DisableCanvas();
-    }
+    private void Hide(Vector3 pivot) => CanvasGroup.SetVisible(false);
 
-    void EnableCanvas()
-    {
-        CanvasGroup.interactable = true;
-        CanvasGroup.alpha = 1;
-    }
-    
-    void DisableCanvas()
-    {
-        CanvasGroup.interactable = false;
-        CanvasGroup.alpha = 0;
-    }
+    private void Show() => CanvasGroup.SetVisible(true);
 }

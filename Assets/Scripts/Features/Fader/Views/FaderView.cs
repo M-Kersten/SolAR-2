@@ -1,52 +1,52 @@
-using System;
-using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
-public class FaderView: MonoBehaviour
+/// <summary>A black image right in front of the player's eyes.</summary>
+public class FaderView : MonoBehaviour
 {
+    private static readonly int ZTestMode = Shader.PropertyToID("unity_GUIZTestMode");
+
     public Image FadeImage;
+
     private FaderModel _faderModel;
-    
+
     private void Awake()
     {
-        _faderModel = FindObjectOfType<FaderModel>();
-        if (_faderModel)
-        {
-            _faderModel.OnFadeStart += FadeIn;
-            _faderModel.OnFullyFaded += FadeOut;
-            _faderModel.OnFadeComplete += FadeComplete;
-        }
+        _faderModel = App.Get<FaderModel>();
+        _faderModel.OnFadeStart += Fade;
+
+        // Without this, hands and anything else closer than the image would stay visible.
+        FadeImage.material = new Material(FadeImage.material);
+        FadeImage.material.SetInt(ZTestMode, (int)CompareFunction.Always);
+        SetVisible(false);
     }
 
     private void OnDestroy()
     {
-        if (_faderModel)
-        {
-            _faderModel.OnFadeStart -= FadeIn;
-            _faderModel.OnFullyFaded -= FadeOut;
-            _faderModel.OnFadeComplete -= FadeComplete;
-        }
+        _faderModel.OnFadeStart -= Fade;
+        Destroy(FadeImage.material);
     }
 
-    void FadeIn()
+    private void Fade()
     {
-        FadeImage.raycastTarget = true;
-        FadeImage
-            .DOFade(1, _faderModel.FadeDuration / 2)
-            .OnComplete(_faderModel.FullFaded);
+        SetVisible(true);
+        var halfDuration = _faderModel.FadeDuration / 2;
+        DOTween.Sequence()
+            .Append(FadeImage.DOFade(1, halfDuration))
+            .AppendCallback(_faderModel.ReachBlack)
+            .Append(FadeImage.DOFade(0, halfDuration))
+            .OnComplete(() =>
+            {
+                SetVisible(false);
+                _faderModel.CompleteFade();
+            })
+            .SetLink(gameObject);
     }
 
-    void FadeOut()
+    private void SetVisible(bool visible)
     {
-        FadeImage
-            .DOFade(0, _faderModel.FadeDuration / 2)
-            .OnComplete(_faderModel.CompleteFade);
-    }
-
-    void FadeComplete()
-    {
-        FadeImage.raycastTarget = false;
+        FadeImage.enabled = visible;
     }
 }

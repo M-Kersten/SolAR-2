@@ -1,29 +1,32 @@
-using System;
-
+using System.Collections;
 using UnityEngine;
+
 public class PlayerStateController : MonoBehaviour
 {
-    public PlayerStateModel PlayerStateModel;
-    public TutorialModel TutorialModel;
-    
+    private PlayerStateModel _playerStateModel;
+    private TutorialModel _tutorialModel;
+
     private void Awake()
     {
-        TutorialModel.OnTutorialFinished += TutorialFinished;
+        _playerStateModel = App.Get<PlayerStateModel>();
+        _tutorialModel = App.Get<TutorialModel>();
+        _tutorialModel.OnTutorialFinished += ShowIntro;
     }
 
-    private void Start()
+    private IEnumerator Start()
     {
-        bool tutorialSeen = TutorialModel.TutorialSeen;
-        PlayerStateModel.UpdateState(tutorialSeen ? PlayerState.Intro : PlayerState.Tutorial);
+        // Give every view the chance to finish its own Start before the first state arrives.
+        yield return null;
+        _playerStateModel.UpdateState(_tutorialModel.TutorialSeen ? PlayerState.Intro : PlayerState.Tutorial);
     }
 
     private void OnDestroy()
     {
-        TutorialModel.OnTutorialFinished -= TutorialFinished;
+        _tutorialModel.OnTutorialFinished -= ShowIntro;
     }
 
-    public void TutorialFinished()
+    private void ShowIntro()
     {
-        PlayerStateModel.UpdateState(PlayerState.Intro);
+        _playerStateModel.UpdateState(PlayerState.Intro);
     }
 }

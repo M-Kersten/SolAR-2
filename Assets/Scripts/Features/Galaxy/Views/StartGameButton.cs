@@ -1,28 +1,21 @@
-using System;
-
 using UnityEngine;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Button))]
-public class StartGameButton: MonoBehaviour
+public class StartGameButton : MonoBehaviour
 {
     private GalaxyController _galaxyController;
-    private Camera _arCamera;
-    
-    private void Start()
+    private PlayerRig _playerRig;
+
+    private void Awake()
     {
-        _arCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
-        _galaxyController = FindObjectOfType<GalaxyController>();
-        if(_galaxyController)
-            GetComponent<Button>().onClick.AddListener(() =>
-            {
-                _galaxyController.UnCoupleStar();
-                _galaxyController.StartGame(transform);
-            });
+        _galaxyController = App.Get<GalaxyController>();
+        _playerRig = App.Get<PlayerRig>();
+        GetComponent<Button>().onClick.AddListener(() => _galaxyController.StartGame(transform));
     }
 
     private void Update()
     {
-        transform.rotation = _arCamera.transform.rotation;
+        transform.FacePlayer(_playerRig.Camera);
     }
 }

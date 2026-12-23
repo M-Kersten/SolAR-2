@@ -5,48 +5,43 @@ public class TutorialView : MonoBehaviour
     [SerializeField]
     private AnimatedText _tutorialText;
     [SerializeField]
-    private Camera _tutorialCamera;
-    [SerializeField]
     private Canvas _tutorialCanvas;
-    
+    [SerializeField]
+    private Light _tutorialLight;
+
     private TutorialModel _tutorialModel;
 
-    void Awake()
+    private void Awake()
     {
-        _tutorialModel = FindObjectOfType<TutorialModel>();
+        _tutorialModel = App.Get<TutorialModel>();
         _tutorialModel.OnTutorialStart += StartTutorial;
-        _tutorialModel.OnNextTutorialStep += NextTutorial;
-        _tutorialModel.OnTutorialFinished += CompleteTutorial;
-        
-        _tutorialText.SetText(string.Empty);
-        _tutorialCamera.gameObject.SetActive(false);
-        _tutorialCanvas.enabled = false;
+        _tutorialModel.OnNextTutorialStep += ShowText;
+        _tutorialModel.OnTutorialFinished += Hide;
+        Hide();
     }
 
     private void OnDestroy()
     {
         _tutorialModel.OnTutorialStart -= StartTutorial;
-        _tutorialModel.OnNextTutorialStep -= NextTutorial;
-        _tutorialModel.OnTutorialFinished -= CompleteTutorial;
+        _tutorialModel.OnNextTutorialStep -= ShowText;
+        _tutorialModel.OnTutorialFinished -= Hide;
     }
 
-    void StartTutorial()
+    private void StartTutorial()
     {
-        var currentTutorialInfo = _tutorialModel.CurrentTutorial;
-        _tutorialText.SetText(currentTutorialInfo.Text);
-        _tutorialCamera.gameObject.SetActive(true);
+        _tutorialLight.enabled = true;
         _tutorialCanvas.enabled = true;
+        ShowText();
     }
 
-    void NextTutorial()
+    private void ShowText()
     {
-        var currentTutorialInfo = _tutorialModel.CurrentTutorial;
-        _tutorialText.SetText(currentTutorialInfo.Text);
+        _tutorialText.SetText(_tutorialModel.CurrentTutorial.Text);
     }
 
-    void CompleteTutorial()
+    private void Hide()
     {
-        _tutorialCamera.gameObject.SetActive(false);
+        _tutorialLight.enabled = false;
         _tutorialCanvas.enabled = false;
     }
 }

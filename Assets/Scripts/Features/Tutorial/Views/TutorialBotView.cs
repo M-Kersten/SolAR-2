@@ -1,95 +1,95 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
-[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(Animator), typeof(XRSimpleInteractable))]
 public class TutorialBotView : MonoBehaviour
 {
-    [SerializeField]
-    private Camera _tutorialCamera;
-    [SerializeField]
-    private Transform _lookAtTransform;
-    
+    private const float EnterDuration = 1.5f;
+    private const float StepDuration = .5f;
+    private const float LeaveDuration = 1;
+
+    private PlayerRig _playerRig;
+    private TutorialController _tutorialController;
     private TutorialModel _tutorialModel;
-    protected TutorialController _tutorialController;
-    private Animator animator;
-    
-    private Vector3 velocity;
-    private Vector3 objectPosition;
+    private Animator _animator;
+
+    private Vector3 _velocity;
+    private Vector3 _previousPosition;
     private Vector3 _originalPosition;
-    
-    private static readonly int _motionX = Animator.StringToHash("Motion_X");
-    private static readonly int _motionY = Animator.StringToHash("Motion_Y");
-    
-    void Start()
+
+    private static readonly int MotionX = Animator.StringToHash("Motion_X");
+    private static readonly int MotionY = Animator.StringToHash("Motion_Y");
+
+    private void Awake()
     {
-        _tutorialController = FindObjectOfType<TutorialController>();
-        _tutorialModel = FindObjectOfType<TutorialModel>();
+        _playerRig = App.Get<PlayerRig>();
+        _tutorialController = App.Get<TutorialController>();
+        _tutorialModel = App.Get<TutorialModel>();
+        _tutorialModel.OnTutorialStart += Enter;
+        _tutorialModel.OnNextTutorialStep += ShowStep;
+        _tutorialModel.OnAllStepsCompleted += Leave;
 
-        _tutorialModel.OnTutorialStart += AnimateTutorial;
-        _tutorialModel.OnNextTutorialStep += AnimateTutorial;
-        _tutorialModel.OnAllStepsCompleted += Disable;
+        _animator = GetComponent<Animator>();
+        GetComponent<XRSimpleInteractable>().selectEntered.AddListener(_ => _tutorialController.NextTutorialStep());
 
-        animator = GetComponent<Animator>();
-        animator.SetFloat(_motionX, 0);
-        animator.SetFloat(_motionY, 0);
-        
-        if (_tutorialModel.TutorialSeen)
-        {
-            gameObject.SetActive(false);
-            return;
-        }
-        
         _originalPosition = transform.position;
-        transform.position += Vector3.right * 3;
-        transform.DOMove(_originalPosition, 1.5f).SetEase(Ease.OutBack);
+        gameObject.SetActive(false);
     }
 
     private void OnDestroy()
     {
-        _tutorialModel.OnTutorialStart -= AnimateTutorial;
-        _tutorialModel.OnNextTutorialStep -= AnimateTutorial;
-        _tutorialModel.OnAllStepsCompleted -= Disable;
+        _tutorialModel.OnTutorialStart -= Enter;
+        _tutorialModel.OnNextTutorialStep -= ShowStep;
+        _tutorialModel.OnAllStepsCompleted -= Leave;
     }
 
-    void Update()
+    private void Update()
     {
-        var realVelocity = transform.InverseTransformDirection(transform.position - objectPosition) / Time.deltaTime;
-        velocity = Vector3.Lerp(velocity, realVelocity, Time.deltaTime * 5);
-        if (velocity.magnitude < .01f)
-            velocity = Vector3.zero;
+        var newVelocity = transform.InverseTransformDirection(transform.position - _previousPosition) / Time.deltaTime;
+        _velocity = Vector3.Lerp(_velocity, newVelocity, Time.deltaTime * 5);
+        if (_velocity.magnitude < .01f)
+            _velocity = Vector3.zero;
 
-        _lookAtTransform.position = transform.position;
-        _lookAtTransform.LookAt(_tutorialCamera.transform);
-        transform.rotation = Quaternion.Lerp(transform.rotation, _lookAtTransform.rotation, .5f);
+        var lookRotation = Quaternion.LookRotation(_playerRig.Camera.transform.position - transform.position);
+        transform.rotation = Quaternion.Lerp(transform.rotation, lookRotation, .5f);
 
-        objectPosition = transform.position;
-        animator.SetFloat(_motionX, velocity.x * .2f);
-        animator.SetFloat(_motionY, velocity.z * .2f);
+        _previousPosition = transform.position;
+        _animator.SetFloat(MotionX, _velocity.x * .2f);
+        _animator.SetFloat(MotionY, _velocity.z * .2f);
     }
-    
-    void Disable()
+
+    private void Enter()
     {
-        transform.DOMoveY(transform.position.y + 3, 1f).SetEase(Ease.OutBack);
-        transform.DOScale(Vector3.zero, 1f).SetEase(Ease.InOutSine).OnComplete( () =>
-        {
-            _tutorialController.EndTutorial();
-            gameObject.SetActive(false);
-        });
+        gameObject.SetActive(true);
+        transform.position = _originalPosition + Vector3.right * 3;
+        _previousPosition = transform.position;
+        ShowStep(EnterDuration);
     }
-    
-    void AnimateTutorial()
+
+    private void ShowStep() => ShowStep(StepDuration);
+
+    private void ShowStep(float duration)
     {
-        var tutorial = _tutorialModel.CurrentTutorial;
-        transform.DOMove(_originalPosition + tutorial.MoveLocation, .5f)
+        var step = _tutorialModel.CurrentTutorial;
+        transform.DOKill();
+        transform.DOMove(_originalPosition + step.MoveLocation, duration)
             .SetEase(Ease.OutBack)
-            .OnComplete(() =>
-        {
-            animator.SetTrigger(tutorial.AnimationId());
-        });
+            .OnComplete(() => _animator.SetTrigger(step.AnimationId()))
+            .SetLink(gameObject);
     }
-    
-    void OnMouseDown()
+
+    private void Leave()
     {
-        _tutorialController.NextTutorialStep();
+        transform.DOKill();
+        transform.DOMoveY(transform.position.y + 3, LeaveDuration).SetEase(Ease.OutBack).SetLink(gameObject);
+        transform.DOScale(Vector3.zero, LeaveDuration)
+            .SetEase(Ease.InOutSine)
+            .OnComplete(() =>
+            {
+                _tutorialController.EndTutorial();
+                gameObject.SetActive(false);
+            })
+            .SetLink(gameObject);
     }
 }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
   m_Name: Dialog_Welcome
   m_EditorClassIdentifier: 
-  Text: Drag your finger across the screen to place the sun
+  Text: Grab the sun and put it where you like
   Animation: 17
   Sound: {fileID: 8300000, guid: 01b180678177cbc40917c2187df4a508, type: 3}
   CustomDuration: 0
