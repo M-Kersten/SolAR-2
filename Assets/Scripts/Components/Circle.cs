@@ -1,34 +1,24 @@
 using UnityEngine;
-using System.Collections;
- 
-[ExecuteInEditMode]
+
+/// <summary>Editor tool: lays the points of a LineRenderer out in a flat circle, used for the orbits.</summary>
+[RequireComponent(typeof(LineRenderer))]
 public class Circle : MonoBehaviour
 {
     public int segments;
     public float radius;
-    LineRenderer line;
-    
+
     [ContextMenu("CreateCircle")]
-    void CreatePoints ()
+    private void CreatePoints()
     {
-        line = gameObject.GetComponent<LineRenderer>();
-       
-        line.SetVertexCount (segments + 1);
+        var line = GetComponent<LineRenderer>();
         line.useWorldSpace = false;
-        float x;
-        float y = 0f;
-        float z;
-       
-        float angle = 20f;
-       
-        for (int i = 0; i < (segments + 1); i++)
+        line.loop = true;
+        line.positionCount = segments;
+
+        for (var i = 0; i < segments; i++)
         {
-            x = Mathf.Sin (Mathf.Deg2Rad * angle) * radius;
-            z = Mathf.Cos (Mathf.Deg2Rad * angle) * radius;
-                   
-            line.SetPosition (i,new Vector3(x,y,z) );
-                   
-            angle += (360f / segments);
+            var angle = 2 * Mathf.PI * i / segments;
+            line.SetPosition(i, new Vector3(Mathf.Sin(angle), 0, Mathf.Cos(angle)) * radius);
         }
     }
 }

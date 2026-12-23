@@ -1,27 +1,27 @@
-using System;
 using UnityEngine;
 
 public class MinigameController : MonoBehaviour
 {
-    public MinigameModel MinigameModel;
-    public PlayerStateModel PlayerStateModel;
+    private MinigameModel _minigameModel;
+    private PlayerStateModel _playerStateModel;
+
+    private void Awake()
+    {
+        _minigameModel = App.Get<MinigameModel>();
+        _playerStateModel = App.Get<PlayerStateModel>();
+    }
 
     public void StartMinigame(MinigameType type)
     {
-        MinigameModel.StartNewMinigame(type);
-        PlayerStateModel.UpdateState(PlayerState.Minigame);
+        _minigameModel.StartNewMinigame(type);
+        _playerStateModel.UpdateState(PlayerState.Minigame);
     }
 
-    void Update()
+    private void Update()
     {
-        if (MinigameModel.SecondsLeft > 0)
-        {
-            MinigameModel.SecondsLeft -= Time.deltaTime;
-        }
-        else if (MinigameModel.SecondsLeft < 0)
-        {
-            MinigameModel.CompleteMinigame();
-        }
+        if (_minigameModel.SecondsLeft > 0)
+            _minigameModel.SecondsLeft -= Time.deltaTime;
+        else if (_minigameModel.SecondsLeft < 0)
+            _minigameModel.CompleteMinigame();
     }
 }
-

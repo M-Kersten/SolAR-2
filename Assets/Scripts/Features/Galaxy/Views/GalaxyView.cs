@@ -1,66 +1,55 @@
-using System;
 using DG.Tweening;
 using UnityEngine;
 
-public class GalaxyView: MonoBehaviour
+public class GalaxyView : MonoBehaviour
 {
+    private const float StarGrowth = 3;
+
+    public GameObject Star;
+
     private GalaxyController _galaxyController;
     private GalaxyModel _galaxyModel;
 
-    public GameObject Star;
-    
     private void Awake()
     {
-        _galaxyController = FindObjectOfType<GalaxyController>();
-        _galaxyModel = FindObjectOfType<GalaxyModel>();
-
-        if (_galaxyModel)
-        {
-            _galaxyModel.OnZoomInStart += ScaleInGalaxy;
-            _galaxyModel.OnZoomOutStart += ScaleOutGalaxy;
-            _galaxyModel.OnUncoupleStar += UncoupleSun;
-        }
+        _galaxyController = App.Get<GalaxyController>();
+        _galaxyModel = App.Get<GalaxyModel>();
+        _galaxyModel.OnZoomInStart += ZoomIn;
+        _galaxyModel.OnZoomOutStart += ZoomOut;
+        _galaxyModel.OnUncoupleStar += UncoupleStar;
     }
 
     private void OnDestroy()
     {
-        if (_galaxyModel)
-        {
-            _galaxyModel.OnZoomInStart -= ScaleInGalaxy;
-            _galaxyModel.OnZoomOutStart -= ScaleOutGalaxy;
-            _galaxyModel.OnUncoupleStar -= UncoupleSun;
-        }
+        _galaxyModel.OnZoomInStart -= ZoomIn;
+        _galaxyModel.OnZoomOutStart -= ZoomOut;
+        _galaxyModel.OnUncoupleStar -= UncoupleStar;
     }
 
-    void UncoupleSun()
+    private void UncoupleStar()
     {
         Star.transform.SetParent(transform);
-        Star.transform.DOScale(Star.transform.localScale * 3, _galaxyModel.ZoomInDuration).SetEase(Ease.InOutSine);
+        Star.transform.DOScale(Star.transform.localScale * StarGrowth, _galaxyModel.ZoomInDuration)
+            .SetEase(Ease.InOutSine)
+            .SetLink(gameObject);
     }
 
-    void ScaleInGalaxy(Vector3 location)
+    private void ZoomIn(Vector3 pivot)
     {
-        DOVirtual.Float(transform.localScale.x,  transform.localScale.x * _galaxyModel.ScaleAmount, _galaxyModel.ZoomInDuration, (value) =>
-            {
-                gameObject.ScaleFromPivot(location, Vector3.one * value);
-            })
-            .SetEase(Ease.InOutQuart)
-            .OnComplete(() =>
-            {
-                _galaxyController.ZoomedIn();
-            });
+        ScaleTo(transform.localScale.x * _galaxyModel.ScaleAmount, pivot, _galaxyController.ZoomedIn);
     }
-    
-    void ScaleOutGalaxy(Vector3 location)
+
+    private void ZoomOut(Vector3 pivot)
     {
-        DOVirtual.Float(transform.localScale.x, transform.localScale.x / _galaxyModel.ScaleAmount, _galaxyModel.ZoomInDuration, (value) =>
-            {
-                gameObject.ScaleFromPivot(location, Vector3.one * value);
-            })
+        ScaleTo(transform.localScale.x / _galaxyModel.ScaleAmount, pivot, _galaxyController.ZoomedOut);
+    }
+
+    private void ScaleTo(float scale, Vector3 pivot, TweenCallback onComplete)
+    {
+        DOVirtual.Float(transform.localScale.x, scale, _galaxyModel.ZoomInDuration,
+                value => gameObject.ScaleFromPivot(pivot, Vector3.one * value))
             .SetEase(Ease.InOutQuart)
-            .OnComplete(() =>
-            {
-                _galaxyController.ZoomedOut();
-            });
+            .OnComplete(onComplete)
+            .SetLink(gameObject);
     }
 }

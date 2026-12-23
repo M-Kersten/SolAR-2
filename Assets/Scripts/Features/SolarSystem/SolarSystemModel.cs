@@ -1,11 +1,11 @@
+using System;
 using UnityEngine;
 
-public class SolarSystemModel: MonoBehaviour
+public class SolarSystemModel : MonoBehaviour
 {
-    public delegate void Eventhandler();
-    public event Eventhandler OnSolarSystemSpawned;
+    public event Action OnSolarSystemSpawned;
 
-    internal void OnSpawnSolarSystem()
+    internal void SpawnSolarSystem()
     {
         OnSolarSystemSpawned?.Invoke();
     }

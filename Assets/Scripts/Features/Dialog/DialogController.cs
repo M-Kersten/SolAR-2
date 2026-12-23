@@ -1,39 +1,32 @@
 using DG.Tweening;
-
 using UnityEngine;
 
 public class DialogController : MonoBehaviour
 {
-    public DialogModel DialogModel;
+    private const float VisitDelay = .7f;
 
-    public void Greet()
+    private DialogModel _dialogModel;
+
+    private void Awake()
     {
-        DialogModel.StartTalking(DialogModel.GreetDialog);
+        _dialogModel = App.Get<DialogModel>();
     }
 
-    public void ExplainPlacement()
-    {
-        DialogModel.StartTalking(DialogModel.ExplainPlacementDialog);
-    }
+    public void Greet() => Talk(_dialogModel.GreetDialog);
 
-    public void WellDone()
-    {
-        DialogModel.StartTalking(DialogModel.WellDoneDialog);
-    }
+    public void ExplainPlacement() => Talk(_dialogModel.ExplainPlacementDialog);
+
+    public void WellDone() => Talk(_dialogModel.WellDoneDialog);
 
     public void Visit(string planetName)
     {
-        var visitDialog = DialogModel.VisitDialog;
-        var dialog = ScriptableObject.CreateInstance<DialogItem>();
-        dialog.Text = visitDialog.Text;
-        dialog.Animation = visitDialog.Animation;
-        dialog.Sound = visitDialog.Sound;
+        var dialog = Instantiate(_dialogModel.VisitDialog);
         dialog.Text = dialog.Text.Replace("[Planet]", planetName);
-        DOVirtual.DelayedCall(.7f, () => DialogModel.StartTalking(dialog));
+        DOVirtual.DelayedCall(VisitDelay, () => Talk(dialog)).SetLink(gameObject);
     }
-    
+
     public void Talk(DialogItem dialog)
     {
-        DialogModel.StartTalking(dialog);
+        _dialogModel.StartTalking(dialog);
     }
 }

@@ -1,23 +1,21 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 public class MinigameModel : MonoBehaviour
 {
     [SerializeField]
     private float _timeLimit;
-    
-    [HideInInspector]
-    public float SecondsLeft;
-    
+
+    public event Action OnMinigameStart;
+    public event Action OnMinigameComplete;
+
     public MinigameType ActiveMinigame { get; private set; }
+    public float SecondsLeft { get; internal set; }
 
-    public delegate void Eventhandler();
-    public event Eventhandler OnMinigameStart;
-    public event Eventhandler OnMinigameComplete;
-
-    internal void StartMinigame()
+    internal void StartNewMinigame(MinigameType type)
     {
+        ActiveMinigame = type;
+        SecondsLeft = _timeLimit;
         OnMinigameStart?.Invoke();
     }
 
@@ -25,12 +23,5 @@ public class MinigameModel : MonoBehaviour
     {
         SecondsLeft = 0;
         OnMinigameComplete?.Invoke();
-    }
-    
-    public void StartNewMinigame(MinigameType type)
-    {
-        ActiveMinigame = type;
-        StartMinigame();
-        SecondsLeft = _timeLimit;
     }
 }

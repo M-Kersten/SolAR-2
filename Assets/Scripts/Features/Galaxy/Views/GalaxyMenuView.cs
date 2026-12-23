@@ -1,8 +1,7 @@
-using System;
 using Michsky.UI.ModernUIPack;
-
 using UnityEngine;
 using UnityEngine.UI;
+
 public class GalaxyMenuView : MonoBehaviour
 {
     public Button SettingsButton;
@@ -13,45 +12,26 @@ public class GalaxyMenuView : MonoBehaviour
     public ModalWindowManager BuyWindow;
 
     private GalaxyController _galaxyController;
-    private GalaxyButtonType _buttonType;
     private GalaxyModel _galaxyModel;
-    
-    private void Start()
+
+    private void Awake()
     {
-        _galaxyModel = FindObjectOfType<GalaxyModel>();
-        _galaxyController = FindObjectOfType<GalaxyController>();
-        
+        _galaxyController = App.Get<GalaxyController>();
+        _galaxyModel = App.Get<GalaxyModel>();
+        _galaxyModel.OnZoomInComplete += OpenSelectedWindow;
+
         foreach (var backButton in BackButtons)
             backButton.onClick.AddListener(GoBack);
-        _galaxyModel.OnZoomInComplete += SetActiveMenu;
     }
 
     private void OnDestroy()
     {
-        _galaxyModel.OnZoomInComplete -= SetActiveMenu;
+        _galaxyModel.OnZoomInComplete -= OpenSelectedWindow;
     }
 
-    void GoBack()
+    private void OpenSelectedWindow()
     {
-        Transform currentButton = _buttonType switch
-        {
-            GalaxyButtonType.Settings => SettingsButton.transform,
-            GalaxyButtonType.Buy => BuyButton.transform,
-            _ => SettingsButton.transform
-        };
-        if (SettingsWindow.isOn)
-            SettingsWindow.CloseWindow();
-
-        if (BuyWindow.isOn)
-            BuyWindow.CloseWindow();
-        
-        _galaxyController.ZoomOutGalaxy(currentButton);   
-    }
-
-    public void SetActiveMenu()
-    {
-        _buttonType = _galaxyModel.SelectedGalaxyButtonType;
-        switch (_buttonType)
+        switch (_galaxyModel.SelectedGalaxyButtonType)
         {
             case GalaxyButtonType.Settings:
                 SettingsWindow.OpenWindow();
@@ -60,5 +40,12 @@ public class GalaxyMenuView : MonoBehaviour
                 BuyWindow.OpenWindow();
                 break;
         }
+    }
+
+    private void GoBack()
+    {
+        var openedBuyWindow = _galaxyModel.SelectedGalaxyButtonType == GalaxyButtonType.Buy;
+        (openedBuyWindow ? BuyWindow : SettingsWindow).CloseWindow();
+        _galaxyController.ZoomOutGalaxy((openedBuyWindow ? BuyButton : SettingsButton).transform);
     }
 }

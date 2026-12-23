@@ -1,15 +1,15 @@
+using System;
 using UnityEngine;
+
 public class PlayerStateModel : MonoBehaviour
 {
+    public event Action<PlayerState> OnStateChanged;
+
     public PlayerState CurrentPlayerState { get; private set; }
 
-    public delegate void Eventhandler(PlayerState state);
-    public event Eventhandler OnStateChanged;
-
-    public void UpdateState(PlayerState state)
+    internal void UpdateState(PlayerState state)
     {
         CurrentPlayerState = state;
-        Debug.Log($"is changing state to: {state}");
         OnStateChanged?.Invoke(state);
     }
 }
