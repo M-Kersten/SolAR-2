@@ -45,11 +45,11 @@
     min-height: 84px;
     margin: var(--space-1) 0;
     padding: 0 var(--space-3);
-    background-color: var(--color-surface-raised);
-    border-color: var(--color-outline);
+    background-color: var(--color-paper);
+    border-color: var(--color-paper);
     border-width: var(--border-width);
     border-radius: var(--radius-control);
-    color: var(--color-text);
+    color: var(--color-on-paper);
     font-size: var(--text-body);
     -unity-font-style: bold;
     -unity-text-align: middle-center;
@@ -58,15 +58,16 @@
 }
 
 .button:hover:enabled {
-    background-color: var(--color-outline);
-    border-color: var(--color-accent);
-    color: var(--color-text);
+    background-color: var(--color-paper-hover);
+    border-color: var(--color-paper-hover);
+    color: var(--color-on-paper);
     scale: 1.03 1.03;
 }
 
 .button:active:enabled {
-    background-color: var(--color-accent);
-    color: var(--color-on-accent);
+    background-color: var(--color-paper-fold);
+    border-color: var(--color-paper-fold);
+    color: var(--color-on-paper);
     scale: 0.97 0.97;
 }
 
@@ -78,13 +79,21 @@
 
 .button.button--primary:hover:enabled {
     background-color: var(--color-accent-hover);
-    border-color: var(--color-text);
+    border-color: var(--color-accent-hover);
     color: var(--color-on-accent);
 }
 
 .button.button--primary:active:enabled {
-    background-color: var(--color-text);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
     color: var(--color-on-accent);
+}
+
+.button:disabled {
+    background-color: var(--color-disabled);
+    border-color: var(--color-disabled);
+    color: var(--color-on-disabled);
+    opacity: 1;
 }
 
 .button-row { flex-direction: row; }
@@ -128,7 +137,7 @@
     padding: 4px;
     align-items: center;
     justify-content: flex-start;
-    background-color: var(--color-outline);
+    background-color: var(--color-surface-deep);
     border-radius: 24px;
     transition-property: background-color;
     transition-duration: var(--motion-fast);
@@ -156,7 +165,7 @@
     top: 35px;
     height: 14px;
     margin: 0;
-    background-color: var(--color-outline);
+    background-color: var(--color-surface-deep);
     border-width: 0;
     border-radius: 7px;
 }
@@ -185,17 +194,23 @@
     min-width: 300px;
     max-width: 560px;
     padding: var(--space-3);
-    background-color: var(--color-text);
+    background-color: var(--color-surface);
+    border-color: var(--color-outline);
+    border-width: var(--border-width);
     border-radius: var(--radius-panel);
 }
 
-.bubble__text { color: var(--color-on-accent); -unity-text-align: middle-center; }
+.bubble__text { color: var(--color-text); -unity-text-align: middle-center; }
 
 .bubble__tail {
     width: 40px;
     height: 40px;
-    margin-top: -26px;
-    background-color: var(--color-text);
+    /* Half behind the box: only the two borders of the tip are visible. */
+    margin-top: -25px;
+    background-color: var(--color-surface);
+    border-color: var(--color-outline);
+    border-right-width: var(--border-width);
+    border-bottom-width: var(--border-width);
     rotate: 45deg;
 }
 
@@ -210,16 +225,16 @@
 /* ---- Planet name ---- */
 .name-tag {
     padding: var(--space-1) var(--space-3);
-    background-color: var(--color-surface);
-    border-color: var(--color-accent);
+    background-color: var(--color-paper);
+    border-color: var(--color-paper);
     border-width: var(--border-width);
-    border-radius: 40px;
+    border-radius: var(--radius-control);
     transition-property: opacity, scale;
     transition-duration: var(--motion-fast);
 }
 
 .name-tag__text {
-    color: var(--color-text);
+    color: var(--color-on-paper);
     font-size: 34px;
     -unity-font-style: bold;
     white-space: nowrap;
@@ -243,6 +258,6 @@
     width: 28px;
     height: 4px;
     margin: 3px 0;
-    background-color: var(--color-text);
+    background-color: var(--color-on-paper);
     border-radius: 2px;
 }
