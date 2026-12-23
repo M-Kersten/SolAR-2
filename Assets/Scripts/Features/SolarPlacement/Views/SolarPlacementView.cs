@@ -56,6 +56,8 @@ public class SolarPlacementView : MonoBehaviour
     private void Update()
     {
         var sun = transform.position;
+        // The raycast manager is switched off in the scene on purpose: it finds planes without running, and running it
+        // starts the headset's depth raycaster, which fails until the player shares the room.
         var hitSurface = _raycastManager.Raycast(new Ray(sun, Vector3.down), _hits, TrackableType.PlaneWithinPolygon);
         Cursor.transform.position = hitSurface
             ? _hits[0].pose.position
