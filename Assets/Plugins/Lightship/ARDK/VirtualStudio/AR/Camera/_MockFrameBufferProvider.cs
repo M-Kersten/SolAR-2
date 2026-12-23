@@ -24,7 +24,6 @@ using MathUtils = Niantic.ARDK.Utilities.MathUtils;
 
 #if ARDK_HAS_URP
 using UnityEngine.Experimental.Rendering;
-using UnityEngine.Experimental.Rendering.Universal;
 using UnityEngine.Rendering.Universal;
 
 using Niantic.ARDK.Rendering.SRP;

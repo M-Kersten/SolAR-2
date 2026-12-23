@@ -40,14 +40,8 @@ namespace Niantic.ARDK.Rendering.SRP
       _commandBuffer = commandBuffer;
     }
 
-    public override void Execute
-    (
-      ScriptableRenderContext context,
-      ref RenderingData renderingData
-    )
-    {
-      context.ExecuteCommandBuffer(_commandBuffer);
-    }
+    // URP 17 only runs render graph passes, so the old Execute override is gone and the ARDK
+    // command buffers are not executed. This only has to compile until ARDK is removed.
   }
 }
 
