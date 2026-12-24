@@ -29,6 +29,8 @@ public class RobotSignView : MonoBehaviour
     private const float RaiseDuration = .4f;
     /// <summary>Time to read the welcome first.</summary>
     private const float HintDelay = 7;
+    /// <summary>Time to look at a neighbor or at the view, before the robot talks about something else.</summary>
+    private const float LongHintDelay = 16;
 
     [SerializeField, Tooltip("Everything that the player sees")]
     private GameObject _visuals;
@@ -82,6 +84,8 @@ public class RobotSignView : MonoBehaviour
         _landmarkModel.OnInvitedChanged += UpdateInvitation;
         _landmarkModel.OnArrived += WelcomeToLandmark;
         _landmarkModel.OnMet += WelcomeToNeighbor;
+        _landmarkModel.OnSetSail += HoldOn;
+        _landmarkModel.OnDocked += WelcomeToStop;
         _playerStateModel.OnStateChanged += PutAway;
         _menuModel.OnScreenChanged += OnMenuChanged;
         _goKey.OnPressed += _landmarkController.Travel;
@@ -96,6 +100,8 @@ public class RobotSignView : MonoBehaviour
         _landmarkModel.OnInvitedChanged -= UpdateInvitation;
         _landmarkModel.OnArrived -= WelcomeToLandmark;
         _landmarkModel.OnMet -= WelcomeToNeighbor;
+        _landmarkModel.OnSetSail -= HoldOn;
+        _landmarkModel.OnDocked -= WelcomeToStop;
         _playerStateModel.OnStateChanged -= PutAway;
         _menuModel.OnScreenChanged -= OnMenuChanged;
     }
@@ -103,20 +109,42 @@ public class RobotSignView : MonoBehaviour
     private void WelcomeToPlanet()
     {
         StandBeside(_playerRig.FlatForward);
-        _words.Show(_planetModel.CurrentPlanetInfo);
+        // The player can land a second time on a deck that has sailed away, after a recenter
+        _words.Show(_landmarkModel.IsAtBaseCamp ? _planetModel.CurrentPlanetInfo : _landmarkModel.Current.Info);
         // Some places have nothing to travel to, and nobody to meet
         if (_landmarkModel.All.Length > 0)
-            _hint = DOVirtual.DelayedCall(HintDelay, ShowHint, false).SetLink(gameObject);
+            WaitForHint(HintDelay, ShowHint);
+    }
+
+    private void WaitForHint(float delay, TweenCallback hint)
+    {
+        _hint.Kill();
+        _hint = DOVirtual.DelayedCall(delay, hint, false).SetLink(gameObject);
     }
 
     private void ShowHint()
     {
         var neighbor = _landmarkModel.All.FirstOrDefault(landmark => landmark.IsNearby);
-        if (neighbor != null)
-            _words.Show("invitation", neighbor.Info);
-        else
-            _words.Show("hint");
+        if (neighbor == null)
+        {
+            ShowFarHint();
+            return;
+        }
+
+        _words.Show("invitation", neighbor.Info);
+        if (HasTrips)
+            WaitForHint(LongHintDelay, ShowFarHint);
     }
+
+    private void ShowFarHint()
+    {
+        _words.Show("hint");
+        // It may still be next to the neighbor, in front of something to travel to
+        if (Vector3.Distance(transform.position, _placeBesidePlayer) > SmallestFlight)
+            FlyTo(_placeBesidePlayer);
+    }
+
+    private bool HasTrips => _landmarkModel.All.Any(landmark => !landmark.IsNearby && landmark != _landmarkModel.Current);
 
     /// <summary>The player looks at the neighbor, so what the robot tells about it has to be there too.</summary>
     private void WelcomeToNeighbor(LandmarkView landmark)
@@ -126,6 +154,28 @@ public class RobotSignView : MonoBehaviour
         var place = _playerRig.Toward(landmark.Middle, Distance, GripBelowEyes, AngleBesideNeighbor).position;
         if (Vector3.Distance(transform.position, place) > SmallestFlight)
             FlyTo(place);
+        if (HasTrips)
+            WaitForHint(LongHintDelay, ShowFarHint);
+    }
+
+    /// <summary>The deck sails. The robot stays where it is until there is something to see.</summary>
+    private void HoldOn(LandmarkView destination)
+    {
+        _hint.Kill();
+        SetAsking(false);
+        HideKeys();
+        _words.Show("sail");
+        _botController.WaitOnSurface(transform, BotHand.Right);
+    }
+
+    private void WelcomeToStop()
+    {
+        var view = _landmarkModel.Current;
+        _placeBesidePlayer = _playerRig.Beside(_playerRig.FlatDirectionTo(view.Middle), Distance, GripBelowEyes, Angle).position;
+        _words.Show(view.Info);
+        FlyTo(_placeBesidePlayer);
+        if (HasTrips)
+            WaitForHint(LongHintDelay, ShowHint);
     }
 
     private void WelcomeToLandmark()

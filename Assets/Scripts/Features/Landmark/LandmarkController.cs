@@ -16,6 +16,8 @@ public class LandmarkController : MonoBehaviour
     private PlayerStateModel _playerStateModel;
     private Tween _pointing;
 
+    private bool IsTravelling => _faderModel.IsFading || _landmarkModel.IsSailing;
+
     private void Awake()
     {
         _dialogController = App.Get<DialogController>();
@@ -57,7 +59,7 @@ public class LandmarkController : MonoBehaviour
     /// <summary>The robot goes in the direction of the landmark and asks if the player wants to go there.</summary>
     public void Invite(LandmarkView landmark)
     {
-        if (_faderModel.IsFading || _landmarkModel.Invited == landmark)
+        if (IsTravelling || _landmarkModel.Invited == landmark)
             return;
 
         if (landmark.IsNearby)
@@ -74,15 +76,30 @@ public class LandmarkController : MonoBehaviour
     /// <summary>The robot comes back, and the player stays where they are.</summary>
     public void Decline()
     {
-        if (!_faderModel.IsFading)
+        if (!IsTravelling)
             _landmarkModel.Invite(null);
     }
 
     public void Travel()
     {
         var landmark = _landmarkModel.Invited;
-        if (landmark != null)
+        if (landmark == null || IsTravelling)
+            return;
+
+        if (landmark.Info.IsPaintedStop)
+            _landmarkModel.SetSail(landmark);
+        else
             _faderModel.FadeThrough(() => Arrive(landmark));
+    }
+
+    /// <summary>The deck is there, but the player only sees clouds.</summary>
+    public void ComeNear(LandmarkView sight, LandmarkView[] landmarks) => _landmarkModel.ComeNear(sight, landmarks);
+
+    /// <summary>The clouds open.</summary>
+    public void Dock()
+    {
+        _landmarkModel.Dock();
+        _dialogController.Talk(_landmarkModel.Current.Info.WelcomeDialog);
     }
 
     private void Arrive(LandmarkView landmark)

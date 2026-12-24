@@ -25,5 +25,8 @@ MonoBehaviour:
   - Label: Gravity
     Value: 112% of Earth
   PlanetSurface: {fileID: 0}
+  PaintedPlace: Neptune
   Skybox: {fileID: 0}
-  PlanetWelcomeDialog: {fileID: 0}
+  HasFog: 0
+  PlanetWelcomeDialog: {fileID: 11400000, guid: 9c91606212bed4881a7a847ed19d9251, type: 2}
+  Neighbor: {fileID: 11400000, guid: f579a60c95e32493ca167219d88f115c, type: 2}

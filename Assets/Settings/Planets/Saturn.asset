@@ -25,5 +25,8 @@ MonoBehaviour:
   - Label: Gravity
     Value: 92% of Earth
   PlanetSurface: {fileID: 0}
+  PaintedPlace: Saturn
   Skybox: {fileID: 0}
-  PlanetWelcomeDialog: {fileID: 0}
+  HasFog: 0
+  PlanetWelcomeDialog: {fileID: 11400000, guid: 978806a20c04446419b9db6b11e691b7, type: 2}
+  Neighbor: {fileID: 11400000, guid: 659963d253d844b0e900286a2b789f4a, type: 2}

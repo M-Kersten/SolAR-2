@@ -10,4 +10,8 @@ public class LandmarkInfo : ScriptableObject
     public DialogItem InvitationDialog;
     [Tooltip("What the robot tells when the player gets there, or points at somebody nearby")]
     public DialogItem WelcomeDialog;
+    [Tooltip("When the lookout deck sails there: the name of a prefab in Resources/Places. Its pictures are large, so they are only in memory during the visit")]
+    public string PaintedStop;
+
+    public bool IsPaintedStop => !string.IsNullOrEmpty(PaintedStop);
 }

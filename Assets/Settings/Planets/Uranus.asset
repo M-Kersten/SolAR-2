@@ -25,5 +25,8 @@ MonoBehaviour:
   - Label: Gravity
     Value: 89% of Earth
   PlanetSurface: {fileID: 0}
+  PaintedPlace: Uranus
   Skybox: {fileID: 0}
-  PlanetWelcomeDialog: {fileID: 0}
+  HasFog: 0
+  PlanetWelcomeDialog: {fileID: 11400000, guid: fbbfe5ae3ab644e048535a08e55f04bc, type: 2}
+  Neighbor: {fileID: 11400000, guid: 924f5f1e5a55844dfa66026e096f943e, type: 2}

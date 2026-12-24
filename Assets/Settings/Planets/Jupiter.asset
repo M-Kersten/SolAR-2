@@ -25,5 +25,11 @@ MonoBehaviour:
   - Label: Gravity
     Value: 236% of Earth
   PlanetSurface: {fileID: 0}
+  PaintedPlace: Jupiter
   Skybox: {fileID: 0}
-  PlanetWelcomeDialog: {fileID: 0}
+  HasFog: 0
+  PlanetWelcomeDialog: {fileID: 11400000, guid: 4c367dd163b33438c955ee4e984dd0fb, type: 2}
+  Neighbor: {fileID: 11400000, guid: 867916f31e51f49a08c23811400b9cf8, type: 2}
+  Stops:
+  - {fileID: 11400000, guid: f6ee5f856f42d46e8aa4d5dc629576ca, type: 2}
+  - {fileID: 11400000, guid: c245adab3f8c846428559c26540f154a, type: 2}

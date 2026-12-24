@@ -32,7 +32,7 @@ public class SignpostView : MonoBehaviour
     [SerializeField]
     private Transform _pole;
 
-    [SerializeField, Tooltip("The heap of sand around the pole")]
+    [SerializeField, Tooltip("The heap of sand around the pole, only on a terrain")]
     private Transform _ground;
 
     [SerializeField]
@@ -94,8 +94,12 @@ public class SignpostView : MonoBehaviour
         transform.position = _playerRig.Beside(ahead, Distance, ArrowBelowEyes, angle).position;
         transform.FacePlayerUpright(_playerRig.Camera);
 
+        // Without a terrain the ground is flat, so it is as high as where the player stands
         var terrain = Terrain.activeTerrain;
-        var ground = terrain.transform.position.y + terrain.SampleHeight(transform.position);
+        var ground = terrain == null
+            ? _playerRig.FloorHeight
+            : terrain.transform.position.y + terrain.SampleHeight(transform.position);
+        _ground.gameObject.SetActive(terrain != null);
         _ground.position = new Vector3(transform.position.x, ground, transform.position.z);
         // The arrow is at the height of the player's eyes, so for a tall player the pole has to be longer
         var height = transform.position.y - ground + PoleInGround;

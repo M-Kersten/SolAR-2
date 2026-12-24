@@ -42,7 +42,7 @@ public class LandmarkView : MonoBehaviour
     private Vector3 _middle;
 
     public bool IsNearby => _isNearby;
-    /// <summary>The middle of the real landmark. It goes along when the place around it moves.</summary>
+    /// <summary>The middle of the real landmark. A painted place turns when the player lands, and takes it along.</summary>
     public Vector3 Middle => transform.TransformPoint(_middle);
     /// <summary>
     /// The lower edge of the landmark as the player sees it, close enough for a tag that they can read, and high enough to
@@ -67,7 +67,7 @@ public class LandmarkView : MonoBehaviour
 
     private void Update()
     {
-        _target.enabled = _landmarkModel.Current != this && !_menuModel.IsOpen;
+        _target.enabled = _landmarkModel.Current != this && !_landmarkModel.IsSailing && !_menuModel.IsOpen;
 
         var eyes = _playerRig.Camera.transform.position;
         var distance = Vector3.Distance(eyes, Middle);

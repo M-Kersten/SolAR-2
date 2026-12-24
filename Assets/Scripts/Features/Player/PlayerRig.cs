@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.XR.CoreUtils;
@@ -28,6 +29,9 @@ public class PlayerRig : MonoBehaviour
     private Pose _poseInSpace;
     private bool _onSurface;
 
+    /// <summary>The player pressed the button of the headset that puts them in the middle again, so their pose has jumped.</summary>
+    public event Action OnRecentered;
+
     public Camera Camera => _origin.Camera;
 
     /// <summary>World height of the real floor: the rig uses floor-level tracking.</summary>
@@ -54,7 +58,7 @@ public class PlayerRig : MonoBehaviour
     {
         SubsystemManager.GetSubsystems(_inputSubsystems);
         foreach (var subsystem in _inputSubsystems)
-            subsystem.trackingOriginUpdated += OnRecentered;
+            subsystem.trackingOriginUpdated += OnTrackingOriginUpdated;
 
         // Until the headset reports a pose, the camera is still where the scene file put it.
         var timeout = Time.realtimeSinceStartup + TrackingTimeout;
@@ -69,7 +73,7 @@ public class PlayerRig : MonoBehaviour
         _landmarkModel.OnTravelled -= StandOn;
         _playerStateModel.OnStateChanged -= OnStateChanged;
         foreach (var subsystem in _inputSubsystems)
-            subsystem.trackingOriginUpdated -= OnRecentered;
+            subsystem.trackingOriginUpdated -= OnTrackingOriginUpdated;
     }
 
     private static bool IsHeadTracked()
@@ -87,16 +91,16 @@ public class PlayerRig : MonoBehaviour
         _origin.MoveCameraToWorldLocation(Vector3.zero);
     }
 
-    private void OnRecentered(XRInputSubsystem subsystem)
-    {
-        if (_playerStateModel.CurrentPlayerState is PlayerState.Intro or PlayerState.Tutorial)
-            StartCoroutine(FaceIntroNextFrame());
-    }
+    private void OnTrackingOriginUpdated(XRInputSubsystem subsystem) => StartCoroutine(RecenterNextFrame());
 
-    private IEnumerator FaceIntroNextFrame()
+    /// <summary>The camera gets its new pose a frame later.</summary>
+    private IEnumerator RecenterNextFrame()
     {
         yield return null;
-        FaceIntro();
+        if (_playerStateModel.CurrentPlayerState is PlayerState.Intro or PlayerState.Tutorial)
+            FaceIntro();
+
+        OnRecentered?.Invoke();
     }
 
     /// <summary>
@@ -156,7 +160,9 @@ public class PlayerRig : MonoBehaviour
 
     private void LandOn(Vector3 ground)
     {
-        _poseInSpace = transform.GetWorldPose();
+        // The player can land again on the same planet, after a recenter
+        if (!_onSurface)
+            _poseInSpace = transform.GetWorldPose();
         _onSurface = true;
         StandOn(ground);
     }

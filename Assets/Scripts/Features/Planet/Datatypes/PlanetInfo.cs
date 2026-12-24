@@ -18,12 +18,19 @@ public class PlanetInfo : ScriptableObject
     public PlanetFact[] Facts = { };
 
     [Header("Surface")]
-    [Tooltip("Leave it empty as long as the planet has no landscape of its own: its poster then says 'Coming soon'")]
+    [Tooltip("Leave this and the painted place empty as long as the planet has no landscape: its poster then says 'Coming soon'")]
     public PlanetSurfaceView PlanetSurface;
+    [Tooltip("Instead of a surface: the name of a prefab in Resources/Places. Its pictures are large, so they are only in memory during the visit")]
+    public string PaintedPlace;
+    [Tooltip("A painted place brings its own")]
     public Material Skybox;
+    [Tooltip("Off when the haze is already in the painting of the landscape, or when there is no air")]
+    public bool HasFog = true;
     public DialogItem PlanetWelcomeDialog;
-    [Tooltip("Who the player meets next to the place where they land")]
+    [Tooltip("Who the player meets in the painted place. The robot's words about them are printed before that place is loaded")]
     public LandmarkInfo Neighbor;
+    [Tooltip("The places that the lookout deck sails to, also the one where the player lands. For the same reason they are here")]
+    public LandmarkInfo[] Stops = { };
 
     /// <summary>Everything on the planet that the robot can tell about.</summary>
     public IEnumerable<LandmarkInfo> LandmarkInfos
@@ -31,9 +38,12 @@ public class PlanetInfo : ScriptableObject
         get
         {
             var landmarks = PlanetSurface != null ? PlanetSurface.Landmarks : Array.Empty<LandmarkView>();
-            return landmarks.Select(landmark => landmark.Info).Concat(Neighbor != null ? new[] { Neighbor } : Array.Empty<LandmarkInfo>());
+            return landmarks.Select(landmark => landmark.Info)
+                .Concat(Neighbor != null ? new[] { Neighbor } : Array.Empty<LandmarkInfo>())
+                .Concat(Stops);
         }
     }
 
-    public bool CanLand => PlanetSurface != null;
+    public bool CanLand => PlanetSurface != null || HasPaintedPlace;
+    public bool HasPaintedPlace => !string.IsNullOrEmpty(PaintedPlace);
 }

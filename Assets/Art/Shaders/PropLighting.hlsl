@@ -10,6 +10,12 @@
 /// The sun in the middle of the solar system, set by SolarSystemView. W is 0 when there is none.
 float4 _ModelSun;
 
+/// Sunlight that comes back from a bright planet below the player, set by PaintedPlaceView. Black when there is none.
+half4 _PlanetShine;
+
+/// Lightning around the player, set by ThunderstormView. Black when there is none.
+half4 _LightningShine;
+
 struct PropSurface
 {
     half3 albedo;
@@ -66,6 +72,9 @@ half3 PropShade(PropSurface surface, float3 position, PropLamps lamps)
     float3 keyDirection = normalize(front * .66 - side * .36 + float3(0, .60, 0));
     float3 direction = lerp(keyDirection, main.direction, outside);
     half3 power = lerp(lamps.key, main.color * lamps.key * main.shadowAttenuation, outside);
+
+    lamps.ground += _PlanetShine.rgb + _LightningShine.rgb;
+    lamps.sky += _LightningShine.rgb;
 
     // Diffuse
     half facing = saturate(dot(surface.normal, direction));

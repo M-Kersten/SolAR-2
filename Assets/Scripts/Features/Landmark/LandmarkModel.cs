@@ -12,6 +12,10 @@ public class LandmarkModel : MonoBehaviour
     public event Action OnArrived;
     /// <summary>The player pointed at somebody who is right next to them.</summary>
     public event Action<LandmarkView> OnMet;
+    /// <summary>The deck under the player leaves for another place. The player stays on it.</summary>
+    public event Action<LandmarkView> OnSetSail;
+    /// <summary>The deck comes out of the clouds at that place.</summary>
+    public event Action OnDocked;
 
     /// <summary>Everything that the player can travel to on this planet, also the place where they are.</summary>
     public LandmarkView[] All { get; private set; } = Array.Empty<LandmarkView>();
@@ -21,11 +25,17 @@ public class LandmarkModel : MonoBehaviour
     public LandmarkView Invited { get; private set; }
     /// <summary>Where the player is.</summary>
     public LandmarkView Current { get; private set; }
+    public bool IsSailing { get; private set; }
+    /// <summary>The player is where they landed, or came back there.</summary>
+    public bool IsAtBaseCamp => Current == null || Current.Info == _baseCamp;
+
+    private LandmarkInfo _baseCamp;
 
     internal void StartAt(LandmarkView baseCamp, LandmarkView[] all)
     {
         All = all;
         Current = baseCamp;
+        _baseCamp = baseCamp != null ? baseCamp.Info : null;
     }
 
     internal void PointAt(LandmarkView landmark)
@@ -60,8 +70,29 @@ public class LandmarkModel : MonoBehaviour
         OnArrived?.Invoke();
     }
 
+    internal void SetSail(LandmarkView landmark)
+    {
+        PointAt(null);
+        Invited = null;
+        IsSailing = true;
+        OnSetSail?.Invoke(landmark);
+    }
+
+    internal void ComeNear(LandmarkView sight, LandmarkView[] all)
+    {
+        All = all;
+        Current = sight;
+    }
+
+    internal void Dock()
+    {
+        IsSailing = false;
+        OnDocked?.Invoke();
+    }
+
     internal void Forget()
     {
+        IsSailing = false;
         PointAt(null);
         Invite(null);
         Current = null;

@@ -25,5 +25,8 @@ MonoBehaviour:
   - Label: Gravity
     Value: 100%
   PlanetSurface: {fileID: 0}
+  PaintedPlace: Earth
   Skybox: {fileID: 0}
-  PlanetWelcomeDialog: {fileID: 0}
+  HasFog: 0
+  PlanetWelcomeDialog: {fileID: 11400000, guid: a906bf342a2c5455fb79e138a85cbc22, type: 2}
+  Neighbor: {fileID: 11400000, guid: 8231daf33d0544325864a9d727c03a55, type: 2}

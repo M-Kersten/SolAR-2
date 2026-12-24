@@ -25,5 +25,8 @@ MonoBehaviour:
   - Label: Gravity
     Value: 38% of Earth
   PlanetSurface: {fileID: 0}
+  PaintedPlace: Mercury
   Skybox: {fileID: 0}
-  PlanetWelcomeDialog: {fileID: 0}
+  HasFog: 0
+  PlanetWelcomeDialog: {fileID: 11400000, guid: 0b2424a86af9443cf8d9c73f632ae8f1, type: 2}
+  Neighbor: {fileID: 11400000, guid: e10a64e65a0b24416b49c02365e2326e, type: 2}

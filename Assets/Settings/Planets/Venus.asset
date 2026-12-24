@@ -25,5 +25,8 @@ MonoBehaviour:
   - Label: Gravity
     Value: 91% of Earth
   PlanetSurface: {fileID: 0}
+  PaintedPlace: Venus
   Skybox: {fileID: 0}
-  PlanetWelcomeDialog: {fileID: 0}
+  HasFog: 0
+  PlanetWelcomeDialog: {fileID: 11400000, guid: 2bd1f1d5fe908435db88359faff93a6e, type: 2}
+  Neighbor: {fileID: 11400000, guid: f9fbb9020d44147cf9689c454e209a24, type: 2}
