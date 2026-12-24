@@ -188,7 +188,7 @@ public class KioskView : MonoBehaviour
     private void AnswerBell()
     {
         if (_kioskModel.IsGuideThere)
-            _guide.Play(BotAnimation.Do_Hat_Gesture);
+            _guide.Introduce();
         else
             _kioskController.RingBell();
     }
@@ -203,7 +203,7 @@ public class KioskView : MonoBehaviour
             .Append(_guide.JumpUp())
             .AppendCallback(() =>
             {
-                _guide.Play(BotAnimation.Do_Wave_Simple);
+                _guide.Introduce();
                 _audioSource.PlayOneShot(_landSound);
                 _audioSource.PlayOneShot(_cardSound);
             })

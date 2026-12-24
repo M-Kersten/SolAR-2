@@ -5,7 +5,7 @@ public class BotController : MonoBehaviour
     private BotModel _botModel;
     private PlanetModel _planetModel;
     private Transform _brought;
-    private (BotState State, Transform Handle, BotHand Hand) _beforeBringing;
+    private (BotState State, Transform Handle, BotHand Hand, Transform Place, BotHand? PointingHand) _beforeBringing;
 
     private void Awake()
     {
@@ -28,25 +28,28 @@ public class BotController : MonoBehaviour
         _botModel.Hold(handle, hand, false);
     }
 
-    /// <summary>The robot waits next to the player with a sign in its hand.</summary>
-    public void WaitOnSurface(Transform handle, BotHand hand)
+    /// <summary>Where other views find what the robot carries on its back.</summary>
+    public void PutOnBackpack(Transform backpack) => _botModel.Backpack = backpack;
+
+    /// <summary>The robot waits next to the player, beside its screen.</summary>
+    public void WaitOnSurface(Transform place)
     {
-        // The player can land again while the robot holds the settings box: it takes the sign when it has put that away
+        // The player can land again while the robot holds the settings box: it goes there when it has put that away
         if (_brought != null && _botModel.Handle == _brought)
         {
-            _beforeBringing = (BotState.PlanetIdle, handle, hand);
+            _beforeBringing = (BotState.PlanetIdle, null, default, place, null);
             return;
         }
 
         _botModel.UpdateBotState(BotState.PlanetIdle);
-        _botModel.Hold(handle, hand, true);
+        _botModel.Stand(place, null, true);
     }
 
-    /// <summary>The robot floats with its sign in the direction of a landmark. A tap on the robot is a yes.</summary>
-    public void OfferTrip(Transform handle, BotHand hand)
+    /// <summary>The robot floats in the direction of a landmark and points at it. A tap on the robot is a yes.</summary>
+    public void OfferTrip(Transform place, BotHand pointingHand)
     {
         _botModel.UpdateBotState(BotState.OfferTrip);
-        _botModel.Hold(handle, hand, false);
+        _botModel.Stand(place, pointingHand, false);
     }
 
     /// <summary>The robot lets go of what it has, and brings something for a moment: the settings box or a stamp.</summary>
@@ -54,7 +57,10 @@ public class BotController : MonoBehaviour
     {
         // What it already brings is not what it goes back to
         if (_brought == null)
-            _beforeBringing = (_botModel.CurrentBotState, _botModel.Handle, _botModel.Hand);
+        {
+            _beforeBringing = (_botModel.CurrentBotState, _botModel.Handle, _botModel.Hand, _botModel.Place,
+                _botModel.PointingHand);
+        }
 
         _brought = handle;
         _botModel.UpdateBotState(BotState.Idle);
@@ -71,15 +77,18 @@ public class BotController : MonoBehaviour
         if (_botModel.Handle != broughtHandle)
             return;
 
-        var (state, handle, hand) = _beforeBringing;
-        if (handle == null)
+        var (state, handle, hand, place, pointingHand) = _beforeBringing;
+        if (handle == null && place == null)
         {
             BackToPlayer();
             return;
         }
 
         _botModel.UpdateBotState(state);
-        _botModel.Hold(handle, hand, false);
+        if (place != null)
+            _botModel.Stand(place, pointingHand, false);
+        else
+            _botModel.Hold(handle, hand, false);
     }
 
     public void BackToPlayer()

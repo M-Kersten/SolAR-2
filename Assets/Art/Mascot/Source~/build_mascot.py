@@ -486,7 +486,8 @@ def weave(a, b, pitch=.0052, depth=.00042):
 LETTERS = {"S": "01111 10000 10000 01110 00001 00001 11110", "O": "01110 10001 10001 10001 10001 10001 01110",
            "L": "10000 10000 10000 10000 10000 10000 11111", "A": "01110 10001 10001 11111 10001 10001 10001",
            "R": "11110 10001 10001 11110 10100 10010 10001", "-": "00000 00000 00000 01110 00000 00000 00000",
-           "2": "01110 10001 00001 00110 01000 10000 11111"}
+           "2": "01110 10001 00001 00110 01000 10000 11111", "W": "10001 10001 10001 10101 10101 10101 01010",
+           "U": "10001 10001 10001 10001 10001 10001 01110", "B": "11110 10001 10001 11110 10001 10001 11110"}
 
 
 def text(words, x, y, height):
@@ -536,7 +537,7 @@ def paint_body(p, u, v):
     for degrees, height in ((25.5, .173), (25.5, .133), (33, .410), (78, .173), (105, .173)):
         where, dent = screw(arc(degrees), y - height)
         screws, dents = screws | where, dents + dent
-    name = text("SOLAR-2", np.radians(turn) * r, y - .153, .0165) & (np.abs(turn) < 40)
+    name = text("WUBBO", np.radians(turn) * r, y - .153, .0205) & (np.abs(turn) < 40)
     layers = [(np.ones_like(y), SHELL), (seam(upright, .0011), SEAM), (seam(y - .418, .0011), SEAM), (seam(y - .118, .0012), SEAM),
               (seam(y - .188, .0011), SEAM), (seam(chest, .0010), SEAM), (name, SEAM), (screws, STEEL), (slots < 0, INK),
               ((y > .094) & (y < .106), CORAL), (y < .088, DARK)]

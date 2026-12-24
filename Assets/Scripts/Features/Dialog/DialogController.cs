@@ -77,8 +77,9 @@ public class DialogController : MonoBehaviour
         DOVirtual.DelayedCall(VisitDelay, () => Talk(dialog)).SetLink(gameObject);
     }
 
-    public void Talk(DialogItem dialog)
+    /// <param name="speaker">The middle of who says it, when it is not the robot that flies along.</param>
+    public void Talk(DialogItem dialog, Transform speaker = null)
     {
-        _dialogModel.StartTalking(dialog);
+        _dialogModel.StartTalking(dialog, speaker);
     }
 }

@@ -17,6 +17,8 @@ public class PrintedWords : MonoBehaviour
     private const string PrintClass = "print";
     // The first frame makes the layout, the second one draws it. One more, because a panel can be late.
     private const int FramesToDraw = 3;
+    // On the screen of the robot there is room for two lines of large letters, or three of small ones
+    private const float LargestSentence = 100;
 
     [SerializeField]
     private RenderTexture _sheet;
@@ -54,6 +56,10 @@ public class PrintedWords : MonoBehaviour
             printed[prints] = landmark;
             sheet.Add(prints);
         }
+
+        // The fonts are only known after a frame
+        yield return null;
+        sheet.Query<Label>(className: "print-sign").ForEach(ShrinkLongSentence);
 
         for (var frame = 0; frame < FramesToDraw; frame++)
             yield return null;
@@ -97,6 +103,13 @@ public class PrintedWords : MonoBehaviour
         prints.Q<Label>("tag").text = landmark.Name;
         prints.Q<Label>("invitation").text = landmark.InvitationDialog.Text;
         prints.Q<Label>("sign").text = landmark.WelcomeDialog.Text;
+    }
+
+    private static void ShrinkLongSentence(Label sign)
+    {
+        var size = sign.MeasureTextSize(sign.text, sign.contentRect.width, VisualElement.MeasureMode.Exactly, 0,
+            VisualElement.MeasureMode.Undefined);
+        sign.EnableInClassList("print-sign--long", size.y > LargestSentence);
     }
 
     private static Label FactLine(string text, string className)

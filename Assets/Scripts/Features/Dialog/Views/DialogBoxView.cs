@@ -75,6 +75,7 @@ public class DialogBoxView : MonoBehaviour
 
     private void Update()
     {
-        transform.position = Robot.position + Vector3.up * Height;
+        var speaker = _dialogModel.Speaker != null ? _dialogModel.Speaker : Robot;
+        transform.position = speaker.position + Vector3.up * Height;
     }
 }

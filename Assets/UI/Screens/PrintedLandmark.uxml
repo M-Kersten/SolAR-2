@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:VisualElement class="print-row">
-        <ui:Label name="invitation" class="print print-sign print-sign--wide" />
-        <ui:Label name="sign" class="print print-sign print-sign--wide" />
+        <ui:Label name="invitation" class="print print-sign" />
+        <ui:Label name="sign" class="print print-sign" />
         <ui:Label name="tag" class="print print-tag print-tag--long" />
     </ui:VisualElement>
 </ui:UXML>

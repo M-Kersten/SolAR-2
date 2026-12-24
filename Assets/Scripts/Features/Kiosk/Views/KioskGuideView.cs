@@ -33,10 +33,18 @@ public class KioskGuideView : MonoBehaviour
     [SerializeField, Tooltip("From that bone down to the feet, in metres")]
     private float _bodyHeight;
 
+    [SerializeField, Tooltip("As high as the middle of the robot that flies along, for the speech bubble")]
+    private Transform _middle;
+
+    [SerializeField]
+    private DialogItem _introduction;
+
+    private DialogController _dialogController;
     private PlayerRig _playerRig;
 
     private void Awake()
     {
+        _dialogController = App.Get<DialogController>();
         _playerRig = App.Get<PlayerRig>();
         GetComponent<XRSimpleInteractable>().selectEntered.AddListener(_ => Play(BotAnimation.Do_Giggle));
     }
@@ -63,6 +71,13 @@ public class KioskGuideView : MonoBehaviour
     {
         Appear(BehindCounter);
         return DOVirtual.Float(0, 1, JumpDuration, Jump).SetEase(Ease.Linear);
+    }
+
+    /// <summary>Waves and says its name.</summary>
+    public void Introduce()
+    {
+        Play(_introduction.Animation);
+        _dialogController.Talk(_introduction, _middle);
     }
 
     public void Play(BotAnimation animation) => _animator.SetTrigger(animation.ToString());

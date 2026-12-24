@@ -24,6 +24,10 @@ public class RetrobotView : MonoBehaviour
     // hand is on the bone of the arm. For the right hand it is mirrored.
     private static readonly Vector3 HoldDirection = new(-.9f, .42f, .16f);
     private static readonly Vector3 HandOnArm = new(-.0004f, .0027f, .0006f);
+    // To the side and a little away from the player, where the landmarks are
+    private static readonly Vector3 PointDirection = new(-.9f, .22f, -.34f);
+    // The middle of the backpack in metres, from the bone of the body
+    private static readonly Vector3 PackOnBody = new(0, .048f, -.052f);
 
     public GameObject Thruster;
     public SkinnedMeshRenderer BotRenderer;
@@ -34,12 +38,18 @@ public class RetrobotView : MonoBehaviour
     private Vector3 _previousPosition;
     private Vector3 _originalScale;
     private Vector3 _companionSpot;
+    private Transform _backpack;
     private Transform _leftArm;
     private Transform _rightArm;
     private Transform _handle;
+    private Transform _place;
     private BotHand _hand;
+    private Vector3 _armDirection = HoldDirection;
+    private bool _isPointing;
     /// <summary>From 0 to 1: the arm goes from what the animation does to the handle.</summary>
     private float _reach;
+    /// <summary>From 0 to 1: the robot goes to its place.</summary>
+    private float _closeness;
     private bool _isPresent;
 
     private BotController _botController;
@@ -73,6 +83,7 @@ public class RetrobotView : MonoBehaviour
 
         _dialogModel.OnTalk += AnimateTalk;
         _botModel.OnHold += Hold;
+        _botModel.OnStand += Stand;
         _botModel.OnBackToPlayer += BackToPlayer;
         _botModel.OnBotStateChanged += UpdateLooks;
         _playerStateModel.OnStateChanged += CheckState;
@@ -80,6 +91,7 @@ public class RetrobotView : MonoBehaviour
         _animator = GetComponent<Animator>();
         _leftArm = BotRenderer.bones.Single(bone => bone.name == "Arm_L");
         _rightArm = BotRenderer.bones.Single(bone => bone.name == "Arm_R");
+        _backpack = MakeBackpack(BotRenderer.bones.Single(bone => bone.name == "Body"));
         GetComponent<XRSimpleInteractable>().selectEntered.AddListener(_ => Select());
 
         Thruster.SetActive(false);
@@ -87,13 +99,26 @@ public class RetrobotView : MonoBehaviour
         transform.localScale = Vector3.zero;
     }
 
+    private void Start() => _botController.PutOnBackpack(_backpack);
+
     private void OnDestroy()
     {
         _dialogModel.OnTalk -= AnimateTalk;
         _botModel.OnHold -= Hold;
+        _botModel.OnStand -= Stand;
         _botModel.OnBackToPlayer -= BackToPlayer;
         _botModel.OnBotStateChanged -= UpdateLooks;
         _playerStateModel.OnStateChanged -= CheckState;
+    }
+
+    private static Transform MakeBackpack(Transform body)
+    {
+        var backpack = new GameObject("Backpack").transform;
+        backpack.SetParent(body, false);
+        // The bones of the old skeleton are 20 times as large as what they move
+        backpack.localScale = Vector3.one / body.lossyScale.x;
+        backpack.localPosition = PackOnBody / body.lossyScale.x;
+        return backpack;
     }
 
     private void CheckState(PlayerState state)
@@ -112,6 +137,9 @@ public class RetrobotView : MonoBehaviour
 
     private void AnimateTalk(DialogItem dialog)
     {
+        if (_dialogModel.Speaker != null)
+            return;
+
         _animator.SetTrigger(dialog.AnimationId());
     }
 
@@ -143,7 +171,7 @@ public class RetrobotView : MonoBehaviour
     private void Disappear()
     {
         _isPresent = false;
-        _handle = null;
+        LetGo();
         transform.DOKill();
         transform.localScale = Vector3.zero;
         Thruster.SetActive(false);
@@ -151,8 +179,15 @@ public class RetrobotView : MonoBehaviour
 
     private void BackToPlayer()
     {
-        _handle = null;
+        LetGo();
         _companionSpot = CompanionSpot();
+    }
+
+    private void LetGo()
+    {
+        _handle = null;
+        _place = null;
+        _isPointing = false;
     }
 
     private void Hold(Transform handle, BotHand hand, bool immediate)
@@ -160,10 +195,33 @@ public class RetrobotView : MonoBehaviour
         if (_handle != handle)
             _reach = immediate ? 1 : 0;
 
+        LetGo();
         _handle = handle;
         _hand = hand;
+        _armDirection = HoldDirection;
         if (immediate)
             transform.rotation = LookAtPlayer();
+    }
+
+    private void Stand(Transform place, BotHand? pointingHand, bool immediate)
+    {
+        if (_place != place)
+            _closeness = 0;
+
+        LetGo();
+        _place = place;
+        if (immediate)
+        {
+            _closeness = 1;
+            transform.rotation = LookAtPlayer(place.position);
+        }
+
+        if (pointingHand is not { } hand)
+            return;
+
+        _isPointing = true;
+        _hand = hand;
+        _armDirection = PointDirection;
     }
 
     private void Select()
@@ -191,7 +249,7 @@ public class RetrobotView : MonoBehaviour
 
         transform.rotation = Quaternion.Slerp(transform.rotation, LookAtPlayer(), Smoothing.Step(TurnSpeed));
 
-        if (_handle == null)
+        if (_handle == null && _place == null)
             FollowPlayer();
     }
 
@@ -200,21 +258,29 @@ public class RetrobotView : MonoBehaviour
     /// </summary>
     private void LateUpdate()
     {
-        _reach = Mathf.MoveTowards(_reach, _handle != null ? 1 : 0, Time.deltaTime / ReachDuration);
+        if (_place != null)
+        {
+            _closeness = Mathf.MoveTowards(_closeness, 1, Time.deltaTime / ReachDuration);
+            transform.position = Vector3.Lerp(transform.position, _place.position, Mathf.SmoothStep(0, 1, _closeness));
+        }
+
+        _reach = Mathf.MoveTowards(_reach, _handle != null || _isPointing ? 1 : 0, Time.deltaTime / ReachDuration);
         if (_reach == 0)
             return;
 
         var isLeft = _hand == BotHand.Left;
         var arm = isLeft ? _leftArm : _rightArm;
         var mirror = new Vector3(isLeft ? 1 : -1, 1, 1);
-        var turn = Quaternion.FromToRotation(arm.up, transform.TransformDirection(Vector3.Scale(HoldDirection, mirror)));
+        var turn = Quaternion.FromToRotation(arm.up, transform.TransformDirection(Vector3.Scale(_armDirection, mirror)));
         arm.rotation = Quaternion.Slerp(Quaternion.identity, turn, Mathf.SmoothStep(0, 1, _reach)) * arm.rotation;
 
         if (_handle != null)
             transform.position += (_handle.position - arm.TransformPoint(Vector3.Scale(HandOnArm, mirror))) * _reach;
     }
 
-    private Quaternion LookAtPlayer() => Quaternion.LookRotation(_playerRig.Camera.transform.position - transform.position);
+    private Quaternion LookAtPlayer() => LookAtPlayer(transform.position);
+
+    private Quaternion LookAtPlayer(Vector3 from) => Quaternion.LookRotation(_playerRig.Camera.transform.position - from);
 
     private void FollowPlayer()
     {
