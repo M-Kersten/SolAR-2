@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Earth
   m_EditorClassIdentifier: 
   Name: 3
-  PlanetSurface: {fileID: 1602176215604058852, guid: 04926333278ce42daa5eaa8782feab90,
+  PlanetSurface: {fileID: 347208779291089282, guid: d34f3f51addf59978eb288b11c7b1227,
     type: 3}
-  Skybox: {fileID: 2100000, guid: 23916da3af1104b4abeb3b9be53334b1, type: 2}
-  PlanetWelcomeDialog: {fileID: 11400000, guid: dcf70dc92c0ac40dba91304cd6fb9b28,
+  Skybox: {fileID: 2100000, guid: bb1f6dd2d54976323c087cce498ff646, type: 2}
+  PlanetWelcomeDialog: {fileID: 11400000, guid: 8b803aeb2571a11413d0f77f11ab06d9,
     type: 2}
