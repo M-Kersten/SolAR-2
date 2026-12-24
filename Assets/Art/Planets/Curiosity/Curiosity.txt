@@ -1,0 +1,25 @@
+# How to read this: Docs/Characters/README.md
+
+[Body]
+Neck: Neck 80 0, Head 0 40
+Eyes: Eye 18
+Blinks: LidTop LidBottom
+Springs: Neck 7.5 .8, Head 7.5 .8, Dish 13 .3, Tail 10 .3, ArmTurn 3.6 .95, Arm 3.6 .95, Forearm 3.6 .95, Turret 3.6 .95
+
+[Stories]
+Alone: Working 10-16, LookingAround 8.4
+LookUp: Surprised 1, Curious 1
+Hope: Curious 2.5, Lonely 4
+Welcome: Curious 1, Greeting 4.5, Happy 3
+Stay: Curious 9-13, Working 7, Curious 7-10, TakingSelfie 5, Happy 3
+Goodbye: Lonely 12
+
+[Moods]
+Working: PupilSmall=60, Body 4 0 0, Mast 8 0 0, Neck 0 26 0, Head 30 0 -10, Eye 4 0 0, LidTop 8 0 0, LidBottom -15 0 0, Dish 6 0 0, ArmTurn 0 -18.3 0, Arm 74 0 0, Forearm -30.1 0 0, Turret -40.6 20.7 12.7, Swing=55, ~Forearm .3 0 0
+LookingAround: PupilWide=40, Mast -3 0 0, Head -3 0 4, LidTop -4 0 0, Dish -12 0 0, Arm -6 0 0, Forearm -12 0 0, Tail -4 0 0, Swing=.75, ~Neck 0 55 0
+Surprised: Looks, PupilSmall=100, Mast -9 0 0, Head -7 0 0, LidTop -32 0 0, LidBottom 24 0 0, Dish -34 0 0, Arm -22 0 0, Forearm 16 0 0, Turret 20 0 0
+Curious: Looks, PupilWide=100, Mast 7 0 0, Neck 0 -6 0, Head 6 0 21, LidTop -12 0 0, LidBottom 8 0 0, Dish -14 0 0, Arm 4 0 0, Forearm -10 0 0, Tail -6 0 0, Swing=.9, ~Head 1.5 0 3
+Greeting: Looks, PupilWide=60, Mast -2 0 4, Neck 0 6 0, Head -4 0 -9, LidTop 2 0 0, LidBottom -20 0 0, Dish -16 0 0, ArmTurn 0 -8 0, Arm -42 0 0, Forearm -78 0 0, Turret -16 0 0, Tail -10 0 0, Swing=8, ~Forearm 0 0 13, ~Turret 0 0 10
+Happy: Looks, PupilWide=80, Mast -4 0 0, Head -7 0 10, LidTop 6 0 0, LidBottom -27 0 0, Dish -22 0 0, Arm -14 0 0, Forearm -20 0 0, Tail -14 0 0, Swing=7, ~Head 0 0 5
+TakingSelfie: PupilWide=70, Neck 0 40 0, Head 2 0 12, LidTop 4 0 0, LidBottom -22 0 0, Dish -18 0 0, ArmTurn 0 12.8 0, Arm 12.1 0 0, Forearm -100 0 0, Turret 31.3 -56.3 -59.1
+Lonely: Looks, PupilWide=70, Mast 12 0 0, Neck 0 -10 0, Head 14 0 8, LidTop 25 0 0, Dish 34 0 0, Arm 20 0 0, Forearm 12 0 0, Tail 8 0 0

@@ -1,3 +1,4 @@
+using System.Linq;
 using DG.Tweening;
 using UnityEngine;
 
@@ -13,6 +14,10 @@ public class RobotSignView : MonoBehaviour
     // The robot is at the left of the player and holds the sign in its right hand, so the sign is further to the left
     private const float Angle = -22;
     private const float GripBelowEyes = .2f;
+    // The signpost is at the left of somebody the player meets, so the robot comes to stand at their other side
+    private const float AngleBesideNeighbor = 28;
+    // Less than this is not worth a flight: the head of the player is never quite still
+    private const float SmallestFlight = .3f;
 
     private const float ShortestFlight = .9f;
     private const float LongestFlight = 1.8f;
@@ -76,6 +81,7 @@ public class RobotSignView : MonoBehaviour
         _planetModel.OnLanded += WelcomeToPlanet;
         _landmarkModel.OnInvitedChanged += UpdateInvitation;
         _landmarkModel.OnArrived += WelcomeToLandmark;
+        _landmarkModel.OnMet += WelcomeToNeighbor;
         _playerStateModel.OnStateChanged += PutAway;
         _menuModel.OnScreenChanged += OnMenuChanged;
         _goKey.OnPressed += _landmarkController.Travel;
@@ -89,6 +95,7 @@ public class RobotSignView : MonoBehaviour
         _planetModel.OnLanded -= WelcomeToPlanet;
         _landmarkModel.OnInvitedChanged -= UpdateInvitation;
         _landmarkModel.OnArrived -= WelcomeToLandmark;
+        _landmarkModel.OnMet -= WelcomeToNeighbor;
         _playerStateModel.OnStateChanged -= PutAway;
         _menuModel.OnScreenChanged -= OnMenuChanged;
     }
@@ -97,7 +104,28 @@ public class RobotSignView : MonoBehaviour
     {
         StandBeside(_playerRig.FlatForward);
         _words.Show(_planetModel.CurrentPlanetInfo);
-        _hint = DOVirtual.DelayedCall(HintDelay, () => _words.Show("hint"), false).SetLink(gameObject);
+        // Some places have nothing to travel to, and nobody to meet
+        if (_landmarkModel.All.Length > 0)
+            _hint = DOVirtual.DelayedCall(HintDelay, ShowHint, false).SetLink(gameObject);
+    }
+
+    private void ShowHint()
+    {
+        var neighbor = _landmarkModel.All.FirstOrDefault(landmark => landmark.IsNearby);
+        if (neighbor != null)
+            _words.Show("invitation", neighbor.Info);
+        else
+            _words.Show("hint");
+    }
+
+    /// <summary>The player looks at the neighbor, so what the robot tells about it has to be there too.</summary>
+    private void WelcomeToNeighbor(LandmarkView landmark)
+    {
+        _hint.Kill();
+        _words.Show(landmark.Info);
+        var place = _playerRig.Toward(landmark.Middle, Distance, GripBelowEyes, AngleBesideNeighbor).position;
+        if (Vector3.Distance(transform.position, place) > SmallestFlight)
+            FlyTo(place);
     }
 
     private void WelcomeToLandmark()

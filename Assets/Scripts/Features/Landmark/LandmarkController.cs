@@ -1,7 +1,10 @@
 using DG.Tweening;
 using UnityEngine;
 
-/// <summary>Point at a landmark, the robot offers to go there, say yes, and the player stands in front of it.</summary>
+/// <summary>
+/// Point at a landmark, the robot offers to go there, say yes, and the player stands in front of it. When it is close enough
+/// already, the robot only tells who it is.
+/// </summary>
 public class LandmarkController : MonoBehaviour
 {
     /// <summary>A hand that only passes by doesn't mean anything.</summary>
@@ -56,6 +59,13 @@ public class LandmarkController : MonoBehaviour
     {
         if (_faderModel.IsFading || _landmarkModel.Invited == landmark)
             return;
+
+        if (landmark.IsNearby)
+        {
+            _landmarkModel.Meet(landmark);
+            _dialogController.Talk(landmark.Info.WelcomeDialog);
+            return;
+        }
 
         _landmarkModel.Invite(landmark);
         _dialogController.Talk(landmark.Info.InvitationDialog);

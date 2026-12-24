@@ -1,0 +1,26 @@
+# How to read this: Docs/Characters/README.md
+
+[Body]
+Neck: Head 44 26
+Eyes: Eye 18, Eye2 18, Eye3 24
+Blinks: LidTop LidBottom LidTop2 LidBottom2, LidTop3 LidBottom3
+Springs: Neck 7 .8, Head 7 .8, Baby 9 .45, WhiskerL 12 .2, WhiskerR 12 .2
+
+[Stories]
+Alone: Shield 6-9, Curious 2, Shield 4, Together 4
+Welcome: Surprised 1, Curious 2, Hello 4.5, Happy 2.5
+Stay: Curious 9-14
+Meet: Hello 2.5
+Act: Shield 5, Surprised .8, Happy 2.5
+Act: Together 5, Happy 3
+Act: Curious 2, Shield 3, Together 3, Happy 2
+
+[Moods]
+Curious: Looks, Body 2 0 -3, Neck 5 0 0, Head 0 0 15, LidTop -10 0 0, LidTop2 -10 0 0, LidBottom 7 0 0, LidBottom2 7 0 0, PupilWide=100, Baby 0 0 12, Eye3 0 -4 0, WhiskerL 0 0 -10, WhiskerR 0 0 8, Swing=.9, ~Head 1.5 0 3, ~Baby 0 0 5
+Hello: Looks, Body -2 0 6, Head -4 0 -9, LidTop 2 0 0, LidTop2 2 0 0, LidBottom -18 0 0, LidBottom2 -18 0 0, PupilWide=60, WhiskerR 0 0 46, WhiskerL 0 0 -6, Baby -6 0 -12, LidBottom3 -20 0 0, Swing=8, ~WhiskerR 0 0 15, ~Baby 0 0 7
+Happy: Looks, Body -6 0 0, +Neck 0 .02 0, Head -5 0 7, LidTop 7 0 0, LidTop2 7 0 0, LidBottom -30 0 0, LidBottom2 -30 0 0, PupilWide=80, WhiskerL 0 0 -26, WhiskerR 0 0 26, +Baby .02 .055 0, Baby -6 0 6, LidBottom3 -30 0 0, Swing=7, ~Head 0 0 4, ~+Baby 0 .02 0, ~WhiskerL 0 0 8, ~WhiskerR 0 0 -8
+Surprised: Looks, Body -8 0 0, +Neck 0 .035 0, Head -5 0 0, LidTop -33 0 0, LidTop2 -33 0 0, LidBottom 24 0 0, LidBottom2 24 0 0, PupilSmall=100, WhiskerL 0 0 -36, WhiskerR 0 0 36, +Baby 0 -.01 0, LidTop3 -30 0 0, LidBottom3 24 0 0
+Shield: Body -11 0 0, +Neck 0 -.125 0, Head 4 0 0, LidTop 8 0 0, LidTop2 8 0 0, LidBottom -10 0 0, LidBottom2 -10 0 0, PupilSmall=60, WhiskerL 0 0 24, WhiskerR 0 0 -24, +Baby -.03 -.09 0, LidTop3 14 0 0, Looks, Swing=1.5, ~+Baby 0 .025 0, ~+Neck 0 .012 0
+Together: Body 0 -14 0, Head 14 52 8, Eye 6 10 0, Eye2 6 10 0, LidTop 10 0 0, LidTop2 10 0 0, LidBottom -22 0 0, LidBottom2 -22 0 0, PupilWide=80, Baby -8 -34 -14, Eye3 -14 -20 0, LidBottom3 -20 0 0, Swing=2, ~Baby 0 0 6, ~Head 0 0 2
+Sad: Body 5 0 0, Neck 6 0 0, Head 20 0 -7, Eye 5 0 0, Eye2 5 0 0, LidTop 26 0 0, LidTop2 26 0 0, PupilWide=70, WhiskerL 0 0 28, WhiskerR 0 0 -28, Baby 12 0 0, LidTop3 24 0 0, Swing=.9, ~Head 1.5 0 0
+Sleep: Body 7 0 -3, +Neck 0 -.04 0, Neck 7 0 0, Head 18 0 8, LidTop 60 0 0, LidTop2 60 0 0, LidBottom -36 0 0, LidBottom2 -36 0 0, Baby 10 0 14, LidTop3 60 0 0, LidBottom3 -36 0 0, WhiskerL 0 0 30, WhiskerR 0 0 -30, Swing=.9, ~Head 3 0 0, ~Baby 2 0 0

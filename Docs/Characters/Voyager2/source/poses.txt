@@ -1,0 +1,9 @@
+Rest: Eye 0 0 0
+Curious: Neck 6 0 0, Neck2 6 0 0, Head -4 0 13, Eye 0 -3 0, LidTop -8 0 0, LidBottom 7 0 0, PupilWide=100, WhipA 0 0 -6, Tail -6 0 0
+Hello: Body -2 0 -5, Neck 0 0 0, Head -3 0 9, LidTop 6 0 0, LidBottom -18 0 0, PupilWide=60, WhipA 0 0 34, WhipB 0 0 -10, Tail -10 0 0
+Happy: Body -4 0 3, Neck -6 0 0, Head -5 0 -7, LidTop 10 0 0, LidBottom -29 0 0, PupilWide=80, Tail -14 0 0, Tail2 -20 0 0, WhipA 0 0 16, WhipB 0 0 -8
+Surprised: Body -7 0 0, Neck -14 0 0, Neck2 -6 0 0, Head 12 0 0, LidTop -30 0 0, LidBottom 22 0 0, PupilSmall=100, Tail -20 0 0, WhipA 0 0 20, WhipB 0 0 14
+Pardon: Body 4 6 8, Neck 10 0 0, Neck2 8 0 0, Head -4 -62 10, Eye 4 40 0, LidTop 10 0 0, LidBottom -10 0 0, PupilWide=30, Dish -10 0 6
+Story: Body 0 -8 0, Neck 8 0 -8, Neck2 2 10 -6, Head -13 16 8, Eye -13 12 0, LidTop 20 0 0, LidBottom -17 0 0, PupilWide=50, WhipA 0 0 12
+Home: Body 0 48 0, Neck -6 0 0, Neck2 0 -8 0, Head -20 62 -8, Eye -8 10 0, LidTop 21 0 0, LidBottom 0 0 0, PupilWide=90, Dish -8 0 0, Tail 6 0 0
+Sleep: Body 6 0 2, Neck 13 0 0, Neck2 10 0 0, Head 14 0 7, LidTop 60 0 0, LidBottom -36 0 0, Tail 10 0 0, WhipA 0 0 -14, WhipB 0 0 14

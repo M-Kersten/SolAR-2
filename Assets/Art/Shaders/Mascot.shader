@@ -1,5 +1,6 @@
 // The mascot brings its own light. The app has no light in space, in the galaxy and over passthrough, so a lit material
 // turns black there. A small photo studio hangs around the robot, turned to the player, so it is lit alike in every scene.
+// The ones that live on a planet get their light from the sun there, with its shadows, or they look like a cut-out.
 // The face is a screen of LEDs. MascotFaceView moves the two eyes on it.
 Shader "SolAR/Mascot"
 {
@@ -12,6 +13,8 @@ Shader "SolAR/Mascot"
         _KeyColor("Light", Color) = (1, 0.97, 0.92, 1)
         _SkyColor("Fill From Above", Color) = (0.62, 0.68, 0.8, 1)
         _GroundColor("Fill From Below", Color) = (0.36, 0.33, 0.42, 1)
+        [Toggle(_SUN)] _HasSun("Light From The Sun Of The Planet", Float) = 0
+        _ShadowStrength("Darkness Of The Shadows On It", Range(0, 1)) = 1
 
         [Header(Eyes in LEDs)]
         _LeftEye("Left Eye (X Y Width Height)", Vector) = (10.4, 0, 5.8, 7.8)
@@ -44,6 +47,8 @@ Shader "SolAR/Mascot"
             float4 _RightEye;
             float4 _RightLids;
             half _Voice;
+            half _HasSun;
+            half _ShadowStrength;
             half _Cutoff;
         CBUFFER_END
         ENDHLSL
@@ -58,7 +63,11 @@ Shader "SolAR/Mascot"
             #pragma vertex Vertex
             #pragma fragment Fragment
             #pragma multi_compile_instancing
+            #pragma shader_feature_local _SUN
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Fog.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "MascotLed.hlsl"
 
             TEXTURE2D(_MaskMap);
@@ -85,6 +94,9 @@ Shader "SolAR/Mascot"
                 float3 playerWS : TEXCOORD3;
                 half fogFactor : TEXCOORD4;
                 float4 tangentWS : TEXCOORD5;
+                #if defined(_SUN)
+                float3 positionWS : TEXCOORD6;
+                #endif
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -111,6 +123,9 @@ Shader "SolAR/Mascot"
                 output.tangentWS = float4(TransformObjectToWorldDir(input.tangentOS.xyz), input.tangentOS.w * GetOddNegativeScale());
                 output.viewWS = GetWorldSpaceNormalizeViewDir(positionWS);
                 output.fogFactor = ComputeFogFactor(output.positionCS.z);
+                #if defined(_SUN)
+                output.positionWS = positionWS;
+                #endif
 
                 // From the robot to the player, and not the way the player looks, or the light would sway with the head
                 float3 toPlayer = PlayerPosition() - float3(UNITY_MATRIX_M._m03, UNITY_MATRIX_M._m13, UNITY_MATRIX_M._m23);
@@ -190,9 +205,17 @@ Shader "SolAR/Mascot"
 
                 // Wrapped light has no hard edge between light and dark, which keeps the shell soft and clean
                 float3 light = normalize(float3(0, .95, 0) + front * .8 - side * .55);
-                half wrapped = saturate(dot(normal, light) * .7h + .3h);
+                half3 key = _KeyColor.rgb;
+                half wrap = .3h;
+                #if defined(_SUN)
+                Light sun = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
+                light = sun.direction;
+                key *= sun.color * lerp(1, sun.shadowAttenuation, _ShadowStrength);
+                wrap = .1h;
+                #endif
+                half wrapped = saturate(dot(normal, light) * (1 - wrap) + wrap);
                 half3 fill = lerp(_GroundColor.rgb, _SkyColor.rgb, normal.y * .5h + .5h) * mask.r;
-                half3 color = albedo * (_KeyColor.rgb * wrapped * lerp(.6h, 1, mask.r) * .84h + fill * .42h) * (1 - metal);
+                half3 color = albedo * (key * wrapped * lerp(.6h, 1, mask.r) * .84h + fill * .42h) * (1 - metal);
 
                 half grazing = 1 - saturate(dot(normal, view));
                 half fresnel = grazing * grazing;

@@ -10,6 +10,8 @@ public class LandmarkModel : MonoBehaviour
     public event Action<Vector3> OnTravelled;
     /// <summary>The player stands at the landmark, so things can be put around them.</summary>
     public event Action OnArrived;
+    /// <summary>The player pointed at somebody who is right next to them.</summary>
+    public event Action<LandmarkView> OnMet;
 
     /// <summary>Everything that the player can travel to on this planet, also the place where they are.</summary>
     public LandmarkView[] All { get; private set; } = Array.Empty<LandmarkView>();
@@ -42,6 +44,11 @@ public class LandmarkModel : MonoBehaviour
 
         Invited = landmark;
         OnInvitedChanged?.Invoke();
+    }
+
+    internal void Meet(LandmarkView landmark)
+    {
+        OnMet?.Invoke(landmark);
     }
 
     internal void Arrive(LandmarkView landmark)

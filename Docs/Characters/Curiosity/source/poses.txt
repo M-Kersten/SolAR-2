@@ -1,0 +1,10 @@
+Rest: Eye 0 0 0
+Curious: Mast 7 0 0, Neck 0 -6 0, Head 6 0 21, Eye 0 -4 0, LidTop -12 0 0, LidBottom 8 0 0, PupilWide=100, Dish -14 0 0, Arm 4 0 0, Forearm -10 0 0, Tail -6 0 0
+Hello: Mast -2 0 4, Neck 0 6 0, Head -4 0 -9, LidTop 2 0 0, LidBottom -20 0 0, PupilWide=60, Dish -16 0 0, ArmTurn 0 -8 0, Arm -42 0 0, Forearm -78 0 0, Turret -16 0 0, Tail -10 0 0
+Happy: Mast -4 0 0, Head -7 0 10, LidTop 6 0 0, LidBottom -27 0 0, PupilWide=80, Dish -22 0 0, Arm -14 0 0, Forearm -20 0 0, Tail -14 0 0
+Surprised: Mast -9 0 0, Head -7 0 0, Eye 15 0 0, LidTop -32 0 0, LidBottom 24 0 0, PupilSmall=100, Dish -34 0 0, Arm -22 0 0, Forearm 16 0 0, Turret 20 0 0
+Work: Body 4 0 0, Mast 8 0 0, Neck 0 26 0, Head 30 0 -10, Eye 4 0 0, LidTop 8 0 0, LidBottom -15 0 0, PupilSmall=60, ArmTurn 0 -18.3 0, Arm 74 0 0, Forearm -30.1 0 0, Turret -40.6 20.7 12.7, Dish 6 0 0
+Lonely: Mast 12 0 0, Neck 0 -10 0, Head 24 0 8, Eye 6 0 0, LidTop 25 0 0, LidBottom 0 0 0, PupilWide=70, Dish 34 0 0, Arm 20 0 0, Forearm 12 0 0, Tail 8 0 0
+Sleep: Mast 6 0 0, Head 30 0 4, LidTop 60 0 0, LidBottom -36 0 0, Dish 26 0 0, Arm 24 0 0, Forearm 18 0 0, Tail 8 0 0
+Selfie: Neck 0 40 0, Head 2 0 12, LidTop 4 0 0, LidBottom -22 0 0, PupilWide=70, ArmTurn 0 12.8 0, Arm 12.1 0 0, Forearm -100 0 0, Turret 31.3 -56.3 -59.1, Dish -18 0 0
+Stone: RockerL -13 0 0, BogieL 9 0 0, Body 0 0 -4, Head 6 0 14, LidTop -6 0 0, PupilWide=50

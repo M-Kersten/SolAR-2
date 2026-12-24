@@ -1,0 +1,9 @@
+Rest: Eye 0 0 0
+Curious: Body 2 0 3, Neck 6 0 0, Head 4 0 15, Eye 0 -3 0, LidTop -11 0 0, LidBottom 7 0 0, PupilWide=100, Dish -8 0 -6, WingL1 @60 -5, WingR1 @-60 6
+Hello: Body 9 -8 -5, Neck 4 0 0, Head 6 8 -8, Eye -9 0 0, LidTop 2 0 0, LidBottom -18 0 0, PupilWide=60, Dish -5 0 0, WingL1 @60 12, WingL2 @60 8, WingR1 @-60 -26, WingR2 @-60 -12, WingR3 @-60 -10, WingB1 @180 -22
+Happy: Body -4 0 0, Head -7 0 -7, LidTop 7 0 0, LidBottom -29 0 0, PupilWide=80, Dish -6 0 4, WingL1 @60 -26, WingL2 @60 -14, WingL3 @60 -8, WingR1 @-60 -26, WingR2 @-60 -14, WingR3 @-60 -8, WingB1 @180 -24
+Surprised: Body -7 0 0, Neck -5 0 0, Head -4 0 0, LidTop -32 0 0, LidBottom 24 0 0, PupilSmall=100, +Dish 0 .02 0, Dish -10 0 0, WingL1 @60 -30, WingL2 @60 24, WingL3 @60 26, WingR1 @-60 -30, WingR2 @-60 24, WingR3 @-60 26, WingB1 @180 -20
+Dance: Body -5 14 13, Neck 0 0 -4, Head -6 -10 -15, LidTop 24 0 0, LidBottom -22 0 0, PupilWide=50, Dish -6 0 -5, WingL1 @60 -8, WingL2 @60 -13, WingL3 @60 -12, WingR1 @-60 -34, WingR2 @-60 -20, WingR3 @-60 -16, WingB1 @180 -20, WingB2 @180 -15, WingB3 @180 -12
+Look: Body 10 14 0, Neck 12 0 0, Head 14 6 6, Eye 14 4 0, LidTop 17 0 0, LidBottom -18 0 0, PupilSmall=80, Dish 6 0 0, WingL1 @60 -10, WingR1 @-60 -10, WingB1 @180 4
+Brave: Body 4 0 0, +Neck 0 -.02 0, Head 9 0 0, Eye -7 0 0, LidTop 26 0 0, LidBottom -24 0 0, PupilSmall=60, Dish 14 0 0, WingL1 @60 30, WingL2 @60 38, WingL3 @60 34, WingR1 @-60 30, WingR2 @-60 38, WingR3 @-60 34, WingB1 @180 30, WingB2 @180 30, WingB3 @180 30
+Sleep: Body 5 0 -3, Neck 7 0 0, Head 17 0 7, LidTop 60 0 0, LidBottom -36 0 0, Dish 12 0 4, WingL1 @60 34, WingL2 @60 20, WingL3 @60 10, WingR1 @-60 34, WingR2 @-60 20, WingR3 @-60 10, WingB1 @180 30, WingB2 @180 16

@@ -43,11 +43,11 @@ public class PrintedWords : MonoBehaviour
         }
 
         // After all planets: these are wider, so in between they would leave holes on the sheet
-        foreach (var landmark in planets.Where(planet => planet.CanLand).SelectMany(planet => planet.PlanetSurface.Landmarks))
+        foreach (var landmark in planets.SelectMany(planet => planet.LandmarkInfos))
         {
             var prints = _landmarkPrints.Instantiate();
-            Fill(prints, landmark.Info);
-            printed[prints] = landmark.Info;
+            Fill(prints, landmark);
+            printed[prints] = landmark;
             sheet.Add(prints);
         }
 

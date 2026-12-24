@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Planet", menuName = "Planet", order = 0)]
@@ -19,6 +22,18 @@ public class PlanetInfo : ScriptableObject
     public PlanetSurfaceView PlanetSurface;
     public Material Skybox;
     public DialogItem PlanetWelcomeDialog;
+    [Tooltip("Who the player meets next to the place where they land")]
+    public LandmarkInfo Neighbor;
+
+    /// <summary>Everything on the planet that the robot can tell about.</summary>
+    public IEnumerable<LandmarkInfo> LandmarkInfos
+    {
+        get
+        {
+            var landmarks = PlanetSurface != null ? PlanetSurface.Landmarks : Array.Empty<LandmarkView>();
+            return landmarks.Select(landmark => landmark.Info).Concat(Neighbor != null ? new[] { Neighbor } : Array.Empty<LandmarkInfo>());
+        }
+    }
 
     public bool CanLand => PlanetSurface != null;
 }

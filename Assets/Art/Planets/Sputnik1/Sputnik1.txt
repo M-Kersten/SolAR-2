@@ -1,0 +1,27 @@
+# How to read this: Docs/Characters/README.md
+
+[Body]
+Neck: Body 34 14
+Eyes: EyeL 14, EyeR 14
+Springs: Body 6 .6, Lid 9 .6, Eyes 10 .75, Ear0 8 .25, Ear1 8 .25, Ear2 8 .25, Ear3 8 .25
+
+[Stories]
+Alone: Hide 3-5, Peep 3, Hide 3-5, Beep 5
+Welcome: Surprised .8, Hide 1.6, Peep 2.2, Curious 3, Hello 4.5, Happy 2.5
+Stay: Curious 8-12, Peep 3
+Meet: Hello 2.5
+Hide: Hide 1.5, Peep 2.5, Curious 2
+Act: Beep 7, Happy 2.5
+Act: Surprised .8, Hide 2.5, Peep 2, Happy 2.5
+Act: Curious 2, Beep 5, Sad 3, Happy 2.5
+
+[Moods]
+Hide: Lid -4 0 0, +Eyes 0 -.012 0, PupilSmall=80, Ear0 4 0 0, Ear1 4 0 0, Swing=16, ~Body 0 0 1
+Peep: Body 2 0 0, Lid -13 0 0, +Eyes 0 .012 .020, Ear0 0 0 5, Ear1 0 0 -5, Ear2 10 0 0, Ear3 10 0 0, PupilWide=20, Looks, Swing=1.4, ~Ear0 0 0 5, ~Ear1 0 0 -5
+Hello: Looks, Body -3 0 8, Lid -25 0 0, +Eyes 0 .034 .030, Eyes -4 0 0, PupilWide=70, Ear0 0 0 2, Ear1 -4 0 -40, Ear2 0 0 6, Ear3 0 0 -4, Swing=8, ~Ear1 0 0 18
+Happy: Looks, Body -7 0 -5, Lid -32 0 0, +Eyes 0 .042 .032, Eyes -5 0 0, PupilWide=100, Ear0 -6 0 14, Ear1 -6 0 -14, Ear2 -14 0 -12, Ear3 -14 0 12, Swing=7, ~Body 0 0 7, ~+Body 0 .015 0
+Curious: Looks, Body 8 0 17, Lid -21 0 0, +Eyes 0 .030 .034, PupilWide=60, Ear0 20 0 -6, Ear1 -8 0 -6, Ear2 6 0 0, Ear3 6 0 0, Swing=1, ~Body 2 0 4, ~Ear0 5 0 0
+Surprised: Looks, Body -10 0 0, Lid -9 0 0, +Eyes 0 .004 .010, PupilSmall=100, Ear0 -8 0 -26, Ear1 -8 0 26, Ear2 14 0 22, Ear3 14 0 -22
+Beep: Body -5 -20 0, Lid -36 0 0, +Eyes 0 .040 .020, Eyes -10 0 0, PupilWide=100, Ear0 -10 0 4, Ear1 -10 0 -4, Ear2 -20 0 6, Ear3 -20 0 -6, Swing=6, ~Lid 5 0 0, ~Ear0 0 0 7, ~Ear1 0 0 -7, ~Ear2 0 0 7, ~Ear3 0 0 -7
+Sad: Body 9 0 -5, Lid -12 0 0, +Eyes 0 .010 .024, Eyes 8 0 0, PupilSmall=30, Ear0 40 0 36, Ear1 40 0 -36, Ear2 -30 0 -40, Ear3 -30 0 40, Swing=.9, ~Body 2 0 0
+Sleep: Body 12 0 -8, Lid -3 0 0, +Eyes 0 -.030 0, PupilSmall=100, Ear0 30 0 26, Ear1 26 0 -30, Ear2 -20 0 -34, Ear3 -24 0 30, Swing=.9, ~Lid 1.5 0 0

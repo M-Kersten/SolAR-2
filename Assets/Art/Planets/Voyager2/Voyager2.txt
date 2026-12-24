@@ -1,0 +1,25 @@
+# How to read this: Docs/Characters/README.md
+
+[Body]
+Neck: Neck2 14 0, Head 40 24
+Eyes: Eye 18
+Blinks: LidTop LidBottom
+Springs: Body 3 .95, Neck 3 .95, Neck2 3 .95, Head 3.8 .95, Dish 3 .9, Tail 5 .3, Tail2 6 .25, WhipA 9 .15, WhipB 9 .15
+
+[Stories]
+Alone: Home 8-12, Story 5
+Welcome: Pardon 3, Curious 2.5, Hello 4.5, Happy 3
+Stay: Curious 9-14
+Meet: Pardon 2.5, Hello 3
+Act: Story 9, Happy 3
+Act: Home 6, Curious 2, Happy 2.5
+
+[Moods]
+Curious: Looks, Neck 6 0 0, Neck2 6 0 0, Head -4 0 13, Eye 0 -3 0, LidTop -8 0 0, LidBottom 7 0 0, PupilWide=100, WhipA 0 0 -6, Tail -6 0 0, Swing=.7, ~Head 1.5 0 3
+Hello: Looks, Body -2 0 -5, Head -3 0 9, LidTop 6 0 0, LidBottom -18 0 0, PupilWide=60, WhipA 0 0 34, WhipB 0 0 -10, Tail -10 0 0, Swing=5, ~WhipA 0 0 14, ~Head 0 0 2
+Happy: Looks, Body -4 0 3, Neck -6 0 0, Head -5 0 -7, LidTop 10 0 0, LidBottom -29 0 0, PupilWide=80, Tail -14 0 0, Tail2 -20 0 0, WhipA 0 0 16, WhipB 0 0 -8, Swing=4, ~Head 0 0 4, ~WhipA 0 0 9
+Surprised: Looks, Body -7 0 0, Neck -14 0 0, Neck2 -6 0 0, Head 12 0 0, LidTop -30 0 0, LidBottom 22 0 0, PupilSmall=100, Tail -20 0 0, WhipA 0 0 20, WhipB 0 0 14
+Pardon: Body 4 6 8, Neck 10 0 0, Neck2 8 0 0, Head -4 -62 10, Eye 4 40 0, LidTop 10 0 0, LidBottom -10 0 0, PupilWide=30, Dish -10 0 6, Swing=1.5, ~Head 0 3 3, ~Dish 0 0 3
+Story: Body 0 -8 0, Neck 8 0 -8, Neck2 2 10 -6, Head -13 16 8, Eye -13 12 0, LidTop 20 0 0, LidBottom -17 0 0, PupilWide=50, WhipA 0 0 12, Looks, Swing=1.7, ~Head 3 0 4, ~WhipA 0 0 7, ~Neck2 0 5 0
+Home: Body 0 48 0, Neck -6 0 0, Neck2 0 -8 0, Head -20 62 -8, Eye -8 10 0, LidTop 21 0 0, PupilWide=90, Dish -8 0 0, Tail 6 0 0, Swing=.5, ~Head 0 3 0
+Sleep: Body 6 0 2, Neck 13 0 0, Neck2 10 0 0, Head 14 0 7, LidTop 60 0 0, LidBottom -36 0 0, Tail 10 0 0, WhipA 0 0 -14, WhipB 0 0 14, Swing=.9, ~Head 3 0 0

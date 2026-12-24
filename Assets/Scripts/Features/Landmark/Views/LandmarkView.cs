@@ -15,6 +15,8 @@ public class LandmarkView : MonoBehaviour
     private const float TargetMargin = 1.2f;
     // At a distance of Reach, with its twine
     private const float TagLength = 1.25f;
+    // How far the tag of somebody nearby may be below the eyes of the player, for every metre away. Lower is the railing
+    private const float LowestNearbyTag = .15f;
 
     public LandmarkInfo Info;
 
@@ -23,6 +25,9 @@ public class LandmarkView : MonoBehaviour
 
     [SerializeField, Tooltip("From the middle to the edge of what the player sees, in metres")]
     private float _radius = 1;
+
+    [SerializeField, Tooltip("Next to where the player stands, so there is no need to travel")]
+    private bool _isNearby;
 
     [SerializeField, Tooltip("How far from the middle the player arrives, on the side where they come from")]
     private float _arrivalDistance = 4;
@@ -34,9 +39,11 @@ public class LandmarkView : MonoBehaviour
     private MenuModel _menuModel;
     private PlanetSurfaceView _surface;
     private PlayerRig _playerRig;
+    private Vector3 _middle;
 
-    /// <summary>The middle of the real landmark.</summary>
-    public Vector3 Middle { get; private set; }
+    public bool IsNearby => _isNearby;
+    /// <summary>The middle of the real landmark. It goes along when the place around it moves.</summary>
+    public Vector3 Middle => transform.TransformPoint(_middle);
     /// <summary>
     /// The lower edge of the landmark as the player sees it, close enough for a tag that they can read, and high enough to
     /// keep that tag out of the ground.
@@ -49,7 +56,7 @@ public class LandmarkView : MonoBehaviour
         _menuModel = App.Get<MenuModel>();
         _playerRig = App.Get<PlayerRig>();
         _surface = GetComponentInParent<PlanetSurfaceView>();
-        Middle = _target.transform.position;
+        _middle = transform.InverseTransformPoint(_target.transform.position);
 
         var controller = App.Get<LandmarkController>();
         var interactable = GetComponent<XRSimpleInteractable>();
@@ -70,9 +77,21 @@ public class LandmarkView : MonoBehaviour
         _target.transform.position = Vector3.Lerp(eyes, Middle, nearby);
         _target.radius = Mathf.Max(_radius * TargetMargin, smallestRadius) * nearby;
 
-        var tagSpot = _target.transform.position + Vector3.down * (_radius * nearby);
-        tagSpot.y = Mathf.Max(tagSpot.y, _surface.GroundAt(tagSpot) + TagLength * Mathf.Min(1, distance / Reach));
-        TagSpot = tagSpot;
+        TagSpot = _isNearby ? InFrontOfNeighbor(eyes, distance) : BelowLandmark(nearby, distance);
+    }
+
+    private Vector3 BelowLandmark(float nearby, float distance)
+    {
+        var spot = _target.transform.position + Vector3.down * (_radius * nearby);
+        spot.y = Mathf.Max(spot.y, _surface.GroundAt(spot) + TagLength * Mathf.Min(1, distance / Reach));
+        return spot;
+    }
+
+    private Vector3 InFrontOfNeighbor(Vector3 eyes, float distance)
+    {
+        var spot = Vector3.Lerp(Middle, eyes, _radius / distance);
+        spot.y = Mathf.Max(spot.y - _radius, eyes.y - LowestNearbyTag * distance);
+        return spot;
     }
 
     /// <summary>
