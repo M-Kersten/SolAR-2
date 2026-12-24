@@ -41,6 +41,9 @@ public class PlanetView : MonoBehaviour
 
     private void OnMouseDown()
     {
+        if (UIService.IsPointerOverScreenUI())
+            return;
+
         if (_planetModel.CurrentPlanetInfo.Name == PlanetName)
             _planetController.LandOnPlanet();
     }

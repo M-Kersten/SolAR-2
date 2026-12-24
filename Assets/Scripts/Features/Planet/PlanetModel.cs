@@ -11,6 +11,9 @@ public class PlanetModel: MonoBehaviour
     
     public delegate void Eventhandler(Transform position);
     public event Eventhandler OnSpawnedOnPlanet;
+
+    public delegate void VisitEventhandler(PlanetName planet);
+    public event VisitEventhandler OnPlanetVisited;
     
     public PlanetInfo CurrentPlanetInfo { get; private set; }
 
@@ -22,5 +25,6 @@ public class PlanetModel: MonoBehaviour
     public void UpdatePlanetInfo(PlanetName name)
     {
         CurrentPlanetInfo = PlanetInfos.Single(item => item.Name == name);
+        OnPlanetVisited?.Invoke(name);
     }
 }

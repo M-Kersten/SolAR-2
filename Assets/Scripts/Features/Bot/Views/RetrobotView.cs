@@ -134,6 +134,9 @@ public class RetrobotView : MonoBehaviour
     
     void OnMouseDown()
     {
+        if (UIService.IsPointerOverScreenUI())
+            return;
+
         if (_botModel.CurrentBotState == BotState.Visit)
         {
             _planetController.LandOnPlanet();

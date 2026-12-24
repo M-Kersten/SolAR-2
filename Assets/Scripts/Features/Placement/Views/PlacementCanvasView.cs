@@ -47,12 +47,14 @@ public class PlacementCanvasView: MonoBehaviour
     void EnableCanvas()
     {
         CanvasGroup.interactable = true;
+        CanvasGroup.blocksRaycasts = true;
         CanvasGroup.alpha = 1;
     }
     
     void DisableCanvas()
     {
         CanvasGroup.interactable = false;
+        CanvasGroup.blocksRaycasts = false;
         CanvasGroup.alpha = 0;
     }
 }
