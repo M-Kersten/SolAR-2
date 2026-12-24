@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-/// <summary>What the player chose in the settings menu. Kept between sessions.</summary>
+/// <summary>What the player chose on the settings box. Kept between sessions.</summary>
 public class SettingsModel : MonoBehaviour
 {
     private const string VolumeKey = "Volume";
@@ -27,10 +27,11 @@ public class SettingsModel : MonoBehaviour
         Volume = volume;
         Vibration = vibration;
         ComfortVignette = comfortVignette;
+        Save();
         OnChanged?.Invoke();
     }
 
-    internal void Save()
+    private void Save()
     {
         PlayerPrefs.SetFloat(VolumeKey, Volume);
         PlayerPrefs.SetInt(VibrationKey, Vibration ? 1 : 0);

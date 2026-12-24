@@ -1,7 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Filtering;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 /// <summary>
 /// A part of a prop that the player can press from a distance or with a finger. Only the target is here, and it never
@@ -36,6 +38,13 @@ public class PropButton : MonoBehaviour
     {
         _target.enabled = isEnabled;
         _interactable.enabled = isEnabled;
+    }
+
+    /// <summary>For a prop at one of the player's hands: that hand can't press what it carries itself.</summary>
+    public void IgnoreHand(InteractorHandedness hand)
+    {
+        _interactable.hoverFilters.Add(new XRHoverFilterDelegate((interactor, _) => interactor.handedness != hand));
+        _interactable.selectFilters.Add(new XRSelectFilterDelegate((interactor, _) => interactor.handedness != hand));
     }
 
     private void PointAt(HoverEnterEventArgs args)

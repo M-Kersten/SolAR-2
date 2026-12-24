@@ -5,6 +5,5 @@ public enum PlayerState
     Placing,
     Space,
     Surface,
-    Tutorial,
     Minigame
 }

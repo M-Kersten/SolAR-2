@@ -98,7 +98,7 @@ public class RetrobotView : MonoBehaviour
 
     private void CheckState(PlayerState state)
     {
-        if (state is PlayerState.Intro or PlayerState.Tutorial)
+        if (state == PlayerState.Intro)
         {
             Disappear();
             return;

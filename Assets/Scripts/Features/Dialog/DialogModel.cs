@@ -7,6 +7,7 @@ public class DialogModel : MonoBehaviour
     public DialogItem ExplainPlacementDialog;
     public DialogItem VisitDialog;
     public DialogItem WellDoneDialog;
+    public DialogItem MenuDialog;
 
     public event Action<DialogItem> OnTalk;
 

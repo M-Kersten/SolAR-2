@@ -12,6 +12,19 @@ public class PropWords : MonoBehaviour
     [SerializeField, Tooltip("Name of the element in PrintedWords.uxml, PrintedPlanet.uxml or PrintedLandmark.uxml")]
     private string _print;
 
+    [SerializeField, Tooltip("These words never change, so they can be there from the start")]
+    private bool _isFixed;
+
+    private void Awake()
+    {
+        if (_isFixed)
+            _words.OnPrinted += ShowFixed;
+    }
+
+    private void OnDestroy() => _words.OnPrinted -= ShowFixed;
+
+    private void ShowFixed() => Show();
+
     /// <summary>The words that belong here, about a planet or a landmark when they are different for every one of them.</summary>
     public void Show(ScriptableObject about = null) => Show(_print, about);
 

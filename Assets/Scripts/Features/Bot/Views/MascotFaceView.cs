@@ -68,6 +68,9 @@ public class MascotFaceView : MonoBehaviour
     [SerializeField]
     private SkinnedMeshRenderer Face;
 
+    /// <summary>Smiles as long as its animation has no expression of its own.</summary>
+    public bool IsHappy { get; set; }
+
     private readonly Dictionary<int, Expression> _expressionByState = new();
     private Animator _animator;
     private Material _screen;
@@ -121,6 +124,8 @@ public class MascotFaceView : MonoBehaviour
         if (state.shortNameHash != _state && !isCalm)
             _antennaSpeed += AntennaFlick;
         _state = state.shortNameHash;
+        if (isCalm && IsHappy)
+            (isCalm, goal) = (false, Happy);
 
         _current = Expression.Lerp(_current, isCalm ? Neutral : goal, Smoothing.Step(ExpressionSpeed));
         _voice = Mathf.Lerp(_voice, isTalking ? Loudness() : 0, Smoothing.Step(ExpressionSpeed));

@@ -1,5 +1,5 @@
 // A printed poster that rolls down from a rod. The sheet is a flat grid; this shader hangs it from the rod, bows it a
-// little and lets it end in the wooden bar. The words come from UI Toolkit (see WordsPrinter).
+// little and lets it end in the wooden bar. The words come from UI Toolkit (see PrintedWords).
 Shader "SolAR/Prop Poster"
 {
     Properties

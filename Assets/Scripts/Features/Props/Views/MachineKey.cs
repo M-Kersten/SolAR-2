@@ -4,19 +4,20 @@ using UnityEngine;
 
 /// <summary>
 /// A thick key of an old machine. A lamp behind it goes on when the player points at it, and it sinks into its box when
-/// they press it. A key that doesn't work stays dark, is worn grey and hardly moves.
+/// they press it. It comes back up, or stays down like the pressed button of an old radio. A key that doesn't work stays
+/// dark, is worn grey and hardly moves.
 /// </summary>
 [RequireComponent(typeof(PropButton), typeof(AudioSource))]
 public class MachineKey : MonoBehaviour
 {
     // Along Z, away from the player
-    private const float LitDepth = -.002f;
-    private const float PressedDepth = .0125f;
     private const float StuckDepth = .003f;
     private const float LampDuration = .14f;
     private const float SinkDuration = .07f;
     private const float ReturnDuration = .19f;
     private const float StuckVolume = .4f;
+    // The lamp of a key that is on, compared to one that the player points at
+    private const float RestingLight = .8f;
 
     private static readonly int Lit = Shader.PropertyToID("_Lit");
     private static readonly int GlowColor = Shader.PropertyToID("_GlowColor");
@@ -31,6 +32,15 @@ public class MachineKey : MonoBehaviour
     [SerializeField, Tooltip("How the lamp colours the key itself")]
     private Color _glow = Color.white;
 
+    [SerializeField, Tooltip("How far it comes up while the player points at it, in metres")]
+    private float _lift = .002f;
+
+    [SerializeField, Tooltip("How far it goes in while the player presses it, in metres")]
+    private float _pressedDepth = .0125f;
+
+    [SerializeField, Tooltip("How far it is in when it stays down, in metres")]
+    private float _downDepth = .0075f;
+
     [SerializeField]
     private AudioClip _lampSound;
 
@@ -41,9 +51,13 @@ public class MachineKey : MonoBehaviour
     private PropButton _button;
     private Material _capMaterial;
     private Material _lampMaterial;
-    private Tween _lampTween;
-    private Tween _press;
+    private Tween _fade;
+    private Tween _movement;
     private float _light;
+    private bool _isDown;
+    private bool _isLampOn;
+    private bool _isPointedAt;
+    private bool _isSinking;
     private bool _isWorking = true;
 
     /// <summary>The player pressed the key, and it works.</summary>
@@ -56,7 +70,7 @@ public class MachineKey : MonoBehaviour
         _capMaterial = _cap.material;
         _lampMaterial = _lamp.material;
 
-        _button.OnPointedAtChanged += SwitchLamp;
+        _button.OnPointedAtChanged += PointAt;
         _button.OnPressed += Press;
         ShowLight(0);
     }
@@ -73,25 +87,65 @@ public class MachineKey : MonoBehaviour
     public void Prepare(bool isWorking)
     {
         _isWorking = isWorking;
+        _isDown = _isLampOn = _isSinking = false;
         _capMaterial.SetFloat(Faded, isWorking ? 0 : 1);
-        _press.Kill();
-        _lampTween.Kill();
-        ShowLight(0);
-        MoveCap(0, 0);
+        Settle(0);
     }
 
-    private void SwitchLamp(bool on)
+    /// <summary>How the key is when the player leaves it alone.</summary>
+    public void Rest(bool isDown, bool isLampOn)
     {
-        // A key that did its work is switched off at once. It still finishes its movement, and its lamp stays on.
-        if (_press.IsActive())
-            return;
+        _isDown = isDown;
+        _isLampOn = isLampOn;
+        SettleUnlessSinking(LampDuration);
+    }
 
-        if (on && _isWorking)
+    private void PointAt(bool isPointedAt)
+    {
+        _isPointedAt = isPointedAt;
+        if (isPointedAt && _isWorking)
             _audioSource.PlayOneShot(_lampSound);
 
-        _lampTween.Kill();
-        _lampTween = DOVirtual.Float(_light, on && _isWorking ? 1 : 0, LampDuration, ShowLight).SetLink(gameObject);
-        MoveCap(on && _isWorking ? LitDepth : 0, LampDuration);
+        SettleUnlessSinking(LampDuration);
+    }
+
+    private void Press()
+    {
+        _audioSource.PlayOneShot(_pressSound, _isWorking ? 1 : StuckVolume);
+        _isSinking = true;
+        Move(_isWorking ? _pressedDepth : StuckDepth, SinkDuration)
+            .SetEase(Ease.InQuad)
+            .OnComplete(() =>
+            {
+                _isSinking = false;
+                Settle(ReturnDuration);
+            });
+
+        if (_isWorking)
+            OnPressed?.Invoke();
+    }
+
+    /// <summary>A key that did its work can be switched off at once. It still finishes its movement.</summary>
+    private void SettleUnlessSinking(float duration)
+    {
+        if (!_isSinking)
+            Settle(duration);
+    }
+
+    private void Settle(float duration)
+    {
+        var isLit = _isPointedAt && _isWorking;
+        Move((_isDown ? _downDepth : 0) - (isLit ? _lift : 0), duration).SetEase(Ease.OutQuad);
+
+        _fade.Kill();
+        _fade = DOVirtual.Float(_light, isLit ? 1 : _isLampOn ? RestingLight : 0, duration, ShowLight).SetLink(gameObject);
+    }
+
+    private Tween Move(float depth, float duration)
+    {
+        _movement.Kill();
+        _movement = _cap.transform.DOLocalMoveZ(depth, duration).SetLink(gameObject);
+        return _movement;
     }
 
     private void ShowLight(float light)
@@ -101,23 +155,5 @@ public class MachineKey : MonoBehaviour
         // An unlit lamp is only a transparent layer that costs time
         _lamp.enabled = light > 0;
         _capMaterial.SetColor(GlowColor, _glow * light);
-    }
-
-    private void Press()
-    {
-        _audioSource.PlayOneShot(_pressSound, _isWorking ? 1 : StuckVolume);
-        _press = DOTween.Sequence()
-            .Append(MoveCap(_isWorking ? PressedDepth : StuckDepth, SinkDuration).SetEase(Ease.InQuad))
-            .Append(_cap.transform.DOLocalMoveZ(0, ReturnDuration).SetEase(Ease.OutQuad))
-            .SetLink(gameObject);
-
-        if (_isWorking)
-            OnPressed?.Invoke();
-    }
-
-    private Tween MoveCap(float depth, float duration)
-    {
-        _cap.transform.DOKill();
-        return _cap.transform.DOLocalMoveZ(depth, duration).SetEase(Ease.OutQuad).SetLink(gameObject);
     }
 }

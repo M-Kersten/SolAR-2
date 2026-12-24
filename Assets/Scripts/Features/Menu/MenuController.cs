@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Decides which menu is open. The main menu belongs to the intro, the pause menu to everything after it.</summary>
+/// <summary>Decides which menu is open. The main menu is the kiosk of the intro, the pause menu belongs to everything after it.</summary>
 public class MenuController : MonoBehaviour
 {
     private FaderModel _faderModel;
@@ -33,7 +33,13 @@ public class MenuController : MonoBehaviour
     {
         if (_menuModel.IsOpen && _playerStateModel.CurrentPlayerState != PlayerState.Intro)
             Close();
-        else if (CanPause)
+        else
+            OpenPause();
+    }
+
+    public void OpenPause()
+    {
+        if (CanPause)
             _menuModel.Open(MenuScreen.Pause);
     }
 
@@ -42,6 +48,15 @@ public class MenuController : MonoBehaviour
         _menuModel.Open(MenuScreen.Settings);
     }
 
+    public void ToggleSettings()
+    {
+        if (_menuModel.CurrentScreen == MenuScreen.Settings)
+            CloseSettings();
+        else
+            OpenSettings();
+    }
+
+    /// <summary>Goes back to where the player came from.</summary>
     public void CloseSettings()
     {
         _menuModel.Open(_playerStateModel.CurrentPlayerState == PlayerState.Intro ? MenuScreen.Main : MenuScreen.Pause);

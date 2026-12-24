@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,6 +26,9 @@ public class PrintedWords : MonoBehaviour
 
     [SerializeField]
     private VisualTreeAsset _landmarkPrints;
+
+    /// <summary>From now on the props can show their words.</summary>
+    public event Action OnPrinted;
 
     private readonly Dictionary<(string Print, ScriptableObject About), Vector4> _places = new();
 
@@ -55,12 +59,13 @@ public class PrintedWords : MonoBehaviour
             yield return null;
 
         foreach (var (prints, about) in printed)
-            RememberPlaces(prints, about, sheet.worldBound);
-        RememberPlaces(sheet.Q("everywhere"), null, sheet.worldBound);
+            RememberPlaces(prints, about, sheet);
+        RememberPlaces(sheet.Q("everywhere"), null, sheet);
 
         _sheet.GenerateMips();
         // The picture stays, the panel is not needed any more
         document.enabled = false;
+        OnPrinted?.Invoke();
     }
 
     /// <summary>Where a piece of text is on the sheet: X, Y, width and height in texture coordinates.</summary>
@@ -74,6 +79,7 @@ public class PrintedWords : MonoBehaviour
         prints.Q<Label>("plate").text = planetName.ToUpperInvariant();
         prints.Q<Label>("poster-title").text = planetName.ToUpperInvariant();
         prints.Q<Label>("sign").text = planet.CanLand ? planet.PlanetWelcomeDialog.Text : "";
+        prints.Q<Label>("passport-on-planet").text = planet.CanLand ? $"ON {planetName.ToUpperInvariant()}" : "";
 
         var facts = prints.Q("poster-facts");
         foreach (var fact in planet.Facts)
@@ -100,20 +106,9 @@ public class PrintedWords : MonoBehaviour
         return line;
     }
 
-    private void RememberPlaces(VisualElement prints, ScriptableObject about, Rect sheet)
+    private void RememberPlaces(VisualElement prints, ScriptableObject about, VisualElement sheet)
     {
         foreach (var print in prints.Query(className: PrintClass).Build())
-        {
-            var place = print.worldBound;
-            if (place.yMax > sheet.yMax || place.xMax > sheet.xMax)
-                Debug.LogError($"The sheet of printed words is full: '{print.name}' of {about} falls off. Make its texture higher.", this);
-
-            // A panel counts from the top, a texture from the bottom
-            _places[(print.name, about)] = new Vector4(
-                (place.x - sheet.x) / sheet.width,
-                1 - (place.yMax - sheet.y) / sheet.height,
-                place.width / sheet.width,
-                place.height / sheet.height);
-        }
+            _places[(print.name, about)] = print.PlaceOn(sheet);
     }
 }

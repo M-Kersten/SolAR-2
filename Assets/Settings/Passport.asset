@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8da8f87c5ed74307abffb2b0a0e2819, type: 3}
+  m_Name: Passport
+  m_EditorClassIdentifier: Assembly-CSharp::PassportInfo
+  Trips:
+  - Title: EARTH
+    Planets:
+    - {fileID: 11400000, guid: e66a8b3940f8840889ed122a276bd3b3, type: 2}
+    Stamp: {fileID: 2800000, guid: 1e99c1388c8b445b4990ebf2e3e1f4d1, type: 3}
+    StampAngle: 7
+    Learned: 'The space station
+
+      circles Earth
+
+      16 times a day.'
+  - Title: MOON
+    Planets: []
+    Stamp: {fileID: 2800000, guid: 9773bb359427945799052308de789508, type: 3}
+    StampAngle: -5
+    Learned: '12 people have
+
+      walked here.'
+  - Title: MARS
+    Planets:
+    - {fileID: 11400000, guid: 9ed2c9341b1824fa4bedaea02f7d95c6, type: 2}
+    Stamp: {fileID: 2800000, guid: b2a9e04510b1e49efae4962834f5b192, type: 3}
+    StampAngle: 4
+    Learned: 'A 10 kg suitcase
+
+      feels like 3.8 kg
+
+      on Earth.'
+  - Title: VENUS
+    Planets:
+    - {fileID: 11400000, guid: 41160a7c28e5f4f609fa89ab9fa49e2c, type: 2}
+    Stamp: {fileID: 2800000, guid: 3ff73251ac44743fb8107eb96a06a6c4, type: 3}
+    StampAngle: -8
+    Learned: 'Thick air makes
+
+      Venus the hottest
+
+      planet.'
+  - Title: MERCURY
+    Planets:
+    - {fileID: 11400000, guid: 5e701a7185a694142ab43cbef0ead11e, type: 2}
+    Stamp: {fileID: 2800000, guid: 6d9492b06c8de461c909555e1ea19857, type: 3}
+    StampAngle: 6
+    Learned: "430 \xB0C by day,\n\u2212180 \xB0C at night."
+  - Title: JUPITER
+    Planets:
+    - {fileID: 11400000, guid: ce338a7fdd06847719d166ec83018f6d, type: 2}
+    Stamp: {fileID: 2800000, guid: e5a0bfcef814742aabc733818b49dd72, type: 3}
+    StampAngle: -3
+    Learned: '11 Earths fit
+
+      side by side.'
+  - Title: SATURN
+    Planets:
+    - {fileID: 11400000, guid: da57680b700194021b13f674fa70791a, type: 2}
+    Stamp: {fileID: 2800000, guid: 9dd3510ba323144f2bf8c74773e90c11, type: 3}
+    StampAngle: 7
+    Learned: 'A probe landed on
+
+      its moon Titan.'
+  - Title: URANUS & NEPTUNE
+    Planets:
+    - {fileID: 11400000, guid: f1556d4eaaf694a76bc90690799088ab, type: 2}
+    - {fileID: 11400000, guid: dbfc3b495960044b09a61b475fb83735, type: 2}
+    Stamp: {fileID: 2800000, guid: 66cdf20d0ba5a4041b77f940a2a0eafb, type: 3}
+    StampAngle: -6
+    Learned: 'Only one spacecraft
+
+      has been here.'
+  FirstVisits:
+  - Year: 1957
+    Spacecraft: Sputnik 1
+    Planets: 03000000i
+  - Year: 1962
+    Spacecraft: Mariner 2
+    Planets: 05000000i
+  - Year: 1965
+    Spacecraft: Mariner 4
+    Planets: 02000000i
+  - Year: 1969
+    Spacecraft: Apollo 11
+    Planets: 04000000i
+  - Year: 1973
+    Spacecraft: Pioneer 10
+    Planets: 06000000i
+  - Year: 1974
+    Spacecraft: Mariner 10
+    Planets: 01000000i
+  - Year: 1979
+    Spacecraft: Pioneer 11
+    Planets: 07000000i
+  - Year: 1986
+    Spacecraft: Voyager 2
+    Planets: 0900000008000000i
+  - Year: 2026
+    Spacecraft: Artemis II
+    Planets: 

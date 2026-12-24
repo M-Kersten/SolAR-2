@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.XR;
 using UnityEngine.XR;
+using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 
 /// <summary>
 /// The player in the scene. The headset drives the camera, so anything that moves the player moves the XR Origin.
@@ -14,6 +15,7 @@ using UnityEngine.XR;
 public class PlayerRig : MonoBehaviour
 {
     private const float TrackingTimeout = 2;
+    private const float Clearance = .1f;
 
     // Between a landmark and the middle of a sign, in degrees: half a sign, the width of the pointer, and the hand that
     // points is not between the eyes but beside them
@@ -23,6 +25,7 @@ public class PlayerRig : MonoBehaviour
 
     private readonly List<XRInputSubsystem> _inputSubsystems = new();
     private XROrigin _origin;
+    private HapticImpulsePlayer[] _controllerMotors;
     private LandmarkModel _landmarkModel;
     private PlanetModel _planetModel;
     private PlayerStateModel _playerStateModel;
@@ -46,6 +49,7 @@ public class PlayerRig : MonoBehaviour
     private void Awake()
     {
         _origin = GetComponent<XROrigin>();
+        _controllerMotors = GetComponentsInChildren<HapticImpulsePlayer>(true);
         _landmarkModel = App.Get<LandmarkModel>();
         _planetModel = App.Get<PlanetModel>();
         _playerStateModel = App.Get<PlayerStateModel>();
@@ -83,7 +87,7 @@ public class PlayerRig : MonoBehaviour
     }
 
     /// <summary>
-    /// The galaxy, menu and tutorial are laid out around the scene origin at eye level, so put the player's eyes there.
+    /// The kiosk stands in front of the scene origin, which is at eye level, so put the player's eyes there.
     /// </summary>
     private void FaceIntro()
     {
@@ -97,7 +101,7 @@ public class PlayerRig : MonoBehaviour
     private IEnumerator RecenterNextFrame()
     {
         yield return null;
-        if (_playerStateModel.CurrentPlayerState is PlayerState.Intro or PlayerState.Tutorial)
+        if (_playerStateModel.CurrentPlayerState == PlayerState.Intro)
             FaceIntro();
 
         OnRecentered?.Invoke();
@@ -158,6 +162,45 @@ public class PlayerRig : MonoBehaviour
         return new Pose(Camera.transform.position + forward * distance + Vector3.down * drop, Quaternion.LookRotation(forward));
     }
 
+    /// <summary>
+    /// How far away something can hang from the player before a planet or the robot is in front of it. It is less than the
+    /// distance when something is in the way.
+    /// </summary>
+    public float FreeDistance(Vector3 direction, float distance, float radius, Transform ignored = null)
+    {
+        var free = distance;
+        foreach (var hit in Physics.SphereCastAll(Camera.transform.position, radius, direction, distance + radius))
+        {
+            // What touches the player from the start has no distance
+            var isInTheWay = hit.distance > 0 && !MakesRoom(hit.collider)
+                && !(ignored != null && hit.transform.IsChildOf(ignored));
+            if (isInTheWay)
+                free = Mathf.Min(free, hit.distance - Clearance);
+        }
+
+        return free;
+    }
+
+    /// <summary>A panel and the passport are on their way out when something else needs a place.</summary>
+    private static bool MakesRoom(Collider collider)
+    {
+        return collider.TryGetComponent<WorldPanel>(out _) || collider.GetComponentInParent<PassportView>() != null;
+    }
+
+    /// <summary>Both controllers buzz, for something that doesn't come from one hand.</summary>
+    public void Vibrate(float strength, float duration)
+    {
+        foreach (var motor in _controllerMotors)
+            if (motor.isActiveAndEnabled)
+                motor.SendHapticImpulse(strength, duration);
+    }
+
+    public void SetVibration(bool isOn)
+    {
+        foreach (var motor in _controllerMotors)
+            motor.enabled = isOn;
+    }
+
     private void LandOn(Vector3 ground)
     {
         // The player can land again on the same planet, after a recenter
@@ -182,7 +225,7 @@ public class PlayerRig : MonoBehaviour
             transform.SetPositionAndRotation(_poseInSpace.position, _poseInSpace.rotation);
         }
 
-        if (state is PlayerState.Intro or PlayerState.Tutorial)
+        if (state == PlayerState.Intro)
             FaceIntro();
     }
 }

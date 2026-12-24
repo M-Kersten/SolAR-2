@@ -1,5 +1,4 @@
 using DG.Tweening;
-using Unity.XR.CoreUtils;
 using UnityEngine;
 
 /// <summary>
@@ -17,7 +16,6 @@ public class PlanetPosterView : MonoBehaviour
     private const float Length = .75f;
 
     private const float FlightDuration = .85f;
-    private const float FlightHeight = .07f;
     private const float UnrollDuration = .42f;
     private const float RollUpDuration = .26f;
     private const float StowDuration = .14f;
@@ -30,11 +28,6 @@ public class PlanetPosterView : MonoBehaviour
     private const float SwingDuration = .7f;
     private const float UnrollSwing = 4;
     private const float PressSwing = -2.6f;
-
-    private const float TicketInBox = .058f;
-    private const float TicketOut = -.045f;
-    private const int TicketPulls = 4;
-    private const float TicketPullDuration = .105f;
 
     private static readonly int BaseMap = Shader.PropertyToID("_BaseMap");
     private static readonly int DarkInk = Shader.PropertyToID("_DarkInk");
@@ -66,7 +59,7 @@ public class PlanetPosterView : MonoBehaviour
     private Transform _box;
 
     [SerializeField]
-    private Transform _ticket;
+    private PaperTicket _ticket;
 
     [SerializeField]
     private MachineKey _landKey;
@@ -84,16 +77,10 @@ public class PlanetPosterView : MonoBehaviour
     private PropWords _backWords;
 
     [SerializeField]
-    private PropWords _ticketWords;
-
-    [SerializeField]
     private AudioClip _unrollSound;
 
     [SerializeField]
     private AudioClip _rollUpSound;
-
-    [SerializeField]
-    private AudioClip _ticketSound;
 
     private AudioSource _audioSource;
     private Material _paperMaterial;
@@ -176,15 +163,13 @@ public class PlanetPosterView : MonoBehaviour
         }
 
         // From here on the robot goes with the poster
-        Pose start = default;
         _movement.AppendCallback(() =>
         {
-            start = transform.GetWorldPose();
             Print(_planetModel.CurrentPlanetInfo);
             _visuals.SetActive(!_menuModel.IsOpen);
             _botController.HoldPoster(handle, isRight ? BotHand.Left : BotHand.Right);
         });
-        _movement.Append(DOVirtual.Float(0, 1, FlightDuration, time => Fly(start, place, time)).SetEase(Ease.InOutQuad));
+        _movement.Append(transform.DOFly(place, FlightDuration));
         _movement.Join(transform.DOScale(1, FlightDuration * .6f).SetEase(Ease.OutQuad));
         _movement.AppendCallback(() =>
         {
@@ -197,14 +182,6 @@ public class PlanetPosterView : MonoBehaviour
             Swing(UnrollSwing);
             SetKeysEnabled(!_menuModel.IsOpen);
         });
-    }
-
-    private void Fly(Pose start, Pose end, float time)
-    {
-        var arc = Vector3.up * (FlightHeight * Mathf.Sin(time * Mathf.PI));
-        transform.SetPositionAndRotation(
-            Vector3.Lerp(start.position, end.position, time) + arc,
-            Quaternion.Slerp(start.rotation, end.rotation, time));
     }
 
     /// <summary>To the right or left of the planet: 1 or -1. On the side where the player looks, if no planet is in the way.</summary>
@@ -248,7 +225,6 @@ public class PlanetPosterView : MonoBehaviour
     private void Print(PlanetInfo planet)
     {
         _posterWords.Show(planet);
-        _ticketWords.Show(planet);
         _backWords.Show();
         _landWords.Show(planet.CanLand ? "land" : "soon");
 
@@ -265,7 +241,7 @@ public class PlanetPosterView : MonoBehaviour
 
         _landKey.Prepare(planet.CanLand);
         _backKey.Prepare(true);
-        _ticket.gameObject.SetActive(false);
+        _ticket.PutBack();
     }
 
     private Tween Unroll(float open, float duration) => DOTween.To(() => _open, SetOpen, open, duration);
@@ -283,32 +259,15 @@ public class PlanetPosterView : MonoBehaviour
     private void Swing(float degrees)
     {
         _swing.Kill();
-        _swing = DOVirtual.Float(0, 1, SwingDuration, time =>
-        {
-            var angle = degrees * Mathf.Sin(time * 13) * (1 - time) * (1 - time);
-            _box.localRotation = Quaternion.AngleAxis(angle, Vector3.right);
-        }).SetEase(Ease.Linear).SetLink(gameObject);
+        _swing = _box.DOSway(degrees, SwingDuration);
     }
 
     private void PrintTicket()
     {
         SetKeysEnabled(false);
+        _landKey.Rest(false, true);
         Swing(PressSwing);
-
-        _ticket.gameObject.SetActive(true);
-        SetTicket(TicketInBox);
-        _audioSource.PlayOneShot(_ticketSound);
-        var ticket = DOTween.Sequence().SetLink(gameObject);
-        for (var pull = 1; pull <= TicketPulls; pull++)
-            ticket.Append(_ticket.DOLocalMoveY(Mathf.Lerp(TicketInBox, TicketOut, (float)pull / TicketPulls), TicketPullDuration)
-                .SetEase(Ease.OutCubic));
-    }
-
-    private void SetTicket(float height)
-    {
-        var position = _ticket.localPosition;
-        position.y = height;
-        _ticket.localPosition = position;
+        _ticket.Print(_planetModel.CurrentPlanetInfo);
     }
 
     private void SetKeysEnabled(bool isEnabled)
