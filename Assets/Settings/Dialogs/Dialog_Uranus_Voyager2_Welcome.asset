@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
   Text: Voyager 2 is the only one that ever came here, in 1986!
   Animation: 11
-  Sound: {fileID: 0}
+  Sound: {fileID: 8300000, guid: 6304c786a6ba4c088821f1ef35bd26ff, type: 3}
   CustomDuration: 0
   EndlessDuration: 0

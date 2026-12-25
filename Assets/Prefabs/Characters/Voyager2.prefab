@@ -1,5 +1,52 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &839642340166463245
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 398852880556816949}
+  - component: {fileID: 6105827222830668703}
+  m_Layer: 0
+  m_Name: Mouth
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &398852880556816949
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 839642340166463245}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.0014399951, z: 0.001535997}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1342208716277482298}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6105827222830668703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 839642340166463245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33bc503284dd7423299182f5b05185b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mouth
+  _name: Voyager 2
+  _ink: {r: 1, g: 0.66, b: 0.62, a: 1}
+  _isRadio: 0
 --- !u!1 &4950065161580677302
 GameObject:
   m_ObjectHideFlags: 0
@@ -47,7 +94,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpacecraftView
   _skin: {fileID: 6092331060197306642}
   _script: {fileID: 4900000, guid: 3dcc6eaddb86545ff8d3c0de1dfb0b93, type: 3}
+  _mouth: {fileID: 6105827222830668703}
   _shyDistance: 0
+  _isFarAway: 0
 --- !u!1001 &6079257472764261542
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -142,9 +191,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -4107942837614037092, guid: 8d2062826063405d818524c815e7b941, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 398852880556816949}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8d2062826063405d818524c815e7b941, type: 3}
+--- !u!4 &1342208716277482298 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4107942837614037092, guid: 8d2062826063405d818524c815e7b941, type: 3}
+  m_PrefabInstance: {fileID: 6079257472764261542}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6041408523814687565 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8d2062826063405d818524c815e7b941, type: 3}

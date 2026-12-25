@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
   m_Name: Dialog_Menu
   m_EditorClassIdentifier: 
-  Text: Need the menu? Press the menu button on your left controller, or look at your left palm and pinch.
+  Text: Need your map or the menu? Press the menu button on your left controller, or look at your left palm and pinch.
   Animation: 15
-  Sound: {fileID: 0}
+  Sound: {fileID: 8300000, guid: 0af2e84331354820abc63b78633dcaa6, type: 3}
   CustomDuration: 0
   EndlessDuration: 0

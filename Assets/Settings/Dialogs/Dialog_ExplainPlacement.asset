@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Text: Grab it with both hands to scale, how neat!
   Animation: 15
-  Sound: {fileID: 8300000, guid: 01b180678177cbc40917c2187df4a508, type: 3}
+  Sound: {fileID: 8300000, guid: 5d7fa5c4afb044a5a4cce035fe224264, type: 3}
   CustomDuration: 0
   EndlessDuration: 0

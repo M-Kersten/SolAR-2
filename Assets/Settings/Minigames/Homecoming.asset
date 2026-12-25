@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53671d191e95545779f5d68939f1cd54, type: 3}
+  m_Name: Homecoming
+  m_EditorClassIdentifier: Assembly-CSharp::MinigameInfo
+  Lines:
+  - Name: Astronauts
+    Dialog: {fileID: 11400000, guid: 676a62c5321e4314afec554d714e7ddc, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Cassini
+    Dialog: {fileID: 11400000, guid: fbf2425bdac74218837a0afcb9abb034, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Curiosity
+    Dialog: {fileID: 11400000, guid: 250c942082f74cbcb8f77a7cd43b24f9, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: EightPlanets
+    Dialog: {fileID: 11400000, guid: 1d0b4977f3514c1698135497cb3aeb30, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Juno
+    Dialog: {fileID: 11400000, guid: 125682a9dfec46fa9afa087cf06f0cea, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Listen
+    Dialog: {fileID: 11400000, guid: dc10f4d0c924418c9e30bb4722654576, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Mariner
+    Dialog: {fileID: 11400000, guid: 1ef9669ace9940df9dea63cdf0152d91, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Ockels
+    Dialog: {fileID: 11400000, guid: 09b36a79759645b7ab1c07dbca36b8a4, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Privet
+    Dialog: {fileID: 11400000, guid: 7863a7ffcc0643448508496b11de6b7f, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Venera
+    Dialog: {fileID: 11400000, guid: 6fe9f8f662c24194b6d9c8b8173810a3, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Voyager
+    Dialog: {fileID: 11400000, guid: f72be194e69f4279aae6a8b5bf96868f, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: WhereTo
+    Dialog: {fileID: 11400000, guid: e521104b6c5348239c71fc818980d725, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  Story: []
+  Labels: []
+  Strips: []
+  HidesLandmarks: 1
+  LowestWords: 60
+  MusicVolume: 0.3

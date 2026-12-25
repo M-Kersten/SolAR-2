@@ -1,8 +1,0 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:VisualElement name="panel" picking-mode="Ignore" class="bubble-panel bubble panel--hidden">
-        <ui:VisualElement picking-mode="Ignore" class="bubble__box">
-            <ui:Label name="text" picking-mode="Ignore" class="body bubble__text" />
-        </ui:VisualElement>
-        <ui:VisualElement picking-mode="Ignore" class="bubble__tail" />
-    </ui:VisualElement>
-</ui:UXML>

@@ -62,45 +62,6 @@
 .page__learned { position: absolute; left: 0; top: 95.6px; width: 116px; height: 34.8px; justify-content: center; }
 .page__line { height: 11.6px; font-size: 10.6px; -unity-text-align: middle-center; }
 
-.page__time { position: absolute; left: 41.5px; top: 41px; width: 1px; height: 86px; background-color: #1d2a29; }
-.page__visits { position: absolute; left: 0; top: 38.3px; width: 116px; }
-.page__visit { flex-direction: row; align-items: center; height: 9.35px; }
-.page__visit--next { position: absolute; left: 0; top: 122.5px; width: 116px; }
-.page__year {
-    width: 36px;
-    height: 9.35px;
-    font-size: 9px;
-    -unity-text-align: middle-right;
-    -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf");
-}
-.page__dot {
-    width: 5.5px;
-    height: 5.5px;
-    margin: 0 3.25px;
-    border-width: .9px;
-    border-radius: 2.75px;
-    border-color: #1d2a29;
-    background-color: #efd9ab;
-}
-.page__visit--known .page__dot { border-color: #9c2418; background-color: #9c2418; }
-.page__visit--next .page__dot { border-color: #9c2418; }
-/* A dotted line, as long as the player doesn't know which spacecraft it was */
-.page__craft {
-    width: 46px;
-    height: 9.35px;
-    font-size: 9px;
-    white-space: nowrap;
-    -unity-text-align: middle-left;
-    background-image: url("project://database/Assets/Art/Props/Textures/Page_Dots.png");
-    -unity-background-image-tint-color: #7d6a4c;
-}
-.page__visit--known .page__craft,
-.page__visit--next .page__craft { background-image: none; }
-.page__visit--next .page__craft {
-    color: #9c2418;
-    -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf");
-}
-
 .page__arrow {
     position: absolute;
     top: 137px;
@@ -113,3 +74,142 @@
 .page__arrow--next { left: 91px; }
 
 .page__number { position: absolute; left: 0; top: 138.6px; width: 116px; height: 10px; font-size: 9px; -unity-text-align: middle-center; }
+
+/* The page with the story. The places of the lines come from StoryPage, the colours are here: ink for who has answered, red
+   for what comes next, brown for later. Words are around the middle of their line. That is not done with a margin, because
+   the page takes that away from all of its labels. */
+.story__waves { -unity-background-image-tint-color: #2d6a6a; opacity: .13; }
+.story__asker { position: absolute; left: 6px; top: 14.3px; width: 23px; height: 23px; -unity-background-image-tint-color: #1d2a29; }
+.story__question {
+    position: absolute;
+    left: 31.5px;
+    top: 16.2px;
+    width: 84px;
+    height: 13.2px;
+    color: #9c2418;
+    font-size: 10.6px;
+    white-space: nowrap;
+    -unity-text-align: middle-left;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Righteous/Righteous-Regular.ttf");
+}
+.story__question--second { top: 26.4px; }
+
+.story__dot { background-color: #8b7552; }
+.story__dot--travelled { background-color: #9c2418; }
+.story__portrait {
+    border-width: .45px;
+    border-color: #1d2a29;
+    background-color: #f8e9c7;
+    -unity-background-image-tint-color: #1d2a29;
+}
+.story__planet { -unity-background-image-tint-color: #8b7552; }
+.story__planet--next { -unity-background-image-tint-color: #1d2a29; }
+.story__ink { -unity-background-image-tint-color: #9c2418; }
+.story__pencil {
+    position: absolute;
+    left: 6.5px;
+    width: 20px;
+    height: 18px;
+    margin-top: -8.6px;
+    background-image: url("project://database/Assets/Art/Props/Textures/Story_Pencil.png");
+    -unity-background-image-tint-color: #9c2418;
+}
+
+.story__words { position: absolute; left: 30px; width: 86px; height: 10px; white-space: nowrap; -unity-text-align: middle-left; }
+.story__name,
+.story__name--latest,
+.story__name--next,
+.story__open { -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf"); }
+.story__name { translate: 0 -5.5px; font-size: 8.8px; }
+.story__name--later { translate: 0 -5.3px; color: #625035; font-size: 8.8px; }
+.story__name--latest,
+.story__name--next { translate: 0 -9.3px; font-size: 9.6px; }
+.story__answer,
+.story__task { translate: 0 .1px; font-size: 8.6px; }
+.story__open { translate: 0 -5.6px; font-size: 9.6px; }
+.story__name--next,
+.story__open,
+.story__task { color: #9c2418; }
+
+/* The map of a planet. The places of everything on it come from PlaceMap, the colours are here: brown for later, ink for
+   where the player has been, red for what is next. */
+.map {
+    position: absolute;
+    left: 5px;
+    top: 19px;
+    width: 106px;
+    height: 85px;
+    overflow: hidden;
+    border-width: .5px;
+    border-color: #7d5a37;
+}
+.map__layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+
+.map__distance { border-width: .35px; border-color: #a58d62; }
+.map__hills {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("project://database/Assets/Art/Props/Textures/Map_Hills.png");
+    opacity: .4;
+}
+
+.map__pin { background-image: url("project://database/Assets/Art/Props/Textures/Map_Pin.png"); -unity-background-image-tint-color: #1d2a29; }
+.map__check { background-image: url("project://database/Assets/Art/Props/Textures/Map_Check.png"); -unity-background-image-tint-color: #efd9ab; }
+.map__place { border-width: .9px; border-color: #7d6a4c; background-color: #efd9ab; }
+.map__place--next { border-color: #9c2418; }
+.map__place--seen { border-color: #9c2418; background-color: #9c2418; }
+
+.map__name {
+    position: absolute;
+    font-size: 9px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    background-color: #efd9ab;
+}
+.map__name--later { color: #6b5836; }
+.map__name--next { color: #9c2418; }
+.map__name--next,
+.map__name--reached { -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf"); }
+
+/* What to do now */
+.map__help {
+    position: absolute;
+    left: 5px;
+    top: 103.5px;
+    width: 106px;
+    height: 29.5px;
+    padding-left: 26px;
+    padding-top: 1px;
+    border-width: .5px;
+    border-color: #7d5a37;
+}
+.map__dial {
+    position: absolute;
+    left: 3px;
+    top: 4px;
+    width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    border-width: .7px;
+    border-radius: 10px;
+    border-color: #1d2a29;
+}
+.map__symbol { width: 14px; height: 14px; -unity-background-image-tint-color: #9c2418; }
+.map__symbol--arrow { background-image: url("project://database/Assets/Art/Props/Textures/Map_Arrow.png"); }
+.map__symbol--cloud { background-image: url("project://database/Assets/Art/Props/Textures/Map_Cloud.png"); }
+.map__symbol--check { background-image: url("project://database/Assets/Art/Props/Textures/Map_Check.png"); }
+.map__symbol--sun { width: 18px; height: 18px; background-image: url("project://database/Assets/Art/Props/Textures/Map_Sun.png"); }
+.map__advice {
+    height: 9.6px;
+    color: #9c2418;
+    font-size: 9.6px;
+    white-space: nowrap;
+    -unity-text-align: middle-left;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf");
+}
+.map__advice--long { font-size: 8.6px; }
+.map__line { height: 8.8px; font-size: 8.6px; white-space: nowrap; -unity-text-align: middle-left; }

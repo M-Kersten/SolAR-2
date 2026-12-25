@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53671d191e95545779f5d68939f1cd54, type: 3}
+  m_Name: Jump
+  m_EditorClassIdentifier: Assembly-CSharp::MinigameInfo
+  Lines:
+  - Name: AllTheWay
+    Dialog: {fileID: 11400000, guid: 32c731b2f67b46daa74b6f50b5996e66, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Answer
+    Dialog: {fileID: 11400000, guid: e65ced3b21e24b33b85e0126ddebd8db, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Carried
+    Dialog: {fileID: 11400000, guid: 14fbe94fd407494ab4948dff7c3db962, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Dive
+    Dialog: {fileID: 11400000, guid: a517dc1b7b0d44f29ca9bb468468237e, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Hello
+    Dialog: {fileID: 11400000, guid: eab733cff7684f9aa3bf0d9a3df43c92, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Here
+    Dialog: {fileID: 11400000, guid: 2e57f753e6564dceab19aafde86d28a5, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Landed
+    Dialog: {fileID: 11400000, guid: 5f1a89141b884bb48b0a77e668ac7842, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: LetGo
+    Dialog: {fileID: 11400000, guid: dbaf5c6cd2f64745899282ed524073f7, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Listened
+    Dialog: {fileID: 11400000, guid: f81f6583a56f4e1f9024ddba290e79ba, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Loud
+    Dialog: {fileID: 11400000, guid: 8e8d73bba9ef4c08b3ceb739418b8ec6, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Microphone
+    Dialog: {fileID: 11400000, guid: 002f397db25a4d7ca305a6bcccf1d7b8, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Moons
+    Dialog: {fileID: 11400000, guid: c774f3a0db0d4c12a98e5b56d44eccd4, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Next
+    Dialog: {fileID: 11400000, guid: 3ccc5fd0c16b48a0b60cd7251063e16f, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Over
+    Dialog: {fileID: 11400000, guid: d16bc2c450dd4b79837e68056000d984, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Pebbles
+    Dialog: {fileID: 11400000, guid: 71da045207af45929a0f08f1cad594f9, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Slept
+    Dialog: {fileID: 11400000, guid: 60758372cd9e4db58af680dad8da1e6c, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: TellThem
+    Dialog: {fileID: 11400000, guid: 1c86ce10c9b6473eab618f66ccd4a838, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Think
+    Dialog: {fileID: 11400000, guid: c6807deed5694ca6b454c642b0d0c113, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Together
+    Dialog: {fileID: 11400000, guid: 659cddf0c5704bee8d0ac4e9188df319, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Trick
+    Dialog: {fileID: 11400000, guid: e55b59253e4d43f39b32f5ecd36782bb, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Winds
+    Dialog: {fileID: 11400000, guid: de6a9f852bf2403d8b8e9ae66a56e3b5, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Question
+    Dialog: {fileID: 11400000, guid: c3d2c6ec0a59f4f7b82303b21beeb8de, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  Story: []
+  Labels: []
+  Strips: []
+  HidesLandmarks: 1
+  LowestWords: 60
+  MusicVolume: 0.5

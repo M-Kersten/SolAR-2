@@ -1,9 +1,15 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>The places on the planet that the player can travel to.</summary>
 public class LandmarkModel : MonoBehaviour
 {
+    /// <summary>Time for the clouds to close around the deck when it leaves, and to open when it is there.</summary>
+    public const float CloudsClosingTime = 3;
+    public const float CloudsOpeningTime = 3.4f;
+
     public event Action OnPointedAtChanged;
     public event Action OnInvitedChanged;
     /// <summary>Passes the point on the ground where the player comes to stand.</summary>
@@ -17,8 +23,8 @@ public class LandmarkModel : MonoBehaviour
     /// <summary>The deck comes out of the clouds at that place.</summary>
     public event Action OnDocked;
 
-    /// <summary>Everything that the player can travel to on this planet, also the place where they are.</summary>
-    public LandmarkView[] All { get; private set; } = Array.Empty<LandmarkView>();
+    /// <summary>Everything that the player can travel to on this planet now, also the place where they are.</summary>
+    public LandmarkView[] All => _places.Where(IsOpen).ToArray();
     /// <summary>The landmark under the player's pointer. Null when there is none.</summary>
     public LandmarkView PointedAt { get; private set; }
     /// <summary>The landmark that the robot offers to go to. Null when it waits next to the player.</summary>
@@ -26,16 +32,40 @@ public class LandmarkModel : MonoBehaviour
     /// <summary>Where the player is.</summary>
     public LandmarkView Current { get; private set; }
     public bool IsSailing { get; private set; }
+    /// <summary>The player has not been here before, since they landed.</summary>
+    public bool IsFirstVisit { get; private set; }
     /// <summary>The player is where they landed, or came back there.</summary>
     public bool IsAtBaseCamp => Current == null || Current.Info == _baseCamp;
 
+    private readonly HashSet<LandmarkInfo> _visited = new();
+    private LandmarkView[] _places = Array.Empty<LandmarkView>();
     private LandmarkInfo _baseCamp;
+    private PassportModel _passportModel;
+    private PlanetModel _planetModel;
+
+    private void Awake()
+    {
+        _passportModel = App.Get<PassportModel>();
+        _planetModel = App.Get<PlanetModel>();
+    }
+
+    /// <summary>
+    /// The places on the side open when who lives on this planet has answered the question of the story. Before that they
+    /// would lead the player away from it.
+    /// </summary>
+    public bool IsOpen(LandmarkView place)
+    {
+        return !place.Info.IsDetour || _passportModel.HasAnswer(_planetModel.CurrentPlanetInfo.Name);
+    }
+
+    /// <summary>The player was at this place, or met who is there, since they landed.</summary>
+    public bool HasVisited(LandmarkInfo place) => _visited.Contains(place);
 
     internal void StartAt(LandmarkView baseCamp, LandmarkView[] all)
     {
-        All = all;
-        Current = baseCamp;
+        ComeNear(baseCamp, all);
         _baseCamp = baseCamp != null ? baseCamp.Info : null;
+        RememberVisit();
     }
 
     internal void PointAt(LandmarkView landmark)
@@ -58,6 +88,7 @@ public class LandmarkModel : MonoBehaviour
 
     internal void Meet(LandmarkView landmark)
     {
+        _visited.Add(landmark.Info);
         OnMet?.Invoke(landmark);
     }
 
@@ -66,6 +97,7 @@ public class LandmarkModel : MonoBehaviour
         PointAt(null);
         Invited = null;
         Current = landmark;
+        RememberVisit();
         OnTravelled?.Invoke(landmark.ArrivalSpot());
         OnArrived?.Invoke();
     }
@@ -80,13 +112,14 @@ public class LandmarkModel : MonoBehaviour
 
     internal void ComeNear(LandmarkView sight, LandmarkView[] all)
     {
-        All = all;
+        _places = all;
         Current = sight;
     }
 
     internal void Dock()
     {
         IsSailing = false;
+        RememberVisit();
         OnDocked?.Invoke();
     }
 
@@ -96,6 +129,10 @@ public class LandmarkModel : MonoBehaviour
         PointAt(null);
         Invite(null);
         Current = null;
-        All = Array.Empty<LandmarkView>();
+        _places = Array.Empty<LandmarkView>();
+        _visited.Clear();
     }
+
+    /// <summary>Some places have no name, because the player never comes back there.</summary>
+    private void RememberVisit() => IsFirstVisit = Current != null && _visited.Add(Current.Info);
 }

@@ -33,8 +33,8 @@ Shader "SolAR/Wisp"
             SAMPLER(sampler_BaseMap);
             float2 _NearFade;
             half3 _BaseColor;
-            /// Set by ThunderstormView
-            half4 _LightningShine;
+            /// Set by ThunderstormView and MovingShadowView
+            half4 _PassingLight;
 
             /// Which of the four wisps (xy) and how much of it is visible (z)
             UNITY_INSTANCING_BUFFER_START(Wisps)
@@ -73,7 +73,7 @@ Shader "SolAR/Wisp"
             half4 Fragment(Varyings input) : SV_Target
             {
                 half4 color = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
-                color.rgb *= _BaseColor + _LightningShine.rgb;
+                color.rgb *= _BaseColor + _PassingLight.rgb;
                 color.a *= input.visible;
                 return color;
             }

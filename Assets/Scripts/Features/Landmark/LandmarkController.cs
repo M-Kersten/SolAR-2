@@ -65,7 +65,8 @@ public class LandmarkController : MonoBehaviour
         if (landmark.IsNearby)
         {
             _landmarkModel.Meet(landmark);
-            _dialogController.Talk(landmark.Info.WelcomeDialog);
+            if (!landmark.SpeaksForItself)
+                _dialogController.Talk(landmark.Info.WelcomeDialog);
             return;
         }
 

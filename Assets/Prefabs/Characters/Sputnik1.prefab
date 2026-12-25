@@ -1,5 +1,52 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1730679168493293016
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7503227826240364240}
+  - component: {fileID: 9189056277033819930}
+  m_Layer: 0
+  m_Name: Mouth
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7503227826240364240
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730679168493293016}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.0002744859, z: 0.0008152649}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2083995561751332380}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9189056277033819930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730679168493293016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33bc503284dd7423299182f5b05185b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mouth
+  _name: Sputnik 1
+  _ink: {r: 0.85, g: 0.89, b: 0.95, a: 1}
+  _isRadio: 0
 --- !u!1 &5593048476625077894
 GameObject:
   m_ObjectHideFlags: 0
@@ -47,7 +94,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpacecraftView
   _skin: {fileID: 1735400243596096942}
   _script: {fileID: 4900000, guid: 01231444605a14096bf77752881b81ff, type: 3}
+  _mouth: {fileID: 9189056277033819930}
   _shyDistance: 1.75
+  _isFarAway: 0
 --- !u!1001 &3024792127656128741
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -138,12 +187,20 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: e0ef2768210e246fdae0a29c6f194807, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -5399272218880723207, guid: 80bc61244a9b49fa93c68a9ba3b0d2d8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7503227826240364240}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 80bc61244a9b49fa93c68a9ba3b0d2d8, type: 3}
 --- !u!137 &1735400243596096942 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3598192731710326091, guid: 80bc61244a9b49fa93c68a9ba3b0d2d8, type: 3}
+  m_PrefabInstance: {fileID: 3024792127656128741}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2083995561751332380 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -5399272218880723207, guid: 80bc61244a9b49fa93c68a9ba3b0d2d8, type: 3}
   m_PrefabInstance: {fileID: 3024792127656128741}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &3346316461049779982 stripped

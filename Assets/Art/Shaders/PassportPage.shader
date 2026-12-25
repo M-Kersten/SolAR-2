@@ -25,6 +25,7 @@ Shader "SolAR/Passport Page"
         _SkyColor("From Above", Color) = (.30, .33, .40, 1)
         _GroundColor("From Below", Color) = (.13, .11, .10, 1)
         _SunColor("Model Sun", Color) = (0, 0, 0, 1)
+        _LowestLight("Lowest", Range(0, 1)) = .5
     }
 
     SubShader
@@ -60,6 +61,7 @@ Shader "SolAR/Passport Page"
                 half _StampInk;
                 half _StampWear;
                 half _Wet;
+                half _LowestLight;
             CBUFFER_END
 
             TEXTURE2D(_Pages);
@@ -145,7 +147,9 @@ Shader "SolAR/Passport Page"
                 lamps.sky = _SkyColor.rgb;
                 lamps.ground = _GroundColor.rgb;
                 lamps.sun = _SunColor.rgb;
-                return half4(PropShade(surface, input.positionWS, lamps), 1);
+                half3 color = PropShade(surface, input.positionWS, lamps);
+                // The player has to be able to read it on the night side of a planet too
+                return half4(max(color, paper * _LowestLight * (1 - _LampsOff)), 1);
             }
             ENDHLSL
         }

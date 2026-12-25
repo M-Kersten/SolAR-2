@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="panel" picking-mode="Ignore" class="words panel--hidden">
+        <ui:VisualElement picking-mode="Ignore" class="words__shade" />
+        <ui:VisualElement name="left" picking-mode="Ignore" class="words__arrow words__arrow--left" />
+        <ui:VisualElement picking-mode="Ignore" class="words__column">
+            <ui:Label name="name" picking-mode="Ignore" class="words__name" />
+            <ui:Label name="text" picking-mode="Ignore" class="words__text" />
+        </ui:VisualElement>
+        <ui:VisualElement name="right" picking-mode="Ignore" class="words__arrow" />
+    </ui:VisualElement>
+</ui:UXML>

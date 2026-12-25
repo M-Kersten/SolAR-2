@@ -6,6 +6,10 @@ Shader "SolAR/Painted"
     Properties
     {
         [NoScaleOffset] _Painting("Painting (360 degrees)", 2D) = "grey" {}
+        [Header(Light that comes and goes)]
+        [Toggle(_LIGHTNING)] _HasLightning("Lightning, or lava", Float) = 0
+        [NoScaleOffset] _Strikes("Light of four sources (RGBA)", 2D) = "black" {}
+        _StrikeColor("Color", Vector) = (2, 2, 2.9, 0)
     }
 
     SubShader
@@ -21,6 +25,7 @@ Shader "SolAR/Painted"
             #pragma target 3.0
             #pragma vertex Vertex
             #pragma fragment Fragment
+            #pragma shader_feature_local_fragment _LIGHTNING
             #include "Painting.hlsl"
 
             struct Attributes
@@ -49,7 +54,11 @@ Shader "SolAR/Painted"
 
             half4 Fragment(Varyings input) : SV_Target
             {
-                return half4(SamplePainting(input.fromPainter), 1);
+                half3 color = SamplePainting(input.fromPainter);
+                #if defined(_LIGHTNING)
+                color += SampleStrikes(PlaceInPainting(input.fromPainter));
+                #endif
+                return half4(color, 1);
             }
             ENDHLSL
         }

@@ -14,7 +14,7 @@ public class ThunderstormView : MonoBehaviour
     private const float WeakestStrike = .7f;
 
     private static readonly int StrikeLight = Shader.PropertyToID("_StrikeLight");
-    private static readonly int LightningShine = Shader.PropertyToID("_LightningShine");
+    private static readonly int PassingLight = Shader.PropertyToID("_PassingLight");
 
     [SerializeField, Tooltip("In the order of the channels of the picture: red, green, blue, alpha")]
     private Strike[] _strikes;
@@ -60,7 +60,7 @@ public class ThunderstormView : MonoBehaviour
         var strikes = Vector4.zero;
         strikes[number] = strength;
         Shader.SetGlobalVector(StrikeLight, strikes);
-        Shader.SetGlobalVector(LightningShine, _strikes[number].Shine * strength);
+        Shader.SetGlobalVector(PassingLight, _strikes[number].Shine * strength);
     }
 
     [Serializable]

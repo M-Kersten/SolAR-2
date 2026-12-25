@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Text: Only clouds, no ground!
   Animation: 11
-  Sound: {fileID: 8300000, guid: 01b180678177cbc40917c2187df4a508, type: 3}
+  Sound: {fileID: 8300000, guid: f5f98c13368049bab18ae975ef2e9419, type: 3}
   CustomDuration: 5
   EndlessDuration: 0

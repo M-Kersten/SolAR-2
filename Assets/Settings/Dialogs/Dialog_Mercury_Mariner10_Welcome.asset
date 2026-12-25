@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
   Text: Mariner 10 came by three times. It steered on sunlight!
   Animation: 11
-  Sound: {fileID: 0}
+  Sound: {fileID: 8300000, guid: ef9a811fab5b4f3287f59bd68ff56179, type: 3}
   CustomDuration: 0
   EndlessDuration: 0

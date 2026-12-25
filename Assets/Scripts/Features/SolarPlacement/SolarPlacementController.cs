@@ -10,6 +10,8 @@ public class SolarPlacementController : MonoBehaviour
     private PlayerStateModel _playerStateModel;
     private SolarPlacementView _solarSystem;
 
+    public bool IsSunHeld => _solarSystem != null && _solarSystem.IsHeld;
+
     private void Awake()
     {
         _dialogController = App.Get<DialogController>();
@@ -28,10 +30,15 @@ public class SolarPlacementController : MonoBehaviour
 
     private void OnStateChanged(PlayerState state)
     {
+        if (state == PlayerState.Placing)
+            _placementModel.StartPlacing();
+
         switch (state)
         {
-            case PlayerState.Placing when _solarSystem == null:
-                Spawn();
+            case PlayerState.Placing when _solarSystem == null || !_solarSystem.HasRisen:
+                Prepare();
+                _solarSystem.Rise();
+                _placementModel.Light = _solarSystem.transform;
                 break;
             case PlayerState.Placing:
                 _solarSystem.StartPlacing();
@@ -43,15 +50,24 @@ public class SolarPlacementController : MonoBehaviour
             case PlayerState.Intro when _solarSystem != null:
                 Destroy(_solarSystem.gameObject);
                 _solarSystem = null;
+                _placementModel.Light = null;
                 break;
         }
     }
 
-    private void Spawn()
+    /// <summary>
+    /// Brings the solar system into the room, still too small to see. That takes a moment, so when the player keeps seeing
+    /// their room it is better to do this before the sun rises.
+    /// </summary>
+    public void Prepare()
     {
+        if (_solarSystem != null)
+            return;
+
         var spot = _playerRig.InFront(_placementModel.SpawnDistance, _placementModel.SpawnDrop);
         _solarSystem = Instantiate(_placementModel.SolarSystem, spot.position, spot.rotation);
         _solarSystem.OnFirstGrabbed += OnFirstGrabbed;
+        _placementModel.Spot = spot.position;
     }
 
     private void OnFirstGrabbed()

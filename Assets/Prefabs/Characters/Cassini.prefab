@@ -1,5 +1,52 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2592159863922245034
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3077444449526356997}
+  - component: {fileID: 1480026314383065665}
+  m_Layer: 0
+  m_Name: Mouth
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3077444449526356997
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2592159863922245034}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.00008000001, y: 0.0009499943, z: 0.001231998}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8318846771195601542}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1480026314383065665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2592159863922245034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33bc503284dd7423299182f5b05185b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mouth
+  _name: Cassini
+  _ink: {r: 0.56, g: 0.8, b: 1, a: 1}
+  _isRadio: 0
 --- !u!1 &3186546984525702070
 GameObject:
   m_ObjectHideFlags: 0
@@ -47,7 +94,103 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpacecraftView
   _skin: {fileID: 8682710537580113078}
   _script: {fileID: 4900000, guid: 908062bcb88bb48639106d6c8fa842d0, type: 3}
+  _mouth: {fileID: 1480026314383065665}
   _shyDistance: 0
+  _isFarAway: 0
+--- !u!1 &6152042078228807875
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2951772592390098466}
+  - component: {fileID: 5557057090662245123}
+  m_Layer: 0
+  m_Name: MouthBoth
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2951772592390098466
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6152042078228807875}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.00091902306, y: 0.00045790581, z: 0.00008795756}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8318846771195601542}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5557057090662245123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6152042078228807875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33bc503284dd7423299182f5b05185b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mouth
+  _name: Cassini and Huygens
+  _ink: {r: 0.56, g: 0.8, b: 1, a: 1}
+  _isRadio: 0
+--- !u!1 &9018942162917312366
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7982459435128076116}
+  - component: {fileID: 621357147121673922}
+  m_Layer: 0
+  m_Name: MouthBaby
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7982459435128076116
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9018942162917312366}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.00029706932, y: 0.00087372796, z: 0.00064987876}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3482215775446980981}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &621357147121673922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9018942162917312366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33bc503284dd7423299182f5b05185b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mouth
+  _name: Huygens
+  _ink: {r: 1, g: 0.74, b: 0.52, a: 1}
+  _isRadio: 0
 --- !u!1001 &8515524706342937941
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -142,12 +285,31 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: feb6d1dbce94e4937affe8c9c9753a55, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5079612149293480992, guid: 452c8f7e1ddd43a782435ab9698c9e5c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7982459435128076116}
+    - targetCorrespondingSourceObject: {fileID: 387102354566465491, guid: 452c8f7e1ddd43a782435ab9698c9e5c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2951772592390098466}
+    - targetCorrespondingSourceObject: {fileID: 387102354566465491, guid: 452c8f7e1ddd43a782435ab9698c9e5c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3077444449526356997}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 452c8f7e1ddd43a782435ab9698c9e5c, type: 3}
+--- !u!4 &3482215775446980981 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5079612149293480992, guid: 452c8f7e1ddd43a782435ab9698c9e5c, type: 3}
+  m_PrefabInstance: {fileID: 8515524706342937941}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8189657276854780606 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 452c8f7e1ddd43a782435ab9698c9e5c, type: 3}
+  m_PrefabInstance: {fileID: 8515524706342937941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8318846771195601542 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 387102354566465491, guid: 452c8f7e1ddd43a782435ab9698c9e5c, type: 3}
   m_PrefabInstance: {fileID: 8515524706342937941}
   m_PrefabAsset: {fileID: 0}
 --- !u!137 &8682710537580113078 stripped

@@ -14,6 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Text: Let's go to [Planet]!
   Animation: 12
-  Sound: {fileID: 8300000, guid: 01b180678177cbc40917c2187df4a508, type: 3}
+  Sound: {fileID: 0}
   CustomDuration: 0
   EndlessDuration: 0
+  PlanetVoices:
+  - Planet: 1
+    Next: 1
+    Sound: {fileID: 8300000, guid: 67fa16a95d8f4eba898110d62de4da4e, type: 3}
+  - Planet: 2
+    Next: 2
+    Sound: {fileID: 8300000, guid: b4a0f53424704895a4ce047478d78d66, type: 3}
+  - Planet: 3
+    Next: 3
+    Sound: {fileID: 8300000, guid: fcde9efa7f96454380c18248eb4537b6, type: 3}
+  - Planet: 5
+    Next: 5
+    Sound: {fileID: 8300000, guid: 6bd1a6ac06f9443c9fc7aabef8aa559b, type: 3}
+  - Planet: 6
+    Next: 6
+    Sound: {fileID: 8300000, guid: 5c9cb67e4a814e70a80126e85b4b3c7d, type: 3}
+  - Planet: 7
+    Next: 7
+    Sound: {fileID: 8300000, guid: 15cb285d33ec43899a2b2ba75a189e35, type: 3}
+  - Planet: 8
+    Next: 8
+    Sound: {fileID: 8300000, guid: 6e46a72a04ab4ac6ae76db30ac577694, type: 3}
+  - Planet: 9
+    Next: 9
+    Sound: {fileID: 8300000, guid: f8a7c83b92bc490c8e309d60fc65bcc2, type: 3}

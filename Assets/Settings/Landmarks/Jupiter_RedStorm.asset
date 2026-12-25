@@ -15,4 +15,14 @@ MonoBehaviour:
   Name: Red storm
   InvitationDialog: {fileID: 11400000, guid: 1fd354881f26a468d88eb62c7a026dcc, type: 2}
   WelcomeDialog: {fileID: 11400000, guid: 3768e8e35db6448fda94a4069a63e99d, type: 2}
+  Remarks:
+  - Dialog: {fileID: 11400000, guid: 3768e8e35db6448fda94a4069a63e99d, type: 2}
+    AsksForHand: 0
+    QuietAfter: 0
+  - Dialog: {fileID: 11400000, guid: e2a811f6acba49b5a3122ea8cbead88a, type: 2}
+    AsksForHand: 0
+    QuietAfter: 0
   PaintedStop: Jupiter_Storm
+  Climb: 0
+  IsDetour: 0
+  TurnsUpAt: {fileID: 0}

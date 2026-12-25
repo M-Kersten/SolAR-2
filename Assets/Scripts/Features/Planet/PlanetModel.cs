@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 public class PlanetModel : MonoBehaviour
 {
+    [Tooltip("Around the player when they are not on a planet. That is their own room, so it only holds the light in it")]
     public Material SpaceSkybox;
     public PlanetInfo[] PlanetInfos;
 
@@ -26,7 +28,16 @@ public class PlanetModel : MonoBehaviour
     public PlanetView Visited { get; private set; }
     public bool IsDeparting { get; private set; }
 
+    private readonly List<PlanetView> _planets = new();
+
     public PlanetInfo InfoOf(PlanetView planet) => PlanetInfos.Single(info => info.Name == planet.PlanetName);
+
+    /// <summary>The planet as it floats around the player. Null until they have been in space.</summary>
+    public PlanetView ViewOf(PlanetInfo planet) => _planets.SingleOrDefault(view => view.PlanetName == planet.Name);
+
+    internal void Add(PlanetView planet) => _planets.Add(planet);
+
+    internal void Remove(PlanetView planet) => _planets.Remove(planet);
 
     internal void SpawnOnPlanet(Vector3 ground)
     {

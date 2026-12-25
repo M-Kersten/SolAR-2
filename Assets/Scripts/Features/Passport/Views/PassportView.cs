@@ -5,27 +5,18 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 /// <summary>
-/// The pause menu: a leather travel case with keys at the right and the player's stamps at the left. Closed it floats above
-/// the player's wrist. When it opens, it flies to a place in front of them and stays there, so both hands are free.
+/// The pause menu: a leather travel case with keys at the right, and the story and the player's stamps at the left. Closed it
+/// floats above the player's wrist. When it opens, it flies to a place in front of them and stays there, so both hands are
+/// free.
 /// </summary>
 [RequireComponent(typeof(AudioSource), typeof(PassportWristView))]
 public class PassportView : MonoBehaviour
 {
-    // In front of the player. Meta advises against panels between 50 and 80 cm, so it is a bit closer than that
-    private const float Distance = .455f;
-    private const float ShortestDistance = .3f;
-    private const float Drop = .165f;
-    private const float LeanBack = 19;
-    private const float FreeRadius = .16f;
-
     // Closed
     private const float WristSize = .42f;
     private const float HalfWidth = .069f;
     private const float ClosedAngle = -180;
     private const float AppearDuration = .14f;
-    /// <summary>Where it goes when there is no hand to go to.</summary>
-    private const float PocketDistance = .3f;
-    private const float PocketDrop = .5f;
 
     private const float OpenDuration = .42f;
     private const float CoverDelay = .15f;
@@ -211,7 +202,12 @@ public class PassportView : MonoBehaviour
         _isOpen = true;
         _movement.Kill();
         ShowOnWrist(false);
-        _place ??= FindPlace();
+        if (_place == null)
+        {
+            _place = PassportPlace.InFrontOf(_playerRig);
+            _pages.OpenAtStory(Vector3.ProjectOnPlane(_place.Value.Pose.forward, Vector3.up));
+        }
+
         if (!_visuals.activeSelf)
         {
             _visuals.SetActive(true);
@@ -301,27 +297,13 @@ public class PassportView : MonoBehaviour
             key.SetEnabled(isEnabled);
     }
 
-    /// <summary>
-    /// In front of the player and a bit below their eyes. It is closer when a planet or the robot would be in front of it,
-    /// and then also smaller, so its words always look as big.
-    /// </summary>
-    private (Pose, float) FindPlace()
-    {
-        var ahead = (_playerRig.InFront(Distance, Drop).position - _playerRig.Camera.transform.position).normalized;
-        var free = _playerRig.FreeDistance(ahead, Distance, FreeRadius, _playerRig.transform);
-        var size = Mathf.Max(ShortestDistance, free) / Distance;
-        var place = _playerRig.InFront(Distance * size, Drop * size);
-        place.rotation *= Quaternion.Euler(LeanBack, 0, 0);
-        return (place, size);
-    }
-
     private (Pose, float) BackToHand() => (OnWrist(), _wrist.TryGetPlace(out _) ? WristSize : 0);
 
     /// <summary>The place of the hinge, so that the middle of the closed passport is above the wrist.</summary>
     private Pose OnWrist()
     {
         if (!_wrist.TryGetPlace(out var middle))
-            middle = _playerRig.InFront(PocketDistance, PocketDrop).position;
+            middle = PassportPlace.PocketOf(_playerRig);
 
         var rotation = Quaternion.LookRotation(middle - _playerRig.Camera.transform.position);
         return new Pose(middle + rotation * Vector3.left * (HalfWidth * WristSize), rotation);

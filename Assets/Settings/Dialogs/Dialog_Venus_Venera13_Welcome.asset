@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
   m_Name: Dialog_Venus_Venera13_Welcome
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
-  Text: Venera 13 had to last 32 minutes. It worked for two hours!
+  Text: This is Venera 13. It comes from the Soviet Union.
   Animation: 11
-  Sound: {fileID: 0}
+  Sound: {fileID: 8300000, guid: fe36c296a7b84d53ba663e2084faeb8b, type: 3}
   CustomDuration: 0
   EndlessDuration: 0

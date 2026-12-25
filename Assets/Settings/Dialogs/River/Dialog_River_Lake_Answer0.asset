@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
+  m_Name: Dialog_River_Lake_Answer0
+  m_EditorClassIdentifier: Assembly-CSharp::DialogItem
+  Text: Slanting layers again. That was a dune, made by wind.
+  Animation: 11
+  Sound: {fileID: 8300000, guid: 458aef647495470386bc6bb685f0fe38, type: 3}
+  CustomDuration: 0
+  EndlessDuration: 0

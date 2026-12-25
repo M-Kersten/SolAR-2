@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Jupiter_Shadow_CloudEdges
+  m_Shader: {fileID: 4800000, guid: ca339acd63a6948cca89ab1205845b47, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _EDGE
+  - _SUNLIGHT
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2990
+  stringTagMap:
+    RenderType: Transparent
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Cover:
+        m_Texture: {fileID: 2800000, guid: d41bcc2a746bd4807b47437a42573761, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Painting:
+        m_Texture: {fileID: 2800000, guid: 0c078a2293c2d448a9f7a8b678cab5d9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Strikes:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Sunlight:
+        m_Texture: {fileID: 2800000, guid: 6828e3e3117084bef909ea40c0063a79, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Depth: 0
+    - _DriftRound: 20
+    - _HasLightning: 0
+    - _HasSunlight: 1
+    - _IsEdge: 1
+    - _Source: 5
+    - _Target: 10
+    m_Colors:
+    - _Drift: {r: 0.7, g: 0, b: 0, a: 0}
+    - _StrikeColor: {r: 2, g: 2, b: 2.9, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

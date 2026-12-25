@@ -1,0 +1,386 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53671d191e95545779f5d68939f1cd54, type: 3}
+  m_Name: River
+  m_EditorClassIdentifier: Assembly-CSharp::MinigameInfo
+  Lines:
+  - Name: Mug
+    Dialog: {fileID: 11400000, guid: 4f37d533bb2434c218611e1fb325baa4, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Boils
+    Dialog: {fileID: 11400000, guid: e6db484a02fbc47f9a26c645fe55253d, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Gone
+    Dialog: {fileID: 11400000, guid: 5b6f55fad68b9447ca64e5f075533e09, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Why
+    Dialog: {fileID: 11400000, guid: 44627606d575c4eb68456fa8927a69ec, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Help
+    Dialog: {fileID: 11400000, guid: c8b470ae847b54d3a8c3b9a95742d1ab, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Surprise
+    Dialog: {fileID: 11400000, guid: a6db07fac29a34741bac6ede41172a2f, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Blue
+    Dialog: {fileID: 11400000, guid: 86fc0b4d8c20f4bac94defcf8c8cb293, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Code
+    Dialog: {fileID: 11400000, guid: 10f60851fb80a44e1b39762928f99cdc, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Morse
+    Dialog: {fileID: 11400000, guid: 4120bf3c69fae4b54b69ce9cd72173cb, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Hello
+    Dialog: {fileID: 11400000, guid: ddd81880806a746bca353b4cb9a91cb3, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lost
+    Dialog: {fileID: 11400000, guid: 5b08ffece3e3c40288bc08ff43e77bf0, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Later
+    Dialog: {fileID: 11400000, guid: e65c92e8864ef4a3cbad035a4a1eabf4, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Stamp
+    Dialog: {fileID: 11400000, guid: 96808f65b523448c897ffef0b8811bc0, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Beeps
+    Dialog: {fileID: 11400000, guid: 6efae6ee640524d2abf72edd802961f6, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Stream_Arrive
+    Dialog: {fileID: 11400000, guid: a028b226cf25c43a889e931ebed7e6f3, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Stream_Ask
+    Dialog: {fileID: 11400000, guid: f56c0dabe8c924b0c80d641a28606ddc, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Stream_Say0
+    Dialog: {fileID: 11400000, guid: e80c037a36b2d48568e7ce64b70a9d6a, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Stream_Answer0
+    Dialog: {fileID: 11400000, guid: cfc3a803d33374706a636b12fc957334, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Stream_Say1
+    Dialog: {fileID: 11400000, guid: 5ff44eb1539e9402f860c642b71ef8c6, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Stream_Answer1
+    Dialog: {fileID: 11400000, guid: 462ec119f6da74d04a9dd14c319a602d, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Stream_Say2
+    Dialog: {fileID: 11400000, guid: 3b8f098da5d8c46e8b7176af2cb22bf3, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Stream_Answer2
+    Dialog: {fileID: 11400000, guid: 6549616bd74e5413f90ee62ced608883, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Stream_Fact
+    Dialog: {fileID: 11400000, guid: 6d874e13af209455fa0b6ee451a154d3, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Stream_Vision
+    Dialog: {fileID: 11400000, guid: 7a80ad880f3e04bb797fe1786a183601, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Downstream_Arrive
+    Dialog: {fileID: 11400000, guid: 610fcfb13ed7e41a984937f418675bfa, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Downstream_Ask
+    Dialog: {fileID: 11400000, guid: 41bb05287b0284574a00fc716f7d8930, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Downstream_Say0
+    Dialog: {fileID: 11400000, guid: a4887b0b66f2847b98a6dccee1830ee2, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Downstream_Answer0
+    Dialog: {fileID: 11400000, guid: 95630c73168794cc2a8651ca0711a9b2, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Downstream_Say1
+    Dialog: {fileID: 11400000, guid: c8f2e5a885a78425085fec2592c38c03, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Downstream_Answer1
+    Dialog: {fileID: 11400000, guid: 77f1a3a8e57aa403e9acd0e9c297d451, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Downstream_Say2
+    Dialog: {fileID: 11400000, guid: a6baf74e978cb4cc88cbb5e0376b4da0, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Downstream_Answer2
+    Dialog: {fileID: 11400000, guid: e56d5930ececa4710914ec7d502d135b, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Downstream_Fact
+    Dialog: {fileID: 11400000, guid: 6a5b0a3e5c6124a2ba5904ed250015a4, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Downstream_Vision
+    Dialog: {fileID: 11400000, guid: 2f344ac32a56e4cb39192435a61b7e1e, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lake_Arrive
+    Dialog: {fileID: 11400000, guid: c24be686c12584aad926fcd96507d9df, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lake_Ask
+    Dialog: {fileID: 11400000, guid: 63f99d05678e6458fbcea38c46232bb9, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lake_Say0
+    Dialog: {fileID: 11400000, guid: 21f205f9c90fe4028b198c90928e595c, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lake_Answer0
+    Dialog: {fileID: 11400000, guid: 6ae0ee893aafa4fa99e5217ea95b404a, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lake_Say1
+    Dialog: {fileID: 11400000, guid: 12ced56390d9142b9b819caa0a9d7543, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lake_Answer1
+    Dialog: {fileID: 11400000, guid: 2cf6e27e436b04fa389a1aa6569463b2, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lake_Say2
+    Dialog: {fileID: 11400000, guid: bb558dbf4818b45f19e529039b67c9fc, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lake_Answer2
+    Dialog: {fileID: 11400000, guid: 5e792327179934f9694c14e8f92db75b, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lake_Fact
+    Dialog: {fileID: 11400000, guid: fb3ca6fd5cf204123b8bf6bc548ce84c, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lake_Vision
+    Dialog: {fileID: 11400000, guid: ed2521d72818642d2acba09d4f2b8c58, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Girl
+    Dialog: {fileID: 11400000, guid: 4d0a206fd303c4429b38709a92888cb9, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Name
+    Dialog: {fileID: 11400000, guid: bef7fdbc5270343e3bbec033f62dbda6, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Birthday
+    Dialog: {fileID: 11400000, guid: 14a16b2934f34457d8d3e17796112639, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Thanks
+    Dialog: {fileID: 11400000, guid: e1513abd2674e44c58a3ea818ea98b47, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Good
+    Dialog: {fileID: 11400000, guid: c4023814554a54b6b83f34dfa5455ece, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Sputnik
+    Dialog: {fileID: 11400000, guid: 568443bd8b0bb4bdfb70fc3083484e2c, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Russian
+    Dialog: {fileID: 11400000, guid: 0a7256cbfadcd4b1195d038807901f8e, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Venera
+    Dialog: {fileID: 11400000, guid: 1e084dad3aba9464db0cd3220c32faf3, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Parachute_Fact
+    Dialog: {fileID: 11400000, guid: c3b252cbb98e1440198a7ad8f08c7116, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Parachute_More
+    Dialog: {fileID: 11400000, guid: f175506c4ff574a99a0c8e22d4f5c885, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Iron_Fact
+    Dialog: {fileID: 11400000, guid: 18538eb6a8c3c4e9785dfe5d4c7b3b57, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Iron_More
+    Dialog: {fileID: 11400000, guid: 91e44c42ebd834f418e23f473c6ee31c, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lookout_Fact
+    Dialog: {fileID: 11400000, guid: 511a50c7276334142bcc3712fab63c58, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lookout_More
+    Dialog: {fileID: 11400000, guid: 41bd9f0c1f4364a3db0cae5030354137, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lookout_Evening
+    Dialog: {fileID: 11400000, guid: 7ac8357359554408897c4fbefad617ed, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Devil_Fact
+    Dialog: {fileID: 11400000, guid: d7ce20876919a4cec8f888f768a8c174, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Devil_More
+    Dialog: {fileID: 11400000, guid: 08a2f02461954498f8f1f3f2e7e70e6b, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Explorer
+    Dialog: {fileID: 11400000, guid: c01d9adacafcb4369bcfd5882c130168, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Question
+    Dialog: {fileID: 11400000, guid: c3d2c6ec0a59f4f7b82303b21beeb8de, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  Story:
+  - Name: CanITell
+    Dialog: {fileID: 11400000, guid: 369c50da05976402f84f975139f4aedb, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: NeverBeenHere
+    Dialog: {fileID: 11400000, guid: d03b9fb98be454ef9b9f138d84039bba, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Posters
+    Dialog: {fileID: 11400000, guid: 4c85c72a6b8c84279a7b77d27507a29b, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Traveller
+    Dialog: {fileID: 11400000, guid: 0c2ecbca039634d05979fcae80330bcb, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Bell
+    Dialog: {fileID: 11400000, guid: 62d7a4c0436644707949f9abb80ace38, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: WillYouStamp
+    Dialog: {fileID: 11400000, guid: 7dc6ce00a70034c5a8760162e664be69, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 1
+    IsAnswer: 0
+  - Name: FirstStamp
+    Dialog: {fileID: 11400000, guid: c6c063e95be224479ae73ffa350d388d, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  Labels:
+  - Little holes
+  - Slanting layers
+  - Round pebbles
+  - Very round
+  - Sharp corners
+  - A bit round
+  - Thin, flat layers
+  - Made by a volcano
+  - Made by the wind
+  - Made by a river
+  - Made by a lake
+  - Rolled very far
+  - Hardly rolled
+  - Rolled a bit
+  - Round pebbles show that a river once flowed on Mars.
+  Strips: []
+  HidesLandmarks: 0
+  LowestWords: 5
+  MusicVolume: 0.5

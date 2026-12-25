@@ -15,4 +15,17 @@ MonoBehaviour:
   Name: Night side
   InvitationDialog: {fileID: 11400000, guid: cd531a6269d3e46ae8cc83a102b5e141, type: 2}
   WelcomeDialog: {fileID: 11400000, guid: b55b4cd305f7944528494539b736d52e, type: 2}
+  Remarks:
+  - Dialog: {fileID: 11400000, guid: d9837cffe78b4e0abae3fd655557a727, type: 2}
+    AsksForHand: 0
+    QuietAfter: 0
+  - Dialog: {fileID: 11400000, guid: 86e645ef885048da8d90593b738073c9, type: 2}
+    AsksForHand: 1
+    QuietAfter: 5.5
+  - Dialog: {fileID: 11400000, guid: 3b7d70410e3e4052a102e9ce4e147d2e, type: 2}
+    AsksForHand: 0
+    QuietAfter: 2
   PaintedStop: Jupiter_Night
+  Climb: 0
+  IsDetour: 0
+  TurnsUpAt: {fileID: 0}

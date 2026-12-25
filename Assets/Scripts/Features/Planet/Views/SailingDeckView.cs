@@ -11,9 +11,7 @@ public class SailingDeckView : MonoBehaviour
 {
     private const string PaintedPlaces = "Places/";
 
-    private const float ClosingTime = 3;
     private const float HiddenTime = 1.8f;
-    private const float OpeningTime = 3.4f;
 
     [SerializeField, Tooltip("Where the player lands")]
     private PaintedStopView _stop;
@@ -56,16 +54,17 @@ public class SailingDeckView : MonoBehaviour
 
     private IEnumerator Sail(LandmarkView destination)
     {
-        var heading = _playerRig.FlatDirectionTo(destination.Middle);
+        var climb = destination.Info.Climb;
+        var heading = Vector3.Slerp(_playerRig.FlatDirectionTo(destination.Middle), Vector3.up * Mathf.Sign(climb), Mathf.Abs(climb));
         var next = Resources.LoadAsync<PaintedStopView>(PaintedPlaces + destination.Info.PaintedStop);
         var light = _stop.LightClouds;
         var dark = _stop.DarkClouds;
 
         _wind.Play();
         _clouds.SetColors(light, dark);
-        for (var time = 0f; time < ClosingTime; time += Time.deltaTime)
+        for (var time = 0f; time < LandmarkModel.CloudsClosingTime; time += Time.deltaTime)
         {
-            var cover = Mathf.SmoothStep(0, 1, time / ClosingTime);
+            var cover = Mathf.SmoothStep(0, 1, time / LandmarkModel.CloudsClosingTime);
             _clouds.Sail(cover, heading, false);
             Show(cover, light);
             yield return null;
@@ -103,9 +102,9 @@ public class SailingDeckView : MonoBehaviour
 
         _landmarkController.Dock();
         _clouds.SetColors(_stop.LightClouds, _stop.DarkClouds);
-        for (var time = 0f; time < OpeningTime; time += Time.deltaTime)
+        for (var time = 0f; time < LandmarkModel.CloudsOpeningTime; time += Time.deltaTime)
         {
-            var cover = Mathf.SmoothStep(1, 0, time / OpeningTime);
+            var cover = Mathf.SmoothStep(1, 0, time / LandmarkModel.CloudsOpeningTime);
             _clouds.Sail(cover, heading, true);
             Show(cover, _stop.LightClouds);
             yield return null;

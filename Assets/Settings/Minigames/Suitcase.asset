@@ -1,0 +1,332 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53671d191e95545779f5d68939f1cd54, type: 3}
+  m_Name: Suitcase
+  m_EditorClassIdentifier: Assembly-CSharp::MinigameInfo
+  Lines:
+  - Name: Wrong
+    Dialog: {fileID: 11400000, guid: 80f43a1aa402b4688b980daf96fcb0cb, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Believed
+    Dialog: {fileID: 11400000, guid: b4422fb0eb346421cbc56f0463200150, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lead
+    Dialog: {fileID: 11400000, guid: 77c4d6c61671848e8994dab85d207110, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Melted
+    Dialog: {fileID: 11400000, guid: d4f042d311441498fac20a64163cab3f, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Why
+    Dialog: {fileID: 11400000, guid: b5eb1ef525aef4a60b00e2fb5d4b36b3, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Water
+    Dialog: {fileID: 11400000, guid: 0d08ec9dde48742418bef104f493f0e9, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Hint
+    Dialog: {fileID: 11400000, guid: ff976183cda0a47bcb19f063a8b6fc05, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Tip_Strong
+    Dialog: {fileID: 11400000, guid: 5a66b17cafd2345b8826a97616680111, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Tip_Close
+    Dialog: {fileID: 11400000, guid: 6621f4ecc172a42299246c4d13a1d821, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Tip_Else
+    Dialog: {fileID: 11400000, guid: 7bf81abefe85e4b00ad70acb1de2d9c8, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Tip_Right
+    Dialog: {fileID: 11400000, guid: 025a131e2e8484be2884789c1f17c4e4, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Air
+    Dialog: {fileID: 11400000, guid: 5261963d4d1c54d0181b90238a240f02, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Question
+    Dialog: {fileID: 11400000, guid: c3d2c6ec0a59f4f7b82303b21beeb8de, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: End
+    Dialog: {fileID: 11400000, guid: 3fe2ff51364734964a88b26196471e0c, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Mercury
+    Dialog: {fileID: 11400000, guid: b5348e988bebe46f8b7a887c0bd1b382, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Tip_Shade
+    Dialog: {fileID: 11400000, guid: 504b9f58eecdf4e12a4c1ee129f32818, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Mercury_Fact
+    Dialog: {fileID: 11400000, guid: 6b2f134cc711d4a5192285a4d17ede4b, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Privet
+    Dialog: {fileID: 11400000, guid: 81118a3061eed4f93b4ed12fc457066b, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: NoWater
+    Dialog: {fileID: 11400000, guid: 8fb7fc9041d384202bae8e71750bf170, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Built
+    Dialog: {fileID: 11400000, guid: 255112bd8c4f443c0a3784fb263ccb07, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Ask
+    Dialog: {fileID: 11400000, guid: 1fe2dfe64036a4b939d97b343acd1abf, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Choose
+    Dialog: {fileID: 11400000, guid: 963caac54aed142afbdd7e5b276a7502, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: TooMany
+    Dialog: {fileID: 11400000, guid: f9b9022150feb45538f4ff6ddb1289a6, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Go
+    Dialog: {fileID: 11400000, guid: 6628b1522c5ba4fbb9f2c4870cd76623, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Bell
+    Dialog: {fileID: 11400000, guid: a4d733ac771e34cbab12f0622f41029a, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Crushed
+    Dialog: {fileID: 11400000, guid: 3db75290ca10f47878b05b43ee2fe1fb, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Venus_Parasol
+    Dialog: {fileID: 11400000, guid: fc8f7f7341e70478fbcd8d09590b6870, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Venus_Fan
+    Dialog: {fileID: 11400000, guid: d108c6f95a604434db2c36ab89c7b405, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Venus_GoldFoil
+    Dialog: {fileID: 11400000, guid: 5efda7c01f7da4780a2207b01b44486d, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Won
+    Dialog: {fileID: 11400000, guid: aea978cb0ab014e01ab7eea1e43e8ebb, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Stamp
+    Dialog: {fileID: 11400000, guid: 0fd3406951fca4bc3970fb04753b55db, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Beep
+    Dialog: {fileID: 11400000, guid: 81b851fbcc108452a81177325e436d56, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Answer
+    Dialog: {fileID: 11400000, guid: 96ba5134f668f40da900496137eda550, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Mariner
+    Dialog: {fileID: 11400000, guid: 42626c9f65cfd4ba3b10edcf210c00a2, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Next
+    Dialog: {fileID: 11400000, guid: c2e13c04b65574b9ea369da5c9999554, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: ChooseTwo
+    Dialog: {fileID: 11400000, guid: e8f42ba1480a24be890480df18026c19, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: TooManyForMercury
+    Dialog: {fileID: 11400000, guid: abcd3e4cd967544ffbeb3177393a6d63, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Mercury_Shell
+    Dialog: {fileID: 11400000, guid: bd9e677adbd8e4b1382940e67e52270c, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Mercury_Blanket
+    Dialog: {fileID: 11400000, guid: 5ae9c0494834e4704abfee474348701c, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Mercury_IceBag
+    Dialog: {fileID: 11400000, guid: ed9b05b9956824bbebf366c930726d85, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Mercury_Fan
+    Dialog: {fileID: 11400000, guid: 595838b41c48f45e38b57b60556b84f2, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Mercury_Won
+    Dialog: {fileID: 11400000, guid: 71a4bc4188d3b4995ba381bb81f414ab, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Twin
+    Dialog: {fileID: 11400000, guid: 05e608cce0d614522a939d94f6e08037, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Caps
+    Dialog: {fileID: 11400000, guid: 186c4361e9ab944e8991eb05d4a7be6f, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Dropped
+    Dialog: {fileID: 11400000, guid: d6cf9df29245b49f99ad9ab907083d55, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: OwnCap
+    Dialog: {fileID: 11400000, guid: ecf37ad2493c54be7996950250b6d9be, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: HowHard
+    Dialog: {fileID: 11400000, guid: f2c2ae0b6b6604f9cacd1e2409dc540d, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Wind
+    Dialog: {fileID: 11400000, guid: 90f3859dd523a41949c4aef648f8f772, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Stone
+    Dialog: {fileID: 11400000, guid: 73e5124c7c98a498990e93b0d0616ce3, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Twin_Fact
+    Dialog: {fileID: 11400000, guid: c0333b6e45c8d4f018d6e2874da2232b, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Twin_More
+    Dialog: {fileID: 11400000, guid: d9b5dc79d1e524ada85664c3db1899fd, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Volcano_Fact
+    Dialog: {fileID: 11400000, guid: bd9a9f27737b4458c934187333ce0874, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Volcano_More
+    Dialog: {fileID: 11400000, guid: b3ae683dca57e4c30acab2766b203567, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Pancakes_Fact
+    Dialog: {fileID: 11400000, guid: e5f1d303f6e904c8b8a9e11fde9a02d4, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Pancakes_More
+    Dialog: {fileID: 11400000, guid: 2502f85b22ab04744a8b3f6797e991ef, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: SilverTop_Fact
+    Dialog: {fileID: 11400000, guid: ba23e41a17a1c4b9687833c46ae16e6e, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: SilverTop_More
+    Dialog: {fileID: 11400000, guid: 1c37ffa3044c54da3a3ea562f8842a8a, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Clouds_Fact
+    Dialog: {fileID: 11400000, guid: b49fbb6a75028408ea16f63a55bf6b68, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Clouds_More
+    Dialog: {fileID: 11400000, guid: 0814d20dd500e4fd18e92c5949cd4d97, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Explorer
+    Dialog: {fileID: 11400000, guid: f3b96c64b28774bba95494b98547f543, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  Story: []
+  Labels: []
+  Strips:
+  - Strong shell
+  - Thick blanket
+  - Ice bag
+  - Parasol
+  - Fan
+  - Gold foil
+  - Heat comes from all sides
+  - It blows hot air
+  - Only works without air
+  - Venera 13
+  - Air from home
+  HidesLandmarks: 1
+  LowestWords: 13
+  MusicVolume: 0.5

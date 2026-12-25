@@ -29,4 +29,14 @@ MonoBehaviour:
   Skybox: {fileID: 0}
   HasFog: 0
   PlanetWelcomeDialog: {fileID: 11400000, guid: 2bd1f1d5fe908435db88359faff93a6e, type: 2}
+  DepartureDialog: {fileID: 0}
   Neighbor: {fileID: 11400000, guid: f9fbb9020d44147cf9689c454e209a24, type: 2}
+  Stops:
+  - {fileID: 11400000, guid: 5fd468eac53f3411e8d08479efac0d15, type: 2}
+  - {fileID: 11400000, guid: 7aaa724b5468b447681f0721582e5d3e, type: 2}
+  - {fileID: 11400000, guid: dbf9361473ce84fc6ac12627f0dcbf4b, type: 2}
+  - {fileID: 11400000, guid: c5f7f7db30e304d3c8e8de9939cb860f, type: 2}
+  - {fileID: 11400000, guid: f15620bf19a5846d9827d7dfadb946be, type: 2}
+  - {fileID: 11400000, guid: 60509a434604647fea2282cd164e1cdf, type: 2}
+  Minigame: {fileID: 11400000, guid: 8db69cb3834bf402c8f22a07cc5f70c2, type: 2}
+  Music: {fileID: 8300000, guid: 1d8f3f400ac0c4110b40d31ae5e4e1c2, type: 3}

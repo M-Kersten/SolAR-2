@@ -15,6 +15,8 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 public class SolarPlacementView : MonoBehaviour
 {
     private const float AppearDuration = 1;
+    /// <summary>Nobody sees it, but the headset already makes everything ready to draw the sun.</summary>
+    private const float HiddenScale = .001f;
 
     public GameObject Cursor;
     [SerializeField]
@@ -24,27 +26,33 @@ public class SolarPlacementView : MonoBehaviour
     private XRGrabInteractable _grabInteractable;
     private ARRaycastManager _raycastManager;
     private PlayerRig _playerRig;
+    private Vector3 _fullScale;
 
     /// <summary>The first time the player grabs the sun, and again each time they come back to move it.</summary>
     public event Action OnFirstGrabbed;
 
+    public bool HasRisen { get; private set; }
     public bool IsPlacing => enabled;
+    public bool IsHeld => _grabInteractable.isSelected;
 
     private void Awake()
     {
         _raycastManager = App.Get<ARRaycastManager>();
         _playerRig = App.Get<PlayerRig>();
         _grabInteractable = GetComponent<XRGrabInteractable>();
-        Cursor.SetActive(true);
+        _fullScale = transform.localScale;
+        transform.localScale = _fullScale * HiddenScale;
+        SetPlacing(false);
     }
 
-    private void Start()
+    public void Rise()
     {
+        HasRisen = true;
+        enabled = true;
+        Cursor.SetActive(true);
         // Grabbing sets the scale too, so it has to wait until the sun has grown to its full size.
-        _grabInteractable.enabled = false;
-        transform.DOScale(transform.localScale, AppearDuration)
-            .From(0)
-            .SetEase(Ease.InOutQuad)
+        transform.DOScale(_fullScale, AppearDuration)
+            .SetEase(Ease.OutCubic)
             .OnComplete(StartPlacing)
             .SetLink(gameObject);
     }

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
+  m_Name: Dialog_PaintFlake_SameSide
+  m_EditorClassIdentifier: Assembly-CSharp::DialogItem
+  Text: Three visits, and every time the same side was lit!
+  Animation: 15
+  Sound: {fileID: 8300000, guid: 18edfbfed3ef344a08b05d8582acc005, type: 3}
+  CustomDuration: 0
+  EndlessDuration: 0

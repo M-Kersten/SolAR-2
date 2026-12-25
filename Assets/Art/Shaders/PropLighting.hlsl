@@ -14,8 +14,12 @@ float4 _ModelSun;
 /// Sunlight that comes back from a bright planet below the player, set by PaintedPlaceView. Black when there is none.
 half4 _PlanetShine;
 
-/// Lightning around the player, set by ThunderstormView. Black when there is none.
-half4 _LightningShine;
+/// Light that comes and goes: lightning, or the sun at the edge of a shadow. Set by ThunderstormView and MovingShadowView
+half4 _PassingLight;
+
+/// From 0 to 1: how much of the lamps around the player is off, so that only things that glow give light. Set by
+/// KioskDepartureView
+half _LampsOff;
 
 struct PropSurface
 {
@@ -74,8 +78,12 @@ half3 PropShade(PropSurface surface, float3 position, PropLamps lamps)
     float3 direction = lerp(keyDirection, main.direction, outside);
     half3 power = lerp(lamps.key, main.color * lamps.key * main.shadowAttenuation, outside);
 
-    lamps.ground += _PlanetShine.rgb + _LightningShine.rgb;
-    lamps.sky += _LightningShine.rgb;
+    half lampsOn = 1 - _LampsOff;
+    lamps.key *= lampsOn;
+    lamps.sky *= lampsOn;
+    lamps.ground *= lampsOn;
+    lamps.ground += _PlanetShine.rgb + _PassingLight.rgb;
+    lamps.sky += _PassingLight.rgb;
 
     // Diffuse
     half facing = saturate(dot(surface.normal, direction));

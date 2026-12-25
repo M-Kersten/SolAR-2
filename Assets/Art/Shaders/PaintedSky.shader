@@ -13,6 +13,9 @@ Shader "SolAR/Painted Sky"
         [Toggle(_LIGHTNING)] _HasLightning("It lights up the clouds", Float) = 0
         [NoScaleOffset] _Strikes("Four strikes (RGBA)", 2D) = "black" {}
         _StrikeColor("Color", Vector) = (2, 2, 2.9, 0)
+        [Header(Shadow that moves)]
+        [Toggle(_SUNLIGHT)] _HasSunlight("The sun comes and goes", Float) = 0
+        [NoScaleOffset] _Sunlight("Sunlight (alpha = when)", 2D) = "black" {}
     }
 
     SubShader
@@ -28,7 +31,7 @@ Shader "SolAR/Painted Sky"
             #pragma vertex Vertex
             #pragma fragment Fragment
             #pragma shader_feature_local_fragment _WIND
-            #pragma shader_feature_local_fragment _LIGHTNING
+            #pragma shader_feature_local_fragment _ _LIGHTNING _SUNLIGHT
             #include "Painting.hlsl"
 
             /// How far the place is turned to face the player, in radians. A skybox has no transform. Set by PaintedPlaceView.
@@ -71,6 +74,8 @@ Shader "SolAR/Painted Sky"
 
                 #if defined(_LIGHTNING)
                 color += SampleStrikes(PlaceInPainting(input.fromPainter));
+                #elif defined(_SUNLIGHT)
+                color += SampleSunlight(PlaceInPainting(input.fromPainter));
                 #endif
                 return half4(color, 1);
             }

@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
   Text: 'Look down: that is home!'
   Animation: 11
-  Sound: {fileID: 8300000, guid: 01b180678177cbc40917c2187df4a508, type: 3}
+  Sound: {fileID: 8300000, guid: 4cf01bc2fb3e4a76ac439e55407b1da6, type: 3}
   CustomDuration: 5
   EndlessDuration: 0

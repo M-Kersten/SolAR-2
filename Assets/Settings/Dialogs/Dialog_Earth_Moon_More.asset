@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
+  m_Name: Dialog_Earth_Moon_More
+  m_EditorClassIdentifier: Assembly-CSharp::DialogItem
+  Text: No air, so no wind either. Footprints stay for millions of years!
+  Animation: 11
+  Sound: {fileID: 8300000, guid: d4d0af678b59475e9d895faadf541013, type: 3}
+  CustomDuration: 0
+  EndlessDuration: 0

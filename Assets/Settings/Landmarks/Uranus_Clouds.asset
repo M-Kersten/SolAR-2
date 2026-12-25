@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1faa1a4533c14c278bfc8500a0b0e59, type: 3}
+  m_Name: Uranus_Clouds
+  m_EditorClassIdentifier: Assembly-CSharp::LandmarkInfo
+  Name: Cloud tops
+  InvitationDialog: {fileID: 11400000, guid: 27843166f5ffe474e93aaf21a4a07a04, type: 2}
+  WelcomeDialog: {fileID: 11400000, guid: e8c9d53c576554c24a6b2fc3fe8f5597, type: 2}
+  PaintedStop: Uranus_Clouds
+  Climb: -0.7
+  IsDetour: 0

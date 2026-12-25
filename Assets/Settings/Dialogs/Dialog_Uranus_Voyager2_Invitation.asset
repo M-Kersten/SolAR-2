@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
   Text: Look, there is Voyager 2! Point at it.
   Animation: 6
-  Sound: {fileID: 0}
+  Sound: {fileID: 8300000, guid: adb791262e744882869907cf6e7a4331, type: 3}
   CustomDuration: 0
   EndlessDuration: 0

@@ -3,36 +3,43 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Comfort;
 
 /// <summary>
-/// Darkens the edges of the view while the player leaves the kiosk. Movement at the edges of the view causes most of the
-/// motion sickness when the player stands still. It also shows for a moment when the player switches it on.
+/// Darkens the edges of the view while the deck under the player sails, because movement there causes most of the motion
+/// sickness when the player stands still. It also shows for a moment when the player switches it on. Not when the kiosk
+/// leaves: the player sees their own room then, and that stands still.
 /// </summary>
 [RequireComponent(typeof(TunnelingVignetteController), typeof(MeshRenderer))]
 public class ComfortVignetteView : MonoBehaviour, ITunnelingVignetteProvider
 {
     private const float PreviewDuration = .9f;
-    /// <summary>After the ticket is out, so that it stays in sight.</summary>
-    private const float DepartureDelay = .7f;
+
+    // The clouds come past fastest when nothing else is to be seen. So the edges close and open together with them
+    private static readonly VignetteParameters WhileSailing = new()
+    {
+        easeInTime = LandmarkModel.CloudsClosingTime,
+        easeOutTime = LandmarkModel.CloudsOpeningTime
+    };
 
     private TunnelingVignetteController _vignette;
     private MeshRenderer _renderer;
-    private KioskModel _kioskModel;
+    private LandmarkModel _landmarkModel;
     private PlayerStateModel _playerStateModel;
     private SettingsModel _settingsModel;
     private Tween _timer;
     private bool _wasOn;
 
-    // Null makes the controller use its own default parameters.
-    public VignetteParameters vignetteParameters => null;
+    // Null makes the controller use its own default parameters. Those are fast
+    public VignetteParameters vignetteParameters { get; private set; }
 
     private void Awake()
     {
         _vignette = GetComponent<TunnelingVignetteController>();
         _renderer = GetComponent<MeshRenderer>();
-        _kioskModel = App.Get<KioskModel>();
+        _landmarkModel = App.Get<LandmarkModel>();
         _playerStateModel = App.Get<PlayerStateModel>();
         _settingsModel = App.Get<SettingsModel>();
 
-        _kioskModel.OnTicketPrinted += ShowOnDeparture;
+        _landmarkModel.OnSetSail += CloseWithClouds;
+        _landmarkModel.OnDocked += OpenWithClouds;
         _playerStateModel.OnStateChanged += Hide;
         _settingsModel.OnChanged += Preview;
     }
@@ -41,7 +48,8 @@ public class ComfortVignetteView : MonoBehaviour, ITunnelingVignetteProvider
 
     private void OnDestroy()
     {
-        _kioskModel.OnTicketPrinted -= ShowOnDeparture;
+        _landmarkModel.OnSetSail -= CloseWithClouds;
+        _landmarkModel.OnDocked -= OpenWithClouds;
         _playerStateModel.OnStateChanged -= Hide;
         _settingsModel.OnChanged -= Preview;
     }
@@ -52,10 +60,17 @@ public class ComfortVignetteView : MonoBehaviour, ITunnelingVignetteProvider
         _renderer.enabled = _vignette.currentParameters.apertureSize < 1;
     }
 
-    private void ShowOnDeparture()
+    private void CloseWithClouds(LandmarkView destination)
     {
         if (_settingsModel.ComfortVignette)
-            Wait(DepartureDelay, Show);
+            Show(WhileSailing);
+    }
+
+    private void OpenWithClouds()
+    {
+        // Switched off on the way, it is already going, and faster
+        if (_settingsModel.ComfortVignette)
+            Hide(WhileSailing);
     }
 
     private void Preview()
@@ -65,27 +80,30 @@ public class ComfortVignetteView : MonoBehaviour, ITunnelingVignetteProvider
             return;
 
         _wasOn = isOn;
-        Hide();
         if (!isOn)
+        {
+            Hide(null);
             return;
+        }
 
-        Show();
-        Wait(PreviewDuration, Hide);
+        Show(null);
+        if (!_landmarkModel.IsSailing)
+            _timer = DOVirtual.DelayedCall(PreviewDuration, () => Hide(null)).SetLink(gameObject);
     }
 
-    private void Wait(float duration, TweenCallback action)
+    private void Show(VignetteParameters parameters)
     {
         _timer.Kill();
-        _timer = DOVirtual.DelayedCall(duration, action).SetLink(gameObject);
+        vignetteParameters = parameters;
+        _vignette.BeginTunnelingVignette(this);
     }
 
-    private void Show() => _vignette.BeginTunnelingVignette(this);
+    private void Hide(PlayerState state) => Hide(null);
 
-    private void Hide(PlayerState state) => Hide();
-
-    private void Hide()
+    private void Hide(VignetteParameters parameters)
     {
         _timer.Kill();
+        vignetteParameters = parameters;
         _vignette.EndTunnelingVignette(this);
     }
 }

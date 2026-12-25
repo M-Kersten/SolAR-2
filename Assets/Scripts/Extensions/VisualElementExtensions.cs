@@ -20,4 +20,31 @@ public static class VisualElementExtensions
             place.width / whole.width,
             place.height / whole.height);
     }
+
+    public static void PutAt(this VisualElement element, Rect place)
+    {
+        element.style.position = Position.Absolute;
+        element.style.left = place.x;
+        element.style.top = place.y;
+        element.style.width = place.width;
+        element.style.height = place.height;
+    }
+
+    /// <summary>Adds a square picture or shape around a point.</summary>
+    public static VisualElement AddMark(this VisualElement parent, string style, Vector2 middle, float size)
+    {
+        var mark = new VisualElement();
+        mark.AddToClassList(style);
+        mark.PutAt(new Rect(middle - Vector2.one * (size / 2), Vector2.one * size));
+        parent.Add(mark);
+        return mark;
+    }
+
+    public static VisualElement AddCircle(this VisualElement parent, string style, Vector2 middle, float radius)
+    {
+        var circle = parent.AddMark(style, middle, radius * 2);
+        circle.style.borderTopLeftRadius = circle.style.borderTopRightRadius = radius;
+        circle.style.borderBottomLeftRadius = circle.style.borderBottomRightRadius = radius;
+        return circle;
+    }
 }

@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="page" class="page">
+        <ui:VisualElement class="page__waves story__waves" />
+        <ui:VisualElement name="asker" class="story__asker" />
+        <ui:Label name="first-line" class="story__question" />
+        <ui:Label name="second-line" class="story__question story__question--second" />
+        <ui:VisualElement name="pictures" class="map__layer" />
+        <ui:VisualElement name="words" class="map__layer" />
+        <ui:VisualElement name="footer" class="map__layer">
+            <ui:VisualElement class="page__arrow page__arrow--next" />
+            <ui:Label text="Our story" class="page__number" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

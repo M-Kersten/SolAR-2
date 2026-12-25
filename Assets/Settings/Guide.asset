@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7b346a1f35b44aa81dfbfe6fa322643, type: 3}
+  m_Name: Guide
+  m_EditorClassIdentifier: 
+  WayDialog: {fileID: 11400000, guid: 11b54d7f4b5542ff8d28628f6a8fb445, type: 2}
+  LookAroundDialog: {fileID: 11400000, guid: bdbffd58ff1b43dcb21c21f659216f36, type: 2}
+  FlyOnDialog: {fileID: 11400000, guid: d2cb7621d10e04465b1cc3fd6b99b7c9, type: 2}
+  LeaveDialog: {fileID: 11400000, guid: 26aaa1dd9bff4c9a9b23d57e7beec476, type: 2}
+  MoreDialog: {fileID: 11400000, guid: 4b8a9331a17e8419ab7d37bc8dd62935, type: 2}
+  AllVisitedDialog: {fileID: 11400000, guid: fd7da652d1a748a8965c25cd4102ab1d, type: 2}
+  InSpace:
+  - Dialogs:
+    - {fileID: 11400000, guid: 1a4e8dc28d2e4852b3e679bd5341fda7, type: 2}
+    After: {fileID: 0}
+  - Dialogs:
+    - {fileID: 11400000, guid: 228f96322383460587d407176ead3566, type: 2}
+    - {fileID: 11400000, guid: 92d1df8246a3476f8dfba6bcc5c049f7, type: 2}
+    After: {fileID: 11400000, guid: 9ed2c9341b1824fa4bedaea02f7d95c6, type: 2}
+  - Dialogs:
+    - {fileID: 11400000, guid: a978837685064f2ebdb09c5a0ddff07b, type: 2}
+    After: {fileID: 0}
+  OnPlanets:
+  - Planet: {fileID: 11400000, guid: e66a8b3940f8840889ed122a276bd3b3, type: 2}
+    Dialogs:
+    - {fileID: 11400000, guid: a166eb73f74047279045cb222d24a195, type: 2}
+    - {fileID: 11400000, guid: ca4465ecd7994fee90304e490c7cfe63, type: 2}
+  - Planet: {fileID: 11400000, guid: 9ed2c9341b1824fa4bedaea02f7d95c6, type: 2}
+    Dialogs:
+    - {fileID: 11400000, guid: 79346c94ec8a4d6189d96120c8905b0c, type: 2}
+    - {fileID: 11400000, guid: 4cf4e3bd499647e3b7bd82b0e8e4baa1, type: 2}
+  - Planet: {fileID: 11400000, guid: 41160a7c28e5f4f609fa89ab9fa49e2c, type: 2}
+    Dialogs:
+    - {fileID: 11400000, guid: 536a9a95dcb740e4b43fc7aee2194a15, type: 2}
+    - {fileID: 11400000, guid: 8c8373ca43924ec1a9499567e9854dca, type: 2}
+  - Planet: {fileID: 11400000, guid: 5e701a7185a694142ab43cbef0ead11e, type: 2}
+    Dialogs:
+    - {fileID: 11400000, guid: 64e1250fabcd4def85e1150e0f385242, type: 2}
+    - {fileID: 11400000, guid: 06ab78ad491142fa9665241199837547, type: 2}
+  - Planet: {fileID: 11400000, guid: ce338a7fdd06847719d166ec83018f6d, type: 2}
+    Dialogs:
+    - {fileID: 11400000, guid: 3521af073e54427e967cc63a85eac1e7, type: 2}
+    - {fileID: 11400000, guid: 7ad16f4307e24c0e8c3257a5642b4f82, type: 2}
+  - Planet: {fileID: 11400000, guid: da57680b700194021b13f674fa70791a, type: 2}
+    Dialogs:
+    - {fileID: 11400000, guid: bca3698cc18f4a0fb68e477766ca851c, type: 2}
+    - {fileID: 11400000, guid: b0d63dc6f12c480b85f0af044c7f9514, type: 2}
+  - Planet: {fileID: 11400000, guid: f1556d4eaaf694a76bc90690799088ab, type: 2}
+    Dialogs:
+    - {fileID: 11400000, guid: dd9459519df8492188bd2ca900044711, type: 2}
+    - {fileID: 11400000, guid: aa9dc798935740a4b6d152476f82c45d, type: 2}
+  - Planet: {fileID: 11400000, guid: dbfc3b495960044b09a61b475fb83735, type: 2}
+    Dialogs:
+    - {fileID: 11400000, guid: 0685451dfb834232aee8f36f336169c2, type: 2}
+    - {fileID: 11400000, guid: fb828fba870040d891854c5dc2fdc96a, type: 2}

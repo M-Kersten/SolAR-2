@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53671d191e95545779f5d68939f1cd54, type: 3}
+  m_Name: SlowHello
+  m_EditorClassIdentifier: Assembly-CSharp::MinigameInfo
+  Lines:
+  - Name: Answer
+    Dialog: {fileID: 11400000, guid: 2ab35d279b4b4f7ea163910967a0f24f, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Beeps
+    Dialog: {fileID: 11400000, guid: f71247881a464decb74e40efd90c8e37, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Goddess
+    Dialog: {fileID: 11400000, guid: 8088586676174aa9bc06c1298bba791d, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Heard
+    Dialog: {fileID: 11400000, guid: 823d9407a32549198cf6e486465c1854, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Heater
+    Dialog: {fileID: 11400000, guid: 25bd353fe6db475b829164e0bcb05473, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Hello
+    Dialog: {fileID: 11400000, guid: 17b99477c06e42779022f59b7424df64, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: InTime
+    Dialog: {fileID: 11400000, guid: 7d7b7f6a2142485495ec2678be08ee05, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: LaunchPad
+    Dialog: {fileID: 11400000, guid: 4c78bbc542b643fc81365162576e4fff, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Next
+    Dialog: {fileID: 11400000, guid: 11d32b483d34412c80fdf2eb3e576777, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Past
+    Dialog: {fileID: 11400000, guid: 9a38bb822a994524be225756eba4aadb, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Radios
+    Dialog: {fileID: 11400000, guid: 34c0b71b16d84c74af57005f3348426a, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Trick
+    Dialog: {fileID: 11400000, guid: 2eebff95f07b42d49982a26d6eaf340b, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Winds
+    Dialog: {fileID: 11400000, guid: 5058d994e0904a4fa3c7a90ba8c7b3a4, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: World
+    Dialog: {fileID: 11400000, guid: a0173e19495b49cb85645851ab32258b, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Question
+    Dialog: {fileID: 11400000, guid: c3d2c6ec0a59f4f7b82303b21beeb8de, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  Story: []
+  Labels: []
+  Strips: []
+  HidesLandmarks: 1
+  LowestWords: 60
+  MusicVolume: 0.5

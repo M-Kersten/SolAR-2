@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6138be4115a58424ab167fd92bcb7daf, type: 3}
+  m_Name: FullTour
+  m_EditorClassIdentifier: Assembly-CSharp::TourInfo
+  Stops:
+  - Planet: {fileID: 11400000, guid: e66a8b3940f8840889ed122a276bd3b3, type: 2}
+    OnTheWay: []
+    CallDialog: {fileID: 11400000, guid: 44249791d25214220b02d2f8023761f6, type: 2}
+    FindDialog: {fileID: 0}
+    LeaveDialog: {fileID: 0}
+  - Planet: {fileID: 11400000, guid: 9ed2c9341b1824fa4bedaea02f7d95c6, type: 2}
+    OnTheWay: []
+    CallDialog: {fileID: 11400000, guid: f9592b4593f764a34b6f1389c7a2284e, type: 2}
+    FindDialog: {fileID: 0}
+    LeaveDialog: {fileID: 0}
+  - Planet: {fileID: 11400000, guid: 41160a7c28e5f4f609fa89ab9fa49e2c, type: 2}
+    OnTheWay: []
+    CallDialog: {fileID: 11400000, guid: fe2f96e0916be4fa9bb4f7479b2b144c, type: 2}
+    FindDialog: {fileID: 0}
+    LeaveDialog: {fileID: 0}
+  - Planet: {fileID: 11400000, guid: 5e701a7185a694142ab43cbef0ead11e, type: 2}
+    OnTheWay: []
+    CallDialog: {fileID: 11400000, guid: 2e279bd5e4a9646a8943c139305f0d03, type: 2}
+    FindDialog: {fileID: 0}
+    LeaveDialog: {fileID: 0}
+  - Planet: {fileID: 11400000, guid: ce338a7fdd06847719d166ec83018f6d, type: 2}
+    OnTheWay:
+    - {fileID: 11400000, guid: 228f96322383460587d407176ead3566, type: 2}
+    - {fileID: 11400000, guid: bc65d4e5b247430795078bd434fc871f, type: 2}
+    - {fileID: 11400000, guid: 5e7afeea4efc43b687641eb1cbe298a3, type: 2}
+    CallDialog: {fileID: 11400000, guid: 3e42ea2c1751d45acb5765cf20d92162, type: 2}
+    FindDialog: {fileID: 0}
+    LeaveDialog: {fileID: 0}
+  - Planet: {fileID: 11400000, guid: da57680b700194021b13f674fa70791a, type: 2}
+    OnTheWay: []
+    CallDialog: {fileID: 11400000, guid: 7b8c86c3674a046d3ac25bd710d02af7, type: 2}
+    FindDialog: {fileID: 0}
+    LeaveDialog: {fileID: 0}
+  - Planet: {fileID: 11400000, guid: f1556d4eaaf694a76bc90690799088ab, type: 2}
+    OnTheWay: []
+    CallDialog: {fileID: 11400000, guid: 697c74efea3c24aac85fc491c950192c, type: 2}
+    FindDialog: {fileID: 0}
+    LeaveDialog: {fileID: 0}
+  - Planet: {fileID: 11400000, guid: dbfc3b495960044b09a61b475fb83735, type: 2}
+    OnTheWay: []
+    CallDialog: {fileID: 11400000, guid: a7a89a51c439240908356365cd96a640, type: 2}
+    FindDialog: {fileID: 0}
+    LeaveDialog: {fileID: 0}
+  HomeDialog: {fileID: 11400000, guid: cb7fe4dbfc21c4c2a9174e89a0518388, type: 2}
+  Help:
+  - Step: 5
+    ArrowDelay: 9
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 15
+    RepeatDelay: 25
+  - Step: 6
+    ArrowDelay: 9
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 15
+    RepeatDelay: 25
+  - Step: 7
+    ArrowDelay: 5
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 15
+    RepeatDelay: 25
+  - Step: 10
+    ArrowDelay: 8
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 15
+    RepeatDelay: 25

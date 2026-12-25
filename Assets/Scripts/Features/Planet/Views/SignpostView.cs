@@ -7,8 +7,6 @@ public class SignpostView : MonoBehaviour
 {
     private const float Distance = 1.04f;
     private const float Angle = 16;
-    // At a landmark it stands further to the side, so the player can see what they came for
-    private const float AngleAtLandmark = 42;
     private const float ArrowBelowEyes = .24f;
     // How far the pole of the model reaches below the arrow, and how much of it is in the ground
     private const float PoleLength = 1.45f;
@@ -85,9 +83,22 @@ public class SignpostView : MonoBehaviour
         _menuModel.OnScreenChanged -= OnMenuChanged;
     }
 
-    private void PlaceNearPlayer() => Place(_playerRig.FlatForward, Angle);
+    /// <summary>
+    /// In sight of the player, but not where they land between so many landmarks that it would always be in front of one.
+    /// There it stands beside them.
+    /// </summary>
+    private void PlaceNearPlayer()
+    {
+        var start = _landmarkModel.Current;
+        var isBesideThem = start != null && Mathf.Abs(start.SignpostAngle) > PlayerRig.FurthestAside;
+        Place(_playerRig.FlatForward, isBesideThem ? start.SignpostAngle : Angle);
+    }
 
-    private void PlaceNearLandmark() => Place(_playerRig.FlatDirectionTo(_landmarkModel.Current.Middle), AngleAtLandmark);
+    private void PlaceNearLandmark()
+    {
+        var landmark = _landmarkModel.Current;
+        Place(_playerRig.FlatDirectionTo(landmark.Sight), landmark.SignpostAngle);
+    }
 
     private void Place(Vector3 ahead, float angle)
     {

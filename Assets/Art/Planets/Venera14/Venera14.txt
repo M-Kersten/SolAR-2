@@ -1,0 +1,25 @@
+# How to read this: Docs/Characters/README.md
+# The twin sleeps until the player points at it. TwinView tells which mood comes then
+
+[Body]
+Neck: Body 16 4
+Eyes: Eye 26
+Blinks: LidTop LidBottom
+Springs: Body 5 .8, Hat 9 .45, Arm 13 .7, Forearm 13 .7, Hand 13 .7, Drill 6 .8
+
+[Stories]
+Alone: Sleep 9-12
+Welcome: Sleep 5
+Stay: Sleep 9-14
+Meet: Sleep 3
+Act: Sleep 6
+
+[Moods]
+Sleep: Body 6 0 -4, LidTop 60 0 0, LidBottom -36 0 0, +Hat 0 -.01 .02, Hat 13 0 -4, Arm -10.7 59.1 18.4, Forearm 2.5 -11.9 12.6, Hand -7.6 -17.2 27.3, Swing=.9, ~Body 1.5 0 0
+Surprised: Looks, Body -8 0 0, LidTop -34 0 0, LidBottom 24 0 0, PupilSmall=100, +Hat 0 .085 -.02, Hat -13 0 6, Arm -30 -20 10, Forearm -70 0 -8, Hand -30 0 -20
+Hello: Looks, Body -2 0 -5, LidTop 4 0 0, LidBottom -18 0 0, PupilWide=60, +Hat .015 .060 0, Hat -10 0 -13, Arm -57.2 9.5 -6.4, Forearm -104.2 0 -.3, Hand -16.1 0 10.5, Swing=2.4, ~Body 0 0 2.5
+Lift: Looks, Body 5 -4 -3, LidTop -6 0 0, LidBottom 6 0 0, PupilWide=60, Hat 2 0 3, Arm 18 55.3 7.3, Forearm -56.7 -1.8 19.2, Hand -16.6 -27.3 62.7, Swing=1
+Push: Body 9 -7 -5, Eye 22 -26 0, LidTop -4 0 0, LidBottom 6 0 0, PupilSmall=40, Hat 5 0 3, Arm 16.9 58.2 0.2, Forearm -36.2 -12.6 13.8, Hand -14.2 -26.3 28.9, Swing=1
+Look: Body 12 -9 -6, Eye 24 -26 0, LidTop -26 0 0, LidBottom 18 0 0, PupilSmall=80, Hat 8 0 5, Arm -0.3 57.6 -13.6, Forearm -41 -29.6 -19, Hand -21.2 -38.2 54.1, Swing=1
+Happy: Looks, Body -4 0 4, LidTop 6 0 0, LidBottom -30 0 0, PupilWide=80, Hat -6 0 6, Arm .4 11.7 46.2, Forearm -120.0 0 32.0, Hand -25.8 0 -6.7, Swing=7.5, ~Forearm 0 0 14, ~Hand 0 0 8, ~Body 0 0 1.5
+Curious: Looks, Body 7 0 6, Eye -6 -2 0, LidTop -8 0 0, LidBottom 8 0 0, PupilWide=100, Hat -5 0 -3, Arm -9.7 -11.9 3.5, Forearm -30 0 -6, Swing=.9, ~Body 1 0 2

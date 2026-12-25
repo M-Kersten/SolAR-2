@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
+  m_Name: Dialog_Later
+  m_EditorClassIdentifier: 
+  Text: '[Planet] comes later. First we fly to [Next]!'
+  Animation: 9
+  Sound: {fileID: 0}
+  CustomDuration: 0
+  EndlessDuration: 0
+  PlanetVoices:
+  - Planet: 1
+    Next: 2
+    Sound: {fileID: 8300000, guid: 79ac05f659c441fb84e24c14dc4f6381, type: 3}
+  - Planet: 1
+    Next: 3
+    Sound: {fileID: 8300000, guid: 5e9b8ffe209f49b4a4fcdddb46f83554, type: 3}
+  - Planet: 1
+    Next: 5
+    Sound: {fileID: 8300000, guid: a285a47a82e2427891d1387fccb5987a, type: 3}
+  - Planet: 2
+    Next: 3
+    Sound: {fileID: 8300000, guid: 7b47f9c36d0645d8a93d99b6a7464478, type: 3}
+  - Planet: 5
+    Next: 2
+    Sound: {fileID: 8300000, guid: 1ccb81f4703b465da05ca01ba26caf10, type: 3}
+  - Planet: 5
+    Next: 3
+    Sound: {fileID: 8300000, guid: 1301fc51a0a64dbcac92f9fb40e2f965, type: 3}
+  - Planet: 6
+    Next: 1
+    Sound: {fileID: 8300000, guid: 6836fa8181964a0ebed8c53472a20cc8, type: 3}
+  - Planet: 6
+    Next: 2
+    Sound: {fileID: 8300000, guid: 477c27ed872c43e6b5b589fea84b2bbe, type: 3}
+  - Planet: 6
+    Next: 3
+    Sound: {fileID: 8300000, guid: 2439bdf787214201a03121005a60c021, type: 3}
+  - Planet: 6
+    Next: 5
+    Sound: {fileID: 8300000, guid: 8701d868227b4520b3f9a7b3d98d9e32, type: 3}
+  - Planet: 7
+    Next: 1
+    Sound: {fileID: 8300000, guid: 93b01e493eb048cb99cbe46a274b6ddf, type: 3}
+  - Planet: 7
+    Next: 2
+    Sound: {fileID: 8300000, guid: 88264a267d094c829909faf7b0adec8c, type: 3}
+  - Planet: 7
+    Next: 3
+    Sound: {fileID: 8300000, guid: c31ff569b1614f9d9b134645e41cc45a, type: 3}
+  - Planet: 7
+    Next: 5
+    Sound: {fileID: 8300000, guid: c8cd7cf35dbd4ec38b1577e9bd5440af, type: 3}
+  - Planet: 7
+    Next: 6
+    Sound: {fileID: 8300000, guid: f19aba9e4d7b403098c604ef4f33df6a, type: 3}
+  - Planet: 8
+    Next: 1
+    Sound: {fileID: 8300000, guid: 98e3ee4f20ee421d884c8bd1367e1651, type: 3}
+  - Planet: 8
+    Next: 2
+    Sound: {fileID: 8300000, guid: fe416b0c544b4b51ad21ac4c812a257a, type: 3}
+  - Planet: 8
+    Next: 3
+    Sound: {fileID: 8300000, guid: 7d34a130355f4bf9acc42ad09983b0a5, type: 3}
+  - Planet: 8
+    Next: 5
+    Sound: {fileID: 8300000, guid: 265e4226c62447239eb05b24a3f86cef, type: 3}
+  - Planet: 8
+    Next: 6
+    Sound: {fileID: 8300000, guid: ddc98a47ee474f8cb55f3504085dbc1a, type: 3}
+  - Planet: 8
+    Next: 7
+    Sound: {fileID: 8300000, guid: 309f69b60dae4a689de654e2ebe26108, type: 3}
+  - Planet: 8
+    Next: 9
+    Sound: {fileID: 8300000, guid: 1f4bec2946154507b82fdd35f9c72fb9, type: 3}
+  - Planet: 9
+    Next: 1
+    Sound: {fileID: 8300000, guid: 642286a9fa204ac5b5f593dd2e3dfee0, type: 3}
+  - Planet: 9
+    Next: 2
+    Sound: {fileID: 8300000, guid: 999fbf746b8c4cef89a500eb2eddd338, type: 3}
+  - Planet: 9
+    Next: 3
+    Sound: {fileID: 8300000, guid: 0a34df33f1ff49aba1c152808dec2109, type: 3}
+  - Planet: 9
+    Next: 5
+    Sound: {fileID: 8300000, guid: 0e0e3e26a0f54f3780c4cfbcb64cc716, type: 3}
+  - Planet: 9
+    Next: 6
+    Sound: {fileID: 8300000, guid: 7c0c9cd980f540f082b33b8e4a9d3216, type: 3}
+  - Planet: 9
+    Next: 7
+    Sound: {fileID: 8300000, guid: 277c3d5875b54ed1ad2ad78e6e3996eb, type: 3}

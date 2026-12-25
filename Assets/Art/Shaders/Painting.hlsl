@@ -36,6 +36,12 @@ float2 PlaceInPainting(float3 direction)
     return float2(around + .5, height);
 }
 
+/// What the sun adds to a painting in the dark: its color as a square root, and in alpha when it gets there. 1 is first
+TEXTURE2D(_Sunlight);
+SAMPLER(sampler_Sunlight);
+/// How far the sunlight has come: 0 is nowhere, more than 1.2 is everywhere. Set by MovingShadowView
+half _SunlightReach;
+
 half3 SamplePainting(float3 direction)
 {
     return SAMPLE_TEXTURE2D(_Painting, sampler_Painting, PlaceInPainting(direction)).rgb;
@@ -51,6 +57,22 @@ half3 SampleStrikes(float2 place)
         // The picture has the square root, which leaves more steps for faint light
         half4 strikes = SAMPLE_TEXTURE2D(_Strikes, sampler_Strikes, place);
         light = dot(strikes * strikes, _StrikeLight) * _StrikeColor;
+    }
+
+    return light;
+}
+
+half3 SampleSunlight(float2 place)
+{
+    half3 light = 0;
+    // Most of the time the sun is hidden, and then there is nothing to look up
+    UNITY_BRANCH
+    if (_SunlightReach > 0)
+    {
+        half4 sunlight = SAMPLE_TEXTURE2D(_Sunlight, sampler_Sunlight, place);
+        // A shadow of something that is far away has a soft edge
+        half edge = 1 - _SunlightReach;
+        light = sunlight.rgb * sunlight.rgb * smoothstep(edge, edge + .2h, sunlight.a);
     }
 
     return light;

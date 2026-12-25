@@ -4,11 +4,13 @@ using UnityEngine;
 /// <summary>Moves the player between the parts of the game. Everything else follows the state.</summary>
 public class PlayerStateController : MonoBehaviour
 {
+    private DialogController _dialogController;
     private FaderModel _faderModel;
     private PlayerStateModel _playerStateModel;
 
     private void Awake()
     {
+        _dialogController = App.Get<DialogController>();
         _faderModel = App.Get<FaderModel>();
         _playerStateModel = App.Get<PlayerStateModel>();
     }
@@ -22,10 +24,17 @@ public class PlayerStateController : MonoBehaviour
 
     public void BackToMainMenu() => FadeTo(PlayerState.Intro);
 
+    /// <summary>The solar system comes into the player's room. They keep seeing that room, so nothing turns black.</summary>
+    public void RiseSun() => _playerStateModel.UpdateState(PlayerState.Placing);
+
     /// <summary>Shows the player's room to put the solar system in, for the first time or again.</summary>
     public void MoveSolarSystem() => FadeTo(PlayerState.Placing);
 
-    public void BackToSpace() => FadeTo(PlayerState.Space);
+    public void BackToSpace()
+    {
+        _dialogController.FallSilent();
+        FadeTo(PlayerState.Space);
+    }
 
     public void Land() => FadeTo(PlayerState.Surface);
 

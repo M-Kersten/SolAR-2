@@ -3,8 +3,9 @@ using DG.Tweening;
 using UnityEngine;
 
 /// <summary>
-/// The pad of paper in the passport. The player turns a page by pressing a lower corner. There are three sheets: the page
-/// on the pad, the page that turns, and the page that hangs behind the case.
+/// The pad of paper in the passport: first the story, on a planet the map of that planet, and then the trips. The player turns
+/// a page by pressing a lower corner. There are three sheets: the page on the pad, the page that turns, and the page that hangs behind
+/// the case.
 /// </summary>
 [RequireComponent(typeof(AudioSource))]
 public class PassportPagesView : MonoBehaviour
@@ -13,6 +14,12 @@ public class PassportPagesView : MonoBehaviour
     private const float TurnDuration = .52f;
     private const float WetDuration = .59f;
     private const float DryDuration = .7f;
+
+    [SerializeField]
+    private StoryPrints _story;
+
+    [SerializeField]
+    private MapPrints _map;
 
     [SerializeField]
     private PassportPrints _prints;
@@ -50,12 +57,15 @@ public class PassportPagesView : MonoBehaviour
     private bool _isEnabled;
     private bool _isCoverOpen;
 
-    private int LastPage => _passportModel.Trips.Length;
+    private int FirstTrip => _map.IsPrinted ? 2 : 1;
+    private int LastPage => FirstTrip + _passportModel.Trips.Length - 1;
 
     private void Awake()
     {
         _audioSource = GetComponent<AudioSource>();
         _passportModel = App.Get<PassportModel>();
+        _story.OnPrinted += Refresh;
+        _map.OnPrinted += Refresh;
         _prints.OnPrinted += Refresh;
         _backCorner.OnPointedAtChanged += isPointedAt => PointAt(-1, isPointedAt);
         _nextCorner.OnPointedAtChanged += isPointedAt => PointAt(1, isPointedAt);
@@ -71,6 +81,8 @@ public class PassportPagesView : MonoBehaviour
 
     private void OnDestroy()
     {
+        _story.OnPrinted -= Refresh;
+        _map.OnPrinted -= Refresh;
         _prints.OnPrinted -= Refresh;
     }
 
@@ -88,9 +100,17 @@ public class PassportPagesView : MonoBehaviour
         UpdateHanging();
     }
 
+    /// <param name="ahead">Where the top of the map points</param>
+    public void OpenAtStory(Vector3 ahead)
+    {
+        _map.Print(ahead);
+        _page = 0;
+        Refresh();
+    }
+
     public void OpenAt(PassportTrip trip)
     {
-        _page = Array.IndexOf(_passportModel.Trips, trip);
+        _page = FirstTrip + Array.IndexOf(_passportModel.Trips, trip);
         Refresh();
     }
 
@@ -132,15 +152,21 @@ public class PassportPagesView : MonoBehaviour
 
     private void Print(PaperSheet sheet, int page)
     {
-        if (page == LastPage)
+        if (page == 0)
         {
-            sheet.Show(_prints.PlaceOfLast());
+            sheet.Show(_story.Sheet, _story.Place);
             return;
         }
 
-        var trip = _passportModel.Trips[page];
+        if (page < FirstTrip)
+        {
+            sheet.Show(_map.Sheet, _map.Place);
+            return;
+        }
+
+        var trip = _passportModel.Trips[page - FirstTrip];
         var isWaiting = trip == _passportModel.Waiting;
-        sheet.Show(isWaiting ? _prints.PlaceWithoutStamp() : _prints.PlaceOf(trip));
+        sheet.Show(_prints.Sheet, isWaiting ? _prints.PlaceWithoutStamp() : _prints.PlaceOf(trip));
         if (!isWaiting && _passportModel.HasMade(trip))
             sheet.Stamp(trip.Stamp, trip.StampAngle, false);
     }

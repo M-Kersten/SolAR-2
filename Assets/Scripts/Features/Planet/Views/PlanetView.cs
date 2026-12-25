@@ -19,8 +19,11 @@ public class PlanetView : MonoBehaviour
     private SphereCollider _target;
     private Vector3 _originalScale;
     private PlanetController _planetController;
+    private PlanetModel _planetModel;
     private PlayerRig _playerRig;
 
+    /// <summary>What the player points at.</summary>
+    public Collider Target => _target;
     /// <summary>Radius of the visible planet in the world. The planet models all have a radius of 1.</summary>
     public float Radius => transform.lossyScale.x;
 
@@ -29,12 +32,19 @@ public class PlanetView : MonoBehaviour
         _target = GetComponent<SphereCollider>();
         _originalScale = transform.localScale;
         _planetController = App.Get<PlanetController>();
+        _planetModel = App.Get<PlanetModel>();
         _playerRig = App.Get<PlayerRig>();
 
         var interactable = GetComponent<XRSimpleInteractable>();
         interactable.selectEntered.AddListener(_ => _planetController.Select(this));
         interactable.firstHoverEntered.AddListener(_ => SetPointedAt(true));
         interactable.lastHoverExited.AddListener(_ => SetPointedAt(false));
+        _planetModel.Add(this);
+    }
+
+    private void OnDestroy()
+    {
+        _planetModel.Remove(this);
     }
 
     private void Update()

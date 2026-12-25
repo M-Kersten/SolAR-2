@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
   m_Name: Dialog_Jupiter_NightSide_Invitation
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
-  Text: Shall we sail to the night side? I see lightning there!
+  Text: I see Juno on the night side! Shall we go there?
   Animation: 6
-  Sound: {fileID: 0}
+  Sound: {fileID: 8300000, guid: 242a9f2460e547bf8cdc5d041664b5a4, type: 3}
   CustomDuration: 0
   EndlessDuration: 0

@@ -27,10 +27,16 @@ public class PlanetInfo : ScriptableObject
     [Tooltip("Off when the haze is already in the painting of the landscape, or when there is no air")]
     public bool HasFog = true;
     public DialogItem PlanetWelcomeDialog;
+    [Tooltip("What the robot says while the ticket comes out of the machine. Can be empty")]
+    public DialogItem DepartureDialog;
     [Tooltip("Who the player meets in the painted place. The robot's words about them are printed before that place is loaded")]
     public LandmarkInfo Neighbor;
     [Tooltip("The places that the lookout deck sails to, also the one where the player lands. For the same reason they are here")]
     public LandmarkInfo[] Stops = { };
+    [Tooltip("What the player can do here together with who they meet. Can be empty")]
+    public MinigameInfo Minigame;
+    [Tooltip("A loop. The wind is not in it: that belongs to the place")]
+    public AudioClip Music;
 
     /// <summary>Everything on the planet that the robot can tell about.</summary>
     public IEnumerable<LandmarkInfo> LandmarkInfos

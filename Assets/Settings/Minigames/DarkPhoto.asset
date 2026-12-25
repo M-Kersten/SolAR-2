@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53671d191e95545779f5d68939f1cd54, type: 3}
+  m_Name: DarkPhoto
+  m_EditorClassIdentifier: Assembly-CSharp::MinigameInfo
+  Lines:
+  - Name: Answer
+    Dialog: {fileID: 11400000, guid: 381d443e2f7b4d349cb150bb9ca99833, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Blurred
+    Dialog: {fileID: 11400000, guid: 1346430c61184c6fad2b8aaac0193239, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Body
+    Dialog: {fileID: 11400000, guid: 6bf194e4ecbe41f4af0f829d1341ad53, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Dark
+    Dialog: {fileID: 11400000, guid: 2990e8fea63047b78cee73a33230e75d, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Hello
+    Dialog: {fileID: 11400000, guid: 99a0f007f79e4bf48496183157850bda, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Neck
+    Dialog: {fileID: 11400000, guid: 6aa6cb49e9774569b3cfd5ed26387dc2, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Next
+    Dialog: {fileID: 11400000, guid: a66ef464fcfe4c688248f858aedee306, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Nobody
+    Dialog: {fileID: 11400000, guid: c38f666e5e1e4f3bb8d992bf8b41c641, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Numbers
+    Dialog: {fileID: 11400000, guid: 4d4129582048482fa8c2eda004771913, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: OnItsSide
+    Dialog: {fileID: 11400000, guid: 1c899faf46e444dd8ca350661486b02e, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Trick
+    Dialog: {fileID: 11400000, guid: 036e37344a9d46c597cb3c365f7a4437, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Turned
+    Dialog: {fileID: 11400000, guid: 033772d4f38e4828bb055cde41d6568c, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Visit
+    Dialog: {fileID: 11400000, guid: 85c6fa7a4b1149a0a29324d0f361b380, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Question
+    Dialog: {fileID: 11400000, guid: c3d2c6ec0a59f4f7b82303b21beeb8de, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  Story: []
+  Labels: []
+  Strips: []
+  HidesLandmarks: 1
+  LowestWords: 60
+  MusicVolume: 0.5

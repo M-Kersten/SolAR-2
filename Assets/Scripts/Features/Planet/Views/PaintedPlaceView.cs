@@ -24,6 +24,7 @@ public class PaintedPlaceView : MonoBehaviour
     [SerializeField, Tooltip("Light that the planet below throws on the signs. Only needed when the sun is behind them")]
     private Vector3 _planetShine;
 
+    private float _groundBelowFloor;
     private PlanetModel _planetModel;
     private PlayerRig _playerRig;
 
@@ -46,26 +47,48 @@ public class PaintedPlaceView : MonoBehaviour
         Shader.SetGlobalVector(PlanetShine, Vector4.zero);
     }
 
-    private void FacePlayer(Vector3 ground)
+    private void FacePlayer(Vector3 ground) => FacePlayer();
+
+    private void FacePlayer()
     {
         var eyes = _playerRig.Camera.transform.position;
         transform.RotateAround(eyes, Vector3.up, Vector3.SignedAngle(transform.forward, _playerRig.FlatForward, Vector3.up));
+        HangPainting(eyes);
+        Shader.SetGlobalFloat(PaintingTurn, transform.eulerAngles.y * Mathf.Deg2Rad);
+    }
+
+    private void HangPainting(Vector3 eyes)
+    {
         _painting.position = eyes;
         // Seen from the point where it was painted from, a painting looks the same at every size. So it can grow with the
         // player until its ground is under their feet
         if (_painterHeight > 0)
-            _painting.localScale = Vector3.one * (Mathf.Max(eyes.y - _playerRig.FloorHeight, LowestEyes) / _painterHeight);
-        Shader.SetGlobalFloat(PaintingTurn, transform.eulerAngles.y * Mathf.Deg2Rad);
+        {
+            var height = Mathf.Max(eyes.y - _playerRig.FloorHeight, LowestEyes) + _groundBelowFloor;
+            _painting.localScale = Vector3.one * (height / _painterHeight);
+        }
     }
 
     /// <summary>Hangs up the painting of another place, while the player only sees clouds. The deck keeps its direction.</summary>
     public void Repaint(PaintedStopView stop)
     {
         _painting = stop.Painting;
-        _painting.position = _playerRig.Camera.transform.position;
+        _painterHeight = stop.PainterHeight;
+        _groundBelowFloor = stop.GroundBelowDeck;
+        HangPainting(_playerRig.Camera.transform.position);
         _sky = stop.Sky;
         RenderSettings.skybox = _sky;
         Shader.SetGlobalVector(PlanetShine, stop.Shine);
+    }
+
+    /// <summary>Hangs up the painting of another place, while the player sees nothing, and turns that place to them.</summary>
+    public void Show(PaintedSpot spot)
+    {
+        _painting = spot.Painting;
+        _painterHeight = spot.PainterHeight;
+        _sky = spot.Sky;
+        RenderSettings.skybox = _sky;
+        FacePlayer();
     }
 
     /// <summary>A painting only looks right from one place, and beside the deck there is nothing to stand on.</summary>

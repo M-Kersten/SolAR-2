@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
+  m_Name: Dialog_PaintFlake_Break
+  m_EditorClassIdentifier: Assembly-CSharp::DialogItem
+  Text: Take a break, or go on? Both are fine.
+  Animation: 12
+  Sound: {fileID: 8300000, guid: 47bd2c19c776c4212bb45a0d00606164, type: 3}
+  CustomDuration: 0
+  EndlessDuration: 0

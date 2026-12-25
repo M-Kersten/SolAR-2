@@ -94,6 +94,7 @@ public class PlanetPosterView : MonoBehaviour
     private PlanetModel _planetModel;
     private PlayerRig _playerRig;
     private PlayerStateModel _playerStateModel;
+    private TourModel _tourModel;
 
     private void Awake()
     {
@@ -105,6 +106,7 @@ public class PlanetPosterView : MonoBehaviour
         _planetModel = App.Get<PlanetModel>();
         _playerRig = App.Get<PlayerRig>();
         _playerStateModel = App.Get<PlayerStateModel>();
+        _tourModel = App.Get<TourModel>();
 
         _planetModel.OnVisitChanged += UpdatePoster;
         _planetModel.OnDeparting += PrintTicket;
@@ -226,7 +228,7 @@ public class PlanetPosterView : MonoBehaviour
     {
         _posterWords.Show(planet);
         _backWords.Show();
-        _landWords.Show(planet.CanLand ? "land" : "soon");
+        ShowLandWords(planet);
 
         _paperMaterial.SetTexture(BaseMap, planet.Poster);
         _paperMaterial.SetColor(LightInk, planet.LightInk);
@@ -239,9 +241,19 @@ public class PlanetPosterView : MonoBehaviour
             _ => Vector4.zero
         });
 
-        _landKey.Prepare(planet.CanLand);
+        _landKey.Prepare(_tourModel.IsOpen(planet));
         _backKey.Prepare(true);
         _ticket.PutBack();
+    }
+
+    private void ShowLandWords(PlanetInfo planet)
+    {
+        if (_tourModel.IsOpen(planet))
+            _landWords.Show("land");
+        else if (_tourModel.Includes(planet))
+            _landWords.Show("first", _tourModel.NextStop.Planet);
+        else
+            _landWords.Show("soon");
     }
 
     private Tween Unroll(float open, float duration) => DOTween.To(() => _open, SetOpen, open, duration);

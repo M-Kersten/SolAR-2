@@ -1,8 +1,10 @@
 using System.Collections;
+using UnityEngine;
 
 /// <summary>
 /// The rover Curiosity, who has been alone on Mars since 2012. From far away the player sees it at work. It looks up when
-/// they point at it, waves when they arrive, and is sad when they leave.
+/// they point at it, waves when they arrive, and is sad when they leave. During the game "Follow the lost river" it does what
+/// that game tells.
 /// </summary>
 public class CuriosityView : CharacterView
 {
@@ -10,6 +12,11 @@ public class CuriosityView : CharacterView
     private LandmarkView _landmark;
     private bool _isNoticed;
     private bool _isVisited;
+    private Vector3? _sight;
+
+    /// <summary>Where the laser comes from.</summary>
+    public Vector3 Eye => EyePosition;
+    protected override Vector3 Sight => _sight ?? base.Sight;
 
     protected override void Awake()
     {
@@ -34,6 +41,19 @@ public class CuriosityView : CharacterView
         _landmarkModel.OnInvitedChanged -= UpdateNoticed;
         _landmarkModel.OnArrived -= UpdateVisited;
     }
+
+    /// <summary>It moves to another stop, while the player can't see it.</summary>
+    public void StandAt(CraterStop stop)
+    {
+        _landmark = stop.Landmark;
+        transform.SetPositionAndRotation(stop.RoverSpot.position, stop.RoverSpot.rotation);
+    }
+
+    /// <summary>At something else than the player. Null is the player again.</summary>
+    public void LookAt(Vector3? place) => _sight = place;
+
+    /// <summary>What it does when nobody asks anything.</summary>
+    public void Stay() => Tell(Repeat("Stay"));
 
     private void UpdateNoticed()
     {

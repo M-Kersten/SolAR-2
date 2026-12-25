@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
   Text: Look, there is Mariner 10! Point at it.
   Animation: 6
-  Sound: {fileID: 0}
+  Sound: {fileID: 8300000, guid: d73a019fb6ab4900b43c17448ee4ed27, type: 3}
   CustomDuration: 0
   EndlessDuration: 0

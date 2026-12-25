@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1faa1a4533c14c278bfc8500a0b0e59, type: 3}
+  m_Name: Uranus_View
+  m_EditorClassIdentifier: Assembly-CSharp::LandmarkInfo
+  Name: High up
+  InvitationDialog: {fileID: 11400000, guid: 8a382e786b95848bca8c38f0b915bd46, type: 2}
+  WelcomeDialog: {fileID: 11400000, guid: 68202192430dc41d69ab38fd47c4eb58, type: 2}
+  Remarks:
+  - Dialog: {fileID: 11400000, guid: 9a7a5ba7c616422ea87b43d1b408302d, type: 2}
+    AsksForHand: 0
+    QuietAfter: 0
+  - Dialog: {fileID: 11400000, guid: 37a80305a97a49f2a4b34069f3caff98, type: 2}
+    AsksForHand: 0
+    QuietAfter: 7
+  PaintedStop: Uranus_View
+  Climb: 0.7
+  IsDetour: 0
+  TurnsUpAt: {fileID: 0}

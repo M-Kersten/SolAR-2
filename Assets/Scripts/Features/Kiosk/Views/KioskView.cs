@@ -5,7 +5,7 @@ using UnityEngine;
 /// The travel agency: a small kiosk that stands on the real floor of the player's room, in its real size. This is the main
 /// menu. On the first visit nobody is there, and a card over the keys asks the player to ring the bell.
 /// </summary>
-[RequireComponent(typeof(AudioSource))]
+[RequireComponent(typeof(AudioSource), typeof(KioskDepartureView))]
 public class KioskView : MonoBehaviour
 {
     // The rig puts the player's eyes at the origin of the scene when they arrive
@@ -19,6 +19,8 @@ public class KioskView : MonoBehaviour
     private const float ShortestLegs = .25f;
 
     private const float GuideDelay = .26f;
+    /// <summary>Time to see the kiosk again, after the view has faded in.</summary>
+    private const float FarewellDelay = 1.6f;
     private const float CardDuration = .62f;
     private const float KeysSway = -2.6f;
     private const float KeysSwayDuration = .7f;
@@ -26,6 +28,9 @@ public class KioskView : MonoBehaviour
     private const float LampSwaySpeed = 1.1f;
     // Of the light from the lamp on the back wall, compared to the sun in space
     private const float LampPower = .1f;
+    /// <summary>When the light has left the lamp and flies in front of the kiosk.</summary>
+    private const float FlyingPower = .45f;
+    private const float PowerSpeed = .5f;
 
     private static readonly int ModelSun = Shader.PropertyToID("_ModelSun");
 
@@ -75,6 +80,8 @@ public class KioskView : MonoBehaviour
     private AudioClip _cardSound;
 
     private AudioSource _audioSource;
+    private KioskDepartureView _departure;
+    private float _power;
     private Vector3 _cardPlace;
     private Sequence _welcome;
     private Tween _sway;
@@ -82,24 +89,31 @@ public class KioskView : MonoBehaviour
     private KioskController _kioskController;
     private KioskModel _kioskModel;
     private MenuModel _menuModel;
+    private PlacementModel _placementModel;
     private PlayerRig _playerRig;
     private PlayerStateModel _playerStateModel;
 
     private void Awake()
     {
         _audioSource = GetComponent<AudioSource>();
+        _departure = GetComponent<KioskDepartureView>();
         _cardPlace = _card.localPosition;
         _kioskController = App.Get<KioskController>();
         _kioskModel = App.Get<KioskModel>();
         _menuModel = App.Get<MenuModel>();
+        _placementModel = App.Get<PlacementModel>();
         _playerRig = App.Get<PlayerRig>();
         _playerStateModel = App.Get<PlayerStateModel>();
+        _kioskModel.Guide = _guide.Mouth;
+        _kioskModel.Lamp = _bulb;
 
         _playerStateModel.OnStateChanged += OnStateChanged;
         _menuModel.OnScreenChanged += OnMenuChanged;
         _kioskModel.OnGuideCalled += Welcome;
         _kioskModel.OnDeparting += SayGoodbye;
         _kioskModel.OnTicketPrinted += PrintTicket;
+        _kioskModel.OnSunrise += SwitchOffKey;
+        _kioskModel.OnFarewell += SayFarewell;
     }
 
     private void Start()
@@ -120,6 +134,8 @@ public class KioskView : MonoBehaviour
         _kioskModel.OnGuideCalled -= Welcome;
         _kioskModel.OnDeparting -= SayGoodbye;
         _kioskModel.OnTicketPrinted -= PrintTicket;
+        _kioskModel.OnSunrise -= SwitchOffKey;
+        _kioskModel.OnFarewell -= SayFarewell;
     }
 
     private bool IsHere => _playerStateModel.CurrentPlayerState == PlayerState.Intro;
@@ -143,6 +159,7 @@ public class KioskView : MonoBehaviour
     private void SetUp()
     {
         _welcome.Kill();
+        _power = LampPower;
         _visuals.SetActive(true);
         _ticket.PutBack();
         _exploreKey.Prepare(true);
@@ -169,8 +186,10 @@ public class KioskView : MonoBehaviour
         _lampHook.localRotation = Quaternion.AngleAxis(LampSway * Mathf.Sin(Time.time * LampSwaySpeed), Vector3.forward);
 
         // The props have no real lights. They know one glowing thing at a time: here the lamp, in space the sun.
-        Vector4 glow = _bulb.position;
-        glow.w = LampPower;
+        var light = _placementModel.Light;
+        Vector4 glow = light != null ? light.position : _bulb.position;
+        _power = Mathf.MoveTowards(_power, light != null ? FlyingPower : LampPower, PowerSpeed * Time.deltaTime);
+        glow.w = _power;
         Shader.SetGlobalVector(ModelSun, glow);
     }
 
@@ -180,7 +199,7 @@ public class KioskView : MonoBehaviour
         var floor = _playerRig.FloorHeight;
         var lowest = floor + FeetHeight + ShortestLegs + LegsBelowCounter;
         var counter = Mathf.Max(-CounterBelowEyes, lowest);
-        transform.position = new Vector3(0, counter, Distance);
+        transform.position = new Vector3(0, counter - _departure.Depth, Distance);
         _legs.localScale = new Vector3(1, (counter - LegsBelowCounter - FeetHeight - floor) / ModelLegs, 1);
         _feet.localPosition = Vector3.up * (floor - counter);
     }
@@ -227,8 +246,34 @@ public class KioskView : MonoBehaviour
         _card.localRotation = Quaternion.AngleAxis(29 * fall, Vector3.right);
     }
 
+    /// <summary>The end of the demo: the guide goes back behind the counter, and the card comes up again.</summary>
+    private void SayFarewell()
+    {
+        UpdateKeys();
+        _welcome = DOTween.Sequence()
+            .AppendInterval(FarewellDelay)
+            .Append(_guide.SayFarewell())
+            .AppendCallback(() => _audioSource.PlayOneShot(_jumpSound))
+            .Append(_guide.JumpDown())
+            .AppendCallback(() =>
+            {
+                _guide.Hide();
+                _card.gameObject.SetActive(true);
+                _audioSource.PlayOneShot(_cardSound);
+            })
+            .Append(DOVirtual.Float(1, 0, CardDuration, DropCard).SetEase(Ease.Linear))
+            .AppendCallback(() =>
+            {
+                _kioskController.WaitForNextPlayer();
+                _bell.SetWaiting(true);
+                UpdateKeys();
+            })
+            .SetLink(gameObject);
+    }
+
     private void SayGoodbye()
     {
+        _guide.StopTalking();
         _exploreKey.Rest(false, true);
         _guide.Play(BotAnimation.Do_Wave_Simple);
         UpdateKeys();
@@ -240,6 +285,8 @@ public class KioskView : MonoBehaviour
         SwayKeys();
     }
 
+    private void SwitchOffKey() => _exploreKey.Rest(false, false);
+
     private void SwayKeys()
     {
         _sway.Kill();
@@ -250,7 +297,7 @@ public class KioskView : MonoBehaviour
 
     private void UpdateKeys()
     {
-        var isOpen = IsHere && !_kioskModel.IsDeparting && _menuModel.IsOpen;
+        var isOpen = IsHere && !_kioskModel.IsDeparting && !_kioskModel.IsClosing && _menuModel.IsOpen;
         var isSettingsOpen = _menuModel.CurrentScreen == MenuScreen.Settings;
         var hasCard = _card.gameObject.activeSelf;
         _exploreKey.SetEnabled(isOpen && !hasCard);

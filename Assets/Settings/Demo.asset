@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6138be4115a58424ab167fd92bcb7daf, type: 3}
+  m_Name: Demo
+  m_EditorClassIdentifier: Assembly-CSharp::TourInfo
+  Stops:
+  - Planet: {fileID: 11400000, guid: e66a8b3940f8840889ed122a276bd3b3, type: 2}
+    CallDialog: {fileID: 11400000, guid: 0aac9688f87a44b7e8a0f4804f56933a, type: 2}
+    FindDialog: {fileID: 11400000, guid: 366ba8645a48247fa86aba073d28d958, type: 2}
+    LeaveDialog: {fileID: 11400000, guid: 3d83680e2ab34486cb4874325188f444, type: 2}
+  - Planet: {fileID: 11400000, guid: 9ed2c9341b1824fa4bedaea02f7d95c6, type: 2}
+    CallDialog: {fileID: 11400000, guid: f9592b4593f764a34b6f1389c7a2284e, type: 2}
+    FindDialog: {fileID: 11400000, guid: 1df4f2f9c97f8498089d3b7272458f91, type: 2}
+    LeaveDialog: {fileID: 11400000, guid: 6ca9bcabbcebe424fbefce1584901b54, type: 2}
+  HomeDialog: {fileID: 11400000, guid: 3d1f0e2c6b8644e129968d2f58df33e2, type: 2}
+  Help:
+  - Step: 1
+    ArrowDelay: 5
+    Dialog: {fileID: 11400000, guid: bdbbd50e31f554aa4abdeab0f7d76ea9, type: 2}
+    DialogForHands: {fileID: 11400000, guid: be0c97d91927d4c378b7c7bf86ed028a, type: 2}
+    DialogDelay: 9
+    RepeatDelay: 20
+  - Step: 2
+    ArrowDelay: 6
+    Dialog: {fileID: 11400000, guid: ef5aa3b74d14446e185f54867ff927e1, type: 2}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 0.2
+    RepeatDelay: 20
+  - Step: 3
+    ArrowDelay: 5
+    Dialog: {fileID: 11400000, guid: 3cb4add04d27249ac9dd073b9cc6e1f4, type: 2}
+    DialogForHands: {fileID: 11400000, guid: e23ac3326146a4850b414110fc311ff5, type: 2}
+    DialogDelay: 11
+    RepeatDelay: 20
+  - Step: 4
+    ArrowDelay: 6
+    Dialog: {fileID: 11400000, guid: a81d7a623b3724d628ba78ffd1cdbbb4, type: 2}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 4
+    RepeatDelay: 20
+  - Step: 5
+    ArrowDelay: 5
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 13
+    RepeatDelay: 25
+  - Step: 6
+    ArrowDelay: 7
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 15
+    RepeatDelay: 25
+  - Step: 7
+    ArrowDelay: 5
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 15
+    RepeatDelay: 25
+  - Step: 8
+    ArrowDelay: 4
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 15
+    RepeatDelay: 25
+  - Step: 9
+    ArrowDelay: 12
+    Dialog: {fileID: 11400000, guid: 1a05909e44e3d409d9eb0c904b32f2c9, type: 2}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 22
+    RepeatDelay: 30
+  - Step: 10
+    ArrowDelay: 8
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 15
+    RepeatDelay: 25
+  - Step: 11
+    ArrowDelay: 11
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 15
+    RepeatDelay: 25
+  - Step: 12
+    ArrowDelay: 6
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 15
+    RepeatDelay: 25
+  - Step: 13
+    ArrowDelay: 7
+    Dialog: {fileID: 11400000, guid: 19d7e09902dd1410dbf92556c4c63943, type: 2}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 13
+    RepeatDelay: 30
+  - Step: 14
+    ArrowDelay: 12
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 15
+    RepeatDelay: 25
+  - Step: 15
+    ArrowDelay: 5
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 15
+    RepeatDelay: 25
+  - Step: 16
+    ArrowDelay: 10
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 12
+    RepeatDelay: 30
+  - Step: 17
+    ArrowDelay: 7
+    Dialog: {fileID: 0}
+    DialogForHands: {fileID: 0}
+    DialogDelay: 15
+    RepeatDelay: 25

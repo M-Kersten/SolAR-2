@@ -12,8 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
   m_Name: Dialog_Introduction
   m_EditorClassIdentifier: 
-  Text: "Hi, I'm Wubbo,\nyour travel guide!"
+  Text: 'Hi, I''m Wubbo,
+
+    your travel guide!'
   Animation: 17
-  Sound: {fileID: 0}
+  Sound: {fileID: 8300000, guid: d075f8e01909c4bc2ad697b7cbc97763, type: 3}
   CustomDuration: 0
   EndlessDuration: 0

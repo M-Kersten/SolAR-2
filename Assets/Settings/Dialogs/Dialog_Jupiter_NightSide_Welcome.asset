@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
   Text: A night on Jupiter lasts only five hours. Look, lightning!
   Animation: 11
-  Sound: {fileID: 0}
+  Sound: {fileID: 8300000, guid: bddf5e4c30704a8fb21983fe66e0f172, type: 3}
   CustomDuration: 0
   EndlessDuration: 0

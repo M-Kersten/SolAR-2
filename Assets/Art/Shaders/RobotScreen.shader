@@ -14,6 +14,8 @@ Shader "SolAR/Robot Screen"
         [NoScaleOffset] _Words("Words (white on black)", 2D) = "black" {}
         _WordsOnSheet("Place On The Sheet (X Y Width Height)", Vector) = (0, 0, 0, 0)
         _WordsBefore("Place Of The Words Before It", Vector) = (0, 0, 0, 0)
+        _WordsBelow("On The Lower Half (Empty = One Print On All Of It)", Vector) = (0, 0, 0, 0)
+        _WordsBelowBefore("On The Lower Half Before It", Vector) = (0, 0, 0, 0)
         _Wipe("From The Old To The New Words", Range(0, 1)) = 1
 
         [Header(Colors)]
@@ -41,6 +43,8 @@ Shader "SolAR/Robot Screen"
         CBUFFER_START(UnityPerMaterial)
             float4 _WordsOnSheet;
             float4 _WordsBefore;
+            float4 _WordsBelow;
+            float4 _WordsBelowBefore;
             float4 _Leds;
             float4 _Words_TexelSize;
             float4 _Size;
@@ -114,9 +118,18 @@ Shader "SolAR/Robot Screen"
 
             /// How much of the LED at this place is under a letter, or of the pixel when that is bigger than half an LED.
             /// The place jumps from LED to LED, so the shader can't find out by itself which mipmap it needs.
-            half Ink(float2 led, float pixel, float4 onSheet)
+            half Ink(float2 led, float pixel, float4 onSheet, float4 below)
             {
-                float2 perLed = onSheet.zw / _Leds.xy;
+                float2 leds = _Leds.xy;
+                if (below.z > 0)
+                {
+                    leds.y *= .5;
+                    bool isBelow = led.y < leds.y;
+                    onSheet = isBelow ? below : onSheet;
+                    led.y -= isBelow ? 0 : leds.y;
+                }
+
+                float2 perLed = onSheet.zw / leds;
                 float2 middle = onSheet.xy + led * perLed;
                 float mip = log2(max(max(pixel, .5) * perLed.x * _Words_TexelSize.z, 1));
                 half ink = 0;
@@ -166,7 +179,10 @@ Shader "SolAR/Robot Screen"
                     // A bright column runs over the screen and leaves the new words behind it
                     float front = _Wipe * (_Leds.x + 12);
                     half isNew = saturate(front - here.x);
-                    half ink = lerp(Ink(here, led.pixel, _WordsBefore), Ink(here, led.pixel, _WordsOnSheet), isNew);
+                    half ink = lerp(
+                        Ink(here, led.pixel, _WordsBefore, _WordsBelowBefore),
+                        Ink(here, led.pixel, _WordsOnSheet, _WordsBelow),
+                        isNew);
                     half column = saturate(1 - abs(front - 1.5 - here.x) / 2) * (_Wipe < 1 ? .55h : 0);
                     half on = max(ink, column);
 

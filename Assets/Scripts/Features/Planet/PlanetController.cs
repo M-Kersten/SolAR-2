@@ -7,16 +7,20 @@ public class PlanetController : MonoBehaviour
     private const float DepartureDelay = .8f;
 
     private DialogController _dialogController;
+    private FaderModel _faderModel;
     private PlanetModel _planetModel;
     private PlayerStateController _playerStateController;
     private PlayerStateModel _playerStateModel;
+    private TourModel _tourModel;
 
     private void Awake()
     {
         _dialogController = App.Get<DialogController>();
+        _faderModel = App.Get<FaderModel>();
         _planetModel = App.Get<PlanetModel>();
         _playerStateController = App.Get<PlayerStateController>();
         _playerStateModel = App.Get<PlayerStateModel>();
+        _tourModel = App.Get<TourModel>();
 
         _playerStateModel.OnStateChanged += ForgetPlanets;
     }
@@ -57,24 +61,37 @@ public class PlanetController : MonoBehaviour
         }
 
         _planetModel.Visit(planet);
-        _dialogController.Visit(planet.PlanetName.ToString());
+        _dialogController.Visit(_planetModel.CurrentPlanetInfo);
     }
 
     /// <summary>The robot rolls up its poster and comes back.</summary>
     public void Leave()
     {
-        if (!_planetModel.IsDeparting)
-            _planetModel.Visit(null);
+        if (_planetModel.IsDeparting)
+            return;
+
+        _dialogController.FallSilent();
+        _planetModel.Visit(null);
     }
 
-    /// <summary>Buys a ticket to the visited planet and leaves, if there is a landscape to land on.</summary>
+    /// <summary>Buys a ticket to the visited planet and leaves, if the player can go there now.</summary>
     public void Land()
     {
-        if (_planetModel.IsDeparting || _planetModel.Visited == null || !_planetModel.CurrentPlanetInfo.CanLand)
+        if (_planetModel.IsDeparting || _planetModel.Visited == null || !_tourModel.IsOpen(_planetModel.CurrentPlanetInfo))
             return;
 
         _planetModel.Depart();
-        DOVirtual.DelayedCall(DepartureDelay, TakeOff).SetLink(gameObject);
+        DOVirtual.DelayedCall(SayGoodbye(_planetModel.CurrentPlanetInfo.DepartureDialog), TakeOff).SetLink(gameObject);
+    }
+
+    /// <summary>Returns the time until the trip starts. The robot may finish its sentence while the view turns black.</summary>
+    private float SayGoodbye(DialogItem dialog)
+    {
+        if (dialog == null)
+            return DepartureDelay;
+
+        _dialogController.Talk(dialog);
+        return Mathf.Max(DepartureDelay, dialog.Duration - _faderModel.FadeDuration);
     }
 
     private void TakeOff()

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
   m_Name: Dialog_Venus
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
-  Text: Hotter than an oven, always!
+  Text: 'My poster says: a warm, wet jungle!'
   Animation: 11
-  Sound: {fileID: 8300000, guid: 01b180678177cbc40917c2187df4a508, type: 3}
-  CustomDuration: 5
+  Sound: {fileID: 8300000, guid: 0eb45a1bdb9b43a98a3537ff37d19c7b, type: 3}
+  CustomDuration: 0
   EndlessDuration: 0

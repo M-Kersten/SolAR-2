@@ -14,6 +14,9 @@ Shader "SolAR/Painted Clouds"
         [Toggle(_LIGHTNING)] _HasLightning("It lights up the clouds", Float) = 0
         [NoScaleOffset] _Strikes("Four strikes (RGBA)", 2D) = "black" {}
         _StrikeColor("Color", Vector) = (2, 2, 2.9, 0)
+        [Header(Shadow that moves)]
+        [Toggle(_SUNLIGHT)] _HasSunlight("The sun comes and goes", Float) = 0
+        [NoScaleOffset] _Sunlight("Sunlight (alpha = when)", 2D) = "black" {}
         [HideInInspector] _Source("Source", Float) = 1
         [HideInInspector] _Target("Target", Float) = 0
         [HideInInspector] _Depth("Depth", Float) = 1
@@ -37,7 +40,7 @@ Shader "SolAR/Painted Clouds"
             #pragma vertex Vertex
             #pragma fragment Fragment
             #pragma shader_feature_local_fragment _EDGE
-            #pragma shader_feature_local_fragment _LIGHTNING
+            #pragma shader_feature_local_fragment _ _LIGHTNING _SUNLIGHT
             #include "Painting.hlsl"
 
             TEXTURE2D(_Cover);
@@ -84,6 +87,8 @@ Shader "SolAR/Painted Clouds"
                     SAMPLE_TEXTURE2D(_Painting, sampler_Painting, secondPlace).rgb, swap);
                 #if defined(_LIGHTNING)
                 color.rgb += lerp(SampleStrikes(firstPlace), SampleStrikes(secondPlace), swap);
+                #elif defined(_SUNLIGHT)
+                color.rgb += lerp(SampleSunlight(firstPlace), SampleSunlight(secondPlace), swap);
                 #endif
                 #if defined(_EDGE)
                 color.a = lerp(SAMPLE_TEXTURE2D(_Cover, sampler_Cover, firstPlace).r,

@@ -15,3 +15,7 @@ MonoBehaviour:
   Name: Sputnik 1
   InvitationDialog: {fileID: 11400000, guid: e777ee810b7fa4d518e0ea18c78e59cf, type: 2}
   WelcomeDialog: {fileID: 11400000, guid: 0ce103c5d81e34dba9c8412fec2e0ebc, type: 2}
+  PaintedStop: 
+  Climb: 0
+  IsDetour: 0
+  TurnsUpAt: {fileID: 11400000, guid: 912f0ecaae14d48dca9daaf7d14754ce, type: 2}

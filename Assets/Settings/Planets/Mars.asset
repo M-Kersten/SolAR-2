@@ -24,6 +24,21 @@ MonoBehaviour:
     Value: 687 days
   - Label: Gravity
     Value: 38% of Earth
-  PlanetSurface: {fileID: 1602176215604058852, guid: 04926333278ce42daa5eaa8782feab90, type: 3}
-  Skybox: {fileID: 2100000, guid: 23916da3af1104b4abeb3b9be53334b1, type: 2}
+  PlanetSurface: {fileID: 0}
+  PaintedPlace: Mars
+  Skybox: {fileID: 0}
+  HasFog: 0
   PlanetWelcomeDialog: {fileID: 11400000, guid: dcf70dc92c0ac40dba91304cd6fb9b28, type: 2}
+  DepartureDialog: {fileID: 11400000, guid: 50940971465554002a9519a33ad5e35e, type: 2}
+  Neighbor: {fileID: 0}
+  Stops:
+  - {fileID: 11400000, guid: 49d1c09f7cc754b2ea86394b75f2e58b, type: 2}
+  - {fileID: 11400000, guid: f62407ec727a842df88629a97bdb7725, type: 2}
+  - {fileID: 11400000, guid: 8cb98f6c244064d3d9cd323088a95995, type: 2}
+  - {fileID: 11400000, guid: 86223c493d1084f53a391e977480e271, type: 2}
+  - {fileID: 11400000, guid: e05cdb1f41f5d4c13bced216989a6390, type: 2}
+  - {fileID: 11400000, guid: 415bfd301841c41c1b0f75fdc84d60f9, type: 2}
+  - {fileID: 11400000, guid: 06dcf08fd11054f9ba085f330b29609d, type: 2}
+  - {fileID: 11400000, guid: 5af61ef5cad6a4887bef49026fc89a74, type: 2}
+  Minigame: {fileID: 11400000, guid: 11a41be0b228542fc9fb0a4e0936932c, type: 2}
+  Music: {fileID: 8300000, guid: 5878cedf9456c44af81de5df46efc820, type: 3}

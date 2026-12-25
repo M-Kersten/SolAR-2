@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// A loose sheet on the two rings of the passport. It lies on the pad, goes over the top when the player turns it, and then
-/// hangs behind the case. A lower corner can curl up. What is printed on it comes from PassportPrints.
+/// hangs behind the case. A lower corner can curl up. What is printed on it comes from PassportPrints or MapPrints.
 /// </summary>
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class PaperSheet : MonoBehaviour
@@ -30,6 +30,7 @@ public class PaperSheet : MonoBehaviour
     private const float CurlFrom = .55f;
     private static readonly Vector2 CurlReach = new(.012f, .021f);
 
+    private static readonly int Pages = Shader.PropertyToID("_Pages");
     private static readonly int Page = Shader.PropertyToID("_PageOnSheet");
     private static readonly int NextPage = Shader.PropertyToID("_NextPageOnSheet");
     private static readonly int Change = Shader.PropertyToID("_Change");
@@ -58,9 +59,10 @@ public class PaperSheet : MonoBehaviour
     }
 
     /// <summary>Shows a page. The place is where it is on the sheet with all pages.</summary>
-    public void Show(Vector4 page)
+    public void Show(Texture pages, Vector4 page)
     {
         _drying.Kill();
+        _material.SetTexture(Pages, pages);
         _material.SetVector(Page, page);
         _material.SetFloat(Change, 0);
         _material.SetFloat(StampInk, 0);

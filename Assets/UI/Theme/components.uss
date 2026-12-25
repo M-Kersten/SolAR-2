@@ -1,7 +1,6 @@
 /* ---- Fonts ---- */
 /* Real bold letters come from their own font file, so -unity-font-style stays normal: Unity would thicken them again. */
-.panel,
-.bubble-panel {
+.panel {
     -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Medium.ttf");
     -unity-font-style: normal;
 }
@@ -100,37 +99,68 @@
     opacity: 1;
 }
 
-/* ---- Speech bubble ---- */
-.bubble { align-items: center; }
-
-.bubble__box {
-    min-width: 300px;
-    max-width: 560px;
-    padding: var(--space-3);
-    background-color: var(--color-surface);
-    border-color: var(--color-outline);
-    border-width: var(--border-width);
-    border-radius: var(--radius-panel);
-}
-
-.bubble__text { color: var(--color-text); -unity-text-align: middle-center; }
-
-.bubble__tail {
-    width: 40px;
-    height: 40px;
-    /* Half behind the box: only the two borders of the tip are visible. */
-    margin-top: -25px;
-    background-color: var(--color-surface);
-    border-color: var(--color-outline);
-    border-right-width: var(--border-width);
-    border-bottom-width: var(--border-width);
-    rotate: 45deg;
-}
-
-.bubble-panel {
-    transition-property: opacity, scale;
+/* ---- What somebody says, low in the view of the player. There is no box around it, only a soft shade ---- */
+.words {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 78px 140px 80px 140px;
+    transition-property: opacity;
     transition-duration: var(--motion-normal);
-    transition-timing-function: ease-out;
-    transform-origin: bottom;
-    padding-bottom: 10px;
 }
+
+.words.panel--hidden { scale: 1 1; }
+
+.words__shade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-image: url("project://database/Assets/UI/Theme/Words_Shade.png");
+    -unity-background-image-tint-color: rgba(0, 0, 0, .84);
+}
+
+.words__column {
+    align-items: center;
+    max-width: 700px;
+    margin: 0 10px;
+}
+
+/* The colour is the one of who talks */
+.words__name {
+    margin: 0 0 -2px 0;
+    padding: 0;
+    font-size: 28px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Righteous/Righteous-Regular.ttf");
+    -unity-font-style: normal;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(0, 0, 0, .88);
+}
+
+.words__text {
+    margin: 0;
+    padding: 0;
+    font-size: 33px;
+    color: #fff3d9;
+    white-space: normal;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf");
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1.4px;
+    -unity-text-outline-color: rgba(0, 0, 0, .88);
+}
+
+/* Points to who talks, when the player doesn't see them */
+.words__arrow {
+    width: 30px;
+    height: 30px;
+    margin: 22px 4px 0 4px;
+    background-image: url("project://database/Assets/UI/Theme/Words_Arrow.png");
+    visibility: hidden;
+}
+
+.words__arrow--left { scale: -1 1; }
+.words__arrow--shown { visibility: visible; }

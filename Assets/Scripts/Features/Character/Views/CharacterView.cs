@@ -38,11 +38,16 @@ public abstract class CharacterView : MonoBehaviour
     [SerializeField, Tooltip("Its moods and stories")]
     private TextAsset _script;
 
+    [SerializeField, Tooltip("On its head. Only for who has something to say")]
+    private Mouth _mouth;
+
     /// <summary>From the body to the eyes: a bone takes everything along that hangs on it.</summary>
     private CharacterJoint[] _joints;
     private CharacterJoint _firstEye;
     private Blink[] _blinks;
     private Mood _mood;
+    /// <summary>For the parts that hold something. Null when it holds nothing.</summary>
+    private Mood _grip;
     private int _pupilWideShape;
     private int _pupilSmallShape;
     private float _pupil;
@@ -56,6 +61,8 @@ public abstract class CharacterView : MonoBehaviour
 
     protected PlayerRig Player { get; private set; }
     protected CharacterScript Script { get; private set; }
+
+    public Mouth Mouth => _mouth;
 
     /// <summary>Where it looks from.</summary>
     protected Vector3 EyePosition => _firstEye.Position;
@@ -79,6 +86,19 @@ public abstract class CharacterView : MonoBehaviour
 
         _firstEye = JointOf(Script.Eyes.Keys.First());
         _blinks = Script.Blinks.Select(lids => new Blink { Lids = lids.Select(JointOf).ToArray() }).ToArray();
+    }
+
+    /// <summary>In this mood until the game tells something else.</summary>
+    public virtual void Feel(string mood) => Tell(StayIn(mood));
+
+    /// <summary>
+    /// There is something in its hand now, so its arm stays the same in every mood. Null when that is gone.
+    /// </summary>
+    /// <param name="grip">A mood in its text file with only the parts of that arm</param>
+    public void Hold(string grip)
+    {
+        _grip = grip != null ? Script.MoodOf(grip) : null;
+        UpdateGoals();
     }
 
     /// <summary>It is in this mood already when the player comes in.</summary>
@@ -105,9 +125,22 @@ public abstract class CharacterView : MonoBehaviour
     protected WaitForSeconds Show(string mood, float duration = 0)
     {
         _mood = Script.MoodOf(mood);
-        foreach (var joint in _joints)
-            joint.Goal = _mood.Parts.GetValueOrDefault(joint.Name);
+        UpdateGoals();
         return new WaitForSeconds(duration);
+    }
+
+    private IEnumerator StayIn(string mood)
+    {
+        yield return Show(mood);
+    }
+
+    private void UpdateGoals()
+    {
+        foreach (var joint in _joints)
+        {
+            var isGripping = _grip != null && _grip.Parts.ContainsKey(joint.Name);
+            joint.Goal = (isGripping ? _grip : _mood).Parts.GetValueOrDefault(joint.Name);
+        }
     }
 
     protected virtual void Update()
@@ -117,7 +150,7 @@ public abstract class CharacterView : MonoBehaviour
         // After a dance it stops with its face to the player
         _turned = _mood.Spin != 0 ? _turned + _mood.Spin * step : Mathf.Round(_turned / 360) * 360;
 
-        var toPlayer = AnglesTo(Quaternion.Inverse(transform.rotation) * (EyesOfPlayer() - _firstEye.Position));
+        var toPlayer = AnglesTo(Quaternion.Inverse(transform.rotation) * (Sight - _firstEye.Position));
         if (Mathf.Max(Mathf.Abs(toPlayer.x - _headAim.x), Mathf.Abs(toPlayer.y - _headAim.y)) > HeadPatience)
             _headAim = toPlayer;
 
@@ -142,7 +175,8 @@ public abstract class CharacterView : MonoBehaviour
 
     private CharacterJoint JointOf(string part) => _joints.Single(joint => joint.Name == part);
 
-    private Vector3 EyesOfPlayer() => Player.Camera.transform.position;
+    /// <summary>What it looks at in every mood that looks at the player. Most of the time that is the player.</summary>
+    protected virtual Vector3 Sight => Player.Camera.transform.position;
 
     private Vector3 AnglesFor(CharacterJoint joint)
     {
@@ -171,7 +205,7 @@ public abstract class CharacterView : MonoBehaviour
     /// <summary>The head leans and nods with the mood, and the eye makes up for that.</summary>
     private Vector2 AnglesToPlayer(CharacterJoint eye, float reach)
     {
-        var aim = AnglesTo(Quaternion.Inverse(eye.TurnOfParent) * Quaternion.Inverse(transform.rotation) * (EyesOfPlayer() - eye.Position));
+        var aim = AnglesTo(Quaternion.Inverse(eye.TurnOfParent) * Quaternion.Inverse(transform.rotation) * (Sight - eye.Position));
         return Vector2.ClampMagnitude(aim + _glance, reach);
     }
 

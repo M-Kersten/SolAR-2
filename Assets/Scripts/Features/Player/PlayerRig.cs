@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.XR;
 using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 /// <summary>
 /// The player in the scene. The headset drives the camera, so anything that moves the player moves the XR Origin.
@@ -14,18 +15,21 @@ using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 [RequireComponent(typeof(XROrigin))]
 public class PlayerRig : MonoBehaviour
 {
+    /// <summary>What is further to the side than this, in degrees, the player only sees when they look around.</summary>
+    public const float FurthestAside = 60;
+
     private const float TrackingTimeout = 2;
     private const float Clearance = .1f;
 
     // Between a landmark and the middle of a sign, in degrees: half a sign, the width of the pointer, and the hand that
     // points is not between the eyes but beside them
     private const float EnoughRoom = 30;
-    private const float FurthestAside = 60;
     private const float AsideStep = 1;
 
     private readonly List<XRInputSubsystem> _inputSubsystems = new();
     private XROrigin _origin;
     private HapticImpulsePlayer[] _controllerMotors;
+    private NearFarInteractor[] _pointers;
     private LandmarkModel _landmarkModel;
     private PlanetModel _planetModel;
     private PlayerStateModel _playerStateModel;
@@ -50,6 +54,7 @@ public class PlayerRig : MonoBehaviour
     {
         _origin = GetComponent<XROrigin>();
         _controllerMotors = GetComponentsInChildren<HapticImpulsePlayer>(true);
+        _pointers = GetComponentsInChildren<NearFarInteractor>(true);
         _landmarkModel = App.Get<LandmarkModel>();
         _planetModel = App.Get<PlanetModel>();
         _playerStateModel = App.Get<PlayerStateModel>();
@@ -187,6 +192,16 @@ public class PlayerRig : MonoBehaviour
         return collider.TryGetComponent<WorldPanel>(out _) || collider.GetComponentInParent<PassportView>() != null;
     }
 
+    /// <summary>What points for this hand: its controller, or the hand itself. Null when the headset sees neither.</summary>
+    public NearFarInteractor PointerOf(InteractorHandedness hand)
+    {
+        foreach (var pointer in _pointers)
+            if (pointer.isActiveAndEnabled && pointer.handedness == hand)
+                return pointer;
+
+        return null;
+    }
+
     /// <summary>Both controllers buzz, for something that doesn't come from one hand.</summary>
     public void Vibrate(float strength, float duration)
     {
@@ -209,6 +224,11 @@ public class PlayerRig : MonoBehaviour
         _onSurface = true;
         StandOn(ground);
     }
+
+    /// <summary>
+    /// Turns the player around, for a place that can't turn itself. Only in the dark, or they get dizzy.
+    /// </summary>
+    public void Face(Vector3 direction) => _origin.MatchOriginUpCameraForward(Vector3.up, direction);
 
     /// <summary>Only the ground changes: the player keeps looking in the same direction, or they lose their bearings.</summary>
     private void StandOn(Vector3 ground)

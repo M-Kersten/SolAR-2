@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="page" class="page">
+        <ui:VisualElement name="map" class="map">
+            <ui:VisualElement name="lines" class="map__layer" />
+            <ui:VisualElement name="names" class="map__layer" />
+            <ui:VisualElement name="marks" class="map__layer" />
+        </ui:VisualElement>
+        <ui:VisualElement class="map__help">
+            <ui:VisualElement class="map__dial">
+                <ui:VisualElement name="symbol" class="map__symbol" />
+            </ui:VisualElement>
+            <ui:Label name="advice" class="map__advice" />
+            <ui:Label name="first-line" class="map__line" />
+            <ui:Label name="second-line" class="map__line" />
+        </ui:VisualElement>
+        <ui:VisualElement class="page__arrow page__arrow--back" />
+        <ui:VisualElement class="page__arrow page__arrow--next" />
+        <ui:Label name="title" class="page__number" />
+    </ui:VisualElement>
+</ui:UXML>

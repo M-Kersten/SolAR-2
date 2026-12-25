@@ -24,3 +24,4 @@ Work: Body 5 8 5, Eye 24 26 0, LidTop 16 0 0, LidBottom -12 0 0, PupilSmall=60, 
 Grumpy: Body 4 -6 0, Eye 6 6 0, LidTop 27 0 0, LidBottom -14 0 0, PupilSmall=60, Cap 28 0 0, Hat 11 0 -3, Arm 10 8 6, Forearm 6 0 0, Looks, Swing=1.2, ~Body 0 2 0
 Listen: Body 0 -10 11, Eye -14 26 0, LidTop 8 0 0, LidBottom -6 0 0, PupilWide=70, Cap -26 0 0, Hat -3 0 -7, Arm 19 18 9, Forearm -120 0 24, Hand -80 0 50, Swing=.7, ~Body 0 2 2
 Sleep: Body 6 0 -4, LidTop 60 0 0, LidBottom -36 0 0, Cap 74 0 0, +Hat 0 -.01 .02, Hat 13 0 -4, Arm 6 6 4, Forearm 8 0 0, Swing=.9, ~Body 1.5 0 0
+Parasol: Arm -32.6 46.4 -47, Forearm -34.4 -46.9 35.4, Hand 0 0 0

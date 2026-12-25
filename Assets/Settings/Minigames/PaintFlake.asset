@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53671d191e95545779f5d68939f1cd54, type: 3}
+  m_Name: PaintFlake
+  m_EditorClassIdentifier: Assembly-CSharp::MinigameInfo
+  Lines:
+  - Name: Hello
+    Dialog: {fileID: 11400000, guid: 7be88afdf91624f1cbba394cdd92c39c, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Star
+    Dialog: {fileID: 11400000, guid: 3fd8be548893c4749adbf0bebd4bf3e5, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Followed
+    Dialog: {fileID: 11400000, guid: 1c7c3f2b881c84cf7a767f35f6c02bb8, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Flake
+    Dialog: {fileID: 11400000, guid: 702b63c26246c49649b36cae527f08ed, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Gas
+    Dialog: {fileID: 11400000, guid: d4477f77965b342b6ab3f2c5771d6b30, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Push
+    Dialog: {fileID: 11400000, guid: 1334081b7020248aa917854a71a79669, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Three
+    Dialog: {fileID: 11400000, guid: 6960fe842df3547d68f038a3849c7722, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Clouds
+    Dialog: {fileID: 11400000, guid: f06e867e8422046418285797a4c901b1, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Crossing
+    Dialog: {fileID: 11400000, guid: a61ae5ad46be5461ea141b997ea43ad7, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Dot
+    Dialog: {fileID: 11400000, guid: da2fd1f74288240ceab8735f4dcd31e2, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Trick
+    Dialog: {fileID: 11400000, guid: 267457366f44f4227b2cbb1172e343bf, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Remember
+    Dialog: {fileID: 11400000, guid: 1f9e6eb0e112840ffba2d7c05b8b88f9, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Question
+    Dialog: {fileID: 11400000, guid: c3d2c6ec0a59f4f7b82303b21beeb8de, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Answer
+    Dialog: {fileID: 11400000, guid: 5eda47bcdcf4e4a869be2cdf8970aff0, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Juno
+    Dialog: {fileID: 11400000, guid: 4a1028cc59cd644419832aebef9f00c9, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Hi
+    Dialog: {fileID: 11400000, guid: 7247692571f494da6b32fa77ca91a6ab, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Paint
+    Dialog: {fileID: 11400000, guid: 512e3032b01124004b216b8878afd050, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Mistake
+    Dialog: {fileID: 11400000, guid: a4dea0f6055044337928c5bbb895e43d, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Break
+    Dialog: {fileID: 11400000, guid: 256fb24f8cbd14ebc99d06ab74f0fff2, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: SameSide
+    Dialog: {fileID: 11400000, guid: a90ca2abc5d774f6ea35c5823f8d816d, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  - Name: Parasol
+    Dialog: {fileID: 11400000, guid: 86d3c244e2a274d8a9a47770096bff04, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+  Story: []
+  Labels: []
+  Strips: []
+  HidesLandmarks: 1
+  MusicVolume: 0.5

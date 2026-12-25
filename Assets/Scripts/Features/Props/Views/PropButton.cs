@@ -24,6 +24,9 @@ public class PropButton : MonoBehaviour
     public event Action<bool> OnPointedAtChanged;
     public event Action OnPressed;
 
+    /// <summary>The hand of the last press.</summary>
+    public InteractorHandedness PressedBy { get; private set; }
+
     private void Awake()
     {
         _target = GetComponent<BoxCollider>();
@@ -56,6 +59,7 @@ public class PropButton : MonoBehaviour
     private void Press(SelectEnterEventArgs args)
     {
         args.interactorObject.Vibrate(PressStrength, PressDuration);
+        PressedBy = args.interactorObject.handedness;
         OnPressed?.Invoke();
     }
 }

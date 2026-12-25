@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53671d191e95545779f5d68939f1cd54, type: 3}
+  m_Name: Shout
+  m_EditorClassIdentifier: Assembly-CSharp::MinigameInfo
+  Lines:
+  - Name: Answer
+    Dialog: {fileID: 11400000, guid: c9ea22f806544c96b4078ceca3c6e27b, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Away
+    Dialog: {fileID: 11400000, guid: 8c523d0e752c459983a382a51ef9fdad, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Back
+    Dialog: {fileID: 11400000, guid: 3b247ae5d4d74233833bb36112917fce, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Bell
+    Dialog: {fileID: 11400000, guid: 489ef01d43ed445e8a4609ac0385940d, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Boy
+    Dialog: {fileID: 11400000, guid: 1d7588885d4d4451a989fd6d6b6b2bd2, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Dish
+    Dialog: {fileID: 11400000, guid: ca3c0203df6241e288bf79000e606f2e, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Greeting
+    Dialog: {fileID: 11400000, guid: 57c0f995fd844a6f9c16aa680b3bf5a9, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Greetings
+    Dialog: {fileID: 11400000, guid: b044f4ac22e74731992b24863230db6b, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Hello
+    Dialog: {fileID: 11400000, guid: 6255e1998e8d4e3aabeda3cf384f7275, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Hours
+    Dialog: {fileID: 11400000, guid: 0a3e64bfdb514a3abfe0ac0f3231260d, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Next
+    Dialog: {fileID: 11400000, guid: 4338ba68108d4e28a869bb5fdb282183, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: NotGone
+    Dialog: {fileID: 11400000, guid: 564f2ab7620c4014915b09185bc2b293, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: OneDish
+    Dialog: {fileID: 11400000, guid: 0e8684ef9417460894a725e32fa8023e, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Quiet
+    Dialog: {fileID: 11400000, guid: c0d0c3ce0f094144b300e976a325ec2a, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Silence
+    Dialog: {fileID: 11400000, guid: 23ac7c96ed724314a802c89d62f316d8, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Wrong
+    Dialog: {fileID: 11400000, guid: ba2cc2e42670439fa22f9111f51f1cb4, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Question
+    Dialog: {fileID: 11400000, guid: c3d2c6ec0a59f4f7b82303b21beeb8de, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  Story: []
+  Labels: []
+  Strips: []
+  HidesLandmarks: 1
+  LowestWords: 60
+  MusicVolume: 0.5

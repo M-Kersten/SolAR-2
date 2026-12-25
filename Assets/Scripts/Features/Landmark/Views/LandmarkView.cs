@@ -35,15 +35,30 @@ public class LandmarkView : MonoBehaviour
     [SerializeField, Tooltip("For a landmark where the player always arrives in the same place")]
     private Transform _arrivalSpot;
 
+    [SerializeField, Tooltip("What the player looks at when they arrive. Empty when that is the landmark itself")]
+    private Transform _sight;
+
+    [SerializeField, Range(-180, 180), Tooltip("Where the signpost stands then, in degrees to the right. Next to the landmark, or the player doesn't see what they came for")]
+    private float _signpostAngle = 42;
+
     private LandmarkModel _landmarkModel;
     private MenuModel _menuModel;
+    private MinigameModel _minigameModel;
     private PlanetSurfaceView _surface;
     private PlayerRig _playerRig;
     private Vector3 _middle;
+    /// <summary>The player stands on painted ground, so nothing can hang lower than that, also when the landmark is far below.</summary>
+    private bool _isAbovePaintedGround;
 
     public bool IsNearby => _isNearby;
+    /// <summary>What the player points at.</summary>
+    public Collider Target => _target;
     /// <summary>The middle of the real landmark. A painted place turns when the player lands, and takes it along.</summary>
     public Vector3 Middle => transform.TransformPoint(_middle);
+    public Vector3 Sight => _sight != null ? _sight.position : Middle;
+    public float SignpostAngle => _signpostAngle;
+    /// <summary>The player knows who it is, and it has something to say itself. So the robot is quiet when they point at it.</summary>
+    public bool SpeaksForItself { get; set; }
     /// <summary>
     /// The lower edge of the landmark as the player sees it, close enough for a tag that they can read, and high enough to
     /// keep that tag out of the ground.
@@ -54,8 +69,10 @@ public class LandmarkView : MonoBehaviour
     {
         _landmarkModel = App.Get<LandmarkModel>();
         _menuModel = App.Get<MenuModel>();
+        _minigameModel = App.Get<MinigameModel>();
         _playerRig = App.Get<PlayerRig>();
         _surface = GetComponentInParent<PlanetSurfaceView>();
+        _isAbovePaintedGround = GetComponentInParent<PaintedSpot>(true) is { PainterHeight: > 0 };
         _middle = transform.InverseTransformPoint(_target.transform.position);
 
         var controller = App.Get<LandmarkController>();
@@ -67,7 +84,8 @@ public class LandmarkView : MonoBehaviour
 
     private void Update()
     {
-        _target.enabled = _landmarkModel.Current != this && !_landmarkModel.IsSailing && !_menuModel.IsOpen;
+        _target.enabled = _landmarkModel.IsOpen(this) && _landmarkModel.Current != this && !_landmarkModel.IsSailing
+            && !_menuModel.IsOpen && !_minigameModel.HidesLandmarks;
 
         var eyes = _playerRig.Camera.transform.position;
         var distance = Vector3.Distance(eyes, Middle);
@@ -83,7 +101,10 @@ public class LandmarkView : MonoBehaviour
     private Vector3 BelowLandmark(float nearby, float distance)
     {
         var spot = _target.transform.position + Vector3.down * (_radius * nearby);
-        spot.y = Mathf.Max(spot.y, _surface.GroundAt(spot) + TagLength * Mathf.Min(1, distance / Reach));
+        var ground = _surface.GroundAt(spot);
+        // From a deck in the sky there is no ground, and a landmark can be far below
+        if (_isAbovePaintedGround || Middle.y > ground)
+            spot.y = Mathf.Max(spot.y, ground + TagLength * Mathf.Min(1, distance / Reach));
         return spot;
     }
 

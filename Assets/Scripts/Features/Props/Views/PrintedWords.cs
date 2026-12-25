@@ -17,8 +17,11 @@ public class PrintedWords : MonoBehaviour
     private const string PrintClass = "print";
     // The first frame makes the layout, the second one draws it. One more, because a panel can be late.
     private const int FramesToDraw = 3;
-    // On the screen of the robot there is room for two lines of large letters, or three of small ones
-    private const float LargestSentence = 100;
+    private const float TagMargin = 4;
+
+    // In characters. A longer one is a whole sentence
+    private const int LongestLabel = 24;
+    private const int LongestStrip = 16;
 
     [SerializeField]
     private RenderTexture _sheet;
@@ -57,9 +60,16 @@ public class PrintedWords : MonoBehaviour
             sheet.Add(prints);
         }
 
+        foreach (var game in planets.Select(planet => planet.Minigame).Where(game => game != null))
+        {
+            var prints = PrintLabels(game);
+            printed[prints] = game;
+            sheet.Add(prints);
+        }
+
         // The fonts are only known after a frame
         yield return null;
-        sheet.Query<Label>(className: "print-sign").ForEach(ShrinkLongSentence);
+        ShrinkWideNames(sheet, "print-tag", "print-tag--longest");
 
         for (var frame = 0; frame < FramesToDraw; frame++)
             yield return null;
@@ -84,7 +94,7 @@ public class PrintedWords : MonoBehaviour
         prints.Q<Label>("ticket").text = planetName.ToUpperInvariant();
         prints.Q<Label>("plate").text = planetName.ToUpperInvariant();
         prints.Q<Label>("poster-title").text = planetName.ToUpperInvariant();
-        prints.Q<Label>("sign").text = planet.CanLand ? planet.PlanetWelcomeDialog.Text : "";
+        prints.Q<Label>("first").text = $"{planetName} first!";
         prints.Q<Label>("passport-on-planet").text = planet.CanLand ? $"ON {planetName.ToUpperInvariant()}" : "";
 
         var facts = prints.Q("poster-facts");
@@ -98,18 +108,47 @@ public class PrintedWords : MonoBehaviour
         }
     }
 
-    private static void Fill(VisualElement prints, LandmarkInfo landmark)
+    private static void Fill(VisualElement prints, LandmarkInfo landmark) => prints.Q<Label>("tag").text = landmark.Name;
+
+    /// <summary>What is written on the things in a game. A label is its own name.</summary>
+    private static VisualElement PrintLabels(MinigameInfo game)
     {
-        prints.Q<Label>("tag").text = landmark.Name;
-        prints.Q<Label>("invitation").text = landmark.InvitationDialog.Text;
-        prints.Q<Label>("sign").text = landmark.WelcomeDialog.Text;
+        var prints = PrintRow();
+        foreach (var label in game.Labels)
+            prints.Add(PrintLabel(label, "print-label", LongestLabel));
+        foreach (var strip in game.Strips)
+            prints.Add(PrintLabel(strip, "print-strip", LongestStrip));
+
+        return prints;
     }
 
-    private static void ShrinkLongSentence(Label sign)
+    private static Label PrintLabel(string text, string className, int longest)
     {
-        var size = sign.MeasureTextSize(sign.text, sign.contentRect.width, VisualElement.MeasureMode.Exactly, 0,
-            VisualElement.MeasureMode.Undefined);
-        sign.EnableInClassList("print-sign--long", size.y > LargestSentence);
+        var print = new Label(text) { name = text };
+        print.AddToClassList(PrintClass);
+        print.AddToClassList(className);
+        print.EnableInClassList($"{className}--long", text.Length > longest);
+        return print;
+    }
+
+    private static VisualElement PrintRow()
+    {
+        var row = new VisualElement();
+        row.AddToClassList("print-row");
+        row.AddToClassList("print-row--wrap");
+        return row;
+    }
+
+    /// <summary>A name stays on one line, so a long one runs off the sides.</summary>
+    private static void ShrinkWideNames(VisualElement sheet, string className, string smallerClassName)
+    {
+        // A list, because some get another class
+        foreach (var name in sheet.Query<Label>(className: className).ToList())
+        {
+            var size = name.MeasureTextSize(name.text, 0, VisualElement.MeasureMode.Undefined, 0,
+                VisualElement.MeasureMode.Undefined);
+            name.EnableInClassList(smallerClassName, size.x > name.contentRect.width - TagMargin);
+        }
     }
 
     private static Label FactLine(string text, string className)

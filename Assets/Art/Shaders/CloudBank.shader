@@ -47,8 +47,8 @@ Shader "SolAR/Cloud Bank"
             half _Cover;
             float3 _First;
             float3 _Travelled;
-            /// Set by ThunderstormView
-            half4 _LightningShine;
+            /// Set by ThunderstormView and MovingShadowView
+            half4 _PassingLight;
 
             struct Attributes
             {
@@ -99,7 +99,7 @@ Shader "SolAR/Cloud Bank"
                     through *= 1 - thickness;
                 }
 
-                color *= 1 + 5 * _LightningShine.rgb;
+                color *= 1 + 5 * _PassingLight.rgb;
                 return half4(color, 1 - through);
             }
             ENDHLSL
