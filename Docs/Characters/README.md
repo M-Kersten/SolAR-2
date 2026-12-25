@@ -32,11 +32,32 @@ Most of them are also the spacecraft to find in [the planets as places](../Plane
 
 ## Meeting them
 
-On Mars the player travels to Curiosity. On the other planets there is nothing to travel to, so the character comes to the player. It floats (or stands, on Venus) about 3 metres away, 40 to 45 degrees to the right, beside the signpost.
+**Nobody waits at the landing place.** Everybody hangs out somewhere, and the player goes there to meet them. From the landing place you see the character small in the distance, busy with its own thing. Point at it, and the robot asks if you want to go there. Then it is about 3 metres away.
+
+| Who | Seen from | Hangs out |
+|---|---|---|
+| Curiosity | Base camp on Mars | Further on in the landscape |
+| Venera 13 | The landing place on Venus, 16 metres away | At its drill site, where it feels how hard the rock is |
+| Mariner 10 | The landing place on Mercury, above a crater in the distance | At the edge of that crater, 15 metres further on |
+| Juno | The red storm, 78 degrees to the right | Between the thunderclouds on the night side of Jupiter |
+| Cassini | The rings of Saturn | In the gap between Saturn and its rings, where it dived 22 times |
+| Voyager 2 | High above Uranus | Close to the clouds |
+| Voyager 2 | The white clouds of Neptune | Next to the dark storm that it saw in 1989 |
+| Sputnik 1 | The meadow on Earth. You don't see it, you hear it beep on the radio | High in the evening sky of 1957. It comes down when you have found it in the game [Listen](../Trips/Earth/README.md) |
+
+The rules for a new one:
+
+- **The direction stays the same.** Who is 42 degrees to the right in the distance is 42 degrees to the right up close. So the trip feels like coming nearer.
+- **There are two of them:** a small one in the place where the player lands, with "Is Far Away" on in `SpacecraftView`, and the one to meet. They are never there at the same time.
+- **Far away is 15 to 25 metres**, against something dark or light enough to notice it. Further away a dark spacecraft disappears in a dark sky.
+- **On Mercury the player walks there** (`PaintedWalkView`, two `PaintedSpot`s in `Mercury.prefab`). The crater that you see from the landing place is really the one that you come to: both are paintings of the same landscape.
+- It waits with its hello until the clouds around the deck are gone.
+- **Somebody who only comes when the player has done something**, such as Sputnik 1, has no landmark. `TurnsUpAt` in its `LandmarkInfo` says where that happens, so the map keeps the player there. The game tells the passport that they met (`PassportController.Remember`).
 
 | What the player does | What happens |
 |---|---|
-| Arrives, and looks around | The character does its own thing. After 7 seconds the robot's sign says who is there |
+| Lands, and points at it in the distance | It notices, and says hello from afar. The robot asks to go there |
+| Arrives, and looks around | The character does its own thing. After 16 seconds the robot's sign says who is there |
 | Looks at it | It is surprised, says hello, and then stays curious. In between it does one of its acts |
 | Points at it | Its name tag hangs in front of it. The robot flies to its other side and tells a fact on his sign, and the character does its next act |
 | Comes close | Only Sputnik 1 minds: within 1.75 m it shuts its lid |
@@ -47,7 +68,7 @@ The parts:
 |---|---|
 | `Assets/Prefabs/Characters/<Name>.prefab` | The character, with `SpacecraftView` |
 | `Assets/Art/Planets/<Name>/` | Model, textures, material, and `<Name>.txt` with its moods and stories |
-| `Assets/Resources/Places/<Planet>.prefab` | Has the character in it, as a `LandmarkView` with "Is Nearby" on. Juno is in `Jupiter_Storm.prefab`: it flies off when the deck sails to the night side, and comes back with the storm |
+| `Assets/Resources/Places/<Planet>.prefab` | Has the character in it, as a `LandmarkView` with "Is Nearby" on. Where the deck sails, it is in the prefab of that place: `Jupiter_Night`, `Saturn_Gap`, `Uranus_Clouds` and `Neptune_Spot`. It flies off when the deck leaves |
 | `Neighbor` in the settings of a planet | Its name and what the robot says about it. It points at a `LandmarkInfo`, not at the character, or the pictures would always be in memory |
 | `CharacterView` | What all of them share: moods, looking at the player, blinking, springs. `CuriosityView` and `SpacecraftView` decide when to tell which story |
 
@@ -162,6 +183,8 @@ Built for 32 minutes and worked for more than two hours. It is proud of that, an
 | Drill | Goes down when it works | A drill that took a sample |
 
 Changed on purpose: the arm has an elbow and a hand, the window is one big eye in front, and the hat comes off.
+
+**Its twin, Venera 14,** stands 24 metres from it since 25 December 2026. It is the same model with another number and more dust, and it sleeps until the player points at it. Then it does what the real one did: its arm wants to feel the ground, and comes down on its own lens cap. That cap is a part of the same model, cut loose. In reality the twin stands about 950 km away. `Venera14/source/build_twin.py` makes its colours.
 
 ## Sputnik 1
 

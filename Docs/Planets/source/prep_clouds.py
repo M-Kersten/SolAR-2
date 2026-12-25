@@ -1,6 +1,6 @@
-"""Makes the painted clouds of Jupiter ready for the game.   python3 prep_clouds.py IN/ OUT/ jupiter|jupiter_night
+"""Makes the painted clouds of Jupiter and Venus ready for the game.   python3 prep_clouds.py IN/ OUT/ jupiter|jupiter_night|jupiter_shadow|venus_clouds
 Two pictures: the colour, which runs on past the edge of the clouds, and how thick the clouds are. By day also the loose wisps, and
-by night the light of the four strikes of lightning, one in each channel. And the shape to lay the pictures over, for build_clouds.py: one sheet around the eyes, as far away as the clouds are."""
+by night the light of the four strikes of lightning, one in each channel. In the shadow of Io it is the sunlight that comes and goes. And the shape to lay the pictures over, for build_clouds.py: one sheet around the eyes, as far away as the clouds are."""
 import sys
 
 import numpy as np
@@ -78,14 +78,18 @@ def shape(cover):
 
 NAME = sys.argv[3]
 near = read(NAME + "_near.pam")
-run_on(near[..., :3], near[..., 3]).save(sys.argv[2] + NAME + "_near.jpg", quality=92 if NAME == "jupiter_night" else 88)
+run_on(near[..., :3], near[..., 3]).save(sys.argv[2] + NAME + "_near.jpg", quality=88 if NAME == "jupiter" else 92)
 cover = Image.fromarray(near[..., 3])
 cover.resize((4096, 2048), Image.BOX).save(sys.argv[2] + NAME + "_cover.png", optimize=True)
 shape(cover)
-if NAME == "jupiter_night":
-    strikes = read(NAME + "_near_flash.pam")
-    run_on(strikes, np.asarray(cover.resize((strikes.shape[1], strikes.shape[0]), Image.BOX))).save(sys.argv[2] + NAME + "_near_strikes.png")
-    Image.fromarray(read(NAME + "_flash.pam")).save(sys.argv[2] + NAME + "_strikes.png")
+light = {"jupiter_night": ("flash", "strikes"), "jupiter_shadow": ("sunlight", "sunlight")}.get(NAME)
+if light:
+    painted, ready = light
+    close = read(NAME + "_near_" + painted + ".pam")
+    run_on(close, np.asarray(cover.resize((close.shape[1], close.shape[0]), Image.BOX))).save(sys.argv[2] + NAME + "_near_" + ready + ".png")
+    Image.fromarray(read(NAME + "_" + painted + ".pam")).save(sys.argv[2] + NAME + "_" + ready + ".png")
+    Image.open(sys.argv[1] + NAME + ".ppm").save(sys.argv[2] + NAME + ".jpg", quality=92)
+elif NAME == "venus_clouds":
     Image.open(sys.argv[1] + NAME + ".ppm").save(sys.argv[2] + NAME + ".jpg", quality=92)
 else:
     puffs = read("wisps.pam")

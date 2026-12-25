@@ -283,6 +283,51 @@ static void night(int W, const string &out, bool flashes) {
   save("jupiter_night", W, out, [&](V d) { V c; float left = 1, depth, none[4]; trace(layers[1], d, W * 2, c, none, left, depth); trace(layers[2], d, W * 2, c, none, left, depth); return left > .01f ? c + space(d) * left : c; });
 }
 
+
+// --- In the shadow of the moon Io. It hangs in front of the sun, so on the deck it is dusk, but all around on the horizon the clouds are
+// still in the sun: the shadow is only 3,600 km wide. The same clouds three times, as at night. Io and the sun are not in the picture,
+// because they move. `shadow` paints how dark it is. `sunlight` paints the light that the sun adds when the edge of the shadow comes by:
+// its colour, and in the fourth channel when it gets there. 1 = first, far away in the west; .5 = at the deck; 0 = far away in the east. ---
+static void shadow(int W, const string &out, bool sunlight) {
+  const vector<Layer> layers{
+    {{{{-180, 12}, {-155, 19}, {-128, 15}, {-108, 1}, {-92, -10}, {-74, -17}, {-52, -20}, {-30, -15}, {-12, -19}, {10, -24}, {30, -17}, {46, -3}, {56, 3}, {66, -8}, {80, -20}, {98, -17}, {114, 0}, {132, 16}, {155, 11}, {180, 12}}, -5.6f, 23.7f}, 1},
+    {{{{-180, 17}, {-152, 21}, {-128, 10}, {-112, 13}, {-98, 5}, {-84, -5}, {-60, -9}, {-40, -3}, {-26, 4}, {-13, 11}, {-2, 0}, {14, -9}, {32, -10}, {50, 7}, {60, 13}, {72, 0}, {88, -9}, {104, -4}, {120, 9}, {145, 19}, {180, 17}}, -5.6f, 63.1f}, 12},
+    {{{{-180, 5}, {-150, 7}, {-120, 3}, {-96, 5.5f}, {-80, 1.0f}, {-58, -1.5f}, {-38, .5f}, {-22, 3}, {-4, -1}, {16, -1}, {38, 1.5f}, {60, 5}, {80, 0}, {96, -1.5f}, {116, 2.5f}, {150, 6}, {180, 5}}, -5.6f, 119.4f}, 150}};
+  const V sun = look(-60, 24), west = look(-90, 0), glows[3] = {look(-60, 5), look(75, 5), look(178, 5)};
+  // The light rolls in from the west: first over the clouds far away, last over the ones near the deck. Its edge is not a straight line
+  auto arrival = [&](V d, float away) { V flat = unit({d.x, 0, d.z}); return .5f + .47f * dot(flat, west) * std::min(1.f, .10f + .90f * logf(1 + away / 3) / logf(1 + 9000 / 3.f)) + .035f * noise(flat * 6.f + V{0, 2 * logf(1 + away), 0}); };
+  auto trace = [&](const Layer &layer, V d, int size, V &c, V &lit, float &when, float &left, float &depth) { // Adds one layer behind what is there already
+    const CloudField &f0 = layer.field; const float S = layer.scale, near = S > 1 ? 7 : 2.4f, pixel = 2 * PI / size; float t = near, sum = 0, weight = 0, ring[3]; if (d.y > .55f) return;
+    for (int g = 0; g < 3; g++) ring[g] = .80f * phase(dot(d, glows[g]), .55f) + .10f; const float glow = .55f * phase(dot(d, sun), .62f) + .45f * phase(dot(d, sun), -.15f), low = S > 100 ? 1.f : S > 1 ? .85f : .70f;
+    for (int i = 0; i < 280 && t < 95 && left > .01f; i++) { V p = d * t; int n = t * pixel > .10f ? 5 : t * pixel > .035f ? 6 : 7; float in = step(near, near + 4, t), f = f0.inside(p, n) * (S > 1 ? in : 1.f) - (S > 1 ? 3 * (1 - in) : 0); if (f <= 0) { t += std::min(3.f, std::max(.05f + .004f * t, -f * .42f)); continue; }
+      const float ds = .10f + .011f * t, k = CloudField::thick(f, t), a = 1 - expf(-k * 2.6f * ds), air = 1 - expf(-t * S / (S > 100 ? 9000.f : 2600.f)), open = expf(-std::max(0.f, f) * .55f), up = clamp(.5f + (p.y - f0.SEA) / 22);
+      float around = 0; for (int g = 0; g < 3; g++) { float tau = f0.between(p, glows[g], 4, .30f, 4); around += ring[g] * (.86f * expf(-tau * 1.45f) + .07f * expf(-tau * .34f)); }
+      V l = V{1.f, .59f, .33f} * (.150f * low * around) + V{.0170f, .0285f, .0640f} * (open * (.25f + 1.1f * up)) + V{.009f, .005f, .005f} * (open * (1 - up));
+      float deep = clamp(.55f - (p.y - f0.SEA) / 9 + 1.1f * noise({p.x / 13 + f0.seed, p.y / 6 + 40, p.z / 13}) - .10f * f), old = clamp(.5f + 1.4f * noise({p.x / 21 + 9, p.y / 12, p.z / 21})); V ice = mix(V{.98f, .94f, .87f}, mix(V{.88f, .71f, .52f}, V{.80f, .53f, .37f}, old), deep * .52f);
+      const float share = left * a; c = c + mix(l * ice, V{.012f, .017f, .030f} + V{.190f, .098f, .048f} * (S > 100 ? 1.f : .42f), air) * share;
+      if (sunlight) { float tau = f0.between(p, sun, 7, .18f, 5); V s = V{1.f, .860f, .660f} * (.98f * glow * (.62f * expf(-tau * 1.15f) + .30f * expf(-tau * .30f) + .08f * expf(-tau * .06f))) + V{.105f, .108f, .118f} * (open * (.50f + .80f * up)) + V{.110f, .066f, .040f} * (open * (1 - .6f * up)); lit = lit + mix(s * ice, V{.40f, .35f, .30f}, air * .85f) * share; when += arrival(d, t * S) * share; }
+      sum += t * S * share; weight += share; left *= 1 - a; t += ds; }
+    depth = weight > .02f ? sum / weight : 0; };
+
+  // The sky: stars in the middle of the day, and the light of the world outside the shadow all around
+  auto space = [&](V d) { const float high = asinf(clamp(d.y, -1, 1)) / DEG, h = std::max(0.f, high), yaw = atan2f(d.x, -d.z); V flat{sinf(yaw), 0, -cosf(yaw)}; const float uneven = 1 + .35f * noise(flat * 1.7f + V{3, 1, 8}) + .18f * noise(flat * 5.f + V{0, h / 6, 0});
+    V c = sky(d, .85f) * (1 - .92f * expf(-h / 11)); c = c + V{1.f, .60f, .27f} * (.95f * uneven * expf(-h / 2.9f)) + V{.72f, .36f, .24f} * (.27f * uneven * expf(-h / 7.f)) + V{.20f, .23f, .40f} * (.105f * expf(-h / 17)) + V{.0050f, .0078f, .0165f};
+    const float top = .75f + .75f * fbm(flat * 9.f + V{5, 2, 1}, 5) + .12f * noise(flat * 90.f), streak = fbm({flat.x * 14, high * 3.2f, flat.z * 14}, 6); return mix(c, V{1.f, .765f, .49f} * (.74f + .55f * streak), .80f * (1 - step(top - .10f, top + .16f, high))); }; // Clouds in the sun, further away than the shadow reaches
+  auto day = [&](V d) { const float h = std::max(0.f, asinf(clamp(d.y, -1, 1)) / DEG), toSun = acosf(clamp(dot(d, sun), -1, 1)) / DEG; return V{.20f, .30f, .47f} * (.42f * expf(-h / 16) + .10f) + V{.80f, .64f, .47f} * (.46f * expf(-h / 6)) + V{1.f, .86f, .66f} * (.30f * expf(-toSun / 7) + .10f * expf(-toSun / 20)); };
+
+  const int H = W / 2, SS = 2; const string name = out + "jupiter_shadow"; vector<uint8_t> img((size_t)W * H * 4), back(sunlight ? (size_t)W * H * 4 : 0); vector<float> far(1024 * 512);
+  auto ray = [&](int x, int y, int i, int j) { float u = ((x + (i + .5f) / SS) / W - .5f) * 2 * PI, v = (.5f - (y + (j + .5f) / SS) / H) * PI; return V{sinf(u) * cosf(v), sinf(v), -cosf(u) * cosf(v)}; };
+  auto root = [](float v) { return (uint8_t)(255 * sqrtf(clamp(v)) + .5f); };
+  auto keep = [&](uint8_t *p, V dark, V lit, float when, float grain) { V more = film(dark + lit) - film(dark); p[0] = root(more.x); p[1] = root(more.y); p[2] = root(more.z); p[3] = 254 * clamp(when) + grain; }; // Dark and light together are just as bright as a picture in the sun. The grain hides the 255 steps of time in the smooth sky
+  rows(H, [&](int y) { for (int x = 0; x < W; x++) { V c, s; float a = 0, z = 0, w = 0, when = 0; for (int j = 0; j < SS; j++) for (int i = 0; i < SS; i++) { float left = 1, depth = 0; trace(layers[0], ray(x, y, i, j), W * SS, c, s, when, left, depth); a += 1 - left; z += depth * (1 - left); w += 1 - left; }
+      const float e = std::max(a, 1e-3f); a /= SS * SS; if (a > .985f) a = 1; uint8_t *p = &img[((size_t)y * W + x) * 4]; if (sunlight) { keep(p, c * (1 / e), s * (1 / e), when / e, (hash(x, y, 5) & 255) / 255.f); continue; }
+      c = film(c * (1 / e)); float grain = ((hash(x, y, 3) & 255) / 255.f - .5f) / 255; p[0] = code(c.x + grain * c.x); p[1] = code(c.y + grain * c.y); p[2] = code(c.z + grain * c.z); p[3] = 255 * a + .5f; const int k = std::max(1, W / 1024); if (x % k == 0 && y % k == 0) far[(size_t)(y / k) * 1024 + x / k] = a > .05f ? z / w : 0; } });
+  if (sunlight) { savePam(name + "_near_sunlight.pam", W, H, img);
+    rows(H, [&](int y) { for (int x = 0; x < W; x++) { V c, s; float when = 0; for (int j = 0; j < SS; j++) for (int i = 0; i < SS; i++) { V d = ray(x, y, i, j); float left = 1, depth; trace(layers[1], d, W * SS, c, s, when, left, depth); trace(layers[2], d, W * SS, c, s, when, left, depth); if (left > .01f) { c = c + space(d) * left; s = s + day(d) * left; when += (.60f + .13f * dot(d, west)) * left; } }
+        const float n = 1.f / (SS * SS); keep(&back[((size_t)y * W + x) * 4], c * n, s * n, when * n, (hash(x, y, 7) & 255) / 255.f); } }); savePam(name + "_sunlight.pam", W, H, back); return; }
+  savePam(name + "_near.pam", W, H, img); saveDepth(name + "_near_depth.f32", far);
+  save("jupiter_shadow", W, out, [&](V d) { V c, s; float left = 1, depth, when = 0; trace(layers[1], d, W * 2, c, s, when, left, depth); trace(layers[2], d, W * 2, c, s, when, left, depth); return left > .01f ? c + space(d) * left : c; });
+}
 // Four loose wisps of the same cloud, seen from the front with the sun on the left: 2 x 2 in one picture
 static void wisps(int W, const string &out) {
   const V sun = unit(V{-.93f, .19f, -.05f}); const int half = W / 2; vector<uint8_t> img((size_t)W * W * 4);
@@ -296,6 +341,7 @@ static void wisps(int W, const string &out) {
 }
 
 // --- Saturn: in the middle of the B ring, with the ice (made in Blender) at your feet ---------------------------------
+static bool NEAR = false; // The place where Voyager 2 is, instead of the place where the player lands
 static void saturn(int W, const string &out) {
   const float R = 1, AT = 105000 / 60268.f, FLAT = .902f; const V centre = {0, 0, -AT}; const V sun = unit({-.80f, .26f, .42f});
   Curve bands{{{0, rgb(0xe9d6ac)}, {8, rgb(0xf0dfb8)}, {17, rgb(0xd9bf8d)}, {23, rgb(0xe6d0a0)}, {30, rgb(0xcbb083)}, {37, rgb(0xdcc797)}, {44, rgb(0xb9a47c)}, {52, rgb(0xc9b88f)}, {60, rgb(0xa79b7c)}, {68, rgb(0xb5a988)}, {75, rgb(0x8f8c78)}, {80, rgb(0x7b8078)}, {90, rgb(0x6d7672)}}};
@@ -312,19 +358,47 @@ static void saturn(int W, const string &out) {
     return mix(r, V{.62f, .55f, .42f} * std::max(0.f, l + .1f), powf(1 - mu, 4) * .5f); });
 }
 
+
+// --- Saturn: in the gap between the clouds and the rings, where Cassini flew 22 times -----------------------------------
+// You are a little north of the plane of the rings, so they rise from behind the planet and go over your head like an arch.
+static void saturnGap(int W, const string &out) {
+  const float D = setting("HEIGHT", 1.045f), FLAT = .902f; const V centre = look(0, setting("TILT", -54)) * D; const V up = unit(centre * -1);
+  const V side = unit(cross(up, look(0, 0))); const float A = setting("AXIS", -14) * DEG; const V ahead = unit(cross(side, up)); // Along the equator, away from you
+  const V north = unit(side * -cosf(A) + ahead * sinf(A) + up * setting("NORTH", .24f)); const V a1 = unit(cross(north, up)), a2 = cross(north, a1); const float turn = dot(a2, up) < 0 ? -1 : 1; /* The seam of the longitude is on the far side */ const V sun = unit(look(setting("SUNYAW", 130), setting("SUNPITCH", 28)));
+  Curve bands{{{0, rgb(0xe9d6ac)}, {8, rgb(0xf0dfb8)}, {17, rgb(0xd9bf8d)}, {23, rgb(0xe6d0a0)}, {30, rgb(0xcbb083)}, {37, rgb(0xdcc797)}, {44, rgb(0xb9a47c)}, {52, rgb(0xc9b88f)}, {60, rgb(0xa79b7c)}, {68, rgb(0xb5a988)}, {90, rgb(0x8f8c78)}}};
+  // How much light a ring stops, from the inside out in radii of the planet: D, C, B, the Cassini division, A with its gap
+  Curve dense{{{1.11f, {0, 0, 0}}, {1.13f, {.02f, 0, 0}}, {1.235f, {.03f, 0, 0}}, {1.245f, {.16f, 0, 0}}, {1.50f, {.26f, 0, 0}}, {1.525f, {.30f, 0, 0}}, {1.535f, {.86f, 0, 0}}, {1.945f, {.96f, 0, 0}}, {1.952f, {.10f, 0, 0}}, {2.02f, {.16f, 0, 0}}, {2.03f, {.72f, 0, 0}}, {2.21f, {.62f, 0, 0}}, {2.2135f, {.02f, 0, 0}}, {2.2165f, {.02f, 0, 0}}, {2.22f, {.60f, 0, 0}}, {2.267f, {.55f, 0, 0}}, {2.272f, {0, 0, 0}}}};
+  save("saturn_gap", W, out, [&](V d) {
+    V c = sky(d, .6f) + sunAt(d, sun, .056f, .8f); float far = 1e9f;
+    auto squash = [&](V p) { return p + north * (dot(p, north) * (1 / FLAT - 1)); }; V o = squash(centre * -1), e = squash(d); float k = len(e); e = e * (1 / k); float b = dot(o, e), q = b * b - dot(o, o) + 1, miss = sqrtf(std::max(0.f, dot(o, o) - b * b)); V r = c;
+    if (b < 0 && q >= 0) { float t = (-b - sqrtf(q)) / k; far = t; V p = d * t - centre, n = unit(squash(squash(p))); float lat = asinf(clamp(dot(squash(p), north), -1, 1)) / DEG, lon = atan2f(dot(p, a1) * turn, dot(p, a2) * turn) / DEG, wide = t * 40;
+      float wave = lat + .7f * noise({lon / 11, lat / 2.2f, 2}) + .22f * noise({lon / 2.6f, lat * 1.2f, 4}) + .05f * noise({lon * 1.6f, lat * 5, 6}); V a = bands.at(fabsf(wave));
+      a = a * a * V{1.25f, 1.30f, 1.42f}; a = a * (1 + .26f * fbm({lon / 30, wave * 1.5f, 7}, 6, .62f) + .24f * detail({lon / 3.2f, wave * 6.5f, 9}, 7, .62f, wide * .05f) + .13f * detail({lon * 2.2f, wave * 26, 15}, 6, .6f, wide * .3f)); float curl = step(.16f, .52f, detail({lon / 1.7f + .8f * noise({lon * .8f, lat * 2, 3}), wave * 4.4f, 33}, 7, .6f, wide * .08f)); a = mix(a, V{.98f, .93f, .80f}, .34f * curl);
+      float l = dot(n, sun), mu = std::max(0.f, dot(n, d * -1)); r = a * (powf(std::max(0.f, l), .85f) * 1.02f * (.45f + .55f * powf(mu, .45f))) + a * V{.9f, .95f, 1.1f} * .02f;
+      { float s = dot(sun, north); if (fabsf(s) > 1e-3f) { float g = -dot(p, north) / s; if (g > 0) { V h = p + sun * g; r = r * (1 - .62f * dense.at(len(h)).x); } } } // The shadow of the rings on the clouds
+      float haze = 1 - expf(-powf(t / 1.05f, 2)); r = mix(r, V{.86f, .74f, .52f} * (.06f + .66f * std::max(0.f, l)), clamp(haze * .55f + .5f * powf(1 - mu, 6))); }
+    else if (b < 0) { V n = unit(o + e * -b); r = r + V{.66f, .56f, .38f} * (step(-.1f, .35f, dot(n, sun)) * (.6f * expf(-(miss - 1) * 260) + .07f * expf(-(miss - 1) * 45)) * step(0, .25f, -b)); }
+    float t = dot(centre, north) / dot(d, north); if (t > 0 && t < far) { V p = d * t - centre; float g = len(p); if (g > 1.1f && g < 2.28f) { float soft = std::min(.05f, .0009f * t / std::max(.02f, fabsf(dot(d, north)))); float cover = 0, tone = 0; // From close by the edge is sharp, far away it is a blur
+      for (int i = -2; i <= 2; i++) { float x = g + i * soft * .5f; cover += dense.at(x).x / 5; tone += (.16f * detail({x * 90, 3, 1}, 6, .75f, soft * 90) + .10f * detail({x * 700, 8, 1}, 4, .7f, soft * 700)) / 5; }
+      float slant = 1 / std::max(.05f, fabsf(dot(d, north))); float stop = 1 - powf(1 - clamp(cover * (1 + 1.6f * tone), 0, .985f), std::min(5.f, .5f + .5f * slant)); float lit = 1; { float s = dot(p, sun); V m = squash(p - sun * s); if (s < 0 && dot(m, m) < 1) lit = .03f; }
+      bool sameSide = dot(sun, north) * dot(centre * -1, north) > 0; V ice = mix(rgb(0x9d9282), rgb(0xe9d9ba), clamp((g - 1.2f) / .5f)) * (1 + 1.5f * tone); r = mix(r, ice * (lit * (sameSide ? .95f : .30f)), stop); } }
+    return r; });
+}
+
 // --- Uranus: beside the rings, which stand upright because the whole planet lies on its side ---------------------------
 static void uranus(int W, const string &out) {
   const V axis = unit(V{-.93f, .13f, .34f}); // The north pole points left and a little to you, almost straight at the Sun
-  const V sun = unit(axis + V{.02f, .22f, .06f}); const V ahead = look(4, 9); // Two and a half times its own radius away
-  const V centre = ahead * 2.55f; const float K = 1 / 25559.f;
+  const V sun = unit(axis + V{.02f, .22f, .06f}); const bool near = NEAR; // The landing is two and a half times its own radius away. Voyager 2 waits just above the clouds
+  const V centre = near ? look(6, setting("TILT", -50)) * setting("HEIGHT", 1.07f) : look(4, 9) * 2.55f; const float K = 1 / 25559.f;
   struct Ring { float r, w, a; }; const vector<Ring> rings{ /* radius and width in km, drawn wider than the real 2 to 100 km so that you can see them */ {41837, 60, .30f}, {42234, 60, .30f}, {42571, 60, .32f}, {44718, 110, .42f}, {45661, 120, .42f}, {47176, 60, .34f}, {47627, 90, .44f}, {48300, 120, .46f}, {50024, 60, .3f}, {51149, 420, .85f}};
   const V a1 = unit(cross(axis, {0, 0, 1})), a2 = cross(axis, a1); // The plane of the rings. The moons move in it, so they are real objects and not painted
-  save("uranus", W, out, [&](V d) {
+  save(near ? "uranus_voyager" : "uranus", W, out, [&](V d) {
     V c = sky(d, .75f) + sunAt(d, sun, .028f, .6f);
     float b = dot(centre, d), dd = dot(centre, centre), miss = sqrtf(std::max(0.f, dd - b * b)), far = 1e9f; V r = c;
     if (b > 0 && miss < 1) { far = b - sqrtf(1 - miss * miss); V n = unit(d * far - centre); float lat = asinf(clamp(dot(n, axis), -1, 1)) / DEG, l = dot(n, sun), mu = std::max(0.f, dot(n, d * -1));
       V a = mix(rgb(0x93c6cc), rgb(0xa9d5d8), step(20, 48, lat)); a = mix(a, rgb(0xdcefee), .62f * step(43, 74, lat)); V x = n * 1.f; float lonn = atan2f(dot(x, a1), dot(x, a2)) / DEG; a = a * (1 + .016f * sinf(lat * .33f) + .012f * fbm({lonn / 60, lat / 5, 3}, 4));
       for (int i = 0; i < 4; i++) { static const float LO[] = {30, 85, 150, 60}, LA[] = {33, 29, 36, 57}; float u = (lonn - LO[i]) / 7, v = (lat - LA[i]) / 1.1f; a = mix(a, V{.92f, .96f, .97f}, .38f * expf(-u * u - v * v) * clamp(.6f + 1.2f * noise({lonn / 3, lat, 1.f * i}))); }
+      if (near) { float wind = lat + .8f * noise({lonn / 9, lat / 2, 6}); a = a * (1 + .05f * fbm({lonn / 22, wind * .9f, 11}, 5, .6f) + .035f * fbm({lonn / 3, wind * 3.2f, 13}, 6, .6f)); float wisp = step(.12f, .5f, fbm({lonn / 6, wind * 1.6f, 21}, 6, .6f)); a = mix(a, V{.93f, .97f, .98f}, .34f * wisp); }
       r = a * (powf(std::max(0.f, l), .85f) * 1.12f * (.36f + .64f * powf(mu, .55f))); r = mix(r, V{.55f, .74f, .78f} * std::max(0.f, l + .1f), .4f * powf(1 - mu, 4)); }
     else if (b > 0) { V n = unit(d * b - centre); r = r + V{.40f, .60f, .64f} * (step(-.1f, .4f, dot(n, sun)) * (.45f * expf(-(miss - 1) * 300) + .05f * expf(-(miss - 1) * 50))); }
     float t = dot(centre, axis) / dot(d, axis); if (t > 0 && t < far) { V p = d * t - centre; float q = len(p) / K; float lit = 1; { float s = dot(p, sun); V e = p - sun * s; if (s < 0 && dot(e, e) < 1) lit = .02f; }
@@ -336,12 +410,13 @@ static void uranus(int W, const string &out) {
 
 // --- Neptune: 260 km above the blue haze, with ribbons of white ice cloud below ----------------------------------------
 static void neptune(int W, const string &out) {
-  const float R = 24622, H = 270, TOP = 68; const V sun = unit({-.62f, .36f, -.70f}); // Low, so that every ribbon has a shadow
+  const bool near = NEAR; const float R = 24622, H = near ? setting("HEIGHT", 430) : 270, TOP = 68, X0 = near ? 5200 : 0, Y0 = near ? 3100 : 0; const V sun = unit({-.62f, .36f, -.70f}); // Low, so that every ribbon has a shadow
   const V o = {0, R + H, 0}; const float ANG = 24 * DEG; // The ribbons run away from you, a bit to the right
-  auto flat = [&](V p, float &x, float &y) { V n = unit(p); float a = atan2f(n.x, n.y) * R, b = atan2f(-n.z, n.y) * R; x = a * cosf(ANG) - b * sinf(ANG); y = a * sinf(ANG) + b * cosf(ANG); }; // y = along the wind
-  auto cover = [&](float x, float y) { float bend = 70 * noise({x / 900, y / 1700, 3}) + 16 * noise({x / 160, y / 520, 5}); float u = x + bend; float lanes = fbm({u / 210, y / 2600, 8}, 3), rib = fbm({u / 46, y / 420, 12}, 5, .62f), comb = fbm({u / 9 + .4f * rib, y / 60, 19}, 6, .64f), lump = fbm({u / 3.2f + comb, y / 14, 27}, 5, .62f); return step(.06f, .50f, lanes * 1.15f + .50f * rib + .32f * comb + .15f * lump + .03f); };
-  auto deck = [&](float x, float y) { float w = fbm({x / 620 + .3f * noise({y / 900, x / 500, 2}), y / 2300, 31}, 5), s = fbm({x / 60, y / 1100, 37}, 5, .55f); float dx = (x + 560) / 520, dy = (y - 1500) / 760, spot = expf(-powf(dx * dx + dy * dy, 1.6f)); V c = mix(rgb(0x3f86ad), rgb(0x86bfd4), clamp(.45f + 1.25f * w + .45f * s)); return c * (1 - .42f * spot); };
-  save("neptune", W, out, [&](V d) {
+  auto flat = [&](V p, float &x, float &y) { V n = unit(p); float a = atan2f(n.x, n.y) * R, b = atan2f(-n.z, n.y) * R; x = a * cosf(ANG) - b * sinf(ANG); y = a * sinf(ANG) + b * cosf(ANG); x += X0; y += Y0; }; // y = along the wind
+  const float SX = setting("SPOTX", -60), SY = setting("SPOTY", 1150); auto away = [&](float x, float y) { float w = .10f * noise({x / 260, y / 260, 41}); float dx = (x - X0 - SX) / 640, dy = (y - Y0 - SY) / 480; return sqrtf(dx * dx + dy * dy) + w; }; // From the middle of the dark spot (0) to its edge (1)
+  auto cover = [&](float x, float y) { float bend = 70 * noise({x / 900, y / 1700, 3}) + 16 * noise({x / 160, y / 520, 5}); float u = x + bend; float lanes = fbm({u / 210, y / 2600, 8}, 3), rib = fbm({u / 46, y / 420, 12}, 5, .62f), comb = fbm({u / 9 + .4f * rib, y / 60, 19}, 6, .64f), lump = fbm({u / 3.2f + comb, y / 14, 27}, 5, .62f); float open = 0, rim = 0; if (near) { float q = away(x, y); open = step(1.12f, .86f, q); rim = step(.86f, 1.04f, q) * step(1.38f, 1.08f, q) * step(-.2f, .8f, (y - Y0 - SY) / 480); } return step(.06f, .50f, (lanes * 1.15f + .50f * rib + .32f * comb + .15f * lump + .03f) - 1.1f * open + .42f * rim * (.7f + rib)); };
+  auto deck = [&](float x, float y) { float w = fbm({x / 620 + .3f * noise({y / 900, x / 500, 2}), y / 2300, 31}, 5), s = fbm({x / 60, y / 1100, 37}, 5, .55f); float dx = (x + 560) / 520, dy = (y - 1500) / 760, spot = near ? step(1.08f, .62f, away(x, y)) : expf(-powf(dx * dx + dy * dy, 1.6f)); V c = mix(rgb(0x3f86ad), rgb(0x86bfd4), clamp(.45f + 1.25f * w + .45f * s)); if (near) { float a = atan2f(y - Y0 - SY, x - X0 - SX), q = away(x, y); c = c * (1 + .22f * spot * fbm({a * 1.3f + q * 3.5f, q * 5, 51}, 5)); } return near ? c * mix(V{1, 1, 1}, V{.22f, .36f, .56f}, spot) : c * (1 - .42f * spot); };
+  save(near ? "neptune_voyager" : "neptune", W, out, [&](V d) {
     V c = sky(d, .9f) + sunAt(d, sun, .018f, 1.f); { V at = look(32, 21), e = d - at; float r = .62f / 2 * DEG, q = len(e) / r; if (q < 1.1f) { V x = unit(cross({0, 1, 0}, at)), y = cross(at, x); V n = x * (dot(e, x) / r) + y * (dot(e, y) / r) - at * sqrtf(std::max(0.f, 1 - q * q)); c = mix(c, mix(rgb(0xe6d3cb), rgb(0xb9aaa8), clamp(.5f + noise(n * 3.f))) * (1.2f * std::max(0.f, dot(n, sun)) + .004f), 1 - step(.92f, 1.08f, q)); } }
     float b = dot(o, d), t = hit(o, d, R); float s1 = dot(d, sun);
     if (t < 0) { float h = sqrtf(std::max(0.f, dot(o, o) - b * b)) - R; if (b > 9000) return c; // Haze: how much air there is along the way, whether you look up or down
@@ -351,7 +426,7 @@ static void neptune(int W, const string &out) {
     V r = deck(x, y) * (.15f + 1.32f * l * (1 - .94f * shade)); float see = 1, shift = (hash((int)(d.x * 1e6f), (int)(d.y * 1e6f), (int)(d.z * 1e6f)) & 1023) / 1024.f; V white; // The ribbons are some 20 km thick: walk through them from top to bottom
     for (int i = 0; i < 9; i++) { float h = TOP + 9 - 2.6f * (i + shift - .5f), q = hit(o, d, R + h); if (q < 0) continue; V e = o + d * q; float ex, ey; flat(e, ex, ey); float a = cover(ex, ey); float thick = a * step(9, -2, fabsf(h - TOP) - 9 * a) * .34f; if (thick < .004f) continue; thick = clamp(thick * (.7f + .5f / std::max(.18f, mu))); float fx, fy; flat(e + sun * 24, fx, fy); float side = clamp(.62f + 1.1f * (a - cover(fx, fy))); V k = V{.93f, .97f, 1.f} * (.42f + .92f * side) * (.8f + .35f * l); white = white + k * (see * thick); see *= 1 - thick; }
     r = r * see + white; float far = t / 1000, fog = 1 - expf(-powf(far / 1.75f, 2.0f)); V air = mix(V{.30f, .55f, .70f}, V{.62f, .80f, .88f}, powf(std::max(0.f, s1), 5) * .9f); return mix(r, air, fog * .86f); });
-  saveFlow("neptune", out, [&](V d, V &e) { if (d.y < -.8f) return false; float t = hit(o, d, R + TOP); if (t < 0) return false; V p = o + d * t; V along = unit(V{sinf(ANG), 0, -cosf(ANG)}); V q = p + along * 40.f; q = unit(q) * len(p); e = unit(q - o); return true; });
+  saveFlow(near ? "neptune_voyager" : "neptune", out, [&](V d, V &e) { if (d.y < -.8f) return false; float t = hit(o, d, R + TOP); if (t < 0) return false; V p = o + d * t; V along = unit(V{sinf(ANG), 0, -cosf(ANG)}); V q = p + along * 40.f; q = unit(q) * len(p); e = unit(q - o); return true; });
 }
 
 // --- Earth: on the path of the space station, 410 km above southern Germany, looking over the Alps to Italy ---------------
@@ -380,7 +455,7 @@ static void earth(int W, const string &out, const string &map) {
 }
 
 int main(int n, char **a) {
-  string what = a[1], out = a[3]; int W = atoi(a[2]); makeStars();
-  if (what == "jupiter") jupiter(W, out); if (what == "clouds") clouds(W, out); if (what == "night") night(W, out, false); if (what == "flashes") night(W, out, true); if (what == "wisps") wisps(W, out); if (what == "saturn") saturn(W, out); if (what == "uranus") uranus(W, out); if (what == "neptune") neptune(W, out); if (what == "earth") earth(W, out, a[4]);
+  string what = a[1], out = a[3]; NEAR = what.find("_voyager") != string::npos; if (NEAR) what = what.substr(0, what.find("_voyager")); int W = atoi(a[2]); makeStars();
+  if (what == "jupiter") jupiter(W, out); if (what == "clouds") clouds(W, out); if (what == "night") night(W, out, false); if (what == "flashes") night(W, out, true); if (what == "shadow") shadow(W, out, false); if (what == "sunlight") shadow(W, out, true); if (what == "wisps") wisps(W, out); if (what == "saturn") saturn(W, out); if (what == "saturn_gap") saturnGap(W, out); if (what == "uranus") uranus(W, out); if (what == "neptune") neptune(W, out); if (what == "earth") earth(W, out, a[4]);
   if (what == "stars") save("stars", W, out, [](V d) { return sky(d); });
 }

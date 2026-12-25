@@ -1,4 +1,5 @@
-"""Two rolls of thunder and the lumps for the cloud bank.   python3 sounds.py OUT/"""
+"""Two rolls of thunder and the lumps for the cloud bank.   python3 sounds.py OUT/
+The game has other thunder now, from ElevenLabs: see Docs/Sound. Don't copy the sounds of this script over it."""
 import sys
 import wave
 

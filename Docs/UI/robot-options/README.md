@@ -1,6 +1,8 @@
 # Instead of the sign on a stick
 
-24 December 2026. **The user chose the roll-out screen, and it is in the game** (`RollOutScreen`, moved by `RobotSignView`). It has been tried on a computer, not on the headset yet. The robot is called **Wubbo**, after Wubbo Ockels, the first Dutch citizen in space.
+> **Not in the game any more.** On 25 December 2026 the user wanted neither the screen nor a speech bubble. Now the words are low in view, and Wubbo asks something by holding out his hand: [One question, eight stops](../../Story/README.md). This page keeps the older proposals. The name Wubbo stayed.
+
+24 December 2026. **The user chose the roll-out screen, and it was in the game for a day** (`RollOutScreen`, moved by `RobotSignView`). It has been tried on a computer, not on the headset yet. The robot is called **Wubbo**, after Wubbo Ockels, the first Dutch citizen in space.
 
 The robot used to hold a sign on a stick to tell and ask things. The user was not a fan of it: it could be more sci-fi or more practical, but still Grand tour. These were the three proposals.
 
@@ -25,6 +27,7 @@ Sizes in the pictures of the proposals: the screen is 32 cm wide at 1 metre, as 
 - When he asks something, the box with keys folds out below the screen and he points at the landmark with his free hand. The screen is on the other side of him.
 - He asks from the side where the signpost and the characters nearby are not in the way.
 - A sentence gets two lines of large letters, or three of small ones. That is about 55 letters at most. `PrintedWords` picks the size.
+- A tap on him is a question: where are we, and what comes next? See [Ask Wubbo](../wubbo-tap/README.md).
 - His belly plate says WUBBO. The small text on his backpack is still SOLAR-2.
 - Wubbo says his name at the kiosk when the player rings the bell, on the first visit and every time after that (`Dialog_Introduction`).
 

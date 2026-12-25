@@ -1,0 +1,61 @@
+/* SolAR "Grand tour" theme. The reasons are in style-guide.md.
+   Sizes assume 1000 pixels per metre for panels at 1 m or further (1 px = 1 mm),
+   and 2000 pixels per metre for the passport (1 px = 0.5 mm). */
+:root {
+    /* Dark surfaces: posters, signs, the kiosk */
+    --color-surface: #12454a;
+    --color-surface-raised: #1c5a5e;
+    --color-surface-deep: #0d3539;
+    --color-text: #f6ddb0;
+    --color-text-muted: #dcc79c;
+    --color-outline: #f6ddb0;
+
+    /* Paper: side tickets, tags, forms, passport pages. Always with --color-on-paper. */
+    --color-paper: #ebd3a6;
+    --color-paper-hover: #f6ddb0;
+    --color-paper-fold: #dcc292;
+    --color-on-paper: #14282a;
+    --color-on-paper-muted: #434f47;
+
+    /* Main ticket: a fill, never a text colour */
+    --color-accent: #f08a5d;
+    --color-accent-hover: #ffb086;
+    --color-on-accent: #14282a;
+
+    /* Positive: text or icon on dark surfaces.
+       Danger: a fill with --color-text on it, or ink on paper. Never text on dark surfaces. */
+    --color-positive: #8fd6a0;
+    --color-danger: #9c2418;
+    --color-stamp: #9c2418;
+
+    --color-disabled: #9d9a88;
+    --color-on-disabled: #2a3432;
+
+    /* One pair per planet. This is Mars; a planet class overrides both. */
+    --color-planet: #8f2d1b;
+    --color-planet-sky: #f6b45f;
+
+    --radius-panel: 14px;
+    --radius-control: 6px;
+    --border-width: 5px;
+
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 40px;
+
+    /* Controls */
+    --size-control: 72px;
+    --size-stub: 56px;
+    --size-icon: 32px;
+
+    /* Titles: Righteous. Body and caption: Poppins. */
+    --text-title: 72px;
+    --text-title-small: 48px;
+    --text-body: 24px;
+    --text-caption: 18px;
+
+    --motion-fast: 140ms;
+    --motion-normal: 260ms;
+    --motion-slow: 420ms;
+}

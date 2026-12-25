@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SolAR trip to Mars</title>
+<meta name="claude:search" content="A playable 3D try-out of one complete trip in a learning game about the planets. You guess whether Mars ever had rivers, see cold water boil and freeze in a mug, and travel through Gale crater with the rover Curiosity. Its laser blows dust off stones, and you find out which ones a river, the wind, a volcano or a lake made. A geology puzzle and minigame design.">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Righteous&display=block">
+<style>
+:root{color-scheme:dark;--deep:#0d3539;--surface:#12454a;--sand:#f6ddb0;--paper:#ebd3a6;--coral:#f08a5d;--ink:#14282a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#0a0705;color:var(--sand);font:500 16px/1.45 Poppins,system-ui,sans-serif;overflow:hidden}
+main{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#stage{position:relative;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+canvas.press{cursor:pointer}canvas.drag{cursor:grabbing}
+#fade{position:absolute;inset:0;background:#0a0705;opacity:0;pointer-events:none}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:14px;background:#0a0705;padding:24px;text-align:center}
+#load p{margin:0}
+#load div{width:min(300px,70vw);height:8px;border-radius:4px;background:var(--surface);overflow:hidden}
+#bar{display:block;height:100%;width:0;background:var(--coral)}
+#top{display:flex;gap:20px;align-items:baseline;justify-content:space-between}
+h1{margin:0;font:400 24px/1.1 Righteous,Poppins,sans-serif;white-space:nowrap}
+footer{background:var(--deep);padding:12px 68px 14px 20px;display:grid;gap:10px}
+#say{margin:0;min-height:1.45em;font-size:18px}
+#say b{color:var(--coral)}
+nav,#choices{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 15px/1.2 Poppins,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{background:var(--sand)}
+button:disabled{opacity:.45;cursor:default}
+button[aria-current=step]{background:var(--coral)}
+button.alt{background:var(--surface);color:var(--sand)}
+button.alt:hover{background:#1c5a5e}
+button.alt[aria-pressed=true]{outline:2px solid var(--sand);outline-offset:-2px}
+button:focus-visible,canvas:focus-visible{outline:3px solid #fff}
+#choices:not(:focus-within){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gap{flex:1 1 0}
+@media(max-width:600px){h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer{padding:10px 60px 12px 14px}#say{font-size:16px;min-height:2.9em}button{padding:8px 11px;font-size:14px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main>
+  <div id="stage">
+    <canvas id="view" tabindex="0" aria-label="3D scene of the trip to Mars. The buttons after it do the same."></canvas>
+    <div id="fade"></div>
+    <div id="load"><p id="wait" role="status">Packing the passport…</p><div><span id="bar"></span></div></div>
+  </div>
+  <footer>
+    <div id="choices" aria-label="What you can press now"></div>
+    <div id="top"><p id="say" aria-live="polite"></p><h1>A trip to Mars</h1></div>
+    <nav aria-label="Moments of the trip">
+      <button id="go-guess" disabled>Guess</button><button id="go-land" disabled>Land</button><button id="go-meet" disabled>Meet</button><button id="go-stream" disabled>First stones</button><button id="go-downstream" disabled>Downstream</button><button id="go-lake" disabled>The lake</button><button id="go-stamp" disabled>Stamp</button>
+      <span class="gap"></span>
+      <button id="vr" class="alt" hidden>Open in the headset</button><button id="sound" class="alt" aria-pressed="true">Sound</button>
+    </nav>
+  </footer>
+</main>
+<script type="module" src="trip.js"></script>
+</body>
+</html>

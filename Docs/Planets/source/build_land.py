@@ -1,10 +1,12 @@
-"""Builds the ground at Mercury, Venus and Mars and the ice of Saturn's rings, and pictures it from the eyes of the player.
-   /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P build_land.py -- PLACE WIDTH SAMPLES OUT [night]
-PLACE is mercury, venus, mars or saturn (saturn needs OUT/saturn.ppm from paint_space). With "empty" at the end there is no spacecraft
+"""Builds the ground at Mercury, Venus, Earth and Mars and the ice of Saturn's rings, and pictures it from the eyes of the player.
+   /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P build_land.py -- PLACE WIDTH SAMPLES OUT [night] [quick]
+With "crater" at the end, mercury is painted from the edge of a crater near the landing place.
+PLACE is mercury, venus, earth, mars or saturn (saturn needs OUT/saturn.ppm from paint_space). With "empty" at the end there is no spacecraft
 in the picture. It writes
    OUT/PLACE_far.ppm   everything around the eye, without the things near you (their shadows are there)
    OUT/PLACE_near.ppm  the same with them
    OUT/PLACE.glb and OUT/PLACE.fbx   the simple shapes to lay both pictures over
+   OUT/earth_open.ppm   only for earth: white where you see the sky, so that the stars set behind the mountains
 Metres. x = right, y = ahead, z = up. The player stands on (0, 0, 0) with the eyes EYE higher."""
 import math
 import os
@@ -20,14 +22,18 @@ from mathutils import Matrix, Vector, noise
 ARGS = sys.argv[sys.argv.index("--") + 1:]
 PLACE, WIDTH, SAMPLES, OUT = ARGS[0], int(ARGS[1]), int(ARGS[2]), ARGS[3]
 NIGHT = "night" in ARGS
+# Where the painter stands, measured from where the player lands: at the edge of a fresh crater, to meet Mariner 10
+AT = (9.5, 11.8) if "crater" in ARGS else (0, 0)
 SOURCE = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(SOURCE)
 EYE = 1.45
 FINE = WIDTH >= 4096
-SEED = {"mercury": 3, "venus": 11, "mars": 5, "saturn": 8}[PLACE]
+SEED = {"mercury": 3, "venus": 11, "earth": 7, "mars": 5, "saturn": 8}[PLACE]
 rng = np.random.default_rng(SEED)
 random.seed(SEED)
 START = time.time()
+if PLACE == "earth":
+    import build_meadow
 
 
 def log(text):
@@ -107,6 +113,9 @@ def pit_list():
                 continue
             pits.append((away * math.sin(angle), away * math.cos(angle), size, rng.random() ** 1.6))
     pits += [(-3.1, 7.4, 1.9, 1.), (9.5, 21, 7.5, .95), (-30, 46, 17, .9)]  # Three fresh ones in good view
+    if AT != (0, 0):  # Smaller ones would be under the feet of the player there
+        pits = [(x - AT[0], y - AT[1], size, young) for x, y, size, young in pits]
+        pits = [pit for pit in pits if math.hypot(*pit[:2]) > pit[2] * 1.2]
     return pits
 
 
@@ -154,6 +163,7 @@ def ground(x, y, rings=None):
     if PLACE == "mercury":
         pits, fresh = craters(x, y, rings)
         pits = pits - LEVEL
+        x, y = x + AT[0], y + AT[1]  # The same landscape, seen from somewhere else
         z = 5.5 * fbm(x, y, 260, 6, .5, seed=1) * smooth(3, 90, away) + 90 * fbm(x, y, 5200, 5, .5, seed=2) * smooth(200, 5000, away)
         z = z + (.09 * fbm(x, y, 2.6, 7, .55, seed=3) + .018 * fbm(x, y, .22, 4, .6, seed=9)) * (.25 + .75 * stand) + pits * (.15 + .85 * stand)
         along, toward = x * .42 - y * .91, x * .91 + y * .42  # It stands on the right, where the Sun shines on it
@@ -190,12 +200,15 @@ def ground(x, y, rings=None):
         rim = smooth(26000, 38000, away) * smooth(3000, -9000, y)  # Behind you: the wall of the crater
         z = z + rim * 1900 * (1 + .3 * fbm(x, y, 7000, 6, .55, True, seed=12))
         return z - away ** 2 / (2 * 3.39e6), patch, np.clip(z / 5000, 0, 1)
+    if PLACE == "earth":
+        return build_meadow.height(x, y, fbm)
     z = -5.4 + .5 * fbm(x, y, 40, 5, seed=1)
     return z - away * 0, np.ones(x.shape, np.float32), np.zeros(x.shape, np.float32)
 
 
 BANDS = {  # Where the rings of points lie closer together: (from, to, how much closer)
-    "mercury": ((.3, 30000, 1), (2300, 4600, 4)), "venus": ((.3, 17000, 1), (2400, 9500, 2.5)), "mars": ((.3, 42000, 1), (5000, 26000, 3)), "saturn": ((330, 60000, 1),)}
+    "mercury": ((.3, 30000, 1), (2300, 4600, 4)), "venus": ((.3, 17000, 1), (2400, 9500, 2.5)), "mars": ((.3, 42000, 1), (5000, 26000, 3)),
+    "earth": ((.3, 40000, 1), (3000, 24000, 3)), "saturn": ((330, 60000, 1),)}
 
 
 def rings_of(count, reach=None):
@@ -313,7 +326,7 @@ class Nodes:
         return node.outputs[0]
 
 
-HAZE = {"venus": 4200., "mars": 21000.}  # After this many metres two thirds of what you see is air
+HAZE = {"venus": 4200., "earth": 34000., "mars": 21000.}  # After this many metres two thirds of what you see is air
 SKY = None
 
 
@@ -328,7 +341,7 @@ def through_air(n, last):
     n.put(split.inputs[0], n.add("ShaderNodeNewGeometry").outputs["Incoming"])
     n.put(join.inputs[0], n.math("MULTIPLY", split.outputs[0], -1.))
     n.put(join.inputs[1], n.math("MULTIPLY", split.outputs[1], -1.))
-    n.put(join.inputs[2], n.math("MAXIMUM", n.math("MULTIPLY", split.outputs[2], -1.), .015))
+    n.put(join.inputs[2], n.math("MAXIMUM", n.math("MULTIPLY", split.outputs[2], -1.), .015 if PLACE != "earth" else .21))
     air = n.add("ShaderNodeTexEnvironment", image=SKY)
     n.put(air.inputs[0], join.outputs[0])
     shine, blend = n.add("ShaderNodeEmission"), n.add("ShaderNodeMixShader")
@@ -343,7 +356,7 @@ def finish(n, colour, rough, normal=None, glow=None, light=1.):
     skin = n.add("ShaderNodeBsdfPrincipled")
     n.put(skin.inputs["Base Color"], colour)
     n.put(skin.inputs["Roughness"], rough)
-    skin.inputs["Specular IOR Level"].default_value = {"mercury": .05, "mars": .08}.get(PLACE, .25)
+    skin.inputs["Specular IOR Level"].default_value = {"mercury": .05, "earth": .03, "mars": .08}.get(PLACE, .25)
     if normal:
         n.put(skin.inputs["Normal"], normal)
     if glow:
@@ -359,7 +372,9 @@ def soil():
     n = Nodes(made.node_tree)
     p, one, two = n.place(), n.number("one"), n.number("two")
     grit, dirt, wide = n.noise(p, 70, 8, .68), n.noise(p, 5.5, 8, .6), n.noise(p, .21, 8, .6)
-    if PLACE == "mercury":
+    if PLACE == "earth":
+        c, rough, up = build_meadow.soil(n, sys.modules[__name__])
+    elif PLACE == "mercury":
         c = n.mix(n.step(wide, .3, .7), rgb("6b625b"), rgb("8b8076"))
         c = n.mix(n.math("MULTIPLY", n.step(n.noise(p, .004, 9, .62), .42, .66), .55), c, rgb("5d5a5b"))
         c = n.mix(n.math("MULTIPLY", n.step(dirt, .45, .75), .35), c, rgb("a3978a"))
@@ -529,7 +544,7 @@ def direction(yaw, pitch):
     return np.array([math.sin(yaw) * math.cos(pitch), math.cos(yaw) * math.cos(pitch), math.sin(pitch)])
 
 
-SUN = {"mercury": (-50, 15, 1.65), "venus": (-60, 62, 80), "mars": (-34, 9.0, .35), "saturn": (-117.7, 15.6, .056)}[PLACE]  # yaw, height, width in degrees
+SUN = {"mercury": (-50, 15, 1.65), "venus": (-60, 62, 80), "earth": (*(build_meadow.SUN if PLACE == "earth" else (0, 0)), 1), "mars": (-34, 9.0, .35), "saturn": (-117.7, 15.6, .056)}[PLACE]  # yaw, height, width in degrees
 
 
 def sky_picture():
@@ -546,7 +561,9 @@ def sky_picture():
         up = np.degrees(pitch)
         turn = np.degrees(np.arccos(np.clip(d @ direction(*SUN[:2]), -1, 1)))
         mix = lambda a, b, t: np.asarray(a) + (np.asarray(b) - np.asarray(a)) * np.clip(t, 0, 1)[..., None]
-        if PLACE == "venus":  # Light from everywhere: the Sun itself is never seen
+        if PLACE == "earth":
+            c = build_meadow.sky(d, up, (np.degrees(yaw) - SUN[0] + 180) % 360 - 180, mix, rgb, fbm)
+        elif PLACE == "venus":  # Light from everywhere: the Sun itself is never seen
             c = mix(rgb("c9803a"), rgb("e9a95a"), smooth(-2, 26, up))
             c = mix(c, rgb("f6c67c"), smooth(20, 90, up))
             cloud = fbm(d[..., 0] / (np.abs(d[..., 2]) + .22) * 2, d[..., 1] / (np.abs(d[..., 2]) + .22) * 2, 1.7, 6, .55, seed=4)
@@ -585,8 +602,13 @@ def sky_picture():
     env, back = n.add("ShaderNodeTexEnvironment", image=picture), n.add("ShaderNodeBackground")
     n.put(back.inputs[0], env.outputs[0])
     n.put(n.add("ShaderNodeOutputWorld").inputs[0], back.outputs[0])
+    if PLACE == "earth":
+        seen = n.add("ShaderNodeLightPath").outputs["Is Camera Ray"]
+        n.put(back.inputs[1], n.math("SUBTRACT", build_meadow.GLOW, n.math("MULTIPLY", seen, build_meadow.GLOW - 1)))
     if NIGHT:  # Your eyes get used to the dark: starlight, made stronger
         back.inputs[1].default_value = 1.
+    if PLACE == "earth":  # The Sun is under the horizon
+        return
     power, tint = {"mercury": (7.5, (1, .96, .90)), "venus": (2.2, (1, .74, .42)), "mars": (4.4, (1, .90, .80)), "saturn": (4.6, (1, .97, .92))}[PLACE]
     if NIGHT:
         power, tint = .60, (.62, .76, 1)
@@ -598,21 +620,31 @@ def sky_picture():
 
 
 # --- The picture ---------------------------------------------------------------------------------------------------
-EXPOSURE = {"mercury": 1.7 if not NIGHT else 1.9, "venus": 1.0, "mars": 1.7, "saturn": 1.3}[PLACE]
+EXPOSURE = {"mercury": 1.7 if not NIGHT else 1.9, "venus": 1.0, "earth": 1.0, "mars": 1.7, "saturn": 1.3}[PLACE]
 
 
 def shoot(name):
     scene = bpy.context.scene
     path = os.path.join(OUT, f"_{name}.exr")
     scene.render.filepath = path
-    bpy.ops.render.render(write_still=True)
-    shot = bpy.data.images.load(path)
-    w, h = shot.size
-    data = np.empty(w * h * shot.channels, np.float32)
-    shot.pixels.foreach_get(data)
-    c = np.maximum(data.reshape(h, w, -1)[::-1, :, :3] * EXPOSURE, 0)
-    bpy.data.images.remove(shot)
-    os.remove(path)
+    w, h = WIDTH, WIDTH // 2
+    c = np.empty((h, w, 3), np.float32)
+    strips, margin = (8, 40) if FINE else (1, 0)  # In strips that overlap a little, because the whole picture at once takes 5 GB
+    for strip in range(strips):
+        top, bottom = h * strip // strips, h * (strip + 1) // strips
+        first, last = max(0, top - margin), min(h, bottom + margin)
+        scene.render.use_border = scene.render.use_crop_to_border = strips > 1
+        scene.render.border_min_x, scene.render.border_max_x = 0, 1
+        scene.render.border_min_y, scene.render.border_max_y = 1 - last / h, 1 - first / h
+        bpy.ops.render.render(write_still=True)
+        shot = bpy.data.images.load(path)
+        data = np.empty(shot.size[0] * shot.size[1] * shot.channels, np.float32)
+        shot.pixels.foreach_get(data)
+        c[top:bottom] = data.reshape(shot.size[1], w, -1)[::-1, :, :3][top - first:bottom - first]
+        bpy.data.images.remove(shot)
+        os.remove(path)
+        log(f"strip {strip + 1} of {strips}")
+    c = np.maximum(c * EXPOSURE, 0)
     c = np.where(c < .6, c, .6 + .4 * (1 - np.exp(-(c - .6) / .4)))
     c = np.where(c <= .0031308, c * 12.92, 1.055 * np.power(np.maximum(c, 1e-6), 1 / 2.4) - .055)
     with open(os.path.join(OUT, f"{name}.ppm"), "wb") as f:
@@ -659,16 +691,18 @@ def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sky_picture()
     log("sky")
-    land = sheet("Ground", *((2600, 1700) if FINE else (1300, 800)))
+    land = sheet("Ground", *((1300, 800) if not FINE else (2600, 1700) if AT == (0, 0) else (1700, 1100)))
     land.data.materials.append(soil())
     log("ground")
-    if PLACE == "saturn":
+    if PLACE == "earth":
+        build_meadow.build(sys.modules[__name__])
+    elif PLACE == "saturn":
         lumps = [rock(i, 5 if FINE else 4, "ice") for i in range(9)]
         ice(lumps)
     else:
         stones = [rock(i, 5) for i in range(10)]
         many = {"mercury": (900, .035, 1.5, 700), "venus": (900, .025, .5, 160), "mars": (5200, .03, 1.3, 420)}[PLACE]
-        clear = [(0, 1.1, .75)] + {"venus": [(-2.4, 6.2, 1.6)], "mars": [(3.9, 7.4, 2.6), (2.0, 4.0, .9)]}.get(PLACE, [])  # Room for the robot, the signpost and the visitor
+        clear = [(0, 1.1, .75)] + {"venus": [(-2.4, 6.2, 1.6)], "mars": [(3.9, 7.4, 2.6), (2.0, 4.0, .9)], "mercury": [(1.9, 2.6, 1.1)] if AT != (0, 0) else []}.get(PLACE, [])  # Room for the robot, the signpost and the visitor
         keep = lambda x, y, s: np.all([np.hypot(x - cx, y - cy) > cr + s for cx, cy, cr in clear], 0) if clear else np.ones(x.shape, bool)
         scatter(stones, stone("stone"), many[0] * (1 if FINE else 1), many[1], many[2], many[3], 11, keep=keep)
     if PLACE == "mars":
@@ -717,12 +751,12 @@ def ice(lumps):
 def export():
     """The shapes for the headset: a light sheet of ground, and simple versions of the things near you."""
     scene = bpy.context.scene
-    light = sheet("GroundLow", 160, 84, {"mercury": 160, "venus": 160, "mars": 160}.get(PLACE), False) if PLACE != "saturn" else None
+    light = sheet("GroundLow", 160, 84, {"mercury": 160, "venus": 160, "earth": 160, "mars": 160}.get(PLACE), False) if PLACE != "saturn" else None
     total, shapes = bmesh.new(), {}
     for made in NEAR:
         away = math.hypot(made.location.x, made.location.y)
         faces = 240 if away < 5 else 90
-        key = (made.data.name, faces) if made.name.startswith(("Rock", "Lump")) else (made.name, 0)
+        key = (made.data.name, faces) if made.name.startswith(("Rock", "Lump")) else (made.data.name, 0)
         if key not in shapes:
             helper = bpy.data.objects.new("Helper", made.data)
             scene.collection.objects.link(helper)
@@ -749,25 +783,48 @@ def export():
         while made.data.uv_layers:  # The picture is found by direction, so no UV map is needed
             made.data.uv_layers.remove(made.data.uv_layers[0])
     log(f"shapes: near {len(near.polygons)} faces")
-    where = os.path.join(OUT, PLACE)
+    where = os.path.join(OUT, PLACE + ("_crater" if AT != (0, 0) else ""))
     bpy.ops.export_scene.gltf(filepath=where + ".glb", use_selection=True, export_materials="NONE", export_apply=False, export_normals=False)
     bpy.ops.export_scene.fbx(filepath=where + ".fbx", use_selection=True, apply_unit_scale=True, apply_scale_options="FBX_SCALE_UNITS", bake_space_transform=True, axis_forward="-Z", axis_up="Y")
 
 
-build()
-camera()
-if not NIGHT:
-    export()
-    for low in ("GroundLow", "Near"):
-        if low in bpy.data.objects:
-            bpy.data.objects[low].hide_render = True
-    if SAMPLES == 0:  # Only the shapes
+def main():
+    build()
+    camera()
+    if "quick" in ARGS:  # One picture, to look at
+        shoot(PLACE + "_near")
         sys.exit()
-for made in NEAR:
-    made.visible_camera = False
-name = PLACE + ("_night" if NIGHT else "")
-if not NIGHT:
-    shoot(name + "_far")
-for made in NEAR:
-    made.visible_camera = True
-shoot(name + ("" if NIGHT else "_near"))
+    if not NIGHT:
+        export()
+        for low in ("GroundLow", "Near"):
+            if low in bpy.data.objects:
+                bpy.data.objects[low].hide_render = True
+        if SAMPLES == 0:  # Only the shapes
+            sys.exit()
+    loose = [made for made in bpy.context.scene.objects if made.name.startswith("HayFluff")]  # Straw on a near thing is no thing of its own
+    for made in NEAR + loose:
+        made.visible_camera = False
+    name = PLACE + ("_night" if NIGHT else "") + ("_crater" if AT != (0, 0) else "")
+    if not NIGHT:
+        shoot(name + "_far")
+    for made in NEAR + loose:
+        made.visible_camera = True
+    shoot(name + ("" if NIGHT else "_near"))
+    if PLACE == "earth":  # Where the sky is: the stars and Sputnik go down behind the mountains
+        scene = bpy.context.scene
+        scene.render.film_transparent, scene.render.image_settings.color_mode = True, "RGBA"
+        scene.render.resolution_x, scene.render.resolution_y, scene.cycles.samples, scene.cycles.use_denoising = 4096, 2048, 24, False
+        scene.render.filepath = os.path.join(OUT, "_open.exr")
+        bpy.ops.render.render(write_still=True)
+        shot = bpy.data.images.load(scene.render.filepath)
+        data = np.empty(4096 * 2048 * 4, np.float32)
+        shot.pixels.foreach_get(data)
+        sky = 1 - data.reshape(2048, 4096, 4)[::-1, :, 3]
+        os.remove(scene.render.filepath)
+        with open(os.path.join(OUT, "earth_open.ppm"), "wb") as f:
+            f.write(b"P6\n4096 2048\n255\n" + np.repeat((np.clip(sky, 0, 1) * 255 + .5).astype(np.uint8)[..., None], 3, 2).tobytes())
+        log("open sky")
+
+
+if __name__ == "__main__":  # The places on Venus only use the tools
+    main()

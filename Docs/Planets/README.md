@@ -6,14 +6,14 @@ A 3D place for each of the eight planets. **All eight are in the game. Nobody ha
 
 - Try it: https://claude.ai/artifact/FR5iUKFFVWQ1UjFKaVRHvF (private). It uses the pictures and models from this folder, in metres. The night side of Jupiter is not in it, only in the game.
 - Colours, letters and rules: [style-guide.md](../UI/style-guide.md)
-- Signpost, robot sign and machine keys: [the Mars trip](../UI/mars-trip/README.md)
+- Signpost and machine keys: [the Mars trip](../UI/mars-trip/README.md)
 
 ## Three kinds of places
 
 | Kind | Planets | Where the player stands |
 |---|---|---|
 | Landing | Mercury, Venus, Mars | On the ground |
-| Orbit | Earth | On the lookout deck, beside the space station |
+| Orbit | Earth | On the lookout deck, beside the space station. From there the deck sails to [a meadow](#the-meadow-on-earth) and to four places on the side |
 | Fly-by | Jupiter, Saturn, Uranus, Neptune | On the lookout deck, because these planets have no ground |
 
 The lookout deck belongs to the travel agency: old boards, brass posts and a worn wooden rail, 3.1 m across. It is the same deck on every trip, so the player knows where they are.
@@ -27,8 +27,8 @@ Directions are yaw and pitch in degrees from straight ahead. Yaw goes to the rig
 | Planet | What you see | Sun | What moves | To find |
 |---|---|---|---|---|
 | Mercury | Grey craters under a black sky, a cliff of about 560 m high on the right | −50, 15, three times as wide as on Earth | The Sun sets: day turns into night, with Venus and Earth as bright dots | Mariner 10 at 21, 21 |
-| Venus | Flat cracked rock in orange light, a volcano in the haze | Not visible, light from everywhere | The clouds slide over | Venera 13 at −21, −5 |
-| Earth | The Alps, Italy and the Mediterranean, 410 km below | 38, 24 | The space station drifts by, satellites cross the sky | Sputnik 1 at 37, 1 |
+| Venus | Flat cracked rock in orange light, a volcano in the haze. Since 25 December 2026 the player travels to Venera 13, and to five [other places](../Trips/Venus/README.md#places-in-the-distance) | Not visible, light from everywhere | The clouds slide over | Venera 13 at −21, −5 |
+| Earth | The Alps, Italy and the Mediterranean, 410 km below | 38, 24 | The space station drifts by, satellites cross the sky | Nobody. Sputnik 1 is in the meadow |
 | Mars | Evening in Gale crater: red buttes, Mount Sharp, a blue glow around the Sun | −34, 9 | A dust devil | Curiosity at 28, −3 |
 | Jupiter | You are in the clouds: a layer of cloud under the deck, high banks on the left, on the right and behind you. In front the view is open to the Great Red Spot | −91, 10 | Clouds drift past the deck, the storm turns, lightning on the dark side on the right | Pioneer 10 at 41, 9 |
 | Saturn | Inside the rings: lumps of ice up to the horizon, the planet behind them | −118, 16 | Lumps of ice drift past | Pioneer 11 at 31, 12 |
@@ -68,6 +68,9 @@ This holds for leaning and for sitting or standing. It does not hold for walking
 | `jupiter-flow.png`, `neptune-flow.png` | Direction of the clouds: red = to the right, green = up, 128 = still. Not sRGB. Around the shadow of Io the clouds of Jupiter stand still, because that shadow is part of the picture. |
 | `jupiter_night`, `jupiter_night_near`, `jupiter_night_cover.png` | The night side of Jupiter: the sky, the clouds around the deck, and how thick they are |
 | `jupiter_night_strikes.png`, `jupiter_night_near_strikes.png` | The light of four strikes of lightning, one each in red, green, blue and alpha. It is the square root of the light, which leaves more steps for faint light. Not sRGB. |
+| `jupiter_shadow`, `jupiter_shadow_near`, `jupiter_shadow_cover.png` | In the shadow of the moon Io, when it is dark |
+| `jupiter_shadow_sunlight.png`, `jupiter_shadow_near_sunlight.png` | The sunlight that comes and goes: the square root of the light in RGB, and in alpha when it arrives (1 is first, 0 is last) |
+| `io_face.png` | Io with its volcanoes, for the eclipse |
 | `cloud-lumps.png` | 64 layers of noise in one picture. Unity reads it as a 3D texture, for the clouds that the deck sails through. |
 | `flash.png` | A cloud lit from inside, for the lightning on Jupiter. Made by `paint_flash.py`. |
 
@@ -83,7 +86,10 @@ In the `_near` pictures, the parts without near things are blurred. Nothing show
 | `saturn.fbx` | `Near` | The player's eyes | 135,600 |
 | `jupiter.fbx` | `CloudsSolid`, `CloudsEdge` | The player's eyes | 14,108 + 1,478 |
 | `jupiter_night.fbx` | `CloudsSolid`, `CloudsEdge` | The player's eyes | 13,826 + 1,414 |
+| `jupiter_shadow.fbx` | `CloudsSolid`, `CloudsEdge` | The player's eyes | 14,160 + 1,294 |
 | `Lantern.fbx` | `LanternFrame`, `LanternGlass` | Under its foot | 1,660 + 284 |
+| `Earth_Meadow.fbx` (only in Assets) | `GroundLow`, `Near` | The player's eyes | See `build_meadow.py` |
+| `Stars.fbx` (only in Assets) | `Stars`, `Dot` | The player's eyes, 1 m away | 1,594 stars, 2 each |
 | `Deck.fbx` | `DeckFloor`, `DeckBody`, `DeckRail` | Middle of the floor, on top of the boards | 28,196 |
 | `Mariner.fbx`, `Pioneer.fbx`, `Voyager.fbx`, `Sputnik.fbx` | One each, real size | Middle | 1,368 to 3,896 |
 | `Station25.fbx` | The space station, 25 times too small. Scale it by 25. | Middle | 2,908 |
@@ -108,11 +114,14 @@ clang++ -O3 -std=c++17 paint_space.cpp -o paint_space && ./paint_space jupiter 8
 - To try another viewpoint for Jupiter: `LOOK=test HEIGHT=1.05 ./paint_space jupiter 3072 out/` makes three quick pictures. `HEIGHT` is the distance to the middle of the planet, in radii.
 - The clouds around the deck at Jupiter: `./paint_space clouds 8192 out/`, `./paint_space wisps 1024 out/`, then `python3 prep_clouds.py out/ ready/ jupiter`, and `build_clouds.py` in Blender with `-- ready/jupiter_shape.npz ready/jupiter`. In `clouds()`, `edge` is the list with how high the clouds rise in each direction.
 - The night side: `./paint_space night 8192 out/` (4 minutes) and `./paint_space flashes 4096 out/` (20 seconds), then the same two steps with `jupiter_night`. To change only the lightning, `flashes` is enough.
-- The lanterns: `-P build_craft.py -- 512 48 out/ lantern`. The thunder and `cloud-lumps.png`: `python3 sounds.py out/`.
+- The shadow of Io: `./paint_space shadow 8192 out/` (6 minutes) and `./paint_space sunlight 4096 out/` (2.5 minutes), then the same two steps with `jupiter_shadow`. `python3 io_face.py io_face.png` draws the moon.
+- The lanterns: `-P build_craft.py -- 512 48 out/ lantern`. `cloud-lumps.png`, and the first thunder: `python3 sounds.py out/`. The game has the [thunder of ElevenLabs](../Sound/README.md#things-places-and-games) now.
 - `paint_space` also makes `stars`, `earth`, `saturn`, `uranus` and `neptune`. Make `stars` and `saturn` before the landings, because `build_land.py` uses them. Earth also needs a small map of Europe (NASA Blue Marble) as a third argument.
 - `build_ice.py` makes the loose lumps of ice: `-P build_ice.py -- 1024 out/`.
 - Mercury needs a second run with `night` at the end.
 - One picture at full size takes 2 to 3 minutes. Use 2048 to try something.
+- The hangouts of the spacecraft: `./paint_space saturn_gap 8192 out/`, `uranus_voyager` and `neptune_voyager`. For Mercury: `./paint_space stars 4096 out/`, then `-P build_land.py -- mercury 8192 32 out/ crater`. It paints in eight strips. A sky of 8192 costs 4 GB of memory, so use the small one.
+- The meadow on Earth: `-P build_land.py -- earth 8192 24 out/`, then `python3 meadow_pictures.py out/ ready/`. The stars: `-P build_stars.py -- out/`.
 - With 0 instead of 24, `build_land.py` only makes the shapes. That takes half a minute.
 - Mars reads the rover from `Assets/Art/Models/curiousity.blend` and does not change it.
 
@@ -144,11 +153,13 @@ All eight planets have a landscape since 24 December 2026. Mars has a real one, 
 3. **Never point straight at a place, or at one of its pictures, from the settings or the scene.** Then its pictures are always in memory.
 4. On a deck, leave `Terrain` empty in `PlanetSurfaceView`. The signpost then stands on the floor, without the heap of sand.
 5. Put the light that hits the signs in `_planetShine` of `PaintedPlaceView` when the sun is behind them, as at the Earth.
-6. Not built yet: blending to a night picture (Mercury), clouds that slide (Venus), the five moons (Uranus), and satellites that cross the sky (Earth).
+6. Not built yet: blending to a night picture (Mercury), clouds that slide (Venus), the five moons (Uranus). Satellites cross the sky above the meadow on Earth, but not in orbit.
 
 **Painted ground** (Mercury, Venus) was seen from eyes 1.45 m above it. `_painterHeight` tells `PaintedPlaceView` to make the painting smaller or larger until the ground is under the feet of this player. From the middle that looks the same. `SolAR/Painted Ground` lets the shadows of the real objects fall on it.
 
 **Venus in the game has no painted lander**, because Venera 13 stands there as a character. Add `empty` at the end of the command of `build_land.py` for that version.
+
+**Venus has seven places since 25 December 2026,** and every one has its own painting. They all come from one landscape, also a new one of the landing place. So `venus_far`, `venus_near` and `venus.fbx` in this folder are the old version. The [Venus trip](../Trips/Venus/README.md#making-the-places-again) tells how to make the new ones, and how a planet can have more than one painted place.
 
 **Streaming clouds:** the shader moves two copies of the picture along with the wind and blends between them. `Reach` is how far the fastest clouds move in one round, in parts of the picture.
 
@@ -156,26 +167,38 @@ All eight planets have a landscape since 24 December 2026. Mars has a real one, 
 |---|---|---|---|---|
 | Jupiter | 0.02817 | 0.24 | 0.0068 | 18 s |
 | Neptune | 0.04379 | 0.42 | 0.0184 | 9 s |
+| Neptune, the dark storm | 0.02332 | 0.42 | 0.0098 | 9 s |
 
 **How close is close enough?** The first Jupiter was painted from 18,700 km. The planet looked like a ball in front of you, and that felt like space, not like a visit. From 3,600 km the planet fills the view, but there was still nothing around the deck. What made it feel like a visit is a layer of cloud close by, with depth. Remember this for Uranus and Neptune. From even lower, you no longer see that the storm is round.
 
-**Clouds around the deck (Jupiter):** the painter also writes how far away each cloud is, from 6 to 45 m. `prep_clouds.py` makes a sheet around the player from those distances, so near clouds move in front of far ones when you lean. The clouds drift 3.5 cm per second. They move in metres and not in degrees, so near ones pass faster. Keep them slow: a whole view that moves fast makes people dizzy. Leave the front open, and keep wisps at least 2.6 m from the middle of the deck, or the rail cuts them in two. Between 25 and 65 degrees to the right they stay 4.4 m away, because Juno turns around there with its wings out.
+**Clouds around the deck (Jupiter):** the painter also writes how far away each cloud is, from 6 to 45 m. `prep_clouds.py` makes a sheet around the player from those distances, so near clouds move in front of far ones when you lean. The clouds drift 3.5 cm per second. They move in metres and not in degrees, so near ones pass faster. Keep them slow: a whole view that moves fast makes people dizzy. Leave the front open, and keep wisps at least 2.6 m from the middle of the deck, or the rail cuts them in two. At the storm they stay 4.4 m away between 25 and 65 degrees to the right, from the time that Juno was there. On the night side it is 82 degrees to the right.
 
 **Light at Jupiter:** the painted sun is low on the left. The light on the deck comes from a bit higher and more from behind the player, or the signs get too dark.
 
-### Sailing to another place (Jupiter)
+### Sailing to another place (Jupiter, Saturn, Uranus and Neptune)
 
 ![Asking, in the clouds, arriving, and the night side](images/jupiter-sailing.jpg)
 
-A painting only looks right from one point, so the deck can't really move through it. Point at something far away, and the robot asks if you want to go there. Say yes, and the deck sails into a bank of clouds. While you see nothing else, the game puts the next painting around you. It takes about 8 seconds: 3 to close, 1.8 in the clouds, 3.4 to open.
+A painting only looks right from one point, so the deck can't really move through it. Point at something far away, and the robot asks if you want to go there. Say yes, and the deck sails into a bank of clouds. While you see nothing else, the game puts the next painting around you. It takes about 8 seconds: 3 to close, 1.8 in the clouds, 3.4 to open. With "Darken edges while moving" on, which is the default, the edges of the view close and open together with the clouds (`ComfortVignetteView`).
 
 | Stop | What you see | From here to |
 |---|---|---|
-| `Jupiter_Storm` | The Great Red Spot. The player lands here. | The night side, 80 degrees to the right |
-| `Jupiter_Night` | Dark towers of cloud with lightning. The last daylight glows on the left. Four lanterns on the rail light up. | The red storm, 74 degrees to the left |
+| `Jupiter_Storm` | The Great Red Spot. The player lands here. | The night side, 80 degrees to the right, and the shadow of Io, 53 degrees to the left |
+| `Jupiter_Night` | Dark towers of cloud with lightning, and Juno. The last daylight glows on the left. Four lanterns on the rail light up. | The red storm, 74 degrees to the left |
+| `Jupiter_Shadow` | Dusk in the shadow of the moon Io, which hides the Sun. Now and then sunlight rolls over the clouds from the left, and goes back. The lanterns are lit. | The red storm, 88 degrees to the right |
+
+The other three planets have two places each. The player lands at the first, and the spacecraft is at the second. You see it from the first, 42 degrees to the right (see [Meeting them](../Characters/README.md#meeting-them)).
+
+| Stop | What you see | Painted with |
+|---|---|---|
+| `Saturn_Rings`, `Saturn_Gap` | On top of the ice of the rings, and in the gap below them: Saturn fills the view, and the rings go over your head | `paint_space saturn`, `saturn_gap` |
+| `Uranus_View`, `Uranus_Clouds` | Uranus as a ball with its rings, and so close that it fills the view | `uranus`, `uranus_voyager` |
+| `Neptune_Ribbons`, `Neptune_Spot` | Ribbons of white cloud, and the dark storm of 1989 with its bright edge | `neptune`, `neptune_voyager` |
+
+Space has no clouds, and neither has the gap of Saturn. The clouds around the deck are only there to hide the change of the painting. They have the colours of the planet.
 
 - **The deck, the signpost and the player never move or turn.** Only the clouds go past, at 1.6 m per second at most. That should help against dizziness. Judge it in the headset.
-- **The directions stay the same.** The storm is always straight ahead and the night is always to the right, so sailing back feels like going back.
+- **The directions stay the same.** The storm is always straight ahead and the night is always to the right and the shadow to the left, so sailing back feels like going back.
 - **Each stop is a prefab of its own**, with a `PaintedStopView`. `Jupiter.prefab` has the deck, the lanterns, the clouds and the wind. Only the pictures of the present stop stay in memory. For a moment during the trip there are two.
 - **The clouds are a ball with a radius of 3.3 m around the deck** (`CloudBankView`, `SolAR/Cloud Bank`). What is on the deck stays visible. Don't make the ball smaller: when a tall player stands at the rail, the sign of the robot reaches up to 3.4 m from the middle. A neighbor outside would stick out of the clouds, so Juno flies away first and comes back late. Unity has two balls: `Sphere.fbx` has a radius of 1, the usual `New-Sphere.fbx` of 0.5. With the wrong size, Juno is cut in two at the edge of the clouds.
 - After a recenter the player stays at the present stop. "Back to space" also works in the middle of a trip.
@@ -192,6 +215,31 @@ A painting only looks right from one point, so the deck can't really move throug
 
 **Light for the real objects:** one main light from the direction of the Sun. The shader of the props has its own soft light besides, so the signs at Saturn are easy to read. On Mars and Mercury the Sun is behind the signs, so check them there.
 
+### The meadow on Earth
+
+![The meadow](../Trips/Earth/images/meadow.jpg)
+
+Point at the land below the deck, and the deck sinks through the clouds. It lands in a meadow at the foot of the Alps, on an evening in October 1957. The game [Listen](../Trips/Earth/README.md) is played there.
+
+| Stop | What you see | From here to |
+|---|---|---|
+| `Earth_Orbit` | As before: the Alps, Italy, and the space station. The player lands here. | The meadow, 12 degrees to the left and 21 down. The four places below |
+| `Earth_Meadow` | Dusk. A farm with light in the windows, a haystack, a lake, snow on the mountains, and the stars. The lanterns are lit. | Orbit, 55 degrees to the left and 28 up |
+| `Earth_Lights` | Night in Lapland: snow, pines, a house with light in the windows, stars and northern lights. The lanterns are lit. | Orbit, 62 to the left and 40 up |
+| `Earth_Sea` | The bottom of the Mediterranean: white sand, seagrass, rocks, old jars, and a school of fish. | Orbit, 38 to the right and 46 up |
+| `Earth_Dish` | Dusk on the plains near Madrid, with a dish of 70 metres. The lanterns are lit. | Orbit, 6 to the left and 44 up |
+| `Earth_Moon` | The Moon, with a lander, a rover and footprints. | Orbit, 47 to the right and 35 up. There you see the Earth |
+
+The last four are [places in the distance](../Trips/Earth/README.md#places-in-the-distance), for who is curious.
+
+It works like sailing at Jupiter, with these differences:
+
+- **The clouds go up past the deck** on the way down, and down on the way back. `Climb` in the settings of a landmark sets this, from -1 to 1.
+- **The deck really comes down on the grass.** While the clouds are closed, the ground hangs 3.2 m lower, below the ball of clouds. Otherwise the grass would stick into it. It is there just before the last clouds are gone, with a thud (`_land` and `_touchdown` in `PaintedStopView`).
+- **The ground is 33 cm below the floor of the deck.** `PainterHeight` and `GroundBelowDeck` do what `_painterHeight` does on Mercury: they make the painting fit the height of the player.
+- **The stars are not in the painting**, because they turn during the game. `SolAR/Stars` draws them as small squares. `Earth_Meadow_OpenSky.png` says where the sky is open, so a star goes out behind a tree or a cloud. In a painting of 23 pixels per degree they would be blurred too.
+- Say 1957 and not "today" there. The space station and the other satellites were not in the sky yet.
+
 ### What it costs on a Quest 3
 
 The triangles and draw calls come from the try-out page. The memory is calculated. Nothing is measured on a headset. The app grew from about 86 MB to 127 MB with Saturn. Jupiter adds 8 MB more, the clouds around its deck about 25 MB before compression, and the night side about 57 MB before compression. The Mars landmarks came in between and are not counted here.
@@ -199,7 +247,7 @@ The triangles and draw calls come from the try-out page. The memory is calculate
 | | |
 |---|---|
 | One picture, ASTC 6x6 with mipmaps | 20 MB |
-| One place | 20 MB (one layer), 40 MB (two layers), 45 MB (Jupiter with its clouds), 57 MB (the night side of Jupiter), 60 MB (Mercury with its night). For a few seconds during a trip at Jupiter: about 100 MB. |
+| One place | 20 MB (one layer), 40 MB (two layers), 45 MB (Jupiter with its clouds), 57 MB (the night side of Jupiter, or the shadow of Io), 60 MB (Mercury with its night). For a few seconds during a trip at Jupiter: about 100 MB. |
 | Deck textures at 4096 px | 30 MB, or 7 MB at 2048 px |
 | Triangles in the try-out | 60,000 to 265,000, shadows included. Saturn has the most. |
 | Draw calls in the try-out | 12 to 16, shadows included |
@@ -212,9 +260,25 @@ The triangles and draw calls come from the try-out page. The memory is calculate
 - The clouds of the trip fill the whole view, and each pixel looks up noise in five layers. If the headset drops frames there, start with fewer layers.
 - Test shadows first. If 72 frames per second is not possible, keep only the shadow of the signpost.
 
+### The shadow of Io
+
+![In the shadow of Io](images/jupiter-io-shadow.jpg)
+
+From the storm the shadow is 53 degrees to the left. `MovingShadowView` changes one number, `_SunlightReach`. It decides how far the sunlight has come over the clouds, where the Sun is behind Io (`Eclipse.shader`), and how light the deck is.
+
+Real: the shadow is about 3,600 km wide, as wide as Io, and inside it there is a full solar eclipse ([NASA](https://science.nasa.gov/photojournal/moon-shadow)). Io looks almost six times as wide as the Sun.
+
+Not real:
+
+- Io and the Sun are drawn about four times too large.
+- The shadow takes about 10 minutes to pass, once in 1.8 days. Here the light comes about twice a minute, and goes back instead of the shadow passing on.
+- The real edge is about 600 km wide, so the light would come slowly everywhere at once.
+
+The robot moves to the other side when it would otherwise block the hand that points at a landmark (`RobotOnPlanetView`). On Mars there is one direction to land in where it still blocks the right hand. The left hand works there.
+
 ## Words
 
-Signs of the robot, two short lines each:
+What the robot says on arrival, two short lines each. Since 25 December 2026 these are words low in view and not a sign, and some of them changed: [Stories and voices](../Characters/Stories.md). The guesses were never made.
 
 | Planet | Sign | Guess | Answer |
 |---|---|---|---|
@@ -284,5 +348,5 @@ Mars is not painted. It has landmarks that the player can travel to, and a paint
 - **Judge on the headset:** the sharpness, how high the deck feels above Jupiter and Neptune, and whether the stones near your feet look right in stereo.
 - **Afraid of heights?** The deck has a floor without holes and a rail at 80 cm. If it still feels too high, make the floor wider or the rail higher.
 - **Sound:** only Jupiter has some: wind while the deck sails, and thunder on the night side. Space is silent, so on the deck you should hear only the wood, the robot and your own radio. Venus and Mars have air, so they can have wind.
-- **More stops at Jupiter:** the shadow of the moon Io, and inside the red storm. First judge the sailing with the night side.
+- **More stops at Jupiter:** only inside the red storm is left.
 - **The Moon:** not a planet, but children will ask for it.
