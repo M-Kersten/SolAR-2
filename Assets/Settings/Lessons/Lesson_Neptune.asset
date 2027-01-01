@@ -24,6 +24,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: af8eb74b6c1e42cf9ace0cade5bf4196, type: 3}
     Picture: {fileID: 2800000, guid: c0d03a174690553d814107b719f4b624, type: 3}
     Caption: 'The sums pointed here. Neptune was less than one degree away.'
+    IsForTeens: 0
   - Title: 'The fastest wind'
     Text: 'On Neptune the wind can blow at more than 2,000 kilometres an hour. That is four times as fast as in the worst tornado on Earth!
 
@@ -32,6 +33,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 37194f38348345ff9dc4a51694abac01, type: 3}
     Picture: {fileID: 2800000, guid: 8773f5767285535dbe9c7819ecc1819b, type: 3}
     Caption: 'The fastest winds, in kilometres an hour.'
+    IsForTeens: 0
   - Title: 'A storm that vanished'
     Text: 'In 1989 <b>Voyager 2</b> photographed a dark storm as big as the Earth. The red storm on Jupiter has been raging for more than 150 years. How old would this one get?
 
@@ -40,6 +42,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 01fb79336ad44c8c96eccf18a33ac9b2, type: 3}
     Picture: {fileID: 2800000, guid: 56bf1de17e1c565abe9ab50e30d29d20, type: 3}
     Caption: '1989: a dark storm, as wide as the Earth. 1994: nothing left.'
+    IsForTeens: 0
   - Title: 'A captured moon'
     Text: 'Neptune''s big moon <b>Triton</b> goes round the wrong way. No other big moon does that! So we think that Triton once flew round the Sun by itself, like Pluto, until Neptune caught it.
 
@@ -48,6 +51,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 603aa038dae345b0b429cefcbab906c2, type: 3}
     Picture: {fileID: 2800000, guid: 99da48a5451756c69650382b3e6baad2, type: 3}
     Caption: 'Other big moons go along with their planet. Triton goes against it.'
+    IsForTeens: 0
   - Title: 'The last look'
     Text: 'In August 1989 Voyager 2 flew just above the clouds of Neptune, twelve years after it left home. It was the last planet on its way. Nobody has been back since.
 
@@ -56,6 +60,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: ba0e8d8894414b16acc6489d05fc1bb8, type: 3}
     Picture: {fileID: 2800000, guid: eec54ee9579056288be896fe90b7d4d9, type: 3}
     Caption: 'Voyager 2 in our game. After this planet there were only stars.'
+    IsForTeens: 0
   - Title: 'What we changed'
     Text: 'Our Neptune is bright blue. That is how the old photos looked, but they had been made too blue. Really it is pale, almost like Uranus!
 
@@ -64,6 +69,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 168945e7aea54be99d7cc8314508c30a, type: 3}
     Picture: {fileID: 2800000, guid: bb5b466d99ae5cceaae2ad51a95f860e, type: 3}
     Caption: 'Left: Neptune as we paint it. Right: what it really looks like.'
+    IsForTeens: 0
   - Title: 'Try it at home'
     Text: 'Is there a thunderstorm? Stay inside, and count after every flash. Three counts is one kilometre. Is the storm coming closer, or going away?
 
@@ -72,3 +78,16 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 671a96e9066e462cb64efad184881d9e, type: 3}
     Picture: {fileID: 2800000, guid: 0297d1a2f37e57b8b807234814f55c41, type: 3}
     Caption: 'The closer you are to the lamp, the bigger your giant.'
+    IsForTeens: 0
+  - Title: 'How sure are we?'
+    Text: '<b>Measured:</b> Neptune gives off over twice as much heat as it gets. And Triton goes the wrong way round.
+
+
+      <b>Worked out:</b> that Triton was caught. A moon that is born with its planet goes along with it.
+
+
+      <b>Still a mystery:</b> why do the dark storms vanish? And why does Uranus, almost a twin, have so little heat of its own?'
+    Voice: {fileID: 8300000, guid: 146cf38285034860a5eb92c3f404a658, type: 3}
+    Picture: {fileID: 2800000, guid: d22d32b6496c5bc98a170760dd2f80cd, type: 3}
+    Caption: 'In ink: measured. In pencil: worked out. In the dark: nobody knows yet.'
+    IsForTeens: 1

@@ -43,6 +43,7 @@ public class LandmarkRingsView : MonoBehaviour
     private DrawnRingView _ringPrefab;
 
     private readonly List<Circle> _circles = new();
+    private ExplanationModel _explanationModel;
     private FaderModel _faderModel;
     private LandmarkModel _landmarkModel;
     private PlayerRig _playerRig;
@@ -51,6 +52,7 @@ public class LandmarkRingsView : MonoBehaviour
 
     private void Awake()
     {
+        _explanationModel = App.Get<ExplanationModel>();
         _faderModel = App.Get<FaderModel>();
         _landmarkModel = App.Get<LandmarkModel>();
         _playerRig = App.Get<PlayerRig>();
@@ -104,7 +106,7 @@ public class LandmarkRingsView : MonoBehaviour
     {
         var place = circle.Place;
         var isMarked = place != null && IsMarked(place);
-        var isShown = isMarked && (HeldOn(place) > 0 || !IsInTheWay(circle));
+        var isShown = isMarked && (HeldOn(place) > 0 || !IsInTheWay(circle) && !IsBehindDrawing(circle));
         circle.Presence = Mathf.MoveTowards(circle.Presence, isShown ? 1 : 0, Time.deltaTime / FadeTime);
         if (!isMarked && circle.Presence <= 0)
         {
@@ -146,6 +148,18 @@ public class LandmarkRingsView : MonoBehaviour
     {
         return _landmarkModel.HasVisited(circle.Place.Info) && _circles.Exists(other => other.Place != null
             && !_landmarkModel.HasVisited(other.Place.Info) && Vector3.Angle(circle.Way, other.Way) < SmallestBesideOther * 2);
+    }
+
+    /// <summary>While somebody explains something, a circle behind the drawing would look like a part of it.</summary>
+    private bool IsBehindDrawing(Circle circle)
+    {
+        if (_explanationModel.Current == null || _playerRig.InUse == null)
+            return false;
+
+        var (middle, size) = _playerRig.InUse.Value;
+        var way = middle - _playerRig.Camera.transform.position;
+        var half = Mathf.Atan(size.x / 2 / way.magnitude) * Mathf.Rad2Deg;
+        return Vector3.Angle(circle.Way, way) < half + circle.Angle;
     }
 
     /// <summary>A circle that is not there doesn't need any.</summary>

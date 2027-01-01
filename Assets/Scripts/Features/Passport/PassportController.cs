@@ -118,6 +118,9 @@ public class PassportController : MonoBehaviour
     /// <summary>The one who asked has heard all answers.</summary>
     public void FinishStory() => _passportModel.FinishStory();
 
+    /// <summary>The player said how old they are, so the guide knows how much to explain.</summary>
+    public void ChooseAudience(Audience audience) => _passportModel.ChooseAudience(audience);
+
     /// <summary>The player drew something on the stone on Mercury, or wiped it out.</summary>
     public void KeepDrawing(string drawing) => _passportModel.KeepDrawing(drawing);
 

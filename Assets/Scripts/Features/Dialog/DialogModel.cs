@@ -10,6 +10,10 @@ public class DialogModel : MonoBehaviour
     public DialogItem LaterDialog;
     public DialogItem WellDoneDialog;
     public DialogItem MenuDialog;
+    [Tooltip("When the player says that they are up to 12 years old")]
+    public DialogItem KidsDialog;
+    [Tooltip("When they are older")]
+    public DialogItem TeensDialog;
 
     public event Action<DialogItem> OnTalk;
     /// <summary>What somebody was saying doesn't matter any more.</summary>
@@ -26,6 +30,9 @@ public class DialogModel : MonoBehaviour
 
     /// <summary>Somebody's voice can be heard now. Never for a line without a voice.</summary>
     public bool IsVoiceHeard => _voice != null && Time.time < _startOfVoice + _voice.length;
+
+    /// <summary>What the guide says to somebody who just told how old they are.</summary>
+    public DialogItem ReplyTo(Audience audience) => audience == Audience.Teens ? TeensDialog : KidsDialog;
 
     /// <summary>Nobody has measured a recording that is newer than the file with the loudness.</summary>
     public bool HasLoudness => _curve != null;

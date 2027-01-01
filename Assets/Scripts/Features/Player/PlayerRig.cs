@@ -76,7 +76,7 @@ public class PlayerRig : MonoBehaviour
 
     /// <summary>
     /// What the player uses now and has to see: its middle, and how wide and how high it is in metres. What somebody says hangs
-    /// beside something tall, and below everything else. Null when there is nothing like that.
+    /// beside something tall, and below everything else, or above it at the kiosk. Null when there is nothing like that.
     /// </summary>
     public (Vector3 Middle, Vector2 Size)? InUse { get; set; }
 
@@ -182,7 +182,7 @@ public class PlayerRig : MonoBehaviour
     }
 
     /// <summary>The angle to the nearest landmark that the player can go to.</summary>
-    private float RoomAround(Vector3 direction)
+    public float RoomAround(Vector3 direction)
     {
         var room = 180f;
         foreach (var landmark in _landmarkModel.All)

@@ -24,6 +24,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: f311a2c99192449c89db7264f320f248, type: 3}
     Picture: {fileID: 2800000, guid: cc25b73993c74608801d5fa748abeb14, type: 3}
     Caption: 'Sputnik in our game, on its first trip around the Earth. The real one had no eyes.'
+    IsForTeens: 0
   - Title: 'Falling around the Earth'
     Text: 'Why doesn''t Sputnik fall down? It does fall, all the time! But it also flies very fast: almost 8 kilometres every second.
 
@@ -32,6 +33,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 996422ee5130424ebc08a112a56eb5ca, type: 3}
     Picture: {fileID: 2800000, guid: bcdbab5edf15c4ee59f0e34e898798b0, type: 3}
     Caption: 'Harder and harder throws from a very high mountain. The sizes are not real.'
+    IsForTeens: 0
   - Title: 'Why you heard a beep'
     Text: 'Inside Sputnik was a small <b>radio transmitter</b> with batteries. It used only 1 watt, less than a normal lamp. Still, people all over the world heard it on their own radios.
 
@@ -40,6 +42,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: a35cf4b6ad884c3e8d16a424562c1228, type: 3}
     Picture: {fileID: 2800000, guid: 21df6963fd1e04d30b7e037c0c1c06e0, type: 3}
     Caption: 'The Earth stops most of the radio waves. The sizes are not real.'
+    IsForTeens: 0
   - Title: 'Nearly all of it is fuel'
     Text: 'The rocket was 29 metres tall and weighed 267 tonnes. More than nine of every ten kilos were fuel and liquid <b>oxygen</b>. Fire needs oxygen, and in space there is no air. So a rocket takes its own oxygen along.
 
@@ -48,6 +51,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 30a46a8bad4b42e6819f2b4cec3b74e0, type: 3}
     Picture: {fileID: 2800000, guid: bea5fa49b31b8418a8ec6fec7d642129, type: 3}
     Caption: 'The rocket as ten blocks: nine are fuel and oxygen. Sputnik is the tiny dot.'
+    IsForTeens: 0
   - Title: 'Why it came down'
     Text: 'After 22 days the batteries were empty, and the beeps stopped. But Sputnik flew on, 1,440 times around the Earth in all.
 
@@ -56,6 +60,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: df2941afa50c4b9b831c6e35d5af8590, type: 3}
     Picture: {fileID: 2800000, guid: f5816cd4b4757492f85fd9a196f1886d, type: 3}
     Caption: 'Every time around, it flew a little lower. The sizes are not real.'
+    IsForTeens: 0
   - Title: 'What we changed'
     Text: 'Our game is not exactly like 1957. Sputnik crosses our sky in 40 seconds, but the real one took a few minutes. You found it with an antenna in one hand. A good antenna for these waves was about 7 metres long.
 
@@ -64,6 +69,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 2619ba6ddb794614b4b57075981cb840, type: 3}
     Picture: {fileID: 2800000, guid: 7afe6334fe75040849388aaa3bdccb69, type: 3}
     Caption: 'The antenna in our game and a real one, drawn at the same scale.'
+    IsForTeens: 0
   - Title: 'Try it at home'
     Text: 'Throw a ball straight ahead, first softly and then harder. Always let go at the same height. Where does it land each time?
 
@@ -72,3 +78,16 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 5c9ca3c6f8e443a18f7e18e0a8ec2cbd, type: 3}
     Picture: {fileID: 2800000, guid: dc5f6eaff21ac4267a69ecedeb56a236, type: 3}
     Caption: 'The space station flies over, just after sunset.'
+    IsForTeens: 0
+  - Title: 'How sure are we?'
+    Text: '<b>Measured:</b> Sputnik came by every 96 minutes. And each time it flew past, its beep got a bit lower.
+
+
+      <b>Worked out:</b> where it flew exactly. Bill Guier and George Weiffenbach needed only that beep. That was the start of GPS!
+
+
+      <b>Still a mystery:</b> where did it burn up? As far as we know, nobody ever found a piece.'
+    Voice: {fileID: 8300000, guid: c0eeb3c8f1cf49569e3c3df54a8f6702, type: 3}
+    Picture: {fileID: 2800000, guid: c54b7b3e0d7855f5b1a60eda77d2952f, type: 3}
+    Caption: 'In ink: measured. In pencil: worked out. In the dark: nobody knows yet.'
+    IsForTeens: 1

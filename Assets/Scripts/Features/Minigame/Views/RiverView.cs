@@ -87,6 +87,7 @@ public class RiverView : MonoBehaviour
     private AudioSource _morseSound;
 
     private CraterView _crater;
+    private ExplanationController _explanationController;
     private GuideController _guideController;
     private LandmarkController _landmarkController;
     private LandmarkModel _landmarkModel;
@@ -110,6 +111,7 @@ public class RiverView : MonoBehaviour
     private void Awake()
     {
         _crater = GetComponent<CraterView>();
+        _explanationController = App.Get<ExplanationController>();
         _guideController = App.Get<GuideController>();
         _landmarkController = App.Get<LandmarkController>();
         _landmarkModel = App.Get<LandmarkModel>();
@@ -227,6 +229,7 @@ public class RiverView : MonoBehaviour
         Say(GoneLine);
         yield return _minigameController.WaitForLine();
         _mug.PutBack();
+        yield return _explanationController.TellMore(_game.DialogOf(GoneLine), _rover.Mouth);
         if (_isWon)
             yield break;
 
@@ -345,6 +348,7 @@ public class RiverView : MonoBehaviour
             if (answer.IsRight)
             {
                 yield return new WaitForSeconds(ready);
+                yield return _explanationController.TellMore(_game.DialogOf(answer.AnswerLine), _rover.Mouth);
                 yield break;
             }
 

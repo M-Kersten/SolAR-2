@@ -20,6 +20,8 @@ public class PassportModel : MonoBehaviour
     private readonly HashSet<string> _opened = new();
     private readonly List<PlanetName> _answers = new();
     private SavedPassport[] _saved;
+    /// <summary>Null as long as the player didn't say how old they are.</summary>
+    private Audience? _audience;
 
     /// <summary>Another passport, or the same one but empty. Maybe it is also another player.</summary>
     public event Action OnTaken;
@@ -33,6 +35,8 @@ public class PassportModel : MonoBehaviour
     public event Action OnWritten;
     /// <summary>The player looks at a lesson for the first time.</summary>
     public event Action OnLessonOpened;
+    /// <summary>The player said how old they are, for the first time or later in the settings.</summary>
+    public event Action OnAudienceChosen;
 
     /// <summary>Which passport the player has, from 1.</summary>
     public int Number { get; private set; } = 1;
@@ -49,6 +53,13 @@ public class PassportModel : MonoBehaviour
     public IReadOnlyList<PlanetName> Answers => _answers;
     /// <summary>The one who asked has heard all answers. That is the end of the story.</summary>
     public bool IsStoryTold { get; private set; }
+    /// <summary>For whom the guide talks. For somebody who didn't say how old they are, as for kids.</summary>
+    public Audience Audience => _audience ?? Audience.Kids;
+    /// <summary>
+    /// The player said how old they are, so nobody has to ask that. As long as the story still has to begin, the next one who
+    /// opens this passport can be somebody else. Until they say something else, it stays as it was.
+    /// </summary>
+    public bool HasChosenAudience { get; private set; }
     /// <summary>What the player drew on a stone on Mercury. Empty when they never did.</summary>
     public string Drawing { get; private set; } = "";
     /// <summary>The player sees how a new line of the story is written.</summary>
@@ -71,10 +82,13 @@ public class PassportModel : MonoBehaviour
     private void Read(SavedPassport saved)
     {
         Empty();
+        if (Enum.TryParse<Audience>(saved.Audience, out var audience))
+            _audience = audience;
         // The story still has to begin, so the passport is new too
         if (saved.Answers.Length == 0)
             return;
 
+        HasChosenAudience = _audience != null;
         _answers.AddRange(PlanetsIn(saved));
         IsStoryTold = saved.IsStoryTold;
         Drawing = saved.Drawing;
@@ -105,6 +119,7 @@ public class PassportModel : MonoBehaviour
         saved.Lessons = _opened.ToArray();
         saved.Answers = _answers.Select(planet => planet.ToString()).ToArray();
         saved.IsStoryTold = IsStoryTold;
+        saved.Audience = _audience?.ToString() ?? "";
         saved.Drawing = Drawing;
         if (!Edition.IsDemo)
             PassportFiles.Write(Number, saved);
@@ -192,6 +207,17 @@ public class PassportModel : MonoBehaviour
         Write();
     }
 
+    internal void ChooseAudience(Audience audience)
+    {
+        if (HasChosenAudience && _audience == audience)
+            return;
+
+        _audience = audience;
+        HasChosenAudience = true;
+        Save();
+        OnAudienceChosen?.Invoke();
+    }
+
     internal void KeepDrawing(string drawing)
     {
         Drawing = drawing;
@@ -248,6 +274,8 @@ public class PassportModel : MonoBehaviour
         _opened.Clear();
         _answers.Clear();
         IsStoryTold = false;
+        _audience = null;
+        HasChosenAudience = false;
         Drawing = "";
         Waiting = null;
         IsWriting = false;

@@ -21,6 +21,8 @@ public class DialogItem: ScriptableObject
     public AudioClip Sound;
     public float CustomDuration;
     public bool EndlessDuration;
+    [Tooltip("What somebody of 13 or older hears right after this. Can be empty")]
+    public ExplanationInfo More;
     [Tooltip("Only for a line with [Planet] in it: a voice for each planet. Filled by Docs/Characters/Voices/to_unity.py")]
     public PlanetVoice[] PlanetVoices = { };
 

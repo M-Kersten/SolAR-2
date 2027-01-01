@@ -24,6 +24,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: c72393651bdc4efc9ac8a73324d91edd, type: 3}
     Picture: {fileID: 2800000, guid: 9d9f8a04262853099c74a2ab8b1770e1, type: 3}
     Caption: 'Voyager 2 in our game, above the clouds of Uranus.'
+    IsForTeens: 0
   - Title: 'Found by accident'
     Text: 'William Herschel and his sister Caroline were musicians. At home they made telescopes. In 1781 William looked at the stars from the back garden. One of them turned out to be a planet!
 
@@ -32,6 +33,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 3e843123d3594adaa95b42358a22fe69, type: 3}
     Picture: {fileID: 2800000, guid: 2c54c534c23f5008aa10b415d64c2309, type: 3}
     Caption: 'How bright the star was. Every dip is a ring, and the wide gap is Uranus.'
+    IsForTeens: 0
   - Title: 'The planet on its side'
     Text: 'Other planets spin like a top. Uranus rolls around the Sun on its side. We think that another world once crashed into it, at least twice as heavy as the Earth.
 
@@ -40,6 +42,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 51a0561093a04cbfbd7d65c6bf156683, type: 3}
     Picture: {fileID: 2800000, guid: b346af5cad8b50f7bf108456b5255ede, type: 3}
     Caption: 'The red dot is the north pole. It has one long day and one long night.'
+    IsForTeens: 0
   - Title: 'Half a map'
     Text: 'When Voyager 2 came by, one half of every moon was dark. So we only have good maps of the other half. That is where the huge cliff of <b>Miranda</b> is.
 
@@ -48,6 +51,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: fc8cfc6c27184f67a680c010f0c78b64, type: 3}
     Picture: {fileID: 2800000, guid: 7778250a338352609103d4113a3704a9, type: 3}
     Caption: 'Miranda: what Voyager 2 saw, and what is still missing.'
+    IsForTeens: 0
   - Title: 'Does it rain diamonds?'
     Text: 'Uranus is called an <b>ice giant</b>. But that ice is a hot, thick soup of water, ammonia and methane. Everything above it presses so hard that diamonds may form there!
 
@@ -56,6 +60,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 2780059a4e5a4dd5a141a462843e95b8, type: 3}
     Picture: {fileID: 2800000, guid: 49e4751fe8b450a1b17ad84722a8a6b5, type: 3}
     Caption: 'Uranus, cut open. If there are any diamonds, nobody knows for sure.'
+    IsForTeens: 0
   - Title: 'What we changed'
     Text: 'Deep in Uranus it is about as hot as on the outside of the Sun. Our deck would be crushed at once. And the big crash took days, not seconds.
 
@@ -64,6 +69,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 67a7f819e68244d3893016b54c5b0fa7, type: 3}
     Picture: {fileID: 2800000, guid: 90a02891c56f533f98e9835450484be9, type: 3}
     Caption: 'The cliff next to Mount Everest, to the same scale. It may be a bit lower.'
+    IsForTeens: 0
   - Title: 'Try it at home'
     Text: 'Push a skewer through an orange and draw a dot next to it: the pole. Carry it around a lamp, and keep the skewer pointing at the same wall. When is the dot in the light?
 
@@ -72,3 +78,16 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 6508cd72ddb846b2964a7e6887696cd3, type: 3}
     Picture: {fileID: 2800000, guid: 6ff49c44d8ee59a89cf854e8bbf43c96, type: 3}
     Caption: 'An orange on its side, on its way around the lamp.'
+    IsForTeens: 0
+  - Title: 'How sure are we?'
+    Text: '<b>Measured:</b> Uranus lies on its side, with its rings and its moons.
+
+
+      <b>Worked out:</b> that another world knocked it over. That works on a computer. Or did a big moon slowly pull it over?
+
+
+      <b>Still a mystery:</b> does it really rain diamonds? And what is on the other half of its moons? Somebody has to go back for that!'
+    Voice: {fileID: 8300000, guid: 0bd7f52c76e84bcc81304eb5c34519bf, type: 3}
+    Picture: {fileID: 2800000, guid: f5b08cd6b3b0521a9108784dc1647207, type: 3}
+    Caption: 'In ink: measured. In pencil: worked out. In the dark: nobody knows yet.'
+    IsForTeens: 1

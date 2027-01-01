@@ -17,4 +17,5 @@ MonoBehaviour:
   Sound: {fileID: 8300000, guid: e89a15fd0bdf40f4970ac86071488659, type: 3}
   CustomDuration: 0
   EndlessDuration: 0
+  More: {fileID: 11400000, guid: 4f2e4016727a64e86962e53294c50a9c, type: 2}
   PlanetVoices: []

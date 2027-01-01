@@ -27,6 +27,13 @@ public class SettingsBoxView : MonoBehaviour
     private const float LandingPush = 75;
     private const float PressPush = -14;
 
+    // The small board with the two ages is behind the box, and slides out under it. In metres and seconds
+    private const float AgeKeysHidden = -.4f;
+    private const float AgeKeysOut = -.541f;
+    private const float AgeKeysDuration = .26f;
+    /// <summary>First the box has to hang still.</summary>
+    private const float AgeKeysDelay = .5f;
+
     /// <summary>In seconds. The key asks if the player is sure, and after this it is as it was.</summary>
     private const float AskDuration = 5;
     /// <summary>In seconds. A second press that comes sooner is the same press.</summary>
@@ -80,6 +87,9 @@ public class SettingsBoxView : MonoBehaviour
     [SerializeField]
     private MachineKey _doneKey;
 
+    [SerializeField, Tooltip("How old the player is. Behind the box, until that is open")]
+    private AgeKeysView _ageKeys;
+
     [SerializeField]
     private AudioClip _downSound;
 
@@ -89,6 +99,7 @@ public class SettingsBoxView : MonoBehaviour
     private AudioSource _audioSource;
     private Transform _tripParent;
     private Tween _movement;
+    private Tween _slide;
     private readonly Swing _swing = new(Length, Damping);
     /// <summary>How far it is up under the roof, in degrees. It swings on top of that.</summary>
     private float _hatch;
@@ -138,6 +149,7 @@ public class SettingsBoxView : MonoBehaviour
         _vibrationKey.OnPressed += GiveWay;
         _edgesKey.OnPressed += () => _settingsController.SetComfortVignette(!_settingsModel.ComfortVignette);
         _edgesKey.OnPressed += GiveWay;
+        _ageKeys.OnPressed += GiveWay;
         _startOverKey.OnPressed += StartOver;
         _doneKey.OnPressed += App.Get<MenuController>().CloseSettings;
 
@@ -167,6 +179,7 @@ public class SettingsBoxView : MonoBehaviour
         Hang(0);
         _rod.SetActive(!IsAtKiosk);
         _visuals.SetActive(IsAtKiosk);
+        PutAgeKeys(AgeKeysHidden);
         SetKeysEnabled(false);
         ShowSettings();
         StopAsking();
@@ -224,6 +237,26 @@ public class SettingsBoxView : MonoBehaviour
 
     private void GiveWay() => _swing.Push(PressPush);
 
+    private void SlideAgeKeys(bool isOut)
+    {
+        _slide.Kill();
+        if (isOut)
+            _ageKeys.Prepare();
+        var start = _ageKeys.transform.localPosition.y;
+        _slide = DOVirtual.Float(start, isOut ? AgeKeysOut : AgeKeysHidden, AgeKeysDuration, PutAgeKeys)
+            .SetEase(isOut ? Ease.OutBack : Ease.InQuad)
+            .SetDelay(isOut ? AgeKeysDelay : 0)
+            .SetLink(gameObject);
+    }
+
+    private void PutAgeKeys(float height)
+    {
+        var place = _ageKeys.transform.localPosition;
+        _ageKeys.transform.localPosition = new Vector3(place.x, height, place.z);
+        // Behind the box nobody sees it, but it would still be drawn
+        _ageKeys.gameObject.SetActive(height < AgeKeysHidden);
+    }
+
     private void OnMenuChanged(MenuScreen screen)
     {
         var isOpen = screen == MenuScreen.Settings;
@@ -235,6 +268,8 @@ public class SettingsBoxView : MonoBehaviour
         StopAsking();
         SetKeysEnabled(false);
         ShowSettings();
+        if (!isOpen)
+            SlideAgeKeys(false);
         if (IsAtKiosk)
             Swing();
         else if (isOpen)
@@ -263,6 +298,7 @@ public class SettingsBoxView : MonoBehaviour
             {
                 _swing.Push(LandingPush);
                 SetKeysEnabled(true);
+                SlideAgeKeys(true);
             })
             .SetLink(gameObject);
     }
@@ -285,6 +321,7 @@ public class SettingsBoxView : MonoBehaviour
             {
                 _audioSource.PlayOneShot(_upSound);
                 SetKeysEnabled(true);
+                SlideAgeKeys(true);
             })
             .SetLink(gameObject);
     }
@@ -335,6 +372,7 @@ public class SettingsBoxView : MonoBehaviour
 
         _vibrationKey.SetEnabled(isEnabled);
         _edgesKey.SetEnabled(isEnabled);
+        _ageKeys.SetEnabled(isEnabled);
         _startOverKey.SetEnabled(isEnabled);
         _doneKey.SetEnabled(isEnabled);
     }

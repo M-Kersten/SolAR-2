@@ -37,7 +37,7 @@ public class NextTripPageView : RolledScreenView
 
     protected override void Prepare()
     {
-        Prints.Print(_page, 0);
+        Prints.Print(_page.Slides, 0);
         _kioskKey.Prepare(true);
         _continueKey.Prepare(false);
     }

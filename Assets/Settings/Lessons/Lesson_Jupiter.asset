@@ -24,6 +24,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: ac4570e1dbac40fa8cad5263c58862be, type: 3}
     Picture: {fileID: 2800000, guid: dc775daa144552b5a6665ecb58ea97a5, type: 3}
     Caption: 'Juno in our game, above the night side of Jupiter.'
+    IsForTeens: 0
   - Title: 'Photos in strips'
     Text: 'Juno turns around twice a minute, like a slow spinning top. That keeps it steady, without using fuel. But how do you take a photo when you keep turning?
 
@@ -32,6 +33,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: a16c705ba554469d8288da56cae2db8d, type: 3}
     Picture: {fileID: 2800000, guid: b2a46674b3cf5b2180e3c52116f30e17, type: 3}
     Caption: 'Strip after strip, until the photo is complete.'
+    IsForTeens: 0
   - Title: 'A planet without ground'
     Text: 'Jupiter is a <b>gas giant</b>. It is made mostly of hydrogen and helium, just like the Sun. If you fell in, the gas would get thicker and hotter, until it was like a liquid. You would never hit the ground.
 
@@ -40,6 +42,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 428db8e5aa9f4b2a852eb53c0c2b577c, type: 3}
     Picture: {fileID: 2800000, guid: ca9e1053a0e55f6ab7cad4cf1f4bd90c, type: 3}
     Caption: 'The probe on its way down. To the middle of Jupiter is 450 times as far.'
+    IsForTeens: 0
   - Title: 'The kneaded moon'
     Text: 'Jupiter pulls hard at Io, and two other moons pull along. So Io is squeezed and stretched all the time. Its ground goes up and down as much as 100 metres!
 
@@ -48,6 +51,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 73dc6a76191f4e109cefcdec132f9a71, type: 3}
     Picture: {fileID: 2800000, guid: 1006781ab9905a47b042e17284ea2033, type: 3}
     Caption: 'Close to Jupiter, Io gets stretched. It is drawn much too strong.'
+    IsForTeens: 0
   - Title: 'The hidden sea'
     Text: 'Europa is kneaded too, but more softly. It is covered in ice, many kilometres thick. Below it there is almost surely a salty sea, with twice as much water as all seas on Earth!
 
@@ -56,6 +60,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: f3743107833d4880a24cd3585e78522a, type: 3}
     Picture: {fileID: 2800000, guid: 1ae2c7dd77cb534b9ceb7750ce3a2682, type: 3}
     Caption: 'Europa, cut open. The ice and the sea are drawn too thick.'
+    IsForTeens: 0
   - Title: 'What we changed'
     Text: 'Near Jupiter there is so much <b>radiation</b> that nobody could survive a day on Io or Europa. And in our sky the moons are three times too wide, so that you can find them.
 
@@ -64,6 +69,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 1e396ecca6d24502a7f1e37c2061501d, type: 3}
     Picture: {fileID: 2800000, guid: afd01ac7dd765845a1b17a969296a828, type: 3}
     Caption: 'Io in our sky, and how wide it really looks.'
+    IsForTeens: 0
   - Title: 'Try it at home'
     Text: 'Take a paper clip, and bend it to and fro ten times, fast. Now feel the bend. That is how Io gets warm!
 
@@ -72,3 +78,16 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 314f801f7e5243c6a9037f7490242782, type: 3}
     Picture: {fileID: 2800000, guid: 33be5d38dc105d4291b400660c53e6d4, type: 3}
     Caption: 'A paper clip, and Jupiter with its four large moons.'
+    IsForTeens: 0
+  - Title: 'How sure are we?'
+    Text: '<b>Measured:</b> something inside Europa reacts to Jupiter''s magnetism. The spacecraft Galileo felt that.
+
+
+      <b>Worked out:</b> that it is a salty sea. Salt water lets electricity through, and ice hardly does.
+
+
+      <b>Still a mystery:</b> does anything live there? And why is the middle of Jupiter a blur, and not a hard ball?'
+    Voice: {fileID: 8300000, guid: d0c20bb12aee4e6381b6e394db1677ad, type: 3}
+    Picture: {fileID: 2800000, guid: 1bc5cda330ce5891953530760f89897b, type: 3}
+    Caption: 'In ink: measured. In pencil: worked out. In the dark: nobody knows yet.'
+    IsForTeens: 1

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -33,6 +34,8 @@ public class KioskGuideView : MonoBehaviour
     private const float TurnSpeed = 4;
     /// <summary>It looks at what it tells about, and then at the player again. In seconds.</summary>
     private const float LookDuration = 1.5f;
+    /// <summary>To think about the question, before it goes on. The player can still answer after that. In seconds.</summary>
+    private const float AnswerTime = 7;
 
     // The dark spot under its feet, that says how high it is. On the counter, in metres
     private const float ShadeSize = .21f;
@@ -69,6 +72,9 @@ public class KioskGuideView : MonoBehaviour
     [SerializeField, Tooltip("When the player rings the bell for the first time. After the last line they may ask about everything")]
     private DialogItem[] _introduction;
 
+    [SerializeField, Tooltip("Only for a new passport, after the first line of that. The keys for the answer come down meanwhile")]
+    private DialogItem _ageQuestion;
+
     [SerializeField, Tooltip("When the player goes on with a journey")]
     private DialogItem[] _welcomeBack;
 
@@ -82,6 +88,8 @@ public class KioskGuideView : MonoBehaviour
     private DialogModel _dialogModel;
     private PlayerRig _playerRig;
     private Sequence _talk;
+    /// <summary>What it still has to tell about this place. The first one is what it says now.</summary>
+    private readonly List<DialogItem> _untold = new();
     private Material _shadeMaterial;
     private readonly Spring _squash = new(SquashSpeed, SquashDamping);
     private Quaternion _facing = Quaternion.identity;
@@ -99,6 +107,9 @@ public class KioskGuideView : MonoBehaviour
 
     /// <summary>The player may ask about everything now.</summary>
     public event Action OnIntroduced;
+
+    /// <summary>It asks how old the player is.</summary>
+    public event Action OnAskedAge;
 
     private void Awake()
     {
@@ -187,10 +198,46 @@ public class KioskGuideView : MonoBehaviour
     }
 
     /// <summary>Tells who it is and what this place is. Somebody who goes on with a journey knows that already.</summary>
-    public void Introduce(bool isStarted)
+    /// <param name="asksAge">After it said who it is, it also wants to know something about the player</param>
+    public void Introduce(bool isStarted, bool asksAge)
     {
         IsIntroducing = true;
-        Say(isStarted ? _welcomeBack : _introduction).AppendCallback(() =>
+        _untold.Clear();
+        _untold.AddRange(isStarted ? _welcomeBack : _introduction);
+        if (asksAge)
+            _untold.Insert(1, _ageQuestion);
+        TellRest();
+    }
+
+    /// <summary>It answers at once, and then goes on with what it was telling.</summary>
+    public void HearAge(Audience audience)
+    {
+        var reply = _dialogModel.ReplyTo(audience);
+        _untold.Remove(_ageQuestion);
+        if (IsIntroducing)
+            TellRest(reply);
+        else
+            Say(reply);
+    }
+
+    /// <param name="first">What comes before that. Null when there is nothing</param>
+    private void TellRest(DialogItem first = null)
+    {
+        Say();
+        if (first != null)
+            Append(first);
+
+        foreach (var line in _untold.ToArray())
+        {
+            if (line == _ageQuestion)
+                _talk.AppendCallback(() => OnAskedAge?.Invoke());
+            Append(line);
+            if (line == _ageQuestion)
+                _talk.AppendInterval(AnswerTime);
+            _talk.AppendCallback(() => _untold.Remove(line));
+        }
+
+        _talk.AppendCallback(() =>
         {
             IsIntroducing = false;
             OnIntroduced?.Invoke();
@@ -208,7 +255,7 @@ public class KioskGuideView : MonoBehaviour
     {
         _thing = thing.transform;
         _lookUntil = Time.time + LookDuration;
-        Say(new[] { thing.Line });
+        Say(thing.Line);
     }
 
     public Tween SayFarewell() => Say(_farewell);
@@ -220,17 +267,19 @@ public class KioskGuideView : MonoBehaviour
         IsIntroducing = false;
     }
 
-    private Sequence Say(DialogItem[] lines)
+    private Sequence Say(params DialogItem[] lines)
     {
         _talk.Kill();
         _talk = DOTween.Sequence().SetLink(gameObject);
         foreach (var line in lines)
-        {
-            _talk.AppendCallback(() => _dialogController.Talk(line, _mouth));
-            _talk.AppendInterval(line.Duration);
-        }
-
+            Append(line);
         return _talk;
+    }
+
+    private void Append(DialogItem line)
+    {
+        _talk.AppendCallback(() => _dialogController.Talk(line, _mouth));
+        _talk.AppendInterval(line.Duration);
     }
 
     public void Play(BotAnimation animation) => _animator.SetTrigger(animation.ToString());

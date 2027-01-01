@@ -251,7 +251,10 @@ public class SpokenWordsView : MonoBehaviour
 
     private static Vector2 Between(Vector2 from, Vector2 to) => new(Mathf.DeltaAngle(from.x, to.x), to.y - from.y);
 
-    /// <summary>The player has to see what they use, so the words hang beside something tall, and below everything else.</summary>
+    /// <summary>
+    /// The player has to see what they use, so the words hang beside something tall, and below everything else. At the kiosk they
+    /// hang above it.
+    /// </summary>
     private Vector2 ClearOfUsed(Vector2 angles, Vector3 eyes)
     {
         if (_playerRig.InUse is not { } used)
@@ -267,7 +270,11 @@ public class SpokenWordsView : MonoBehaviour
             return angles;
 
         if (used.Size.y <= used.Size.x)
-            return Mathf.Abs(side.y) > free.y ? angles : new Vector2(angles.x, middle.y + free.y);
+        {
+            // Below the keys of the question at the kiosk is the guide, so there the question is above its answers
+            var isAbove = _playerStateModel.CurrentPlayerState == PlayerState.Intro;
+            return Mathf.Abs(side.y) > free.y ? angles : new Vector2(angles.x, middle.y + (isAbove ? -free.y : free.y));
+        }
 
         // Once they are on the left, they stay there until the player looks at the other half
         var isOnLeft = Between(middle, _angles).x < 0;

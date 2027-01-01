@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 167a0060573844d4b829f93c92f89440, type: 3}
+  m_Name: Explanation_Blanket
+  m_EditorClassIdentifier: Assembly-CSharp::ExplanationInfo
+  Lines:
+  - {fileID: 11400000, guid: e7eee84ded5d4f1bb9488ef8e7f8c1ad, type: 2}
+  - {fileID: 11400000, guid: 65f9e40dc5aa44b19f23090fa314989a, type: 2}
+  - {fileID: 11400000, guid: 532fd2751a2d4dffa65ffc9ca17c43dd, type: 2}
+  - {fileID: 11400000, guid: 52b735b6193b4476a5b1083500cf0a32, type: 2}
+  - {fileID: 11400000, guid: 0492bb336f444c51a1670d58fea09df3, type: 2}
+  IsFromRobot: 1
+  Sketch: {fileID: 5945914825466926203, guid: 310f75186cf0a4b5ea6d96ef521810bd, type: 3}

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 167a0060573844d4b829f93c92f89440, type: 3}
+  m_Name: Explanation_RainingRings
+  m_EditorClassIdentifier: Assembly-CSharp::ExplanationInfo
+  Lines:
+  - {fileID: 11400000, guid: cf434e756d364975b8bb44a7b0f0b00d, type: 2}
+  - {fileID: 11400000, guid: 6c25e5f726bc4ffe808c5a82febb1d4a, type: 2}
+  - {fileID: 11400000, guid: d4d34dac6c9546caba089101fc09b817, type: 2}
+  - {fileID: 11400000, guid: 845b45f967ae4cdb865e721855a52755, type: 2}
+  - {fileID: 11400000, guid: 92fdc104811e4870a12a5a475b71303e, type: 2}
+  IsFromRobot: 0
+  Sketch: {fileID: 402678562039762596, guid: 07fd208ab0c0c4fa3aa312fc6ba486a1, type: 3}

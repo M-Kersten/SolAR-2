@@ -49,6 +49,7 @@ public class SteadyHandView : MonoBehaviour
     private DrawnRingView _ring;
 
     private BotModel _botModel;
+    private ExplanationModel _explanationModel;
     private FaderModel _faderModel;
     private MenuModel _menuModel;
     private MinigameModel _minigameModel;
@@ -75,6 +76,7 @@ public class SteadyHandView : MonoBehaviour
     private void Awake()
     {
         _botModel = App.Get<BotModel>();
+        _explanationModel = App.Get<ExplanationModel>();
         _faderModel = App.Get<FaderModel>();
         _menuModel = App.Get<MenuModel>();
         _minigameModel = App.Get<MinigameModel>();
@@ -141,8 +143,10 @@ public class SteadyHandView : MonoBehaviour
     {
         if (target == null || _playerRig.HasBusyHands && !_menuModel.IsOpen && !_botModel.IsAsking)
             return false;
-        // During a game the robot is not what the hand is after, unless it asks something
-        if (IsRobot(target) && (_lettingGo > 0 || _minigameModel.Current != null && !_botModel.IsAsking))
+        // During a game the robot is not what the hand is after, unless it asks something. And when somebody explains
+        // something, a tap would cut that off
+        var isBusy = _minigameModel.Current != null || _explanationModel.Current != null;
+        if (IsRobot(target) && (_lettingGo > 0 || isBusy && !_botModel.IsAsking))
             return false;
         if (target.TryGetComponent<PropButton>(out var button) && button.NeedsPress)
             return false;

@@ -120,6 +120,7 @@ public class SuitcaseView : MonoBehaviour
     /// <summary>On Venera or on their way, in the order in which the player chose them.</summary>
     private readonly List<TravelThing> _packed = new();
     private BotModel _botModel;
+    private ExplanationController _explanationController;
     private GuideController _guideController;
     private MenuModel _menuModel;
     private LandmarkModel _landmarkModel;
@@ -139,6 +140,7 @@ public class SuitcaseView : MonoBehaviour
     private void Awake()
     {
         _botModel = App.Get<BotModel>();
+        _explanationController = App.Get<ExplanationController>();
         _guideController = App.Get<GuideController>();
         _menuModel = App.Get<MenuModel>();
         _landmarkModel = App.Get<LandmarkModel>();
@@ -291,6 +293,7 @@ public class SuitcaseView : MonoBehaviour
         }
 
         yield return new WaitForSeconds(Say(AirLine));
+        yield return _explanationController.TellMore(_game.DialogOf(AirLine), _venera.Mouth);
         yield return new WaitForSeconds(VeneraSays(StampLine, Greeting));
         yield return new WaitForSeconds(Say(PromiseLine));
         yield return AskForSputnik();

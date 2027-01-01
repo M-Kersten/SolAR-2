@@ -23,6 +23,12 @@
             <ui:VisualElement name="language-en" class="print print-key">
                 <ui:Label text="English" class="print-key__text" />
             </ui:VisualElement>
+            <ui:VisualElement name="age-kids" class="print print-key">
+                <ui:Label text="Up to 12" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="age-teens" class="print print-key">
+                <ui:Label text="13 and older" class="print-key__text" />
+            </ui:VisualElement>
             <ui:VisualElement name="explore" class="print print-key">
                 <ui:VisualElement class="print-key__icon print-key__icon--explore" />
                 <ui:Label text="Explore" class="print-key__text" />

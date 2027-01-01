@@ -47,6 +47,8 @@ public class ListenView : MonoBehaviour
     private const float FoundBrightness = 2.6f;
     // The player has seen it, so it may hurry
     private const float FoundSpeed = 2.4f;
+    /// <summary>It hardly moves while the robot explains it, or it would be down before that is over.</summary>
+    private const float ExplainedSpeed = .05f;
     /// <summary>When the player finds it. While they still listen it twinkles with every beep, and less when it is hard to hear.</summary>
     private const float FoundTwinkle = 1.6f;
     private const float FaintTwinkle = .35f;
@@ -97,6 +99,7 @@ public class ListenView : MonoBehaviour
     [SerializeField]
     private SputnikStoryView _sputnikStory;
 
+    private ExplanationController _explanationController;
     private LandmarkModel _landmarkModel;
     private BotModel _botModel;
     private MenuModel _menuModel;
@@ -112,12 +115,14 @@ public class ListenView : MonoBehaviour
     private bool _knowsRocket;
     /// <summary>Sputnik is on its way, or already here to tell its story. For that the player needs no antenna.</summary>
     private bool _isWon;
+    private bool _isExplaining;
     private bool _isEndOfJourney;
     /// <summary>The player is at the launch.</summary>
     private bool _isAway;
 
     private void Awake()
     {
+        _explanationController = App.Get<ExplanationController>();
         _landmarkModel = App.Get<LandmarkModel>();
         _botModel = App.Get<BotModel>();
         _menuModel = App.Get<MenuModel>();
@@ -164,6 +169,9 @@ public class ListenView : MonoBehaviour
     private void PutAway(LandmarkView destination)
     {
         _isWon = false;
+        if (_isExplaining)
+            _sputnik.Remove();
+        _isExplaining = false;
         _antenna.PutBack();
         _antenna.SetEnabled(false);
         _sputnikStory.Withdraw();
@@ -229,6 +237,7 @@ public class ListenView : MonoBehaviour
         _misses = 0;
         _knowsRocket = false;
         _isWon = false;
+        _isExplaining = false;
         Tell(Play());
     }
 
@@ -238,8 +247,10 @@ public class ListenView : MonoBehaviour
         _clock.Rattle(0);
         _whirl.Stop();
         _radio.SwitchOff();
-        _sputnik.Remove();
         _rocket.Remove();
+        // It is what the robot talks about
+        if (!_isExplaining)
+            _sputnik.Remove();
         if (_isWon)
             return;
 
@@ -264,12 +275,28 @@ public class ListenView : MonoBehaviour
         yield return _minigameController.WaitForLine();
         Say(WonLine);
         _isWon = true;
+        yield return ExplainOrbit();
         yield return _visitor.Arrive(_sputnik.Direction, _sputnik.Remove);
         _passportController.Remember(_guest);
         yield return _minigameController.WaitForLine(ShyTime);
         _antenna.PutBack();
         yield return _sputnikStory.Begin();
         yield return WatchLaunch(false);
+    }
+
+    /// <summary>For who is 13 or older: why it doesn't fall down. It stays up there meanwhile, and the hand with the antenna is free.</summary>
+    private IEnumerator ExplainOrbit()
+    {
+        var won = _game.DialogOf(WonLine);
+        if (!_explanationController.HasMore(won))
+            yield break;
+
+        _sputnik.Speed = ExplainedSpeed;
+        yield return _minigameController.WaitForLine();
+        _isExplaining = true;
+        _antenna.PutBack();
+        yield return _explanationController.TellMore(won, null);
+        _isExplaining = false;
     }
 
     /// <param name="isAgain">The player already knows the story around it</param>

@@ -24,6 +24,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: ca3bab1f545041b388af16baaa7b2111, type: 3}
     Picture: {fileID: 2800000, guid: bff152cb55bd5d15b9a4a92014adcf81, type: 3}
     Caption: 'Cassini in our game, between Saturn and its rings.'
+    IsForTeens: 0
   - Title: 'Thinner than paper'
     Text: 'The rings are not one disc. They are billions of lumps of ice. Some are like grains of sand, others are as large as a house. And every lump goes around Saturn by itself, in its own <b>orbit</b>.
 
@@ -32,6 +33,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 00f9bcd1e0be4cfc93559cd8adabc2e0, type: 3}
     Picture: {fileID: 2800000, guid: 350a086dcbed503ca75c351be688301a, type: 3}
     Caption: 'A piece of the ring from the side. A house of three floors would just fit in.'
+    IsForTeens: 0
   - Title: 'Moons that draw'
     Text: 'The moon Daphnis is only 8 kilometres wide. It flies through a narrow gap in the rings, and its gravity pulls at the ice. That makes the waves that you saw.
 
@@ -40,6 +42,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 01bf98c7e1f445a4835faab344b4173f, type: 3}
     Picture: {fileID: 2800000, guid: af65d3def32e5b5a810d821095966b92, type: 3}
     Caption: 'After two rounds, the ice meets Mimas at the same spot again.'
+    IsForTeens: 0
   - Title: 'The moon that snows'
     Text: 'Enceladus is white because it always snows there. Water shoots out of four long cracks and freezes. A part falls back as snow. What goes too fast never comes back, and becomes <b>ring E</b>.
 
@@ -48,6 +51,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 966208029fc94a14af75c39fb6615ed9, type: 3}
     Picture: {fileID: 2800000, guid: 91811da4609756c99f587d369d86e5cd, type: 3}
     Caption: 'Enceladus, cut open. The cracks are too wide here, and Cassini is far too large.'
+    IsForTeens: 0
   - Title: 'Rain on Titan'
     Text: 'Titan is the only moon with a thick blanket of air. It rains there, and there are rivers and lakes. But at 179 degrees below zero, water is as hard as stone. The rain is liquid <b>methane</b>.
 
@@ -56,6 +60,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 0984d8e98bd6499db7fd67268eabf8d6, type: 3}
     Picture: {fileID: 2800000, guid: 994a7760f5c6523298e76ceddaa47f7e, type: 3}
     Caption: 'Huygens came in 2005. Dragonfly, on the left, is still being built.'
+    IsForTeens: 0
   - Title: 'What we changed'
     Text: 'Throw a snowball straight up on Enceladus, and it gets as high as the Eiffel Tower. After more than two minutes it is back! Ours is much faster.
 
@@ -64,6 +69,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 3c84aabf757d4f749c603a8587d8d4c5, type: 3}
     Picture: {fileID: 2800000, guid: 6037609e815d5f7cb4a5fc8af3663c3d, type: 3}
     Caption: 'Both balls to the same scale. Whoever throws is drawn much too large.'
+    IsForTeens: 0
   - Title: 'Try it at home'
     Text: 'Lay a piece of black paper and a piece of white paper on ice, in the sun or under a lamp. Where does the ice melt first? Now you know how Iapetus got its black half!
 
@@ -72,3 +78,16 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 43166ca813724f2ebb1e03f759166bc4, type: 3}
     Picture: {fileID: 2800000, guid: 43d37926eebd513e85f626bab03d1c2e, type: 3}
     Caption: 'Black and white paper on ice, and Saturn in a telescope.'
+    IsForTeens: 0
+  - Title: 'How sure are we?'
+    Text: '<b>Measured:</b> the rings are losing ice. In 2017, Cassini flew in between them and Saturn, and caught some.
+
+
+      <b>Worked out:</b> that they may be gone in 100 million years. But only if it keeps raining like this.
+
+
+      <b>Still a mystery:</b> how old are they? They are so clean that they look young. But maybe dust just doesn''t stick to them.'
+    Voice: {fileID: 8300000, guid: 84dab24d279947f0aff20c5f4422fa1e, type: 3}
+    Picture: {fileID: 2800000, guid: 9ac0814d65a95fa4af63975375da2022, type: 3}
+    Caption: 'In ink: measured. In pencil: worked out. In the dark: nobody knows yet.'
+    IsForTeens: 1

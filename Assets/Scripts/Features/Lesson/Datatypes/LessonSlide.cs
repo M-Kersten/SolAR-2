@@ -15,4 +15,6 @@ public class LessonSlide
     public Texture2D Picture;
     [TextArea, Tooltip("What the picture is and who made it, in at most two lines")]
     public string Caption;
+    [Tooltip("Younger players never see it, and don't know that it is there")]
+    public bool IsForTeens;
 }

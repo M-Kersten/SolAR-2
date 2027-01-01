@@ -8,6 +8,8 @@ public class DialogController : MonoBehaviour
     private const float MenuDelay = 9;
     /// <summary>The last chord of the music sounds first, when the planets are born.</summary>
     private const float ChordDuration = 1.5f;
+    /// <summary>A story can go on in the same moment that a line is over. So the robot waits this long with its answer, in seconds.</summary>
+    private const float AnswerDelay = .15f;
 
     private DialogModel _dialogModel;
     private MenuModel _menuModel;
@@ -17,13 +19,15 @@ public class DialogController : MonoBehaviour
     private TourModel _tourModel;
     /// <summary>What the robot says after this, before anybody else says something.</summary>
     private readonly Queue<DialogItem> _next = new();
+    /// <summary>The player changed how old they are, and the robot still has to say what that means.</summary>
+    private bool _hasToAnswer;
     private Tween _menuHint;
     private bool _knowsMenu;
     private float _silentFrom;
     private float _voiceEndsAt;
 
     /// <summary>Somebody says something, or it was only just silent. The next line comes when this is over.</summary>
-    public bool IsTalking => Time.time < _silentFrom || _next.Count > 0;
+    public bool IsTalking => Time.time < _silentFrom || _next.Count > 0 || _hasToAnswer;
 
     /// <summary>Somebody's voice can be heard now. Never for a line without a voice.</summary>
     public bool IsVoiceHeard => Time.time < _voiceEndsAt;
@@ -41,12 +45,14 @@ public class DialogController : MonoBehaviour
         _tourModel = App.Get<TourModel>();
 
         _menuModel.OnScreenChanged += RememberMenu;
+        _passportModel.OnAudienceChosen += HearAge;
         _playerStateModel.OnStateChanged += ForgetNext;
     }
 
     private void OnDestroy()
     {
         _menuModel.OnScreenChanged -= RememberMenu;
+        _passportModel.OnAudienceChosen -= HearAge;
         _playerStateModel.OnStateChanged -= ForgetNext;
     }
 
@@ -75,6 +81,8 @@ public class DialogController : MonoBehaviour
     {
         if (_next.Count > 0 && Time.time >= _silentFrom)
             Say(_next.Dequeue(), null);
+        else if (_hasToAnswer && Time.time >= _silentFrom + AnswerDelay)
+            AnswerAge();
     }
 
     /// <summary>Somebody else plays from now on, and needs every explanation again.</summary>
@@ -87,8 +95,11 @@ public class DialogController : MonoBehaviour
     /// <summary>The player already left space, so what the robot still wanted to say there is over.</summary>
     private void ForgetNext(PlayerState state)
     {
-        if (state != PlayerState.Space)
-            _next.Clear();
+        if (state == PlayerState.Space)
+            return;
+
+        _next.Clear();
+        _hasToAnswer = false;
     }
 
     private void WaitToExplainMenu()
@@ -123,6 +134,19 @@ public class DialogController : MonoBehaviour
     private void RememberMenu(MenuScreen screen)
     {
         _knowsMenu |= screen == MenuScreen.Pause && _passportModel.Waiting == null;
+    }
+
+    /// <summary>
+    /// The player changed it on the settings box, so they hear what that means, as soon as nobody says anything else. At the
+    /// kiosk the guide there does this.
+    /// </summary>
+    private void HearAge() => _hasToAnswer = _playerStateModel.CurrentPlayerState != PlayerState.Intro;
+
+    /// <summary>Who changed their mind while it was waiting, only hears about their last choice.</summary>
+    private void AnswerAge()
+    {
+        _hasToAnswer = false;
+        Say(_dialogModel.ReplyTo(_passportModel.Audience), null);
     }
 
     /// <summary>The guide brings the poster of a planet. When that isn't open yet, he says which one comes first.</summary>

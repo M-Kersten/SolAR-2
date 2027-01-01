@@ -101,6 +101,9 @@ public class KioskView : MonoBehaviour
     [SerializeField]
     private LanguageKeysView _languageKeys;
 
+    [SerializeField]
+    private AgeQuestionView _ageQuestion;
+
     [SerializeField, Tooltip("On the first key")]
     private PropWords _exploreWords;
 
@@ -180,6 +183,7 @@ public class KioskView : MonoBehaviour
         _kioskModel.OnSunrise += SwitchOffKey;
         _kioskModel.OnFarewell += SayFarewell;
         _passportModel.OnTaken += FollowPassport;
+        _passportModel.OnAudienceChosen += HearAge;
         _settingsModel = App.Get<SettingsModel>();
         _settingsModel.OnLanguageChanged += GreetAgain;
     }
@@ -192,6 +196,7 @@ public class KioskView : MonoBehaviour
         _bell.OnRung += AnswerBell;
         _ticket.OnPulled += () => _keysSwing.Push(TicketOnKeys);
         _guide.OnIntroduced += UpdateKeys;
+        _guide.OnAskedAge += _ageQuestion.Drop;
         foreach (var thing in _things)
             thing.OnPointedOut += () => _guide.TellAbout(thing);
 
@@ -209,6 +214,7 @@ public class KioskView : MonoBehaviour
         _kioskModel.OnSunrise -= SwitchOffKey;
         _kioskModel.OnFarewell -= SayFarewell;
         _passportModel.OnTaken -= FollowPassport;
+        _passportModel.OnAudienceChosen -= HearAge;
         _settingsModel.OnLanguageChanged -= GreetAgain;
     }
 
@@ -226,6 +232,7 @@ public class KioskView : MonoBehaviour
     {
         _welcome.Kill();
         _guide.StopTalking();
+        _ageQuestion.Hide();
         _visuals.SetActive(false);
         UpdateKeys();
         Shader.SetGlobalVector(ModelSun, Vector4.zero);
@@ -240,6 +247,7 @@ public class KioskView : MonoBehaviour
         _exploreKey.Prepare(true);
         _settingsKey.Prepare(true);
         _languageKeys.Prepare();
+        _ageQuestion.Hide();
         _passports.Prepare();
         NameExploreKey();
 
@@ -329,14 +337,24 @@ public class KioskView : MonoBehaviour
 
     private void Introduce()
     {
-        _guide.Introduce(_passportModel.IsStarted);
+        // The demo is short, and every question takes time
+        var asksAge = !Edition.IsDemo && !_passportModel.IsStarted && !_passportModel.HasChosenAudience;
+        _guide.Introduce(_passportModel.IsStarted, asksAge);
         UpdateKeys();
+    }
+
+    /// <summary>On the board of the question, or on the one under the settings box.</summary>
+    private void HearAge()
+    {
+        if (IsHere && _kioskModel.IsGuideThere && !_kioskModel.IsDeparting && !_welcome.IsActive())
+            _guide.HearAge(_passportModel.Audience);
     }
 
     /// <summary>The player took another passport, so the guide greets who that is. Or it is empty again, and nobody is there.</summary>
     private void FollowPassport()
     {
         NameExploreKey();
+        _ageQuestion.PullUp();
         GreetAgain();
     }
 
@@ -461,6 +479,7 @@ public class KioskView : MonoBehaviour
     private void SayGoodbye()
     {
         _guide.StopTalking();
+        _ageQuestion.PullUp();
         _exploreKey.Rest(false, true);
         _guide.Play(BotAnimation.Do_Wave_Simple);
         UpdateKeys();
@@ -484,7 +503,11 @@ public class KioskView : MonoBehaviour
     {
         // The box with the settings falls down under the same roof
         if (IsHere && screen == MenuScreen.Settings)
+        {
             _lampSwing.Push(SettingsOnLamp);
+            // It hangs at the same rail, and has the same two keys under it
+            _ageQuestion.PullUp();
+        }
 
         UpdateKeys();
     }
@@ -497,6 +520,7 @@ public class KioskView : MonoBehaviour
         _exploreKey.SetEnabled(isOpen && !hasCard);
         _settingsKey.SetEnabled(isOpen && !hasCard);
         _languageKeys.SetEnabled(isOpen);
+        _ageQuestion.SetEnabled(isOpen && !isSettingsOpen);
         _settingsKey.Rest(IsHere && isSettingsOpen, IsHere && isSettingsOpen);
         // The settings box hangs in front of the bell and the passports
         _bell.SetEnabled(isOpen && !isSettingsOpen);

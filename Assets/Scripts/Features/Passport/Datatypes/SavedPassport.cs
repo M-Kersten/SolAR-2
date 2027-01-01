@@ -14,6 +14,8 @@ public class SavedPassport
     public string[] Lessons = { };
     /// <summary>The one who asked has heard them all.</summary>
     public bool IsStoryTold;
+    /// <summary>For whom the guide talks. Empty when the player never said how old they are.</summary>
+    public string Audience = "";
     /// <summary>What the player drew on a stone on Mercury, as StoneDrawing writes it.</summary>
     public string Drawing = "";
 }

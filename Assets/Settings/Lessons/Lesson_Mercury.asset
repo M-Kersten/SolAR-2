@@ -24,6 +24,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 5d6d4c814cad45128991a001fb496da0, type: 3}
     Picture: {fileID: 2800000, guid: f36a505d54014de8bbe35efb49a7d494, type: 3}
     Caption: 'Mariner 10 in our game, above a crater on Mercury.'
+    IsForTeens: 0
   - Title: 'Hot and ice cold'
     Text: 'By day it gets up to 430 degrees on Mercury. At night it drops to 180 degrees below zero. No other planet has such a big difference.
 
@@ -32,6 +33,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 8935e992161b490f9f1563d834efca4e, type: 3}
     Picture: {fileID: 2800000, guid: 790620bc8928479fad0880750a804096, type: 3}
     Caption: 'The same planet at the same moment: day on the left, night on the right.'
+    IsForTeens: 0
   - Title: 'Two birthdays in a day'
     Text: 'A <b>year</b> on Mercury is short: once around the Sun takes 88 Earth days. But the planet turns very slowly. From one sunrise to the next takes 176 days. So one day there lasts two years!
 
@@ -40,6 +42,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 90cd8eba00c942c1987c8347041223b1, type: 3}
     Picture: {fileID: 2800000, guid: 3677f44c95f3410c81121e44b84735f3, type: 3}
     Caption: 'After one round it is evening at the flag. After two rounds it is morning again.'
+    IsForTeens: 0
   - Title: 'Ice next to the Sun'
     Text: 'Ice, so close to the Sun? Yes! Mercury stands almost exactly upright. So at its poles the Sun is always low, and it never shines into the deep craters there. That is called <b>permanent shadow</b>.
 
@@ -48,6 +51,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 817d20ab620f42189100598f1a794c59, type: 3}
     Picture: {fileID: 2800000, guid: 7564852c36f34075805905b94752acd1, type: 3}
     Caption: 'A crater near the pole. The sunlight only touches the edge.'
+    IsForTeens: 0
   - Title: 'Sailing on sunlight'
     Text: 'Flying straight to Mercury takes a lot of fuel. So Mariner 10 used a trick. It flew close past Venus, and the gravity of Venus bent its path towards Mercury. That is called a <b>gravity assist</b>.
 
@@ -56,6 +60,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 5a08656089004207a5cd02ab9b233cf2, type: 3}
     Picture: {fileID: 2800000, guid: 7aafffa961174e8a8166da6252923e26, type: 3}
     Caption: 'The way of Mariner 10. The orbits are to scale, the planets are much too large.'
+    IsForTeens: 0
   - Title: 'What we changed'
     Text: 'Real craters with ice are near the poles, and most are kilometres wide. Ours is 15 metres wide, so that you can see what lies in it. My mirror is much too small to light a real one. And real ice doesn''t freeze back that fast.
 
@@ -64,6 +69,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: bf5b6e0988df46b0af18a57dcb033f1a, type: 3}
     Picture: {fileID: 2800000, guid: 76173ca060ad43c3ae4f4e9499be7331, type: 3}
     Caption: 'Above: our game. Below: how high it really flew. Mariner is drawn too large.'
+    IsForTeens: 0
   - Title: 'Try it at home'
     Text: 'Put a deep bowl on the table, and make the room dark. Shine a torch at it from the side, as low as you can. Can you light up the bottom? Now lift the torch slowly. When does it work?
 
@@ -72,3 +78,16 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: a127e51228414a8f9e7a4dfb2348ddfc, type: 3}
     Picture: {fileID: 2800000, guid: c5c3d86f21634ee2b9c1d2ed69d60978, type: 3}
     Caption: 'The torch is too low. The bottom of the bowl stays dark.'
+    IsForTeens: 0
+  - Title: 'How sure are we?'
+    Text: '<b>Measured:</b> the dark craters at the poles shine back radar. And MESSENGER found hydrogen there.
+
+
+      <b>Worked out:</b> that there is ice in them. Ice shines back like that, and hydrogen is the H in H2O.
+
+
+      <b>Still a mystery:</b> where did it come from? Comets, space rocks, or Mercury itself? BepiColombo has been there since 2026, to find out!'
+    Voice: {fileID: 8300000, guid: ae6f2fae1f2c4cd9bfd010dbda3d7f8c, type: 3}
+    Picture: {fileID: 2800000, guid: 9f2bafa30ad45df08a604797a4c1e66a, type: 3}
+    Caption: 'In ink: measured. In pencil: worked out. In the dark: nobody knows yet.'
+    IsForTeens: 1

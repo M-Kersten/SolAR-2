@@ -8,6 +8,7 @@ using UnityEngine;
 /// </summary>
 public class StoryReader
 {
+    private readonly ExplanationController _explanationController = App.Get<ExplanationController>();
     private readonly MenuModel _menuModel = App.Get<MenuModel>();
     private readonly MinigameController _minigameController = App.Get<MinigameController>();
     private readonly MinigameInfo _game;
@@ -35,6 +36,7 @@ public class StoryReader
             }
 
             yield return new WaitForSeconds(line.IsFromRobot ? RobotSays(line.Line) : GuestSays(guest, line));
+            yield return _explanationController.TellMore(_game.DialogOf(line.Line), guest.Mouth);
             if (line.IsAnswer)
                 yield return _minigameController.WriteAnswer();
         }

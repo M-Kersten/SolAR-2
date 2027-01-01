@@ -33,6 +33,7 @@ public class LessonScreenView : RolledScreenView
     private Tween _fade;
     private Coroutine _turning;
     private float _brightness = 1;
+    private LessonSlide[] _slides;
     private int _slide;
 
     private MenuController _menuController;
@@ -41,7 +42,7 @@ public class LessonScreenView : RolledScreenView
 
     protected override MenuScreen Menu => MenuScreen.Lesson;
     protected override MachineKey[] Keys => new[] { _doneKey, _backKey, _nextKey };
-    private int LastSlide => _menuModel.Lesson.Slides.Length - 1;
+    private int LastSlide => _slides.Length - 1;
 
     protected override void Awake()
     {
@@ -68,8 +69,9 @@ public class LessonScreenView : RolledScreenView
 
     protected override void Prepare()
     {
+        _slides = _menuModel.Lesson.SlidesFor(_passportModel.Audience);
         _slide = 0;
-        Prints.Print(_menuModel.Lesson, _slide);
+        Prints.Print(_slides, _slide);
         Shine(1);
         ShowKeys();
     }
@@ -86,7 +88,7 @@ public class LessonScreenView : RolledScreenView
         yield break;
     }
 
-    private void TellSlide() => Tell(_menuModel.Lesson.Slides[_slide].Voice);
+    private void TellSlide() => Tell(_slides[_slide].Voice);
 
     private void TurnTo(int slide)
     {
@@ -107,7 +109,7 @@ public class LessonScreenView : RolledScreenView
     private IEnumerator Turn()
     {
         yield return Fade(0, DarkenDuration);
-        Prints.Print(_menuModel.Lesson, _slide);
+        Prints.Print(_slides, _slide);
         yield return new WaitWhile(() => Prints.IsPrinting);
         yield return Fade(1, BrightenDuration);
         ShowKeys();

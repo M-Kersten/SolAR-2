@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 /// <summary>What a trip was about, told like a chapter of a textbook. The guide shows it on a screen, one slide at a time.</summary>
@@ -14,4 +15,10 @@ public class LessonInfo : ScriptableObject
 
     [Header("The screen")]
     public LessonSlide[] Slides = { };
+
+    /// <summary>Teens get one more at the end: what is measured, what is worked out, and what nobody knows yet.</summary>
+    public LessonSlide[] SlidesFor(Audience audience)
+    {
+        return audience == Audience.Teens ? Slides : Slides.Where(slide => !slide.IsForTeens).ToArray();
+    }
 }

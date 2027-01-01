@@ -30,6 +30,7 @@ public class GuideController : MonoBehaviour
     private BotModel _botModel;
     private DialogController _dialogController;
     private DialogModel _dialogModel;
+    private ExplanationController _explanationController;
     private FaderModel _faderModel;
     private HelpController _helpController;
     private LandmarkController _landmarkController;
@@ -66,6 +67,7 @@ public class GuideController : MonoBehaviour
         _botModel = App.Get<BotModel>();
         _dialogController = App.Get<DialogController>();
         _dialogModel = App.Get<DialogModel>();
+        _explanationController = App.Get<ExplanationController>();
         _faderModel = App.Get<FaderModel>();
         _helpController = App.Get<HelpController>();
         _landmarkController = App.Get<LandmarkController>();
@@ -270,10 +272,14 @@ public class GuideController : MonoBehaviour
 
     /// <summary>
     /// The player points at the robot to ask something: where are we, and what comes next? When they just heard that, it
-    /// tells something else. False when it can't answer now.
+    /// tells something else. While somebody explains something, it means that they have heard enough, and right after that
+    /// they want to hear it again. False when it can't answer now.
     /// </summary>
     public bool TryAnswer()
     {
+        if (!_menuModel.IsOpen && _explanationController.TryCutOff())
+            return true;
+
         var isSomebodyElseTalking = _dialogController.IsTalking && _dialogModel.Speaker != null;
         if (_menuModel.IsOpen || _faderModel.IsFading || isSomebodyElseTalking)
             return false;
@@ -340,7 +346,11 @@ public class GuideController : MonoBehaviour
         if (IsGameFirst(place))
             return TryRepeat(_minigameModel.Current);
 
-        var chats = _botModel.Guide.ChatsOn(_map.Here).Select(dialog => new[] { dialog });
+        // Most questions are about what they just heard, and where to go is what the robot tells by itself
+        if (_explanationController.TryTellLastAgain())
+            return true;
+
+        var chats = _explanationController.ToldHere.Concat(_botModel.Guide.ChatsOn(_map.Here)).Select(dialog => new[] { dialog });
         if (TryChat(_landmarkModel.Current, place, chats.ToArray()))
             return true;
 
@@ -389,7 +399,9 @@ public class GuideController : MonoBehaviour
             StartChat(chats);
         }
 
-        _dialogController.Talk(_restOfChat.Dequeue());
+        var line = _restOfChat.Dequeue();
+        if (!_explanationController.TryTellAgain(line))
+            _dialogController.Talk(line);
         return true;
     }
 

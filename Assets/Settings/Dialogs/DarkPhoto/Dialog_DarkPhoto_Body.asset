@@ -12,8 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
   m_Name: Dialog_DarkPhoto_Body
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
-  Text: 'That''s how you take a picture here. With your whole body.'
+  Text: That's how you take a picture here. With your whole body.
   Animation: 15
   Sound: {fileID: 8300000, guid: a1b65cb6b7ad42a5a981accb2375ecb9, type: 3}
   CustomDuration: 0
   EndlessDuration: 0
+  More: {fileID: 11400000, guid: 676a01b9c80d94d3ead58da7ba23c16c, type: 2}
+  PlanetVoices: []

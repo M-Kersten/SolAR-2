@@ -24,14 +24,14 @@ public class LessonPrints : MonoBehaviour
     }
 
     /// <summary>The slide is on the sheet as soon as it doesn't print any more.</summary>
-    public void Print(LessonInfo lesson, int number)
+    public void Print(LessonSlide[] slides, int number)
     {
         if (_printing != null)
             StopCoroutine(_printing);
 
         // A page that is alone needs no number
-        var count = lesson.Slides.Length;
-        _printing = StartCoroutine(PrintSlide(lesson.Slides[number], count > 1 ? Translation.Of("{0} of {1}", number + 1, count) : ""));
+        var count = slides.Length;
+        _printing = StartCoroutine(PrintSlide(slides[number], count > 1 ? Translation.Of("{0} of {1}", number + 1, count) : ""));
     }
 
     private IEnumerator PrintSlide(LessonSlide slide, string number)

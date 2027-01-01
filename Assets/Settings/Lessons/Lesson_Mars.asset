@@ -24,6 +24,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: ecc1ff747fd54a429c73c2e4f625af5d, type: 3}
     Picture: {fileID: 2800000, guid: 574516a7d353348309a4ef888bbd5dba, type: 3}
     Caption: The round pebbles in our game, with Curiosity behind them.
+    IsForTeens: 0
   - Title: How a stone gets round
     Text: 'A stone that breaks off a cliff has sharp corners. When a river rolls it along, it bumps into other stones, and every bump knocks off a tiny bit. The longer the trip, the rounder the stone.
 
@@ -32,6 +33,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: cd56070afbdd4c0481d5ebe0e01f719a, type: 3}
     Picture: {fileID: 2800000, guid: 1c9469ce14574324b8b4013395bbdfee, type: 3}
     Caption: Every bump in the river knocks off a tiny bit.
+    IsForTeens: 0
   - Title: Water or wind?
     Text: 'Mars has huge dust storms. Could the wind have moved these stones? No: some are as big as a golf ball, and that is too large for the wind. It had to be water.
 
@@ -40,6 +42,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 4c4d911c60554f24bbc3923257a33801, type: 3}
     Picture: {fileID: 2800000, guid: e6202a0e927c43e7bf8aedb60b016f3c, type: 3}
     Caption: The river was deeper than your ankle, but not as deep as your hip.
+    IsForTeens: 0
   - Title: From river to lake
     Text: 'The water came from the edge of the crater, through a valley called <b>Peace Vallis</b>. At the bottom it slowed down and dropped its stones in the shape of a fan.
 
@@ -48,6 +51,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: a301c4bc69464cd093b96d33b2b06ffb, type: 3}
     Picture: {fileID: 2800000, guid: 4b7b797a68d24cb1868c065cda1ba979, type: 3}
     Caption: A cut through the edge of the crater. The sizes are not real.
+    IsForTeens: 0
   - Title: Where did the water go?
     Text: 'Long ago, Mars had much more air. But tiny particles fly away from the Sun all the time. That is the <b>solar wind</b>, and bit by bit it took most of the air of Mars along into space.
 
@@ -56,6 +60,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 134d3ba263fb47d5a4767311226e3a9c, type: 3}
     Picture: {fileID: 2800000, guid: cf001d8cf8dc46fc82fee5baaad90b2f, type: 3}
     Caption: The solar wind takes the air of Mars along. The sizes and distances are not real.
+    IsForTeens: 0
   - Title: What we changed
     Text: 'Our game is not exactly like the real Mars. The real round stones are up to about 4 cm. Ours are up to 14 cm, so you can see them well.
 
@@ -67,6 +72,7 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 14e200b690a64918b00d4d3efee633d0, type: 3}
     Picture: {fileID: 2800000, guid: 0d0cf3d31e8e47c5aecef0924982834e, type: 3}
     Caption: The largest round stones, drawn at the same scale.
+    IsForTeens: 0
   - Title: Try it at home
     Text: 'Put six sugar cubes and a small handful of gravel in a plastic jar with a tight lid. Shake it for 5 minutes, and take turns, because your arms get tired. Now look at the corners of the sugar. What happened?
 
@@ -75,3 +81,16 @@ MonoBehaviour:
     Voice: {fileID: 8300000, guid: 5171b92d1ab645f18205386d67e5bf0e, type: 3}
     Picture: {fileID: 2800000, guid: 6498b9f037924d67abcaf5c7c8114d33, type: 3}
     Caption: Six sugar cubes and a handful of gravel, ready to shake.
+    IsForTeens: 0
+  - Title: 'How sure are we?'
+    Text: '<b>Measured:</b> how big and how round the stones are. People did that one by one, on photos from Curiosity.
+
+
+      <b>Worked out:</b> how deep the river was, and how far the stones had rolled.
+
+
+      <b>Still a mystery:</b> did anything ever live in that water? Curiosity found a place where life was possible. But it found no life.'
+    Voice: {fileID: 8300000, guid: 3cbc72c54f3f412caa78689f9e3092a4, type: 3}
+    Picture: {fileID: 2800000, guid: 256daef7b99156ac8c2e92bf5bc2ee16, type: 3}
+    Caption: 'In ink: measured. In pencil: worked out. In the dark: nobody knows yet.'
+    IsForTeens: 1

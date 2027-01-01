@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 167a0060573844d4b829f93c92f89440, type: 3}
+  m_Name: Explanation_FarLamp
+  m_EditorClassIdentifier: Assembly-CSharp::ExplanationInfo
+  Lines:
+  - {fileID: 11400000, guid: 9577df5345d842019577d10a86f18121, type: 2}
+  - {fileID: 11400000, guid: 59b624fa4da04c16b1d3f62f0a048256, type: 2}
+  - {fileID: 11400000, guid: ef557c4096a6465f8126e42acd48a2d5, type: 2}
+  - {fileID: 11400000, guid: 7e75054964014e9cb406c13e67a34c7e, type: 2}
+  - {fileID: 11400000, guid: ec48f5476fb04a39b0a774cda1689f8f, type: 2}
+  IsFromRobot: 0
+  Sketch: {fileID: 3030089875694160941, guid: f6bd48063b87b4b8a98c5875c26b5d77, type: 3}
