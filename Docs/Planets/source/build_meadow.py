@@ -9,11 +9,17 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
+import close_by
+
 BELOW = .33  # The foot of the deck sinks a little into the grass
 LAKE = -92.
 HOUSE = (-10., 60., .34)  # x, y, turn
 HAY = (-6.6, 8.6)
 SUN = (-40., -10.)  # Set about an hour ago
+BIRCH = (3.35, 1.02)
+BENCH = (-2.62, .98)  # For the milk cans
+CART = (3.5, 9.2)
+GUEST = (1.57, 1.88)  # Sputnik hangs here beside the deck, so nothing tall grows here
 GLOW = 15.  # Your eyes get used to the dark: the sky throws this much more light on things than it seems to
 
 
@@ -97,18 +103,18 @@ def tuft(seed, blades, wide, tall, thick, steps=4):
     return parts
 
 
-def spruce(seed, layers=58):
+def spruce(seed, layers=84):
     r = random.Random(seed)
     parts = [([(.016 * math.cos(a), .016 * math.sin(a), z) for z in (-.02, .3) for a in (0, 2.1, 4.2)], [(0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)])]
     fat, side = r.uniform(.150, .195), (r.uniform(-.03, .03), r.uniform(-.03, .03))
     for i in range(layers):
         t = (i + r.uniform(-.3, .3)) / (layers - 1)
-        z, wide, n = .06 + .92 * max(0, t) ** .95, (fat * (1 - min(1, max(0, t))) ** .78 + .008) * r.uniform(.8, 1.15), r.randint(11, 16)
+        z, wide, n = .06 + .92 * max(0, t) ** .95, (fat * (1 - min(1, max(0, t))) ** .78 + .008) * r.uniform(.8, 1.15), r.randint(19, 26)
         for k in range(n):  # Separate branches, that hang down and carry their needles underneath
             if r.random() < .10:
                 continue
             a, w = (k + r.uniform(-.35, .35)) / n * 6.283 + i * 2.4, wide * r.uniform(.45, 1.25)
-            out, across = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0)) * w * r.uniform(.10, .19)
+            out, across = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0)) * w * r.uniform(.055, .105)
             root, tip = Vector((side[0] * t, side[1] * t, z)), Vector((side[0] * t, side[1] * t, z)) + out * w - Vector((0, 0, w * r.uniform(.22, .60)))
             middle, sag = root.lerp(tip, .58), Vector((0, 0, -.008 - w * .16))
             parts.append(([root, middle + across + sag * .6, tip, middle - across + sag * .6, middle + sag], [(0, 1, 2), (0, 2, 3), (0, 4, 1), (1, 4, 2), (2, 4, 3), (3, 4, 0)]))
@@ -161,6 +167,65 @@ def person(x, y, tall, up=0.):
         side = Vector((-.04, 0, .04))
         parts.append(([a - side, a + side, b + side, b - side], [(0, 1, 2, 3)]))
     return parts
+
+
+def lathe(rows, n=24, middle=(0, 0, 0)):
+    """A round shape: rows of (radius, height)."""
+    points = [(middle[0] + w * math.cos(k / n * 6.2832), middle[1] + w * math.sin(k / n * 6.2832), middle[2] + z) for w, z in rows for k in range(n)]
+    return points, [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for i in range(len(rows) - 1) for k in range(n)]
+
+
+def turned(part, turn, at=(0, 0, 0), tilt=0.):
+    frame = Matrix.Translation(at) @ Matrix.Rotation(turn, 4, "Z") @ Matrix.Rotation(tilt, 4, "X")
+    return [frame @ Vector(p) for p in part[0]], part[1]
+
+
+def milk_can(x, y, z):
+    """Forty litres, with a lid and two handles."""
+    parts = [lathe([(.001, 0), (.165, 0), (.172, .015), (.172, .04), (.165, .05), (.165, .40), (.172, .41), (.165, .42), (.15, .47), (.105, .53), (.10, .56), (.10, .60), (.118, .605), (.122, .64), (.115, .655), (.06, .665), (.05, .69), (.001, .69)], 28, (x, y, z))]
+    for side in (-1, 1):
+        parts.append(close_by.pipe([(x + side * w, y, z + h) for w, h in ((.13, .50), (.20, .52), (.215, .46), (.165, .40))], .011, 6))
+    return parts
+
+
+def milk_bench():
+    """Beside the road in the mountains stood a bench. In the evening the farmer put the milk of his cows there, and the milk cart took it along."""
+    r, parts = random.Random(4), []
+    for px in (-.68, .68):
+        for py in (-.24, .24):
+            points, faces = close_by.pipe([(px, py, -.3), (px + r.gauss(0, .02), py + r.gauss(0, .02), .66)], (.062, .052), 8)
+            parts.append((points, faces))
+        parts.append(block(px - .035, px + .035, -.34, .34, .60, .68))
+    for k in range(4):
+        y = -.33 + k * .175
+        parts.append(block(-.92 + r.gauss(0, .03), .92 + r.gauss(0, .03), y, y + .160, .68 + r.uniform(0, .008), .725 + r.uniform(0, .008)))
+    parts.append(turned(block(-.80, .80, -.02, .02, -.05, .05), 0, (0, -.29, .30), .1))
+    return parts
+
+
+def hay_cart():
+    """A cart with two wheels and racks on its sides. Its shafts lie on the ground, because the ox sleeps."""
+    parts, tilt = [], .20
+    body = [block(-.62, .62, -1.25, 1.25, .72, .78)] + [block(sx - .04, sx + .04, -1.3, 2.9 if abs(sx) < .5 else 1.3, .64, .73) for sx in (-.42, .42)]
+    for side in (-1, 1):
+        body += [close_by.pipe([(side * .62, -1.25 + k * .5, .74), (side * .92, -1.25 + k * .5, 1.42)], .022, 5) for k in range(6)]
+        body += [close_by.pipe([(side * w, -1.38, h), (side * w, 1.38, h)], .028, 6) for w, h in ((.92, 1.42), (.78, 1.08))]
+    for points, faces in body:  # It leans on its shafts
+        parts.append(([Matrix.Rotation(-tilt, 3, "X") @ (Vector(p) - Vector((0, 0, .62))) + Vector((0, 0, .62)) for p in points], faces))
+    for side in (-1, 1):
+        x, n = side * .80, 28
+        rim = close_by.pipe([(x, .62 * math.cos(k / n * 6.2832), .62 + .62 * math.sin(k / n * 6.2832)) for k in range(n + 1)], .038, 6)
+        parts += [rim, close_by.pipe([(x - .13, 0, .62), (x + .13, 0, .62)], .085, 10)]
+        parts += [close_by.pipe([(x, 0, .62), (x, .6 * math.cos(a), .62 + .6 * math.sin(a))], .021, 5) for a in (k / 10 * 6.2832 + .2 for k in range(10))]
+    parts.append(close_by.pipe([(-.8, 0, .62), (.8, 0, .62)], .045, 6))
+    return parts
+
+
+def hidden_sky(p):
+    """The place in the sky where all friends stand at the end of the game, and the row of stars between them. No branch may hang in front of it."""
+    away, yaw = math.hypot(p[0], p[1]), abs(math.degrees(math.atan2(p[0], p[1])))
+    up = math.degrees(math.atan2(p[2] - 1.45, away))
+    return yaw < 66 and -4 < up < np.interp(yaw, [0, 13, 22, 33, 43, 54, 66], [50, 50, 48, 39.5, 37, 28, 20])
 
 
 def build(land):
@@ -239,15 +304,29 @@ def build(land):
     for i in range(count):
         put("Tuft", low[int(rng.integers(len(low)))], group, (x[i], y[i], z[i]), rng.uniform(0, 6.283), (size[i], size[i], min(size[i], 2.1)))
 
-    # --- Tall grass around the deck, that also gets a real shape in the game
-    tall = [shapes(f"Tall{i}", tuft(100 + i, 13, .07, .50, .011, 4), grass) for i in range(6)]
+    # --- What grows close by is real in the game, and sways: high grass that nobody mowed around the deck, and dry hogweed
+    wild, plants = random.Random(12), close_by.Heap()
+    drifts = [(-49, 2.7, 13, .75, 1.), (57, 2.75, 9, .75, 1.), (40, 4.0, 8, .7, .95), (-36, 4.6, 7, .6, .8), (-98, 2.7, 20, .7, .85), (104, 2.9, 20, .8, .9), (140, 2.6, 14, .6, .8), (-142, 2.7, 16, .7, .8), (176, 3.4, 16, .7, .8), (76, 2.35, 9, .4, .7), (-74, 2.15, 7, .25, .6)]
     placed = 0
-    for _ in range(900):
-        d, a = math.exp(rng.uniform(math.log(1.95), math.log(7.5))), rng.uniform(-math.pi, math.pi)
-        px, py = d * math.sin(a), d * math.cos(a)
-        if placed < 230 and land.fbm(np.array([px]), np.array([py]), 1.7, 3, seed=43)[0] > -.03 + (.10 if abs(a) < .45 else 0):
-            near.append(put("Tall", tall[int(rng.integers(6))], group, (px, py, level(px, py)[0]), rng.uniform(0, 6.283), rng.uniform(.6, 1.1) * (.8 if abs(a) < .5 else 1) * (.55 + .45 * float(smooth(1.9, 3.2, d)))))
+    for yaw, d, wide, deep, tall in drifts:
+        for _ in range(round(22 * wide / 9 * deep / .7)):
+            a, d_ = math.radians(wild.gauss(yaw, wide * .75)), max(1.9, wild.gauss(d, deep * .6))
+            px, py = d_ * math.sin(a), d_ * math.cos(a)
+            edge = math.exp(-((math.degrees(a) - yaw) / wide / 1.4) ** 2)
+            if math.hypot(px - GUEST[0], py - GUEST[1]) < .62 or math.hypot(px - BENCH[0], py - BENCH[1]) < .5 or math.hypot(px - BIRCH[0], py - BIRCH[1]) < .24:
+                continue
+            close_by.grass(plants, (px, py, level(px, py)[0]), wild, 9, tall * (.55 + .55 * edge) * wild.uniform(.75, 1.2), .0085, .10, wild.choice((1, 2, 2, 3)))
             placed += 1
+    for _ in range(420):  # Lower and thinner everywhere else
+        d, a = math.exp(wild.uniform(math.log(1.85), math.log(8))), wild.uniform(-math.pi, math.pi)
+        px, py = d * math.sin(a), d * math.cos(a)
+        if land.fbm(np.array([px]), np.array([py]), 1.7, 3, seed=43)[0] > .0 and math.hypot(px - GUEST[0], py - GUEST[1]) > .5:
+            close_by.grass(plants, (px, py, level(px, py)[0]), wild, 7, wild.uniform(.28, .5) * (.75 if abs(a) < .5 else 1), .0075, .09, wild.choice((0, 0, 1)))
+            placed += 1
+    for yaw, d, tall in ((-41, 2.55, 1.28), (-46, 3.1, 1.6), (-55, 2.35, 1.12), (55, 2.45, 1.22), (61, 3.0, 1.55), (31, 4.7, 1.35), (-33, 5.0, 1.3), (-104, 2.7, 1.5), (-96, 3.3, 1.2), (118, 2.6, 1.45), (127, 3.2, 1.2), (-150, 2.5, 1.35), (158, 2.9, 1.5), (84, 4.4, 1.5)):
+        a = math.radians(yaw)
+        px, py = d * math.sin(a), d * math.cos(a)
+        close_by.umbel(plants, (px, py, level(px, py)[0]), wild, tall)
 
     # --- Autumn crocuses: they flower when the hay is gone
     petal, stem = paint("Petal", plain("b48fc4", .6, "d9c2e2", 40.)), paint("Stem", plain("d9d0dc", .7))
@@ -266,7 +345,10 @@ def build(land):
             if math.hypot(px, py) < 1.75:
                 continue
             at, s, w = (px, py, level(px, py)[0] + .05), rng.uniform(.9, 1.5), rng.uniform(0, 6.283)
-            put("Crocus", flower, group, at, w, s), put("CrocusStem", stalk, group, at, w, s)
+            if math.hypot(px, py) < 4.6:  # Close by they are real too
+                crocus(plants, at, w, s, wild.uniform(.05, .95))
+            else:
+                put("Crocus", flower, group, at, w, s), put("CrocusStem", stalk, group, at, w, s)
 
     # --- A fence of split wood on the right, a haystack around a pole on the left
     plank = paint("Plank", plain("6d5a45", .85, "94826a", 9.))
@@ -302,6 +384,35 @@ def build(land):
         w = np.interp(h, [q[0] for q in rings], [q[1] for q in rings]) * .72
         put("HayFluff", fluff, group, (HAY[0] + w * math.cos(a), HAY[1] + w * math.sin(a), at[2] + h), r.uniform(0, 6.283), .55)
 
+    bx, by = BENCH
+    bench = Matrix.Translation((bx, by, level(bx, by)[0])) @ Matrix.Rotation(math.atan2(-bx, by) + .12, 4, "Z")
+    mossy = paint("Mossy", lambda n: finish(n, n.mix(n.math("MULTIPLY", n.step(n.noise(n.local(), 5, 7, .7), .45, .62), .8), n.mix(n.step(n.noise(n.local(), 11, 8, .7, (.25, 1, 1)), .3, .7), rgb("5d4c3c"), rgb("9a8a74")), rgb("56642f")), .9, n.bump(n.noise(n.local(), 30, 6, .7, (.2, 1, 1)), .012)))
+    tin = paint("Tin", lambda n: finish(n, n.mix(n.step(n.noise(n.local(), 4, 8, .7), .35, .7), rgb("9aa0a4"), rgb("6d6a66")), .38, n.bump(n.noise(n.local(), 7, 4, .5), .012)))
+    near.append(put("Bench", shapes("Bench", milk_bench(), mossy)))
+    near.append(put("Cans", rounded(shapes("Cans", milk_can(-.34, .02, .73) + milk_can(.10, -.05, .73), tin))))
+    cx, cy = CART
+    cart = Matrix.Translation((cx, cy, level(cx, cy)[0])) @ Matrix.Rotation(-.85, 4, "Z")
+    near.append(put("Cart", shapes("Cart", hay_cart(), plank)))
+    load = shapes("Load", [lathe([(.001, .74), (.66, .76), (.80, 1.0), (.78, 1.35), (.60, 1.72), (.34, 1.92), (.001, 1.98)], 26)], straw)
+    near.append(put("Load", rounded(load)))
+    for made, frame in ((near[-4], bench), (near[-3], bench), (near[-2], cart), (near[-1], cart @ Matrix.Rotation(-.20, 4, "X") @ Matrix.Scale(1.45, 4, (0, 1, 0)))):
+        made.matrix_world = frame
+    for k in range(9):
+        a, h = r.uniform(0, 6.283), r.uniform(.85, 1.75)
+        put("HayFluff", fluff, group, cart @ Vector((.55 * math.cos(a), .85 * math.sin(a), h)), r.uniform(0, 6.283), .55)
+
+    # --- Birches with their last leaves, also real. The nearest one hangs over the deck
+    bark, twigs, falls, far_off = close_by.Heap(), plants, [], close_by.Heap()
+    tx, ty = BIRCH
+    tz = level(tx, ty)[0]
+    close_by.birch(bark, twigs, (tx, ty, tz), wild, 9.5, .135, [
+        [(3.36, 1.03, 2.35), (3.12, 1.55, 3.35), (2.62, 2.10, 4.25), (1.95, 2.50, 4.75), (1.25, 2.72, 4.95)],
+        [(3.38, 1.04, 2.9), (3.05, .55, 3.9), (2.45, .10, 4.55), (1.7, -.25, 4.8)],
+        [(3.36, 1.0, 1.95), (3.80, 1.28, 2.5), (4.25, 1.42, 2.85), (4.75, 1.45, 2.95)]], 17, 2700, (-.25, .2), hidden_sky, falls)
+    close_by.birch(bark, twigs, (-4.2, -1.9, level(-4.2, -1.9)[0]), wild, 8., .10, (), 18, 1300, (.3, .1), hidden_sky, falls)
+    for px, py, h, w in ((7.4, 13.4, 6.4, .075), (9.4, 12.0, 5.2, .065), (8.6, 15.2, 7.2, .08)):
+        close_by.birch(far_off, far_off, (px, py, level(px, py)[0]), wild, h, w, (), 13, 300, (wild.gauss(0, .2), wild.gauss(0, .2)), None, None, .10)
+
     # --- Trees: forest behind you, a few around the farm, woods on the slopes
     group, wood = collection("Trees"), [shapes(f"Spruce{i}", spruce(i), tree) for i in range(6)]
     round_ = [shapes(f"Leafy{i}", leafy(i), leaf) for i in range(4)]
@@ -336,9 +447,13 @@ def build(land):
               ("Balcony", [block(-5.2, 5.2, -5.1, -4, 2.75, 2.9), block(-5.2, 5.2, -5.1, -5.03, 3.65, 3.75)] + [block(-5.2 + k * .52, -5.14 + k * .52, -5.1, -5.04, 2.9, 3.7) for k in range(21)], beam),
               ("Lights", [glass(-3.6, 1.35, .42, .55), glass(3.4, 1.35, .42, .55), glass(-.1, 1.05, .52, 1.05), glass(1.9, 4.2, .40, .52)], lit),
               ("Bars", [([(px - .03, -4.06, pz - h), (px + .03, -4.06, pz - h), (px + .03, -4.06, pz + h), (px - .03, -4.06, pz + h)], [(0, 1, 2, 3)]) for px, pz, h in ((-3.6, 1.35, .55), (3.4, 1.35, .55), (1.9, 4.2, .52))], beam),
-              ("People", person(-1.1, -7.4, 1.74, 1.05) + person(.2, -7.9, 1.62) + person(.9, -7.2, 1.16, .9) + person(2.6, -6.6, 1.68), dark)]
+              ]
     for name, parts, skin in pieces:
         put(name, shapes(name, parts, skin)).matrix_world = frame
+
+    for px, py, tall, coat, hat, up, face, scarf in ((-1.1, -7.4, 1.74, "3b3430", "2a2622", 1.0, .2, None), (.2, -7.9, 1.62, "5a3b3a", "7a5a48", 0, -.15, "a08a6a"), (.95, -7.3, 1.16, "4a5564", "3a3430", .85, -.3, "9a3a2c"), (2.6, -6.6, 1.68, "4a4436", "2c2822", 0, .4, None)):
+        at = frame @ Vector((px, py, 0))
+        close_by.person(far_off, *at, tall, coat, "2b2a2c", hat, wild, up, turn + face, scarf)
 
     def lamp(name, at, power, tint, size):
         light = bpy.data.lights.new(name, "POINT")
@@ -358,7 +473,27 @@ def build(land):
     deck.visible_camera = False
     for a in (45, 135, 225, 315):
         lamp("Lantern", (1.49 * math.sin(math.radians(a)), 1.49 * math.cos(math.radians(a)), .905), 175, (1, .60, .25), .035)
-    land.log(f"meadow, {placed} tall tufts")
+    land.CLOSE += [bark.stand("Wood"), plants.stand("Plants"), far_off.stand("Away")]
+    land.EXTRAS += [("Mist", close_by.mist(level, ((11.5, .75, .34, -118, 112), (17, 1.15, .42, -128, 122), (26, 1.7, .5, -110, 105), (42, 2.6, .6, -85, 75)), wild)), ("Leaves", close_by.falling(falls, level, wild))]
+    land.log(f"meadow, {placed} high tufts, {len(plants.points):,} points of plants, {len(bark.points):,} of wood")
+
+
+def rounded(mesh):
+    mesh.polygons.foreach_set("use_smooth", np.ones(len(mesh.polygons), bool))
+    return mesh
+
+
+def crocus(heap, at, turn, size, leaf):
+    """The same flower as in the painting, but real."""
+    frame, light, dark = Matrix.Translation(at) @ Matrix.Rotation(turn, 4, "Z") @ Matrix.Scale(size, 4), close_by.rgb("d9c2e2"), close_by.rgb("a47fb8")
+    for k in range(6):
+        a = k / 6 * 6.283
+        out, side = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0))
+        row = [(out * w + Vector((0, 0, h)), t) for w, h, t in ((.003, .075, .003), (.018, .105, .011), (.026, .137, .001))]
+        points = [frame @ (p + side * t * s) for p, t in row for s in (-1, 1)]
+        heap.add(points, [(0, 1, 3, 2), (2, 3, 5, 4)], [light] * 2 + [dark * 1.2] * 2 + [dark] * 2, [.10] * 2 + [.13] * 2 + [.16] * 2, leaf)
+    points, faces = close_by.pipe([frame @ Vector((0, 0, -.05)), frame @ Vector((0, 0, .08))], .0024 * size, 3)
+    heap.add(points, faces, close_by.rgb("d9d0dc"), [0] * 3 + [.10] * 3, leaf)
 
 
 def soil(n, land):

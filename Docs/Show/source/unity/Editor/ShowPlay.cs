@@ -1,0 +1,1 @@
+public static class ShowPlay { public static void Run() { UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainScene.unity"); UnityEditor.EditorUtility.audioMasterMute = true; UnityEditor.EditorApplication.EnterPlaymode(); } }

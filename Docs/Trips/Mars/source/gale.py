@@ -36,6 +36,19 @@ ROVER = (55, 4.9)
 GUIDE = (-34, 1.2)
 
 
+# Boulders close to the player that are not in the pictures: how far aside, how far away, size, how much taller, which shape and its turn.
+# They stand beside what there is to see and never in front of a place that you can travel to. They are what the land slides behind
+# when a head moves, and their shadows are real.
+FRONT = {"base": ((43, 3.4, .42, 1., 0, .7), (-99, 3.7, .92, 1.3, 2, 2.1), (124, 3.3, .55, 1., 3, 4.)),
+         "stream": ((-72, 3.5, .5, .9, 6, .4), (112, 3.3, .62, 1.1, 1, 3.3)),
+         "downstream": ((-62, 3.2, .5, 1., 1, 5.2), (98, 3.6, .7, 1.15, 3, 1.2)),
+         "lake": ((-72, 3.3, .42, 1., 4, 2.2), (94, 3.6, .55, 1., 0, 5.)),
+         "parachute": ((-72, 3.1, .5, 1., 3, .9), (-118, 3.9, .95, 1.3, 1, 2.6)),
+         "iron": ((-50, 3.3, .5, 1., 4, 3.1), (56, 3.7, .62, 1.1, 0, 1.9), (-104, 3.8, .95, 1.35, 2, .3)),
+         "devil": ((-54, 3.1, .5, 1., 1, 4.4), (77, 3.8, .98, 1.3, 3, 2.9), (-150, 3.4, .6, 1., 0, .2)),
+         "lookout": ((-64, 3.2, .42, 1., 3, 1.4), (82, 3.4, .5, 1.1, 2, 3.8))}
+
+
 def spot(stop, turn, away):
     x, y, way = PLACES[stop]
     a = math.radians(way + turn)
@@ -276,6 +289,28 @@ def fbm_near(x, y, size, octaves, gain=.5, ridged=False, seed=0):
 def outline(ca, sa, seed):
     """How far a table mountain sticks out on every side."""
     return 1 + .32 * fbm_near(ca * 2 + seed * 9, sa * 2, 1.3, 4, seed=seed) + .10 * fbm_near(ca * 9 + seed, sa * 9, 1.2, 4, seed=seed + 1)
+
+
+def butte(x, y, wide, long, high, turn, seed, turns=1200, rows=360):
+    """A table mountain: a flat cap, a wall of thin layers and a slope of rubble. From the middle to the foot, and around."""
+    angle, t = np.arange(turns) / turns * 2 * np.pi, np.linspace(0, 1, rows)
+    a, tt = np.meshgrid(angle, t)
+    ca, sa = np.cos(a), np.sin(a)
+    shape = 1 + .32 * fbm_near(ca * 2 + seed * 9, sa * 2, 1.3, 4, seed=seed) + .10 * fbm_near(ca * 9 + seed, sa * 9, 1.2, 4, seed=seed + 1)
+    top, wall, slope = tt < .15, (tt >= .15) & (tt < .68), tt >= .68
+    out = np.where(top, tt / .15 * .62, np.where(wall, .62 + (tt - .15) / .53 * .10, .72 + (np.maximum(0, tt - .68) / .32) ** 1.2 * .82))
+    z = np.where(top, 1 - .03 * (tt / .15) ** 6, np.where(wall, .97 - (tt - .15) / .53 * .60, .37 * (1 - np.maximum(0, tt - .68) / .32) ** 1.35 - .03))
+    zz = z * high
+    tilt = zz + .03 * ca * wide + .25 * fbm_near(ca * 5 + seed, sa * 5, 1.0, 3, seed=seed + 3)
+    ledge = grad(tilt / 1.7, np.full(tilt.shape, seed * 1.0), 3) * .55 + grad(tilt / .62, np.full(tilt.shape, 7.0 + seed), 5) * .34 + grad(tilt / .24, np.full(tilt.shape, 3.0 + seed), 8) * .15
+    gully = fbm_near(ca * 6 + seed * 3 + zz * .012, sa * 6, 1.5, 5, .46, True, seed=seed + 4)
+    on = np.where(wall, 1., np.where(top, smooth(.1, .15, tt), smooth(1, .68, tt) * .35))
+    push = on * (1.1 * ledge + 2.6 * gully + .8 * fbm_near(ca * 16 + seed, zz * .5 + sa * 16, 1.4, 5, .5, seed=seed + 6))
+    metres = out * shape
+    px, py = ca * (metres * wide + push), sa * (metres * long + push)
+    zz = zz + np.where(slope, .5 * fbm_near(px / 2, py / 2, 1.4, 5, .6, seed=seed + 7), 0) + np.where(top, .28 * fbm_near(px / 2, py / 2, 2.6, 5, .6, seed=seed + 8), 0)
+    gx, gy = x + px * math.cos(turn) - py * math.sin(turn), y + px * math.sin(turn) + py * math.cos(turn)
+    return np.stack([gx, gy, zz + at(x, y) - .5], -1)
 
 
 _foot = {}

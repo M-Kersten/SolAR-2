@@ -1,0 +1,4 @@
+films/*.mp4
+films/*.m4a
+source/script/_read/
+source/script/__pycache__/

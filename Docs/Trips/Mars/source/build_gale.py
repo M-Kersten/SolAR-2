@@ -238,25 +238,7 @@ def pebbles(order, x0, y0, wide, count):
 
 def butte(x, y, wide, long, high, turn, seed, turns=1200, rows=360, pick=None, levels=(np.linspace(0, .15, 5), np.linspace(.15, .68, 15), np.linspace(.68, 1, 7))):
     """A table mountain: a flat cap, a wall of thin layers and a slope of rubble."""
-    flat = lambda *a, **k: fbm_near(*a, **k)
-    angle, t = np.arange(turns) / turns * 2 * np.pi, np.linspace(0, 1, rows)
-    a, tt = np.meshgrid(angle, t)
-    ca, sa = np.cos(a), np.sin(a)
-    shape = 1 + .32 * flat(ca * 2 + seed * 9, sa * 2, 1.3, 4, seed=seed) + .10 * flat(ca * 9 + seed, sa * 9, 1.2, 4, seed=seed + 1)
-    top, wall, slope = tt < .15, (tt >= .15) & (tt < .68), tt >= .68
-    out = np.where(top, tt / .15 * .62, np.where(wall, .62 + (tt - .15) / .53 * .10, .72 + (np.maximum(0, tt - .68) / .32) ** 1.2 * .82))
-    z = np.where(top, 1 - .03 * (tt / .15) ** 6, np.where(wall, .97 - (tt - .15) / .53 * .60, .37 * (1 - np.maximum(0, tt - .68) / .32) ** 1.35 - .03))
-    zz = z * high
-    tilt = zz + .03 * ca * wide + .25 * flat(ca * 5 + seed, sa * 5, 1.0, 3, seed=seed + 3)
-    ledge = grad(tilt / 1.7, np.full(tilt.shape, seed * 1.0), 3) * .55 + grad(tilt / .62, np.full(tilt.shape, 7.0 + seed), 5) * .34 + grad(tilt / .24, np.full(tilt.shape, 3.0 + seed), 8) * .15
-    gully = flat(ca * 6 + seed * 3 + zz * .012, sa * 6, 1.5, 5, .46, True, seed=seed + 4)
-    on = np.where(wall, 1., np.where(top, smooth(.1, .15, tt), smooth(1, .68, tt) * .35))
-    push = on * (1.1 * ledge + 2.6 * gully + .8 * flat(ca * 16 + seed, zz * .5 + sa * 16, 1.4, 5, .5, seed=seed + 6))
-    metres = out * shape
-    px, py = ca * (metres * wide + push), sa * (metres * long + push)
-    zz = zz + np.where(slope, .5 * flat(px / 2, py / 2, 1.4, 5, .6, seed=seed + 7), 0) + np.where(top, .28 * flat(px / 2, py / 2, 2.6, 5, .6, seed=seed + 8), 0)
-    gx, gy = x + px * math.cos(turn) - py * math.sin(turn), y + px * math.sin(turn) + py * math.cos(turn)
-    points = np.stack([gx, gy, zz + gale.at(x, y) - .5], -1)
+    points = gale.butte(x, y, wide, long, high, turn, seed, turns, rows)
     rows_, cols = np.arange(rows), np.arange(turns)
     if pick:
         rows_, cols = np.unique((np.concatenate(levels) * (rows - 1)).round().astype(int)), np.arange(0, turns, pick)

@@ -1,0 +1,190 @@
+{
+ "Doodle": "qgPDhlPDXRPDM1PCDjPB7+K/15K+wzK9sJK7oLK5lmK3lfK0n3KysUKwx2Ku3cKs9EKrDsOpLmOoVEOne5OmnpOmvCOn1COo7FOpBaSqHSSsMvStPxSwQ6SyQXS1PDS4N6S6MMS8I5S+DjTA8bPBzxPDrhPEj4PEcVPE////kCS4oUS4s5S4yAS545S5AAW6HEW6////X+TCcETEgmTFl0TGrxTHxQTI1yTJ////x0PIz9PJ2DPL3YPM3+PN34PP4kPR////G4PIF6PJEtPKCVPM/gLO9uLP8sLR////o5LBl5LCh4LDc4LEXsLFTELHPcLI////WoK4ReK4K0K5DpK58ZG52GG5wiG5////fUKtZTKsUDKrPnKqKgKqEbKp9GGp////0wKlxsKjtkKio7KgkUKfgwKee9Kc////cNOiavOgZ0OfabOdcDOcdoOaeaOY////IWSjJxSiLRShNSSgQRSfUtSdYmSc////fwStknSsqOSrwTSr2ESq60Sp+1So////E9eqDxesBwetAdet/nau/Dav+Aaw79aw4Wax0IaxwTaxrMawmGawgkawZlawR3awKIawDWaw9hWw4dWvytWvsBWwlIWweuWwbxWxaNWwY1WwW8WvTzWvQ8WuOkWuN4WtN3WsORWrNyWpMFWnKLWlI0WkI+WiJlWhKJWfJrWdJIWcJKWbKwWbOaWaSlWaWtWZZ0WZctWYfZWYjKWYqPWYw0WZ2mWZ7CWZ/MWYDlaYJCaYPhaYWTaYcEaYhDaYmeaXsIaXxGaX2raX7XaY+1aZBEeaCxebEtebG5ecIpedJMeeH8egGLeiEWekDselEAenEkeoE8epEHer////xbWqtYWqqCWqnKWpkPWohiWogQWnhrWllHWkqIWjvCWjzFWj2fWj48Wk7aWl9XWm+EWn8iWo4xWpz/WpuoWq////laapiHapf0apeQapc5aobOanZ/amaOalcAalf4akj4aknfakpaalqVamrQansZantEaosvaoqbapmkaqiGaq////xYWe30Wd+EWcEqacLwadT0adaTaefwafkNaf////MQawLwayMPazN6a1Qja3TKa4////Vsa8Rva8O/a8Nba8MRa8Lxa7MAa6OCa5R7a4Wsa4bFa5eCa6eua6dWa7bLa7ZNa7XOa7////GiaYITaWJjaUKFaS////STaTLEaTEhaT+dWS4GWSxJWRqlWQlJWOiHWMhCWKhuWHiNWFi/WDkgWCnhWAshV+zFV85uV6/hV6E9Z5J/Z5PlZ6WNZ6c3Z7imZ8m8Z9ppZ/rraBuOaDw/aFy8aHzGaJxgaLubaMqXaOmhaQi1aReQaSYVaSQ0aSIRaS////nTWKjYWJedWIYSWISjWHNvWFJZWEFDWDC6WB/TSA7+R+5GR937R7////0iaL5xaM+BaNCdeNHWeONNeOS1ePXheQYdeRYseTZqeVb2eXfOeYiWea////lFeapKebtfecyRee4Bef////gaebi/eclkeensefoneh////kueairecgDeecpefYQeh////Q4aMLTaMFYaLAJaK9HWJ9CWI+6WGBiaFEuaDHyaDLzaDQhaEVGaFYfaGYnaIWaaJSZaKNjaLJpaL////",
+ "Places": [
+  {
+   "Name": "Sunrise",
+   "Title": "Sunrise",
+   "Dutch": "Zonsopkomst",
+   "Ask": "The Sun comes up twice over there! Shall we watch?",
+   "AskDutch": "Daar komt de zon twee keer op! Zullen we kijken?",
+   "Tell": "The end of a very long night. Raise your hand!",
+   "TellDutch": "Het einde van een heel lange nacht. Steek je hand op!"
+  },
+  {
+   "Name": "Cliff",
+   "Title": "Great Cliff",
+   "Dutch": "Reuzenklif",
+   "Ask": "That wall is higher than the Eiffel Tower. Shall we go?",
+   "AskDutch": "Die wand is hoger dan de Eiffeltoren. Zullen we erheen?",
+   "Tell": "Time for lunch! Point at my lunch box.",
+   "TellDutch": "Tijd voor de lunch! Wijs naar mijn broodtrommel."
+  },
+  {
+   "Name": "Hollows",
+   "Title": "White Crater",
+   "Dutch": "Witte krater",
+   "Ask": "That crater is almost white! Shall we look inside?",
+   "AskDutch": "Die krater is bijna wit! Zullen we erin kijken?",
+   "Tell": "Everything is full of holes! Point at your shadow.",
+   "TellDutch": "Alles zit vol gaten! Wijs naar je schaduw."
+  },
+  {
+   "Name": "Pencil",
+   "Title": "Black Wall",
+   "Dutch": "Zwarte muur",
+   "Ask": "Black rock! Do you see that dark wall? Shall we go?",
+   "AskDutch": "Zwarte rots! Zie je die donkere muur? Zullen we gaan?",
+   "Tell": "Black stones, a white stone... Take a black one!",
+   "TellDutch": "Zwarte stenen, een lichte steen... Pak een zwarte!"
+  },
+  {
+   "Name": "Messenger",
+   "Title": "Crash Site",
+   "Dutch": "Crashplek",
+   "Ask": "A spacecraft made a hole over there. Shall we look?",
+   "AskDutch": "Daar maakte een ruimteschip een gat. Zullen we kijken?",
+   "Tell": "See that white hole? Point at the ground and make your own!",
+   "TellDutch": "Een wit gat! Wijs naar de grond en maak er ook een!"
+  }
+ ],
+ "Lines": [
+  {
+   "Name": "Sunrise_Dot",
+   "Animation": 6,
+   "Text": "See that blue dot? That is Earth. And its little Moon!",
+   "Dutch": "Zie je die blauwe stip? Dat is de aarde. Met de maan!"
+  },
+  {
+   "Name": "Sunrise_Stop",
+   "Animation": 8,
+   "Text": "It stops! Is it shy?",
+   "Dutch": "Hij stopt! Is hij verlegen?"
+  },
+  {
+   "Name": "Sunrise_Back",
+   "Animation": 18,
+   "Text": "It goes back down! Was that you?",
+   "Dutch": "Hij gaat weer onder! Deed jij dat?"
+  },
+  {
+   "Name": "Sunrise_Fact",
+   "Animation": 11,
+   "Text": "Mercury flies so fast now that the Sun seems to go back.",
+   "Dutch": "Mercurius vliegt nu zo snel dat de zon terug lijkt te gaan."
+  },
+  {
+   "Name": "Sunrise_More",
+   "Animation": 1,
+   "Text": "The Sun now stays up for three months. Did you bring sunscreen?",
+   "Dutch": "De zon blijft nu drie maanden op. Heb je zonnebrand bij je?"
+  },
+  {
+   "Name": "Cliff_Apple",
+   "Animation": 11,
+   "Text": "An apple! But there is no air here. Watch its skin.",
+   "Dutch": "Een appel! Maar hier is geen lucht. Let op zijn schil."
+  },
+  {
+   "Name": "Cliff_Long",
+   "Animation": 15,
+   "Text": "The longest cliff here is almost a thousand kilometres. What a wrinkle!",
+   "Dutch": "Het langste klif hier is bijna duizend kilometer lang. Wat een rimpel!"
+  },
+  {
+   "Name": "Cliff_Fact",
+   "Animation": 15,
+   "Text": "Mercury did that too. It cooled, shrank, and got wrinkles.",
+   "Dutch": "Dat deed Mercurius ook. Hij koelde af, kromp en kreeg rimpels."
+  },
+  {
+   "Name": "Cliff_More",
+   "Animation": 11,
+   "Text": "This cliff is a wrinkle. Scientists think it still shrinks!",
+   "Dutch": "Dit klif is een rimpel. Geleerden denken: Mercurius krimpt nog steeds!"
+  },
+  {
+   "Name": "Hollows_Pose",
+   "Animation": 19,
+   "Text": "Make a funny shadow! Three, two, one...",
+   "Dutch": "Maak een gekke schaduw! Drie, twee, één..."
+  },
+  {
+   "Name": "Hollows_Wait",
+   "Animation": 20,
+   "Text": "Now we wait a hundred thousand years. Very fast!",
+   "Dutch": "Nu wachten we honderdduizend jaar. Heel snel!"
+  },
+  {
+   "Name": "Hollows_Aside",
+   "Animation": 18,
+   "Text": "Step aside! The Sun ate the ground, but not your shadow.",
+   "Dutch": "Stap opzij! De zon at de grond op, maar niet je schaduw."
+  },
+  {
+   "Name": "Hollows_Fact",
+   "Animation": 15,
+   "Text": "Something in this rock turns into gas, scientists think.",
+   "Dutch": "Iets in deze steen verandert in gas, denken geleerden."
+  },
+  {
+   "Name": "Hollows_More",
+   "Animation": 11,
+   "Text": "So the ground gets holes. We know them only from Mercury!",
+   "Dutch": "Zo krijgt de grond gaten. Die kennen we alleen van Mercurius!"
+  },
+  {
+   "Name": "Pencil_Draw",
+   "Animation": 11,
+   "Text": "It writes! Draw something on the light stone.",
+   "Dutch": "Hij schrijft! Teken iets op de lichte steen."
+  },
+  {
+   "Name": "Pencil_Wipe",
+   "Animation": 10,
+   "Text": "All clean! Room for a new drawing.",
+   "Dutch": "Helemaal schoon! Plek voor een nieuwe tekening."
+  },
+  {
+   "Name": "Pencil_Fact",
+   "Animation": 15,
+   "Text": "This is probably graphite, just like in your pencil.",
+   "Dutch": "Dit is waarschijnlijk grafiet, net als in je potlood."
+  },
+  {
+   "Name": "Pencil_More",
+   "Animation": 20,
+   "Text": "No wind, no rain. What you draw here stays for ages.",
+   "Dutch": "Geen wind, geen regen. Wat je hier tekent, blijft heel lang staan."
+  },
+  {
+   "Name": "Pencil_Artist",
+   "Animation": 1,
+   "Text": "Craters here are named after artists. Rembrandt has one too!",
+   "Dutch": "Kraters heten hier naar kunstenaars. Rembrandt heeft er ook een!"
+  },
+  {
+   "Name": "Messenger_Flash",
+   "Animation": 18,
+   "Text": "Wow, a space rock! New holes are white, old ones turn grey.",
+   "Dutch": "Wauw, een ruimtesteen! Nieuwe gaten zijn wit, oude worden grijs."
+  },
+  {
+   "Name": "Messenger_Fact",
+   "Animation": 11,
+   "Text": "MESSENGER made that hole, when its fuel was gone.",
+   "Dutch": "MESSENGER maakte dat gat, toen zijn brandstof op was."
+  },
+  {
+   "Name": "Messenger_More",
+   "Animation": 15,
+   "Text": "But first it took photos of all of Mercury. For four years!",
+   "Dutch": "Maar eerst maakte hij foto's van heel Mercurius. Vier jaar lang!"
+  },
+  {
+   "Name": "Explorer",
+   "Animation": 0,
+   "Text": "Five places in one morning! A morning here takes six weeks.",
+   "Dutch": "Vijf plekken op één ochtend! Een ochtend duurt hier zes weken."
+  }
+ ]
+}

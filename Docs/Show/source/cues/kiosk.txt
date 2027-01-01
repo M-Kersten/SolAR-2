@@ -1,0 +1,54 @@
+speed 3
+frame kiosk
+studio wall.png
+bell
+wait 1
+# S1: the poster, then the dreamer
+guide look Posters 30
+cam -1.08 .13 -1.25 -1.63 .13 -.25 34
+wait .2
+roll s1
+move -1.16 .11 -1.1 -1.65 .11 -.25 33 2.6
+wait .5
+say guide Kiosk_Magazines Talking_Head
+wait 1.9
+cam -.86 .25 -.5 -.25 .17 .07 34
+move -.8 .24 -.42 -.25 .17 .07 32 3.5
+voice .5
+cut
+# S2: the agency
+guide look Posters 0
+cam 0 .45 -2.5 0 .4 0 42
+wait 1
+roll s2
+move 0 .32 -1.6 -.05 .26 0 42 3.6
+wait .4
+say guide Kiosk_Welcome
+voice .1
+cam -.02 .23 -.72 -.25 .165 .05 34
+move -.06 .22 -.6 -.26 .165 .05 32 3.6
+say guide Kiosk_Way
+voice .35
+cut
+# S8: the end. Wubbo learned something
+cam .05 .24 -.75 -.24 .165 .05 36
+wait .6
+roll s8
+move 0 .23 -.62 -.25 .165 .05 33 4.4
+wait .4
+say guide Suitcase_End Talking_Head_Hands
+voice .15
+cam 0 .4 -1.8 0 .3 0 42
+move 0 .47 -2.5 0 .4 0 42 7
+say guide Tour_Mercury
+voice .1
+guide Wave_Emphatic
+wait 2.4
+cut
+# S9: the poster on its own, for the stamp
+cam -1.16 .11 -1.1 -1.65 .11 -.25 33
+wait .3
+roll s9
+move -1.2 .11 -1.04 -1.66 .11 -.25 33 4
+wait 4
+cut

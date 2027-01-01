@@ -2,6 +2,8 @@
 
 **Approved by the user on 24 December 2026, to be built in the game.** Version 1. It has been tried on a computer screen, not in Unity and not on the headset. The points under "Still open" are not decided.
 
+> **Changed on 28 December 2026.** The paper side is twice as wide and folds in the middle, the keys are a little smaller, and a photo opens the lesson. The measures of today are in [The wide passport](wide/README.md). What the keys do, how a page turns and how Wubbo stamps is still as it is here.
+
 The passport replaces the pause menu and the three-line button above the wrist. It also keeps the stamps of the travel agency plan. It uses the machine keys that the user chose for the trip to Mars.
 
 - Try it: https://claude.ai/artifact/MFefMaa5NqCqRjuCBmqLYE (private). It uses the models from this folder and the real robot, in metres. The grey hand stands in for the player's own hand.
@@ -33,12 +35,12 @@ The passport replaces the pause menu and the three-line button above the wrist. 
 
 | Moment | What the player sees | Time |
 |---|---|---|
-| Palm to the face, or a look at the left controller | The closed passport above the wrist, at 42% of its size (58 x 78 mm), with a soft glow | As the button now |
-| Press it | It flies to its place, grows to full size and the cover opens | 420 ms, the cover starts after 150 ms |
+| Palm to the face, or a look at the left controller | The closed passport above the wrist, at 42% of its size (58 x 78 mm), with a soft glow. It hangs behind a little when the hand moves. | As the button now |
+| Press it | It flies to its place, grows to full size and the cover opens. The cover knocks against its hinge and the pages flutter. | 420 ms, the cover starts after 150 ms |
 | Point at a key | Its lamp goes on and it comes up 1 mm | 140 ms |
-| Press a key | It sinks 4.8 mm. The case rocks a little. | 70 ms down, 190 ms back |
+| Press a key | It sinks 4.8 mm. The case rocks a little. | 70 ms down, 300 ms back |
 | Point at a corner of the paper | The corner curls up | 140 ms |
-| Press the corner | The page turns | 520 ms |
+| Press the corner | The loose end comes up at once, the page goes over the top and falls behind the case. The page below comes along for a moment. | 600 ms |
 | Continue | The cover closes, and the passport goes back to the wrist | 260 ms, then 380 ms |
 | Settings | The passport closes and the robot brings the box. "Done" brings the passport back. | – |
 
@@ -51,25 +53,33 @@ The passport replaces the pause menu and the three-line button above the wrist. 
 After a trip the guide stamps the passport. This is the recap from the travel agency plan: each stamp holds the one thing the player learned.
 
 1. Back in space the passport opens by itself on the page of that trip. The page shows a dotted circle: "Your stamp goes here".
-2. The guide flies in with a wooden stamp and holds it above the paper (520 ms).
-3. It presses (95 ms), with a thud, a short buzz and a rocking case.
-4. It lifts the stamp. The wet ink dries and the sentence appears (700 ms).
+2. The guide takes a wooden stamp out of its backpack and flies to the page (800 ms). The shadow of the stamp on the paper shows how close it is.
+3. It lifts the stamp a little and presses (95 ms), with a thud, a short buzz and a case that gives way. Then it rolls the stamp over the paper (240 ms), as you do for a good print.
+4. It lifts the stamp. The paper sticks to it for a moment and falls back. The wet ink dries and the sentence appears (700 ms).
 
 A second visit to the same planet gives no new stamp.
+
+**A new line in the story** is written while the player looks: the page makes room, and the words come from left to right in wet ink that dries.
+
+**The sentence is about what the player did there.** Four of them were not, and changed on 27 December 2026: Mars, Jupiter, Saturn, and Uranus and Neptune, which had one page together then.
+
+**Learn more.** When there is a lesson about a trip, a photo hangs next to the stamp with a sign below it. Pressing it opens the lesson: see [Learn more](../../Lessons/README.md). Every planet has one since 30 December 2026. The Moon doesn't.
 
 | Page | Stamp | Sentence |
 |---|---|---|
 | Earth | `stamp-earth`, Sputnik 1, 1957 | The space station circles Earth 16 times a day. |
 | Moon | `stamp-moon`, Apollo 11, 1969 | 12 people have walked here. |
-| Mars | `stamp-mars`, Mariner 4, 1965 | A 10 kg suitcase feels like 3.8 kg on Earth. |
+| Mars | `stamp-mars`, Mariner 4, 1965 | Round pebbles show that a river flowed on Mars. |
 | Venus | `stamp-venus`, Mariner 2, 1962 | Thick air makes Venus the hottest planet. |
 | Mercury | `stamp-mercury`, Mariner 10, 1974 | 430 °C by day, −180 °C at night. |
-| Jupiter | `stamp-jupiter`, Pioneer 10, 1973 | 11 Earths fit side by side. |
-| Saturn | `stamp-saturn`, Pioneer 11, 1979 | A probe landed on its moon Titan. |
-| Uranus and Neptune | `stamp-far`, Voyager 2, 1986 and 1989 | Only one spacecraft has been here. |
+| Jupiter | `stamp-jupiter`, Pioneer 10, 1973 | Juno photographs strip by strip while it turns. |
+| Saturn | `stamp-saturn`, Pioneer 11, 1979 | The rings are ice that slowly rains on the planet. |
+| Uranus | `stamp-uranus`, Voyager 2, 1986 | It is so dark here that one photo takes a long time. |
+| Neptune | `stamp-neptune`, Voyager 2, 1989 | The wind is faster than sound on Earth. |
 | Last page | – | "Who came first?", a line from 1957 to 2026 |
 
-- **The facts and years** come from the design document of the travel agency, which links to the sources.
+- **The facts and years** come from the design document of the travel agency, which links to the sources. The four sentences of 27 December 2026 have theirs with the trips: [Mars](../../Lessons/README.md#sources), [Jupiter](../../Trips/Jupiter/README.md#sources), [Saturn](../../Trips/Saturn/README.md#sources) and [Uranus](../../Trips/Uranus/README.md#sources).
+- **Uranus and Neptune have a page each since 30 December 2026.** They were one page with one stamp, `stamp-far`. So the last planet of the trip gave no stamp, and there was no room for its lesson. The game doesn't use the old stamp any more. A passport that was saved before still knows both planets.
 - **The stamps have no planet name**, only a spacecraft and a year. Those are the same in every language. The name of the planet is printed on the page.
 - **On the last page** a year gets its name when the player has made that trip. Artemis II is always there, and the line ends with "Who is next?".
 - **Only show pages for trips that can be made.** At the start that is Mars and the last page. In the try-out Earth and the Moon already have a stamp, as an example.
@@ -80,7 +90,7 @@ All in [models](models), in metres. The front is -Z in Unity when they are impor
 
 | File | Parts | Origin | Triangles |
 |---|---|---|---|
-| `PassportCase.fbx` | `PassportCase` 7392 (right half), `PassportCover` 6304 (left half), `PassportKeyMain` 284, `PassportKey` 284, `PassportBlank` 876 | Both halves: the middle of the hinge. Keys and plate: their own middle. | 15140 |
+| `PassportCase.fbx` | `PassportCase` 7392 (right half), `PassportInner` and `PassportOuter` (the paper side), `PassportSign`, `PassportClip`, `PassportFlag`, `PassportCover` 6304 (the narrow left half, for the passports at the kiosk and Wubbo's own), `PassportKeyMain` 284, `PassportKey` 284, `PassportBlank` 876 | The halves: the middle of the hinge. `PassportOuter`: the fold. Keys, plate and the rest: their own middle. | See the log of the script |
 | `WorldStamp.fbx` | `WorldStamp` | The middle of the rubber | 1180 |
 
 - **Size:** 276 x 186 mm open, 138 x 186 mm closed, 26 mm thick when closed.
@@ -104,7 +114,7 @@ python3 build_stamps.py
 
 ## Places
 
-In millimetres from the middle of the hinge: X to the right, Y up, Z away from the player.
+**These are the measures from before 28 December 2026.** In millimetres from the middle of the hinge: X to the right, Y up, Z away from the player.
 
 | Part | X | Y | Z |
 |---|---|---|---|
@@ -148,7 +158,7 @@ Use the same sheet three times: the page on the pad, the page that turns, and th
 | `PauseMenuView` and `PauseMenu.uxml` | The open case with four keys |
 | `MenuAnchorView`: pause menu at 90 cm, 10 cm down | 45.5 cm, 16.5 cm down. Keep the check for blocked places, with a radius of 16 cm. |
 | `MachineKey`: sinks 12.5 mm, made for the thick key | The same key with a depth of 4.8 mm and a lift of 1 mm |
-| – | The paper, the stamps, and a list of trips that were made, saved in `PlayerPrefs` like the settings |
+| – | The paper, the stamps, and a list of trips that were made, saved in a file for each passport, see [the kiosk](../kiosk/README.md#the-passports-on-the-counter) |
 
 **Two steps are possible.** First the case with its keys and the pages for Mars. Then the guide with the stamp.
 
@@ -166,6 +176,6 @@ The keys use the sounds that the game already has.
 
 ## Still open
 
-- **Shared headsets:** there is one passport for each headset. At school, or with brothers and sisters, players would see each other's stamps. A "new passport" at the kiosk could solve that.
+- **Shared headsets:** since 28 December 2026 there are [three passports at the kiosk](../kiosk/README.md#the-passports-on-the-counter), so brothers and sisters can each have one. For a school class three is not enough, and nothing stops a player from taking somebody else's.
 - **Touch or point:** at this distance both should work. There is only 7 mm between two keys, less than the 12 mm that the style guide asks for elsewhere. Check that a finger never presses two keys, and that turning a page does not press a key.
 - **To judge on the headset:** the text sizes, the 16.5 cm below the eyes when someone sits, the size on the wrist, and whether the case hides too much of the view.

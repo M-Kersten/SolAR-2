@@ -1,0 +1,31 @@
+# S5: somebody who knows
+face wubbo Venera13
+cam .15 -.25 -.35 .2 -.72 2.7 48
+wait 1
+roll s5
+move .1 -.35 0 .2 -.72 2.7 48 4
+wait .2
+say wubbo Suitcase_Why Thinking
+wait 2.4
+mood Venera13 Surprised
+voice .1
+cam .35 -.72 .75 1.04 -.62 2.8 46
+move .42 -.7 .95 1.04 -.62 2.8 44 4
+mood Venera13 Hello
+say Venera13 Suitcase_Privet
+voice .15
+mood Venera13 Happy
+cam .75 -.62 1.0 1.04 -.52 2.8 40
+say Venera13 Suitcase_Built
+voice .2
+cam .1 -.4 -.1 .25 -.75 2.7 46
+move .1 -.42 .1 .25 -.75 2.7 45 5
+mood Venera13 Curious
+say Venera13 Suitcase_Venus_Parasol
+voice .15
+face wubbo cam
+cam -.6 -.72 .95 -1.0 -.83 2.5 38
+move -.68 -.72 1.1 -1.02 -.83 2.5 36 4.4
+say wubbo Suitcase_Air Talking_Head_Hands_Body
+voice .4
+cut

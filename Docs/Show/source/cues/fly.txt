@@ -1,0 +1,19 @@
+speed 3
+space
+still
+wait 1
+actor wubbo -.95 -1.03 .1 3
+face wubbo cam
+cam 0 -.35 -2.6 -.1 -.15 1 48
+wait 1
+shot fly0
+roll s3
+move .05 -.3 -2.35 -.1 -.1 1 48 3
+wait .5
+say wubbo Visit:Venus Wave_Emphatic
+voice .3
+flyto Venus .34 34 3.2
+wait 3.7
+cut
+shot fly1
+gone wubbo

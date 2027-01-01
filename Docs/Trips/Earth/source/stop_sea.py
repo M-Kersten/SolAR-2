@@ -7,12 +7,17 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 import build_stops as b
+import far_tools as far
 from build_stops import land, lathe, level, meadow, paint, put, rgb, rng, rounded, smooth, fbm
 
+PLANTS = 15  # How wide the leaves of the seagrass are in the measured distances, in pixels: they get one shape together
 SUN = (38, 58, 7., 3.1, (.72, .95, 1.))
 REEFS = ((-9.5, 11, 3.4, 2.7), (-14, 15.5, 4.2, 4.6), (9.5, 12.5, 2.6, 2.1), (15, 14, 4.6, 5.2), (-15, -4, 4., 3.4), (12, -9, 3.6, 3.), (3.4, 23, 5.2, 4.2), (-4, 34, 9, 7.5), (22, 33, 10, 9))  # x, y, width and height
+# Close by, higher than the rail on the right and lower on the left and behind: x, y, (wide, deep, high), turn, seed, triangles
+LEDGE = ((3.95, 1.55, (3.0, 1.9, 2.75), -.35, 3, 4200), (3.55, -.75, (2.3, 1.7, 2.0), .5, 5, 2600), (3.6, 3.35, (1.5, 1.3, .95), 1.2, 6, 1500), (4.9, .5, (2.6, 2.2, 3.3), .2, 11, 1800),
+         (-3.35, 1.75, (1.7, 1.3, 1.05), .4, 7, 2200), (-3.5, -.9, (1.9, 1.5, 1.6), 2.1, 8, 2200), (-4.4, 3.4, (1.5, 1.4, 1.5), 1.0, 12, 1500), (1.1, -3.9, (2.2, 1.5, 1.3), .1, 9, 1800), (-1.9, -3.5, (1.1, .9, .6), .8, 10, 900))
 land.BANDS["mars"] = ((.3, 400, 1), (1.8, 14, 2.2))
-land.HAZE["mars"] = 15.
+land.HAZE["mars"] = 15. if "lamp" not in b.ARGS else 1e9  # The game itself takes away what the water swallows of a lamp
 land.EXPOSURE = .86
 
 
@@ -22,6 +27,8 @@ def grass(x, y):
     here = smooth(-.3, 1.2, lane + 2.6 * fbm(x, y, 6.5, 4, .5, seed=21))
     for cx, cy, wide, _ in REEFS:
         here = here * smooth(wide * .7, wide * 1.0, np.hypot(x - cx, y - cy))
+    for cx, cy, size, *_ in LEDGE:
+        here = here * smooth(size[0] * .34, size[0] * .52, np.hypot(x - cx, y - cy))
     return here * smooth(1.9, 2.6, np.hypot(x, y))
 
 
@@ -31,7 +38,7 @@ def ground(x, y, rings=None):
     green = grass(x, y)
     wave = (y * .94 + x * .34 + .40 * fbm(x, y, 3.1, 3, seed=2) + .07 * fbm(x, y, .6, 3, seed=3)) / .30
     crest = (1 - np.abs((wave % 1) - .5) * 2) ** 1.4
-    z = -b.BELOW + .030 * crest * (1 - green) * smooth(26, 8, away) + .10 * fbm(x, y, 5, 5, .5, seed=4) * stand + .55 * fbm(x, y, 19, 5, .5, seed=5) * smooth(5, 26, away)
+    z = -b.BELOW + .042 * crest * (1 - green) * smooth(26, 8, away) + .10 * fbm(x, y, 5, 5, .5, seed=4) * stand + .55 * fbm(x, y, 19, 5, .5, seed=5) * smooth(5, 26, away)
     z = z + green * (.16 + .10 * fbm(x, y, 1.1, 4, seed=6)) * stand  # It grows on its own old roots
     return z + 3.5 * smooth(20, 70, away) * fbm(x, y, 45, 4, seed=7), {"green": green.astype(np.float32)}
 
@@ -98,14 +105,77 @@ def fan(seed):
     return parts
 
 
-def jar(broken=False):
-    """An amphora, a jar for wine or oil: a pointed foot and two ears."""
-    rows = [(.012, 0), (.03, .03), (.075, .16), (.125, .34), (.150, .52), (.148, .66), (.118, .78), (.060, .86), (.048, .92), (.046, 1.05), (.062, 1.07), (.062, 1.11), (.044, 1.11), (.036, 1.04), (.036, .9)]
-    parts = [lathe(rows[:8] if broken else rows, 28)]
-    if not broken:
-        for s in (-1, 1):
-            parts.append(b.tube([(s * .05, 0, 1.02), (s * .115, 0, 1.03), (s * .145, 0, .97), (s * .138, 0, .86), (s * .125, 0, .755)], .016, 7))
+def jar():
+    """An amphora of a Roman ship, for wine: a solid foot, high shoulders, a long neck and two straight ears. Four of them stood on a square metre."""
+    rows = [(.004, 0), (.030, .004), (.037, .03), (.038, .10), (.066, .165), (.110, .29), (.138, .44), (.150, .58), (.147, .665), (.118, .725), (.075, .765), (.056, .80), (.051, .88), (.050, .985),
+            (.056, 1.0), (.071, 1.012), (.074, 1.05), (.070, 1.085), (.058, 1.09), (.046, 1.075), (.040, .98), (.038, .86), (.002, .85)]
+    parts = [lathe(rows, 32)]
+    for s in (-1, 1):
+        parts.append(b.tube([(s * .045, 0, .985), (s * .082, 0, .992), (s * .108, 0, .965), (s * .113, 0, .90), (s * .114, 0, .82), (s * .110, 0, .742), (s * .098, 0, .715)], .0165, 8))
     return parts
+
+
+def broken_jar():
+    """The lower half: a wall with a jagged edge, and sand inside."""
+    n, jag = 40, b.random.Random(6)
+    edge = [jag.gauss(0, .020) + .055 * math.sin(k / n * 6.283 + 1) + .03 * math.sin(k / n * 25.1) for k in range(n)]
+    out = [(.004, 0), (.030, .004), (.037, .03), (.038, .10), (.066, .165), (.110, .29), (.138, .44), (.148, .54)]
+    inside = [(.134, .54), (.124, .44), (.100, .33), (.07, .30), (.002, .285)]
+    points, quads = lathe(out + inside, n)
+    for i, share in ((len(out) - 2, .45), (len(out) - 1, 1), (len(out), 1), (len(out) + 1, .45)):
+        for k in range(n):
+            x, y, z = points[i * n + k]
+            points[i * n + k] = (x, y, z + edge[k] * share)
+    return [(points, quads)]
+
+
+def shard(seed):
+    """A piece of the wall of a jar."""
+    r = b.random.Random(seed)
+    wide, high, bend = r.uniform(.5, 1.1), r.uniform(.10, .2), .145
+    grid = [(i / 6 - .5, j / 5 - .5) for j in range(6) for i in range(7)]
+    points = []
+    for deep in (0, .011):
+        for u, v in grid:
+            torn = 1 - .35 * abs(math.sin(math.atan2(v, u) * 2.3 + seed))
+            a = u * wide * torn
+            points.append(((bend - deep) * math.sin(a), v * high * torn, (bend - deep) * math.cos(a) - bend))
+    quads = [(j * 7 + i, j * 7 + i + 1, (j + 1) * 7 + i + 1, (j + 1) * 7 + i) for j in range(5) for i in range(6)]
+    quads += [tuple(42 + k for k in q[::-1]) for q in quads]
+    round_ = [i for i in range(7)] + [j * 7 + 6 for j in range(1, 6)] + [35 + i for i in range(5, -1, -1)] + [j * 7 for j in range(4, 0, -1)]
+    quads += [(round_[k - 1], round_[k - 1] + 42, round_[k] + 42, round_[k]) for k in range(len(round_))]
+    return [(points, quads)]
+
+
+def urchin(seed):
+    r = b.random.Random(seed)
+    parts = [lathe([(.001, -.02), (.028, -.012), (.036, .004), (.028, .022), (.001, .030)], 12)]
+    for _ in range(170):
+        d = Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(.45, .8))).normalized()
+        side = d.orthogonal().normalized() * .0022
+        parts.append(([d * .028 - side, d * .028 + side, d * r.uniform(.07, .095)], [(0, 1, 2)]))
+    return parts
+
+
+def starfish():
+    """Five arms, a little bent, with a ridge along the middle."""
+    points, faces = [(0, 0, .024)], []
+    for k in range(10):
+        a = k / 10 * 6.283
+        if k % 2:
+            points.append((.034 * math.cos(a), .034 * math.sin(a), .004))
+        else:
+            points += [(w * math.cos(a + s), w * math.sin(a + s), h) for w, s, h in ((.075, .10, .018), (.150, .26, .004))]
+    start = 1
+    ring_ = []
+    for k in range(10):
+        ring_.append((start,) if k % 2 else (start, start + 1))
+        start += 1 if k % 2 else 2
+    for k in range(0, 10, 2):
+        ridge, tip = ring_[k]
+        left, right = ring_[(k + 1) % 10][0], ring_[k - 1][0]
+        faces += [(0, ridge, left), (ridge, tip, left), (0, right, ridge), (right, tip, ridge)]
+    return [(points, faces)]
 
 
 def clay(n):
@@ -118,6 +188,78 @@ def clay(n):
 
 def ribbon(seed, blades=22):
     return meadow.tuft(seed, blades, .11, .74, .0135, 6)
+
+
+def reach_down(tree, x, y, names):
+    """Where something can grow on the near rocks, seen from above."""
+    hit, spot, normal, _, thing, _ = bpy.context.scene.ray_cast(tree, Vector((x, y, 6)), Vector((0, 0, -1)))
+    return (spot, normal) if hit and thing.name.startswith(names) else None
+
+
+def ledge(tufts, green, fans):
+    """A ledge of rock beside the deck, higher than the rail, with everything that grows on it. In front of it and behind it stands seagrass."""
+    stone, r = paint("ReefNear", reef), b.random.Random(31)
+    for i, (x, y, size, turn, seed, faces) in enumerate(LEDGE):
+        mesh = far.boulder(f"Ledge{i}", seed, size, 7 if b.FINE and size[2] > 1 else 6, rough=1.7, slices=9)
+        mesh.materials.append(stone)
+        far.stand(f"Ledge{i}", mesh, x, y, turn, size[2] * .24, faces, (r.gauss(0, .06), r.gauss(0, .06)))
+        for _ in range(9 if x > 0 and y > -1.5 else 0):  # Grass in front of the rock and behind it
+            turn_, out = r.uniform(0, 6.283), size[0] * r.uniform(.50, .66)
+            px, py = x + out * math.cos(turn_), y + out * math.sin(turn_)
+            if math.hypot(px, py) > 2.05:
+                put("Tall", tufts[r.randrange(8)], (px, py, float(level(px, py)[0])), (.14, .1, r.uniform(0, 6.283)), r.uniform(.7, 1.25), None, True)["sway"] = .62
+    bpy.context.view_layer.update()
+    tree = bpy.context.evaluated_depsgraph_get()
+    weed = paint("Weed", b.skin("5a5a2a", "94883e", .8, 14.))
+    weeds = [meadow.shapes(f"Weed{i}", meadow.tuft(i + 80, 34, .06, .13, .011, 4), weed) for i in range(4)]
+    sponge = [paint(f"Sponge{i}", b.skin(*two, .75, 26., 0, .012, .3)) for i, two in enumerate((("d8641a", "f79a3c"), ("8d3a6b", "c86a9e"), ("c9a53a", "ecd070")))]
+    lumps = [far.boulder(f"Lump{i}", i + 60, (1, .9, .55), 5, rough=2.4, slices=2) for i in range(6)]
+    for i, mesh in enumerate(lumps):
+        mesh.materials.append(sponge[i % 3])
+    black = [meadow.shapes(f"Urchin{i}", urchin(i), paint("Urchin", b.skin("120f18", "2b2236", .45, 30., 0, 0, .5))) for i in range(3)]
+    places = []
+    for x, y, size, *_ in LEDGE:
+        for _ in range(int(130 * size[0] * size[1] / 3)):
+            places.append((x + r.uniform(-.6, .6) * size[0], y + r.uniform(-.6, .6) * size[0]))
+    spots = [(found, p) for p in places if (found := reach_down(tree, *p, "Ledge"))]
+    tall = grown = 0
+    for (spot, normal), _ in spots:
+        kind = r.random()
+        if normal.z > .72 and kind < .30 and tall < 34 and spot.z > .15:
+            s = r.uniform(.55, .95)
+            made = put("Tall", tufts[r.randrange(8)], spot - Vector((0, 0, .02)), (r.gauss(.1, .1), r.gauss(.08, .1), r.uniform(0, 6.283)), s, None, True)
+            made["sway"], tall = .62, tall + 1
+        elif normal.z > .35 and kind < .72:
+            made = put("Weed", weeds[r.randrange(4)], spot - Vector((0, 0, .008)), (r.gauss(0, .3), r.gauss(0, .3), r.uniform(0, 6.283)), r.uniform(.5, 1.25), None, True)
+            made["faces"], grown = (110 if grown < 70 else 0), grown + 1
+        elif kind < .90:
+            made = put("Sponge", lumps[r.randrange(6)], spot, (r.gauss(0, .4), r.gauss(0, .4), r.uniform(0, 6.283)), r.uniform(.05, .17), None, True)
+            made["faces"] = 0
+        elif normal.z > .5 and kind < .935:
+            made = put("Urchin", black[r.randrange(3)], spot + normal * .02, tuple(normal.to_track_quat("Z", "Y").to_euler()), r.uniform(.8, 1.2), None, True)
+            made["faces"] = 0
+    # Sponges and fans on the sides that the player sees: a ray from the eyes finds them
+    placed = 0
+    for _ in range(900):
+        yaw, down = math.radians(r.choice((r.uniform(38, 118), r.uniform(-125, -40), r.uniform(140, 215)))), math.radians(r.uniform(-42, 14))
+        way = Vector((math.sin(yaw) * math.cos(down), math.cos(yaw) * math.cos(down), math.sin(down)))
+        hit, spot, normal, _, thing, _ = bpy.context.scene.ray_cast(tree, Vector((0, 0, 1.45)), way)
+        if not hit or not thing.name.startswith("Ledge") or spot.length > 7:
+            continue
+        kind = r.random()
+        turn = tuple(normal.to_track_quat("Z", "Y").to_euler())
+        if kind < .30 and land.fbm(np.array([[spot.x]]), np.array([[spot.y + spot.z]]), .9, 3, seed=41)[0, 0] > -.05:
+            for _ in range(r.randrange(1, 5)):
+                made = put("Sponge", lumps[r.randrange(6)], spot + Vector((r.gauss(0, .06), r.gauss(0, .06), r.gauss(0, .06))) - normal * .01, turn, r.uniform(.03, .15), None, True)
+                made["faces"] = 0
+        elif kind < .345 and placed < 13 and spot.z > .25:
+            face = math.atan2(-spot.x, spot.y) + r.gauss(0, .4)
+            made = put("Fan", fans[r.randrange(7)], spot - normal * .02, (r.gauss(0, .12) - .25 * normal.y, .45 * normal.x, face), r.uniform(.42, .8), None, True)
+            made["faces"], made["sway"], placed = 1100, 1.6, placed + 1
+        elif kind > .8:
+            made = put("Weed", weeds[r.randrange(4)], spot, turn, r.uniform(.4, .9), None, True)
+            made["faces"] = 0
+    land.log(f"ledge: {len(spots)} places on top, {tall} tufts, {placed} fans")
 
 
 def build():
@@ -154,8 +296,8 @@ def build():
     for _ in range(1500):
         d, a = math.exp(rng.uniform(math.log(2.1), math.log(6))), rng.uniform(-math.pi, math.pi)
         px, py = d * math.sin(a), d * math.cos(a)
-        if clumps < 90 and grass(np.array([px]), np.array([py]))[0] > .6:
-            put("Tall", tufts[int(rng.integers(8))], (px, py, float(level(px, py)[0])), (.16, .1, rng.uniform(0, 6.283)), rng.uniform(.75, 1.1) * (.8 if d < 3 else 1), field, True)
+        if clumps < 120 and grass(np.array([px]), np.array([py]))[0] > .6:
+            put("Tall", tufts[int(rng.integers(8))], (px, py, float(level(px, py)[0])), (.16, .1, rng.uniform(0, 6.283)), rng.uniform(.9, 1.35) * (.9 if d < 2.8 else 1), field, True)["sway"] = .62
             clumps += 1
     # The rocks
     stone, stones = paint("Reef", reef), [land.rock(i + 30, 6 if b.FINE else 5) for i in range(7)]
@@ -169,7 +311,7 @@ def build():
             px, py = cx + r.gauss(0, wide * .32), cy + r.gauss(0, wide * .32)
             s = wide * r.uniform(.30, .62)
             put("Reef", stones[r.randrange(7)], (px, py, float(level(px, py)[0]) + s * .22), (r.gauss(0, .3), r.gauss(0, .3), r.uniform(0, 6.283)), (s, s, high * r.uniform(.35, .75)))
-    bpy.context.view_layer.update()
+    ledge(tufts, green, fans)
     tree = bpy.context.evaluated_depsgraph_get()
     placed = 0
     for cx, cy, wide, high in REEFS[:8]:
@@ -190,13 +332,25 @@ def build():
             put("Pebble", small[r.randrange(5)], (px, py, float(level(px, py)[0]) + s * .2), (0, 0, r.uniform(0, 6)), (s, s, s * .7), None, d < 7 and s > .07)
     # The jars
     pot, whole, half = paint("Clay", clay), None, None
-    whole, half = rounded(meadow.shapes("Jar", jar(), pot)), rounded(meadow.shapes("JarHalf", jar(True), pot))
+    whole, half = rounded(meadow.shapes("Jar", jar(), pot)), rounded(meadow.shapes("JarHalf", broken_jar(), pot))
     for x, y, tip, turn, up, kind, s in ((2.5, 5.2, 82, 40, .10, whole, 1.15), (3.5, 5.9, 74, -35, .06, whole, 1.15), (1.5, 6.6, 86, 112, .09, whole, 1.1), (2.9, 7.1, 38, 200, -.22, whole, 1.15), (4.3, 7.4, 88, 60, .10, whole, 1.1), (.5, 7.6, 60, 165, -.1, half, 1.15), (3.4, 8.9, 25, 20, -.3, whole, 1.15), (1.7, 9.4, 84, 280, .08, whole, 1.1), (5.6, 8.6, 80, 130, .05, half, 1.1), (4.9, 10.2, 85, 10, .1, whole, 1.1), (.1, 10.6, 70, 330, 0, half, 1.1)):
         frame = Matrix.Translation((x, y, float(level(x, y)[0]) + up)) @ Matrix.Rotation(math.radians(turn), 4, "Z") @ Matrix.Rotation(math.radians(tip), 4, "X") @ Matrix.Scale(s, 4)
-        made = put("Jar", kind, near=y < 8)
+        made = put("Jar", kind, near=True)
+        made["faces"] = 1000 if y < 8 else 600
         made.matrix_world = frame
         made.location = frame.translation
+    pieces = [rounded(meadow.shapes(f"Shard{i}", shard(i), pot)) for i in range(5)]
+    for _ in range(26):
+        x, y = r.gauss(2.4, 1.3), r.uniform(3.2, 9)
+        tip = (r.gauss(.15, .3) + (math.pi if r.random() < .5 else 0), r.gauss(0, .3), r.uniform(0, 6.283))
+        put("Shard", pieces[r.randrange(5)], (x, y, float(level(x, y)[0]) + .03), tip, r.uniform(.7, 1.3))
+    star = meadow.shapes("Star", starfish(), paint("Star", b.skin("b8321c", "e2703a", .8, 60.)))
+    for x, y, turn in ((1.45, 2.75, .3), (2.55, 3.75, 1.1), (.75, 4.9, 2.0)):
+        put("Star", star, (x, y, float(level(x, y)[0]) + .012), (0, 0, turn), 1.0)
     b.deck()
+
+
+far.install(("Grass",))
 
 
 def glow():
@@ -247,5 +401,29 @@ def glow():
     dark = back.add("ShaderNodeBackground")
     dark.inputs[0].default_value = (0, 0, 0, 1)
     back.put(back.add("ShaderNodeOutputWorld").inputs[0], dark.outputs[0])
-    data = b.read_back(3)
-    return [data[..., k] for k in range(3)]
+
+    def shoot():
+        data = b.read_back(3)
+        return [data[..., k] for k in range(3)]
+    return far.both_lights(shoot)
+
+
+def lamp():
+    """Everything in the light of the diving lamp, without the Sun and without water: the real colours. The lamp is just as bright everywhere, because
+    the game knows how far away something is."""
+    scene = bpy.context.scene
+    for thing in scene.objects:
+        if thing.type == "LIGHT" or thing.name.startswith("Deck"):
+            thing.hide_render = True
+    b.lamp("DivingLamp", (.24, .30, 1.22), 1., (1, .97, .92), .06)
+    light = bpy.data.objects["DivingLamp"].data
+    light.use_nodes = True
+    n = b.Nodes(light.node_tree)
+    fall, shine = n.add("ShaderNodeLightFalloff"), n.add("ShaderNodeEmission")
+    fall.inputs["Strength"].default_value = 44.
+    n.put(shine.inputs[1], fall.outputs["Constant"])
+    n.put(n.add("ShaderNodeOutputLight").inputs[0], shine.outputs[0])
+    back = b.Nodes(scene.world.node_tree)
+    dim = back.add("ShaderNodeBackground")
+    dim.inputs[0].default_value = (.10, .10, .10, 1)  # What the light finds back between the rocks and the leaves
+    back.put(back.add("ShaderNodeOutputWorld").inputs[0], dim.outputs[0])

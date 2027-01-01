@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wide passport</title>
+<meta name="claude:search" content="Interactive design preview of a wider in-game passport menu for a VR game about the solar system. Compare the current and the new layout, turn the pages, press the photo to open a lesson, and play how a player sees the first lesson. Leather case, paper pages, machine keys and a small robot guide.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Righteous&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>A passport with room for the journey</h1>
+    <p>The paper side is twice as wide and folds in the middle. The keys on the right keep their look, a little smaller and with more space between them. After the first planet, everybody sees one lesson.</p>
+  </div>
+  <div class="group"><button class="go" id="play" type="button">Play the first time</button></div>
+</header>
+<div class="bar">
+  <div class="group" id="versions"><button type="button" data-version="now">Now</button><button type="button" data-version="new">New</button></div>
+  <div class="group" id="pages"></div>
+  <div class="group"><label for="answers">Planets done</label><input id="answers" type="range" min="1" max="8" value="3"><output id="count" for="answers"></output></div>
+  <div class="group" id="languages"><button type="button" data-language="en">English</button><button type="button" data-language="nl">Nederlands</button></div>
+</div>
+<main>
+  <section class="stage" aria-label="The passport"><div class="scroll"><div class="fit" id="fit"><div class="sky"></div><div class="world" id="world"></div></div></div></section>
+  <section class="steps" aria-label="The first time"><ol id="steps"></ol></section>
+  <section class="notes">
+    <div>
+      <h2>More room</h2>
+      <div class="size">
+        <div><i style="--p:45.4%"></i><span>Paper now: <strong>116 mm wide</strong>. Only the last answer fits.</span></div>
+        <div><i style="--p:100%"></i><span>New: <strong>256 mm wide</strong>. Every friend keeps their answer, with space around it.</span></div>
+      </div>
+      <ul>
+        <li>The journey reads like a board game: along the top, and back below.</li>
+        <li>Point at a planet on it to open its page. Now you turn up to eight pages for that.</li>
+        <li>The map on a planet gets the same width.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Learn more, impossible to miss</h2>
+      <ul>
+        <li><b>A photo is clipped to every trip page,</b> with a sign that says "Learn more". It replaces the two small words beside the stamp.</li>
+        <li><b>The first time, only the paper is open.</b> There is one thing to press. If nobody does, Wubbo presses it after 8 seconds.</li>
+        <li><b>One slide is enough.</b> "Done" works at once, and nobody has to read all of them.</li>
+        <li><b>After that it's never forced.</b> A new photo has a "New" flag, and a dot on the journey, until it has been opened.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Good to know</h2>
+      <ul>
+        <li><b>Earth needs a lesson first.</b> It's the first planet, and only Mars has one today. The Earth slide here is an example. Until there is one, the first time would happen at Mars.</li>
+        <li><b>It takes more of the view:</b> open it's 41 cm wide instead of 28, so about 49° instead of 34°.</li>
+        <li><b>Closed it stays the same size,</b> but gets 13 mm thicker.</li>
+        <li>Wubbo needs four new lines, in Dutch and English. The places on the map here are only an example.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script src="slides.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>

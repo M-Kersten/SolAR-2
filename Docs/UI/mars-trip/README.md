@@ -18,8 +18,8 @@ The user chose **machine keys**. The rubber stamp stays here for the record and 
 |---|---|---|
 | Looks like | Two thick old keys in a wooden box with brass frames, hanging under the poster | Two paper tickets on brass clips, with a wooden stamp in front |
 | Pointed at | A lamp behind the key goes on: light in the gap and a soft glow, and the key comes up 2 mm | The stamp appears and hovers 6 cm in front of the ticket, which moves back a little |
-| Pressed | The key sinks 12 mm in 70 ms and comes back in 190 ms. The box swings and settles. | The stamp hits the paper in 110 ms, stays for 110 ms and leaves red ink. The ticket swings. |
-| After "Land here" | A paper ticket slides out of the slot in four short pulls (420 ms) | The ink stays on the ticket |
+| Pressed | The key sinks 12 mm in 70 ms and springs back in 300 ms. The box swings and settles. | The stamp hits the paper in 110 ms, stays for 110 ms and leaves red ink. The ticket swings. |
+| After "Land here" | A paper ticket slides out of the slot in four uneven pulls, and nods | The ink stays on the ticket |
 | Also works for | Every button in the game, and pressing with a finger | Choices with a yes or no. Less suited to settings and lists. |
 
 The press itself is the answer, and it takes about a tenth of a second. The ticket and the ink are extras that play while the trip starts.
@@ -28,11 +28,11 @@ The press itself is the answer, and it takes about a tenth of a second. The tick
 
 | Moment | What the player sees | Time |
 |---|---|---|
-| Point at Mars | Mars grows and a paper tag on twine swings out below it, then hangs still | 260 ms, swinging for 1.6 s |
-| Select Mars | The robot flies to the planet with the rolled poster in its hand | about 850 ms |
-| | The poster rolls down with its wooden bar, and the buttons swing for a moment | 420 ms |
+| Point at Mars | Mars grows and a paper tag drops on its twine, swings and hangs still | 130 ms, still after about 1 s |
+| Select Mars | The robot takes the rolled poster out of its backpack and flies to the planet | about 850 ms |
+| | The poster falls open. The wooden bar knocks, a ripple goes through the paper, and the buttons swing for a moment | 330 ms |
 | Press "Land here" | See above. The robot waves and the picture fades. | fade starts after about 0.8 s |
-| Press "Not now" | See above. The poster rolls up and the robot flies back. | about 1 s |
+| Press "Not now" | See above. The poster rolls up, goes into the backpack, and the robot flies back. | about 0.6 s |
 | Arrive on Mars | The signpost stands in the ground with a long shadow. The robot holds an enamel sign. | – |
 | Press the arrow board | It rattles on its nails, then the trip back starts | 90 ms |
 

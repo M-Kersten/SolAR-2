@@ -1,0 +1,11 @@
+speed 3
+studio off
+land Venus
+travel Venus_DrillSite
+wait 1
+frame eyes
+off Case
+actor wubbo -1.05 -1.35 2.5 3.2
+face wubbo cam
+mood Venera13 Work
+wait 1.5

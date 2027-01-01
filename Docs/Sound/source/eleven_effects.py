@@ -80,6 +80,11 @@ SOUNDS = {
     "Curiosity_Beep_1": (1.2, False, "Cute robot talk in three short separate notes: boop, bip, beep? The last one goes up like a question. Soft round synthesizer notes in the middle range, dry, no voice, starts at once."),
     "Curiosity_Beep_2": (1.2, False, "Cute robot talk in four quick short separate notes: bip boop bip beep! Cheerful. Soft round synthesizer notes in the middle range, dry, no voice, starts at once."),
     "Curiosity_Beep_3": (1.2, False, "Cute robot talk in three quick short separate notes: beep, boop, bip! Surprised: low, high, low. Soft round synthesizer notes in the middle range, dry, no voice, starts at once."),
+
+    # The launch of Sputnik, and the horn of Neptune. launch_sounds.py and cut_horn.py cut them, in Docs/Trips/Earth and Neptune
+    "Rocket_Start": (7, False, "The engines of a huge old kerosene rocket light, recorded outside from close by: a deep thump, a rush of fire that grows and grows, and then the full tearing roar. Real recording. No countdown, no voices, no alarm, no music."),
+    "Rocket_Fire": (14, True, "The steady full roar of a huge kerosene rocket that takes off, recorded outside from close by: a wide deep thunder with a loud dry tearing crackle on top. Even from start to end. Real recording. No voices, no alarm, no music."),
+    "Ship_Horn": (5, False, "One single long blast of the brass steam horn of an old ferry, close by: one steady note in the middle range, near E4 (330 Hz), full and warm with a bit of breath. It starts at once, stays completely even for four seconds, and stops. No second blast, no waves, no birds, no echo."),
 }
 
 for name in sys.argv[2:]:

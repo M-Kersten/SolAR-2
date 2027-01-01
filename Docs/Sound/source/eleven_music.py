@@ -10,6 +10,12 @@ URL = "https://api.elevenlabs.io/v1/music?output_format=mp3_48000_192"
 ALWAYS = (" Instrumental background music for a gentle space travel game for children of twelve. Warm acoustic instruments, vintage travel poster"
           " mood of the 1950s, a simple melody that you can hum. Steady energy from the first second to the last: no intro, no build-up,"
           " no drop, no ending, no fade-out. Leaves room for a voice. No vocals.")
+# For who has to stay awake. With the gentle words above, Saturn became a music box, and that felt like a bedtime story
+LIVELY = (" Instrumental background music for a space travel game for children of twelve. Early 1960s, space age travel poster mood, wide awake"
+          " and playful, a catchy melody that you can hum. Steady energy and a steady beat from the first second to the last: no intro, no"
+          " build-up, no drop, no ending, no fade-out. Leaves room for a voice. No vocals.")
+RIDE = (" Instrumental music for a ride of one minute in a space travel game for children of twelve. Early 1960s, space age. Joyful and thrilling,"
+        " never dark. At full speed from the first second to the last, no quiet part, no slow ending, no fade-out. No vocals.")
 
 PIECES = {
     "Kiosk": (84, "Light bossa nova for a small travel agency, 104 BPM, F major. Vibraphone plays the melody, nylon guitar, double bass, soft"
@@ -26,8 +32,13 @@ PIECES = {
                     " fast and bright, but quiet."),
     "Jupiter": (84, "Majestic slow orchestral music, 58 BPM, B flat major. Warm french horns play the melody, soft timpani, full low strings."
                     " Huge and noble, a giant that is kind."),
-    "Saturn": (84, "Graceful waltz in three-four time, 92 BPM, G major. Music box plays the melody, harp in circles, light pizzicato strings."
-                   " Elegant and sparkling, like rings of ice."),
+    # The answer was in A major, and the harp of rings is tuned to it: the pitch of its sounds in Saturn_Harp.prefab
+    "Saturn": (84, "Easy-going instrumental surf guitar music in outer space, 108 BPM, four-four time, E minor and G major. A clean twangy electric"
+                   " guitar with deep spring reverb and tremolo plays the melody, round electric bass, light drums with brushes and a steady ride"
+                   " cymbal, soft chords on a vintage electronic organ. Cool, wide and sunny, gliding over a glittering sea of ice.", LIVELY),
+    "Saturn_Surf": (64, "Fast instrumental surf rock for riding a giant wave through the rings of Saturn, 152 BPM, four-four time, E minor. Starts with"
+                        " one long guitar slide down the strings, and then the whole band at once. Galloping twangy electric guitar with spring"
+                        " reverb and quick tremolo picking, a soaring electronic organ on top, driving tom-toms and splashing cymbals, electric bass.", RIDE),
     "Uranus": (78, "Odd and playful quiet music in five-four time, 82 BPM, E major. One theme of 8 bars, played again and again with the same instruments and chords. Clarinet melody, glass harmonica, plucked strings, a wooden"
                    " marimba that stumbles. A planet that lies on its side."),
     "Neptune": (84, "Deep slow blue music, 56 BPM, C minor. Solo cello melody, waves of soft strings, distant harp and celesta. Very far from"
@@ -35,11 +46,11 @@ PIECES = {
 }
 
 for name in sys.argv[2:]:
-    seconds, words = PIECES[name.split("-")[0]]  # Space-2 is a second try of the same piece
+    seconds, words, mood = (*PIECES[name.split("-")[0]], ALWAYS)[:3]  # Space-2 is a second try of the same piece
     path = f"{sys.argv[1]}/{name}.mp3"
     if os.path.exists(path):
         sys.exit(f"{path} is there already, and a new one costs credits")
-    body = {"prompt": words + ALWAYS, "music_length_ms": seconds * 1000, "model_id": "music_v2_5", "force_instrumental": True}
+    body = {"prompt": words + mood, "music_length_ms": seconds * 1000, "model_id": "music_v2_5", "force_instrumental": True}
     # The key goes in through standard input, so that it isn't in the list of running programs
     result = subprocess.run(["curl", "-s", "-m", "400", "-D", path + ".head", "-o", path, "-w", "%{http_code}", "-H", "@-", "-H",
                              "Content-Type: application/json", "-d", json.dumps(body), URL],

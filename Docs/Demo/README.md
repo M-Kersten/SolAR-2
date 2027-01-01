@@ -4,11 +4,13 @@ A short tour for one player after another: the kiosk, Earth, Mars, and home. The
 
 **State on 25 December 2026:** the whole tour is in the project, with both games, Wubbo's secret, and help for a player who doesn't know what to do. It has music and sounds, and four extra places on Mars and four on Earth. It has been tested in the Unity editor, not on the headset. Every line has a voice since that day. Nobody has listened to the new ones yet.
 
+**Since 26 December** the [launch of Sputnik](../Trips/Earth/launch.md) is a part of the visit to Earth. That makes the tour about two and a half minutes longer.
+
 ## What the player does
 
 1. **Kiosk.** Ring the bell. Wubbo jumps up and says that he knows the way to every planet.
-2. **Space.** Put the Sun in the room. Wubbo says where to go. Only the next planet is open: the poster of Mars says "Earth first!", the others say "Coming soon".
-3. **Earth.** Sail down to the meadow in 1957 and find Sputnik by its beep. It comes down to you, and tells its story, and Wubbo translates.
+2. **Space.** Put the Sun in the room, and [the planets are born](../UI/kiosk/README.md#the-planets-are-born) around you. Wubbo says where to go. Only the next planet is open: the poster of Mars says "Earth first!", the others say "Coming soon".
+3. **Earth.** Sail down to the meadow in 1957 and find Sputnik by its beep. It comes down to you, and tells its story, and Wubbo translates. In the middle of that you launch its rocket yourself.
 4. **Stamp.** Back in space the passport opens and Wubbo stamps it.
 5. **Mars.** The game with Curiosity. Four [places in the distance](../Trips/Mars/README.md) are extra: they open when Curiosity has answered the question of Sputnik, and the tour doesn't wait for them. Then Wubbo tells his secret, and the player puts the first stamp in *his* passport. A player who doesn't do that within 15 seconds sees Wubbo do it.
 6. **Home.** After the second stamp Wubbo flies back to the kiosk with the player. He says goodbye and jumps behind the counter.
@@ -21,25 +23,26 @@ The times are in seconds of silence: they stop while somebody talks.
 
 | Moment | Arrow after | What Wubbo says | After |
 | --- | --- | --- | --- |
-| Kiosk, nobody there | 5 | "Psst! Point at the bell and squeeze the trigger!" | 9 |
-| Kiosk, after his introduction | 6 | "First Earth, then Mars. Press Explore, and off we go!" | at once |
-| The Sun appears | 5 | "Point at the Sun, hold the trigger and move your hand!" | 11 |
-| The Sun has been moved | 6 | "Is that a good place? Then press "Place it here"!" | 4 |
-| Space | 5 | "Follow my arrow to Earth. Point at it and press!" (or Mars) | 13 |
+| Kiosk, nobody there | 5 | "Psst! Point at the bell and hold still!" | 9 |
+| Kiosk, after his introduction | 6 | "First Earth, then Mars. Point at Explore, and off we go!" | at once |
+| The Sun appears | 5 | "Point at the Sun, hold still, and move your hand!" | 11 |
+| The player lets go of the Sun | 6, at his hand | He holds out his hand: "Is that a good place?" Taking it is a yes | at once, and again after 14 |
+| Space | 5 | "Follow my arrow to Earth. Point at it!" (or Mars) | 13 |
 | Poster of the right planet | 7 | nothing, the key says "Land here" | |
 | Poster of another planet | 5 | nothing, the key says "Not now" | |
 | Passport is open | 4 | nothing, the key says "Continue" | |
 | On a planet, with something to visit | 12 | "Follow my arrow, and point at what you find!" | 22 |
 | Wubbo holds out his hand | 8, at his hand | nothing: after 30 seconds he puts it down, and asks again 45 seconds later | |
 | The antenna | 11 | the game says it | |
+| The key and the button of the launch | no arrow, there is a circle around it | "You may launch it! First turn the key." After 15 seconds it goes by itself | 6 |
 | The mug | 6 | the game says it | |
 | Dusty stones | 7 | "Point at a stone. Curiosity shoots it clean!" | 13 |
 | At an extra place on Mars | 7, at what there is to see | nothing: he said it when the player arrived | |
 | Which stone is it? | 12, past all stones | nothing: that would give the answer away | |
 | Wubbo's own passport | 5 | the story says it | |
-| Everything on the planet is done | 4 | "Point at "Back to space" and press. Mars is waiting!" (or "We fly home!") | 1.5 |
+| Everything on the planet is done | 4 | "Point at "Back to space". Mars is waiting!" (or "We fly home!") | 1.5 |
 
-Without controllers Wubbo says "pinch" and not "trigger".
+What Wubbo says is the same with controllers and with bare hands, because pointing and holding still always works: see [Pointing and holding still](../UI/style-guide.md#pointing-and-holding-still).
 
 A player who doesn't want to wait can point at Wubbo and press. Then he tells where they are and what comes next, and the arrow comes at once in space. See [Ask Wubbo](../UI/wubbo-tap/README.md).
 
@@ -51,7 +54,7 @@ Everything is new when the card "RING THE BELL" is back. That happens:
 
 - at the end of the tour, by itself
 - when nobody has worn the headset for 60 seconds
-- with the key "Tutorial" in the settings box
+- with the key "Start over" in the settings box
 
 The demo saves no stamps, so it doesn't change the stamps of the full game on the same headset. The settings (sound, vibration, dark edges) stay as they are.
 

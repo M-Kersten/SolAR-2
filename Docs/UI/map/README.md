@@ -3,6 +3,8 @@
 Built in the game on 24 December 2026. Tested in the Unity editor with a pretend player, not yet on the headset. The points under "To judge on the headset" are not decided.
 
 > **Changed on 25 December 2026.** The page with the route is gone. The first page is now [the story](../../Story/README.md#the-overview-the-first-page-of-the-passport): the question, who answered it, and who is next. The map of the places on a planet stayed, and is the second page. The first of the two pictures below is older.
+>
+> **Changed on 28 December 2026.** The map is as wide as the [wide passport](../passport/wide/README.md). To the sides there is more room for the distance than up and down, but the directions are still real. [This is how it looks now](../passport/wide/images/game-map.jpg).
 
 The map is a page of the [passport](../passport/README.md). The player opens it like the pause menu: the menu button of the left controller, or a look at the left palm and a pinch. It answers three questions: where have I been, what do I do now, and where is it?
 
@@ -27,7 +29,7 @@ The passport opens on the story, and the map is one page further. When a stamp i
 
 ## The help at the bottom
 
-A round dial and three short lines. The arrow on the dial points in the real direction, seen from where the player looked when they opened the map.
+A round dial, a few words and a sentence. The arrow on the dial points in the real direction, seen from where the player looked when they opened the map.
 
 | Moment | Dial | Text |
 |---|---|---|
@@ -56,15 +58,15 @@ python3 build_map.py
 | `MapGuide` | Decides what is next, in which direction, and which text belongs to it |
 | `MapPrints` | Prints the map when the passport opens on a planet, on a small sheet of its own |
 | `PlaceMap` | Draws it |
-| `MapNames` | Gives each name a place where it covers the least |
-| `PassportModel` | Remembers the visited planets (`PassportTrips`), the places (`PassportPlaces`) and the answers (`PassportAnswers`) in `PlayerPrefs` |
+| `MapNames` | Gives each name a place where it covers the least. Who goes first takes the best spot, so since 29 December 2026 every name goes first once, and the best of those maps stays |
+| `PassportModel` | Remembers the visited planets, the places and the answers, in a file for each passport |
 
 - **The map is printed once each time the passport opens.** It does not turn along with the player. Close and open it for a new direction.
 - **Printing takes four or five frames.** The cover starts to open after 150 ms, so the paper is ready before anybody sees it.
 
 ## To judge on the headset
 
-- Can a player read the names? At about 9 mm they are among the smallest text in the game.
+- Can a player read the names? At 8.6 mm they are among the smallest text in the game.
 - Is the arrow clear, or do players expect it to turn along with them?
 - Does it feel right that the passport opens on the map and not on the stamps?
 - Does opening the passport stay smooth? In the editor it took 1 to 5 ms.

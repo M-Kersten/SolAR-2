@@ -1,11 +1,17 @@
 """Paints the extra places on Earth where the deck can sail to, each from the eyes of the player, and makes the simple shapes to lay the
 paintings over.
    /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P build_stops.py -- STOP WIDTH SAMPLES OUT [quick] [crop=.4,.6,.2,.4]
-STOP is Moon, Lights, Sea or Dish. It writes OUT/STOP_far.ppm, OUT/STOP_near.ppm and OUT/STOP.fbx, like build_land.py of the planets, whose
+STOP is Moon, Lights, Sea, Dish or Launch. It writes OUT/STOP_far.ppm, OUT/STOP_near.ppm and OUT/STOP.fbx, like build_land.py of the planets, whose
 tools it uses. Also OUT/STOP_glow.ppm, the light that moves in the game (as a square root, which leaves more steps for faint light):
    Lights  red = the northern lights ahead, green = the northern lights overhead
    Sea     red, green and blue = the sunlight on the bottom at three moments, that fade into each other
-and OUT/STOP_open.ppm for Lights and Dish: white where you see the sky, so that the stars set behind the hills.
+   Launch  the light of the flame of the rocket at four heights. The fourth is in its own picture, OUT/STOP_glow4.ppm
+and OUT/STOP_open.ppm for Lights, Dish and Launch: white where you see the sky, so that the stars set behind the hills.
+With "lamp" as the last word it only writes OUT/STOP_lampfar.ppm and OUT/STOP_lampnear.ppm: the same place in the light of a lamp in the hand of the
+player, for a place that has one (Sea).
+With "hits" as the last word (Moon) it only writes OUT/Moon_hits.ppm: a part of the painting, after three stones from space fell there.
+OUT/STOP_close.npz has the real plants and things of a place (close_by.py, then light_close.py).
+For Launch also OUT/Launch_Site.fbx: the platform, so that the rocket stands in its hole.
 The deck stands on the ground, so the ground is BELOW metres lower than its floor. It is only in the picture as a shadow."""
 import importlib
 import math
@@ -14,6 +20,7 @@ import random
 import sys
 import types
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
@@ -23,10 +30,11 @@ ARGS = sys.argv[sys.argv.index("--") + 1:]
 STOP, WIDTH, SAMPLES, OUT = ARGS[0], int(ARGS[1]), int(ARGS[2]), ARGS[3]
 QUICK = "quick" in ARGS
 CROP = next(([float(v) for v in a[5:].split(",")] for a in ARGS if a.startswith("crop=")), None)  # Left, right, bottom and top, from 0 to 1
-PLACE = "mercury" if STOP == "Moon" else "mars"  # Whose tools: only Mercury has craters and no air
+PLACE = "mercury" if STOP in ("Moon", "Io", "Europa") else "mars"  # Whose tools: only those of Mercury have no air
 sys.argv = [*sys.argv[:sys.argv.index("--") + 1], PLACE, str(WIDTH), str(SAMPLES), OUT]
 sys.dont_write_bytecode = True
 sys.path[:0] = [HERE, os.environ.get("SOLAR_PLANETS", os.path.join(HERE, "..", "..", "..", "Planets", "source"))]
+sys.path.append(os.environ.get("SOLAR_STOPS", HERE))  # Where the places of another planet are, like the moons of Jupiter
 import build_land as land  # noqa: E402
 import build_meadow as meadow  # noqa: E402
 
@@ -241,37 +249,91 @@ def read_back(channels=3):
 
 def write_glow(layers):
     """Layers of light, each as the square root of a part of its brightest spot."""
-    code = [np.sqrt(np.clip(c / max(1e-6, np.percentile(c, 99.8)), 0, 1)) for c in layers]
+    top = getattr(place, "BRIGHTEST", 0)  # The same for every layer, or for each what is brightest in it
+    code = [np.sqrt(np.clip(c / (top or max(1e-6, np.percentile(c, 99.8))), 0, 1)) for c in layers]
     code += [np.zeros_like(code[0])] * (3 - len(code))
+    if len(code) > 3:
+        with open(os.path.join(OUT, f"{STOP}_glow4.ppm"), "wb") as f:
+            f.write(f"P6\n{code[0].shape[1]} {code[0].shape[0]}\n255\n".encode() + (np.stack(code[3:] * 3, -1) * 255 + .5).astype(np.uint8).tobytes())
+        code = code[:3]
     for c in layers:
         land.log(f"light: at most {c.max():.3f}, 99.8% below {np.percentile(c, 99.8):.3f}")
     with open(os.path.join(OUT, f"{STOP}_glow.ppm"), "wb") as f:
         f.write(f"P6\n{code[0].shape[1]} {code[0].shape[0]}\n255\n".encode() + (np.stack(code, -1) * 255 + .5).astype(np.uint8).tobytes())
 
 
-def shoot_strips(name, strips=8, edge=96):
+def developed(c):
+    """From light to a picture."""
+    c = np.maximum(c * land.EXPOSURE, 0)
+    c = np.where(c < .6, c, .6 + .4 * (1 - np.exp(-(c - .6) / .4)))
+    c = np.where(c <= .0031308, c * 12.92, 1.055 * np.power(np.maximum(c, 1e-6), 1 / 2.4) - .055)
+    return (np.clip(c, 0, 1) * 255 + .5).astype(np.uint8)
+
+
+def shoot_part(name, left, right, low, high, near=False, sharp=2):
+    """Only a part of the painting, in degrees. sharp = how much sharper than all of it. near = with the things close by."""
+    take = bpy.context.scene.render
+    take.resolution_x, take.resolution_y = WIDTH * sharp, WIDTH * sharp // 2
+    take.use_border = take.use_crop_to_border = True
+    take.border_min_x, take.border_max_x, take.border_min_y, take.border_max_y = (left + 180) / 360, (right + 180) / 360, (low + 90) / 180, (high + 90) / 180
+    for thing in land.NEAR:
+        thing.visible_camera = near
+    picture = developed(read_back())
+    with open(os.path.join(OUT, f"{name}.ppm"), "wb") as f:
+        f.write(f"P6\n{picture.shape[1]} {picture.shape[0]}\n255\n".encode() + picture.tobytes())
+    land.log(f"part {name}: {picture.shape[1]} x {picture.shape[0]}")
+
+
+def shoot_strips(name, strips=8, edge=96, above=None, top=0.):
     """The same as land.shoot, but in strips next to each other, because the whole picture at once needs a few GB of memory more.
-    They overlap, since the noise filter knows less at the edge of a strip."""
+    They overlap, since the noise filter knows less at the edge of a strip.
+    above = a picture that is the same from this many degrees up (top), so that part is not painted again. Gives back the picture."""
     scene = bpy.context.scene
     take = scene.render
     w, h = take.resolution_x, take.resolution_y
-    picture = np.empty((h, w, 3), np.uint8)
+    picture = np.empty((h, w, 3), np.uint8) if above is None else above.copy()
+    line = 0 if above is None else round(h * (.5 - top / 180))  # Counted from above
     take.use_border = take.use_crop_to_border = True
-    take.border_min_y, take.border_max_y = 0, 1
+    take.border_min_y, take.border_max_y = 0, 1 - line / h
     for i in range(strips):
         start, end = w * i // strips, w * (i + 1) // strips
         left, right = max(0, start - edge), min(w, end + edge)
         take.border_min_x, take.border_max_x = left / w, right / w
-        c = np.maximum(read_back() * land.EXPOSURE, 0)
-        assert c.shape == (h, right - left, 3), (c.shape, left, right)
-        c = c[:, start - left:end - left]
-        c = np.where(c < .6, c, .6 + .4 * (1 - np.exp(-(c - .6) / .4)))
-        c = np.where(c <= .0031308, c * 12.92, 1.055 * np.power(np.maximum(c, 1e-6), 1 / 2.4) - .055)
-        picture[:, start:end] = (np.clip(c, 0, 1) * 255 + .5).astype(np.uint8)
+        c = read_back()
+        assert c.shape == (h - line, right - left, 3), (c.shape, left, right)
+        picture[line:, start:end] = developed(c[:, start - left:end - left])
+    take.border_min_y, take.border_max_y = 0, 1
     take.use_border = take.use_crop_to_border = False
     with open(os.path.join(OUT, f"{name}.ppm"), "wb") as f:
         f.write(f"P6\n{w} {h}\n255\n".encode() + picture.tobytes())
     land.log(f"picture {name}")
+    return picture
+
+
+def export_shapes(names):
+    """Things that stand too far away to move, but that something in the game can disappear behind. They wear the far painting."""
+    scene = bpy.context.scene
+    whole = bmesh.new()
+    for name in names:
+        part = bpy.data.objects[name].data.copy()
+        part.transform(bpy.data.objects[name].matrix_basis)
+        whole.from_mesh(part)
+        bpy.data.meshes.remove(part)
+    mesh = bpy.data.meshes.new("Site")
+    whole.to_mesh(mesh)
+    whole.free()
+    mesh.materials.clear()
+    mesh.polygons.foreach_set("material_index", np.zeros(len(mesh.polygons), np.int32))
+    while mesh.uv_layers:
+        mesh.uv_layers.remove(mesh.uv_layers[0])
+    mesh.transform(Matrix.Translation((0, 0, -land.EYE)))  # Measured from the eyes, like the picture
+    made = bpy.data.objects.new("Site", mesh)
+    scene.collection.objects.link(made)
+    for other in scene.objects:
+        other.select_set(other == made)
+    bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, STOP + "_Site.fbx"), use_selection=True, apply_unit_scale=True, apply_scale_options="FBX_SCALE_UNITS", bake_space_transform=True, axis_forward="-Z", axis_up="Y")
+    land.log(f"site: {len(mesh.polygons)} faces")
+    bpy.data.objects.remove(made)
 
 
 def main():
@@ -291,30 +353,57 @@ def main():
         take = scene.render
         take.use_border = take.use_crop_to_border = True
         take.border_min_x, take.border_max_x, take.border_min_y, take.border_max_y = CROP
+    if "lamp" in ARGS:
+        place.lamp()
+        for thing in land.NEAR:
+            thing.visible_camera = False
+        shoot_strips(STOP + "_lampfar")
+        for thing in land.NEAR:
+            thing.visible_camera = True
+        shoot_strips(STOP + "_lampnear")
+        return
+    if "hits" in ARGS:
+        shoot_part(STOP + "_hits", *place.HIT_PART)
+        return
     if "glow" in ARGS:
         scene.render.resolution_x, scene.render.resolution_y = min(WIDTH, 4096), min(WIDTH, 4096) // 2
         write_glow(place.glow())
         return
+    looks = [a[5:].split(",") for a in ARGS if a.startswith("look=")]  # To see parts of it sharply: look=NAME,left,right,below,above in degrees
+    if looks:
+        for name, *part in looks:
+            shoot_part(name, *map(float, part), near=True, sharp=1)
+        return
     if QUICK or CROP:
+        for heap in land.CLOSE:
+            bpy.data.objects[heap.name].visible_camera = True
         land.shoot(STOP + "_near")
         return
-    land.export()
-    for end in (".fbx", ".glb"):
+    air = tuple(getattr(place, "AIR", ()))
+    land.export(loose=[made for made in bpy.context.scene.objects if air and made.name.startswith(air) and made not in land.NEAR], plants=getattr(place, "PLANTS", 0))
+    for end in (".fbx", ".glb", "_distance.npz"):
         os.replace(os.path.join(OUT, PLACE + end), os.path.join(OUT, STOP + end))
-    for low in ("GroundLow", "Near"):
-        bpy.data.objects[low].hide_render = True
+    for low in ("GroundLow", "Rim", "Near"):
+        if low in bpy.data.objects:
+            bpy.data.objects[low].hide_render = True
+    if hasattr(place, "shapes"):
+        export_shapes(place.shapes())
+    if land.CLOSE:
+        import close_by
+        close_by.write(os.path.join(OUT, STOP), land.CLOSE, land.EXTRAS)
     if SAMPLES == 0:
         return
     for thing in land.NEAR:
         thing.visible_camera = False
-    shoot_strips(STOP + "_far")
+    far = shoot_strips(STOP + "_far")
     for thing in land.NEAR:
         thing.visible_camera = True
-    shoot_strips(STOP + "_near")
+    top = getattr(place, "NEAR_TOP", None)  # What is near never comes higher than this
+    shoot_strips(STOP + "_near", above=None if top is None else far, top=top or 0.)
     if hasattr(place, "glow"):
         scene.render.resolution_x, scene.render.resolution_y = min(WIDTH, 4096), min(WIDTH, 4096) // 2
         write_glow(place.glow())
-    if STOP in ("Lights", "Dish"):
+    if STOP in ("Lights", "Dish", "Launch"):
         shoot_open()
 
 

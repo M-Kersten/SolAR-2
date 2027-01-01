@@ -1,4 +1,4 @@
-"""Draws the ink of the eight stamps: images/stamp-*.png, white on transparent, 512 x 512 px for 57 x 57 mm.
+"""Draws the ink of the ten stamps: images/stamp-*.png, white on transparent, 512 x 512 px for 57 x 57 mm.
 Run it with: python3 build_stamps.py. The colour and the wear come from the material. The words are names of spacecraft and years,
 so they stay the same in every language."""
 import math
@@ -45,6 +45,10 @@ def oval(cx, cy, a, b, tilt, start=0, end=360):
     c, s = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
     turn = [math.radians(start + (end - start) * i / 90) for i in range(91)]
     return [(cx + a * math.cos(t) * c - b * math.sin(t) * s, cy + a * math.cos(t) * s + b * math.sin(t) * c) for t in turn]
+
+
+def egg(d, points, fill=255):
+    d.polygon([((28.5 + x) * MM, (28.5 - y) * MM) for x, y in points], fill=fill)
 
 
 def inside(picture, x, y, r, draw):
@@ -115,6 +119,27 @@ def saturn(p, d):
     line(d, oval(0, 0, 11.6, 3, 16, 150, 390), 1.1)
 
 
+def uranus(p, d):
+    """It lies on its side, and so do its rings."""
+    disc(d, 0, 0, 9)
+    for a, b, wide in ((3.6, 14.4, 1), (2.7, 12.3, .5)):
+        line(d, oval(0, 0, a, b, 14, 90, 270), wide)
+    egg(d, oval(0, 0, 5.1, 15.3, 14, -90, 90) + oval(0, 0, 1.2, 11.4, 14, 90, -90), 0)
+    for a, b, wide in ((3.6, 14.4, 1), (2.7, 12.3, .5)):
+        line(d, oval(0, 0, a, b, 14, -90, 90), wide)
+
+
+def neptune(p, d):
+    """With its dark storm, and the moon that goes the wrong way."""
+    disc(d, -1.4, -.8, 11)
+    band = lambda y, start, end: [(x / 4, y + .022 * (x / 4 + 1.4) ** 2 + .28 * math.sin(x * .3)) for x in range(start * 4, end * 4 + 1)]
+    inside(p, -1.4, -.8, 11, lambda i: [line(i, band(6.2, -13, 11), .9, 0), line(i, band(3.2, -4, 11), .7, 0), line(i, band(-8.8, -13, 11), 1.3, 0),
+                                        egg(i, oval(-3.4, -2.6, 3.65, 2.05, -4), 0), line(i, oval(-3.4, -2.8, 5.2, 3, -4, 205, 335)[::9], .8, 0), line(i, band(-2.4, 4, 11), .9, 0)])
+    disc(d, 11.6, 8.6, 2)
+    line(d, oval(-1.4, -.8, 16.1, 15.4, 0, 47, 57)[::9], .7)
+    line(d, oval(-1.4, -.8, 16.1, 15.4, 0, 0, 25)[::9], .7)
+
+
 def far(p, d):
     disc(d, -5.2, 3, 6.4)
     line(d, oval(-5.2, 3, 2.5, 9.6, 12, 100, 260), .8)
@@ -126,6 +151,8 @@ def far(p, d):
 
 STAMPS = {"earth": (earth, "SPUTNIK 1", "1957"), "moon": (moon, "APOLLO 11", "1969"), "mars": (mars, "MARINER 4", "1965"), "venus": (venus, "MARINER 2", "1962"),
           "mercury": (mercury, "MARINER 10", "1974"), "jupiter": (jupiter, "PIONEER 10", "1973"), "saturn": (saturn, "PIONEER 11", "1979"),
+          "uranus": (uranus, "VOYAGER 2", "1986"), "neptune": (neptune, "VOYAGER 2", "1989"),
+          # For one page about both, as the passport had it first
           "far": (far, "VOYAGER 2", "1986 & 1989")}
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "images"), exist_ok=True)

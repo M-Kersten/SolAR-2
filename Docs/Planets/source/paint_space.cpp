@@ -184,8 +184,11 @@ static void jupiter(int W, const string &out) {
 
 // --- Clouds with round heads, in metres around the eyes. EDGE says how high they reach, in degrees, for each direction (0 = ahead,
 // 90 = right). Below -9 degrees they end there and you look over them. SEA = the usual top of the clouds, below the eyes. ---------
+// MOUNDS: only for the heads of cloud right beside the deck, which are a picture of their own (`front` below). Then there is nothing else.
+struct Mound { float yaw, away, top, wide; }; // Degrees (90 = right), metres from the eyes, how high its top is, and its radius
+static bool FRONT = false;
 struct CloudField {
-  float SEA, seed; vector<float> EDGE;
+  float SEA, seed; vector<float> EDGE; vector<Mound> MOUNDS;
   CloudField(const vector<std::pair<float, float>> &edge, float sea, float seed) : SEA(sea), seed(seed), EDGE(721) {
     auto edgeAt = [&](float a) { for (size_t i = 1; i < edge.size(); i++) if (a <= edge[i].first) { float t = (a - edge[i - 1].first) / (edge[i].first - edge[i - 1].first); return mix(edge[i - 1].second, edge[i].second, t * t * (3 - 2 * t)); } return edge.back().second; };
     for (int i = 0; i <= 720; i++) EDGE[i] = edgeAt(i * .5f - 180); }
@@ -193,14 +196,35 @@ struct CloudField {
   // Round heads like a cauliflower: noise folded at zero gives sharp valleys between round hills
   static float heads(V p, int n, float gain) { float s = 0, a = 1; for (int i = 0; i < n; i++) { s += a * (fabsf(noise(p)) * 2.1f - .5f); a *= gain; p = {p.x * 2.13f + 17.1f, p.y * 2.13f + 5.3f, p.z * 2.13f + 9.7f}; } return s; }
   // Metres inside (+) or outside (-) of the clouds, roughly
-  float inside(V p, int n) const { float r = sqrtf(p.x * p.x + p.z * p.z), e = edgeOf(p.x, p.z), top = SEA; const float FAR = 34;
+  float inside(V p, int n) const {
+    if (!MOUNDS.empty()) return heap(p, n);
+    float r = sqrtf(p.x * p.x + p.z * p.z), e = edgeOf(p.x, p.z), top = SEA; const float FAR = 34;
     if (e > -9) top = mix(SEA, FAR * tanf(e * DEG), step(7, FAR, r) * step(-9, -2, e)); float end = e < -2 ? SEA / tanf(std::min(e, -7.f) * DEG) : 60; top -= std::max(0.f, r - end) * 1.3f; // Here the clouds end, and you look down
     float rise = clamp((top - SEA) / 14), big = 1.7f + 4.2f * rise; float f = top - p.y; if (f < -big * 2.2f - 2) return f + big * 1.4f; f += big * heads({p.x / 9.5f + 3 + seed, p.y / 7.5f, p.z / 9.5f}, std::min(n, 3), .52f);
     if (n > 3) f += .42f * (1 + .8f * rise) * heads({p.x / 1.05f + seed, p.y / .85f, p.z / 1.05f + 7}, n - 3, .55f); return f; }
-  static float thick(float f, float t) { return clamp(f / (.38f + .012f * t)); }
+  // A heap of round heads for each mound. They are so close that they need small heads on the large ones, and a sharp edge
+  float heap(V p, int n) const {
+    float f = -1e9f; for (const Mound &m : MOUNDS) { const V q = p - look(m.yaw, 0) * m.away; const float deep = 3.4f, y = (p.y - (m.top - deep)) / deep; const float wide = m.wide * (1 + .25f * clamp(-y)); // Wider towards its foot
+      const float a = sqrtf((q.x * q.x + q.z * q.z) / (wide * wide) + std::max(0.f, y) * std::max(0.f, y)); f = std::max(f, (1 - a) * m.wide); }
+    if (f < -1.4f) return f + .7f;
+    const float most = f + .34f; f = std::min(most, f + .80f * heads({p.x / 2.3f + seed, p.y / 1.9f, p.z / 2.3f + 11}, 2, .5f)); /* No loose pieces in the air */ if (f < -.5f) return f + .2f;
+    f = std::min(most, f + .27f * heads({p.x / .62f + seed, p.y / .52f, p.z / .62f + 7}, 3, .55f)); if (n > 5 && f > -.2f && f < .5f) f += .030f * heads({p.x / .11f + seed, p.y / .09f, p.z / .11f + 5}, n - 4, .6f);
+    return f; }
+  static float thick(float f, float t) { if (FRONT) return clamp(f / .16f); return clamp(f / (.38f + .012f * t)); }
   // How much cloud there is between a place and a light
   float between(V p, V to, int steps, float first, int fine, float most = 1e9f) const { float tau = 0, s = first, at = 0; for (int j = 0; j < steps && at < most; j++) { float g = inside(p + to * (at + s * .5f), j < 3 ? fine : 3); tau += clamp(g / .5f) * s; at += s; s *= 1.75f; } return tau; }
 };
+// The heads beside the deck, one after the other around the player. In front they stay low, because there the player looks out.
+// The one at 73 degrees by day is where the shadow of the player falls
+static CloudField besideDeck(const vector<Mound> &mounds, float seed) { CloudField f({{-180, -9}, {180, -9}}, -5.6f, seed); f.MOUNDS = mounds; return f; }
+static const vector<Mound> MOUNDS_STORM{{-10, 6.6f, -2.9f, 1.20f}, {15, 5.6f, -3.1f, 1.03f}, {38, 6.2f, -1.9f, 1.38f}, {53, 5.0f, -1.45f, 1.25f}, {73, 6.7f, -.55f, 1.70f}, {97, 5.0f, -1.0f, 1.45f}, {124, 4.9f, -.55f, 1.63f}, {163, 5.8f, -.5f, 1.98f}, {-34, 6.1f, -2.0f, 1.29f}, {-58, 5.0f, -1.3f, 1.29f}, {-92, 5.0f, -.8f, 1.55f}, {-133, 5.4f, -.45f, 1.81f}};
+static const vector<Mound> MOUNDS_NIGHT{{4, 5.9f, -2.9f, 1.12f}, {-20, 6.3f, -2.3f, 1.29f}, {-46, 5.1f, -1.5f, 1.20f}, {-76, 5.0f, -1.0f, 1.55f}, {-118, 5.0f, -.55f, 1.63f}, {-160, 5.6f, -.6f, 1.81f}, {31, 5.6f, -2.1f, 1.29f}, {56, 5.2f, -2.0f, 1.29f}, {88, 5.6f, -2.2f, 1.46f}, {122, 5.0f, -1.0f, 1.46f}, {158, 5.4f, -.5f, 1.63f}};
+static const vector<Mound> MOUNDS_SHADOW{{-6, 6.2f, -2.6f, 1.29f}, {20, 5.5f, -2.8f, 1.03f}, {44, 5.6f, -1.6f, 1.29f}, {70, 5.0f, -1.2f, 1.38f}, {103, 5.0f, -.8f, 1.55f}, {146, 5.5f, -.45f, 1.81f}, {-30, 5.8f, -2.1f, 1.20f}, {-54, 5.2f, -1.6f, 1.29f}, {-84, 5.1f, -1.0f, 1.55f}, {-120, 5.0f, -.6f, 1.55f}, {-160, 5.7f, -.5f, 1.89f}};
+// Light from the open sky does not get between the heads, so it is dark there
+static const V OPEN_SKY = {-.33f, .92f, .23f};
+static float crease(const CloudField &f, V p) { return FRONT ? .10f + 1.15f * expf(-1.5f * f.between(p, OPEN_SKY, 5, .07f, 6)) : 1.f; }
+// Through sharp clouds the light goes in smaller steps
+static float stepIn(float t) { return FRONT ? .030f + .004f * t : .10f + .011f * t; }
 static float phase(float c, float g) { return (1 - g * g) / powf(1 + g * g - 2 * g * c, 1.5f); }
 static void savePam(const string &file, int w, int h, const vector<uint8_t> &img) { FILE *f = fopen(file.c_str(), "wb"); fprintf(f, "P7\nWIDTH %d\nHEIGHT %d\nDEPTH 4\nMAXVAL 255\nTUPLTYPE RGB_ALPHA\nENDHDR\n", w, h); fwrite(img.data(), 1, img.size(), f); fclose(f); }
 static void saveDepth(const string &file, const vector<float> &far) { FILE *f = fopen(file.c_str(), "wb"); fwrite(far.data(), 4, far.size(), f); fclose(f); } // 1024 x 512, in metres, 0 = no cloud
@@ -212,14 +236,14 @@ static void clouds(int W, const string &out) {
   const float SEA = -5.6f; // The usual top of the clouds: well below the deck, whose bottom is at -2.6
   // How high the edge of the clouds is, in degrees, for each direction (0 = ahead, 90 = right)
   const vector<std::pair<float, float>> edge{{-180, 12}, {-150, 17}, {-125, 14}, {-108, 6}, {-91, 3}, {-78, -7}, {-62, -15}, {-40, -22}, {-15, -27}, {10, -26}, {35, -24}, {55, -21}, {72, -17}, {86, -4}, {98, 13}, {116, 23}, {135, 15}, {155, 10}, {180, 12}};
-  const CloudField field(edge, SEA, 0); auto inside = [&](V p, int n) { return field.inside(p, n); };
+  const CloudField field = FRONT ? besideDeck(MOUNDS_STORM, 0) : CloudField(edge, SEA, 0); auto inside = [&](V p, int n) { return field.inside(p, n); };
   const int H = W / 2; vector<uint8_t> img((size_t)W * H * 4); vector<float> far(1024 * 512);
   auto trace = [&](V d, float &depth, float &alpha) {
     V c; float left = 1, t = 2.4f, sum = 0, weight = 0; const float along = dot(d, sun), glow = .55f * phase(along, .62f) + .45f * phase(along, -.15f), pixel = 2 * PI / W; if (d.y > .62f) { depth = 60; alpha = 0; return c; }
-    for (int i = 0; i < 260 && t < 95 && left > .01f; i++) { V p = d * t; int n = t * pixel > .10f ? 5 : t * pixel > .035f ? 6 : 7; float f = inside(p, n); if (f <= 0) { t += std::min(3.f, std::max(.05f + .004f * t, -f * .42f)); continue; }
-      float ds = .10f + .011f * t, k = CloudField::thick(f, t), a = 1 - expf(-k * 2.6f * ds); // How much light gets here through the clouds between this place and the sun
-      float tau = field.between(p, sun, 7, .18f, 5);
-      float open = expf(-std::max(0.f, f) * .55f), up = clamp(.5f + (p.y - SEA) / 22); V light = V{1.f, .860f, .660f} * (1.42f * glow * (.62f * expf(-tau * 1.15f) + .30f * expf(-tau * .30f) + .08f * expf(-tau * .06f)));
+    for (int i = 0; i < 260 && t < (FRONT ? 11 : 95) && left > .01f; i++) { V p = d * t; int n = t * pixel > .10f ? 5 : t * pixel > .035f ? 6 : 7; float f = inside(p, n); if (f <= 0) { t += std::min(3.f, std::max(.05f + .004f * t, -f * .42f)); continue; }
+      float ds = stepIn(t), k = CloudField::thick(f, t), a = 1 - expf(-k * (FRONT ? 9.f : 2.6f) * ds); // How much light gets here through the clouds between this place and the sun
+      float tau = field.between(p, sun, 7, FRONT ? .05f : .18f, FRONT ? 6 : 5) * (FRONT ? 3.6f : 1.f);
+      const float hollow = crease(field, p), open = expf(-std::max(0.f, f) * .55f) * hollow, up = clamp(.5f + (p.y - SEA) / 22); V light = V{1.f, .860f, .660f} * (1.42f * (FRONT ? (.08f + .56f * hollow * hollow) * (.34f + .66f * step(-5.6f, -1.4f, p.y)) / (1 + .22f * glow) : 1.f) * glow * (.62f * expf(-tau * 1.15f) + .30f * expf(-tau * .30f) + .08f * expf(-tau * .06f)));
       light = light + V{.118f, .112f, .112f} * (open * (.50f + .80f * up)) + V{.215f, .110f, .060f} * (open * (.60f - .35f * up)); // The sky above, and the red storm below
       // White ammonia ice on the heads, brown and ochre in the valleys
       float deep = clamp(.55f - (p.y - SEA) / 9 + 1.1f * noise({p.x / 13, p.y / 6 + 40, p.z / 13}) - .10f * f), old = clamp(.5f + 1.4f * noise({p.x / 21 + 9, p.y / 12, p.z / 21})); V ice = mix(V{.98f, .93f, .84f}, mix(V{.90f, .72f, .50f}, V{.80f, .50f, .32f}, old), deep * .80f);
@@ -227,8 +251,27 @@ static void clouds(int W, const string &out) {
     alpha = 1 - left; if (alpha > .985f) alpha = 1; depth = weight > .02f ? sum / weight : 60; return c; };
   rows(H, [&](int y) { for (int x = 0; x < W; x++) { V c; float a = 0, z = 0, w = 0; for (int j = 0; j < 2; j++) for (int i = 0; i < 2; i++) { float u = ((x + (i + .5f) / 2) / W - .5f) * 2 * PI, v = (.5f - (y + (j + .5f) / 2) / H) * PI, q, m; V k = trace({sinf(u) * cosf(v), sinf(v), -cosf(u) * cosf(v)}, q, m); c = c + k; a += m; z += q * (m + 1e-3f); w += m + 1e-3f; }
       c = film(c * .25f); a *= .25f; float e = std::max(a, 1e-3f); uint8_t *p = &img[((size_t)y * W + x) * 4]; p[0] = code(std::min(1.f, c.x / e)); p[1] = code(std::min(1.f, c.y / e)); p[2] = code(std::min(1.f, c.z / e)); p[3] = 255 * clamp(a) + .5f; if (x % (W / 1024) == 0 && y % (W / 1024) == 0) far[(size_t)(y / (W / 1024)) * 1024 + x / (W / 1024)] = a > .05f ? z / w : 0; } });
-  savePam(out + "jupiter_near.pam", W, H, img); saveDepth(out + "jupiter_near_depth.f32", far);
+  const string name = out + (FRONT ? "jupiter_front" : "jupiter_near"); savePam(name + ".pam", W, H, img); saveDepth(name + "_depth.f32", far);
 }
+
+// --- A second row of round heads, between the clouds at the deck and the storm: 4 times as large as those at the deck, so far away in the
+// painter's world. cloud_layers.py brings it closer (from the eyes that looks the same), so it slides over the storm when you lean ---------
+static void row(int W, const string &out) {
+  const int H = W / 2; const float S = 4;
+  const V below = look(0, -51), north = look(0, 39), east = cross(north, below * -1), sun = unit(below * -.13f - east * .93f + north * .12f); const float SEA = -5.6f;
+  const vector<std::pair<float, float>> edge{{-180, 14}, {-150, 18}, {-122, 15}, {-104, 9}, {-86, 5}, {-70, -4}, {-54, -9}, {-40, -15}, {-24, -20}, {-8, -21}, {8, -17}, {20, -20}, {34, -18}, {50, -12}, {62, -8}, {74, -3}, {88, 4}, {104, 14}, {130, 17}, {155, 13}, {180, 14}};
+  const CloudField field(edge, SEA, 23.7f); vector<uint8_t> img((size_t)W * H * 4); vector<float> far(1024 * 512);
+  auto trace = [&](V d, float &depth, float &alpha) { V c; float left = 1; const float near = 7; float t = near, half = 0; const float along = dot(d, sun), glow = .55f * phase(along, .62f) + .45f * phase(along, -.15f), pixel = 2 * PI / W; alpha = 0; depth = 0; if (d.y > .55f) return c;
+    for (int i = 0; i < 280 && t < 95 && left > .01f; i++) { V p = d * t; int m = t * pixel > .10f ? 5 : t * pixel > .035f ? 6 : 7; float in = step(near, near + 4, t), f = field.inside(p, m) * in - 3 * (1 - in); if (f <= 0) { t += std::min(3.f, std::max(.05f + .004f * t, -f * .42f)); continue; }
+      float ds = .10f + .011f * t, k = CloudField::thick(f, t), a = 1 - expf(-k * 2.6f * ds), tau = field.between(p, sun, 7, .18f, 5);
+      float open = expf(-std::max(0.f, f) * .55f), up = clamp(.5f + (p.y - SEA) / 22); V light = V{1.f, .860f, .660f} * (1.42f * glow * (.62f * expf(-tau * 1.15f) + .30f * expf(-tau * .30f) + .08f * expf(-tau * .06f)));
+      light = light + V{.118f, .112f, .112f} * (open * (.50f + .80f * up)) + V{.215f, .110f, .060f} * (open * (.60f - .35f * up));
+      float deep = clamp(.55f - (p.y - SEA) / 9 + 1.1f * noise({p.x / 13 + 23.7f, p.y / 6 + 40, p.z / 13}) - .10f * f), old = clamp(.5f + 1.4f * noise({p.x / 21 + 9, p.y / 12, p.z / 21})); V ice = mix(V{.98f, .93f, .84f}, mix(V{.90f, .72f, .50f}, V{.80f, .50f, .32f}, old), deep * .80f);
+      float air = 1 - expf(-t * S / 420); V r = mix(light * ice, V{.43f, .33f, .25f}, air * .62f); c = c + r * (left * a); left *= 1 - a; if (left < .5f && half == 0) half = t; t += ds; }
+    alpha = 1 - left; if (alpha > .985f) alpha = 1; depth = half * S; return c; };
+  rows(H, [&](int y) { for (int x = 0; x < W; x++) { V c; float a = 0, z = 0; for (int s = 0; s < 4; s++) { float u = ((x + (s % 2 + .5f) / 2) / W - .5f) * 2 * PI, v = (.5f - (y + (s / 2 + .5f) / 2) / H) * PI, q, m; V k = trace({sinf(u) * cosf(v), sinf(v), -cosf(u) * cosf(v)}, q, m); c = c + k; a += m; z = std::max(z, q); }
+      a *= .25f; c = film(c * (.25f / std::max(a, 1e-3f))); uint8_t *p = &img[((size_t)y * W + x) * 4]; p[0] = code(c.x); p[1] = code(c.y); p[2] = code(c.z); p[3] = 255 * clamp(a) + .5f; const int k = std::max(1, W / 1024); if (x % k == 0 && y % k == 0) far[(size_t)(y / k) * 1024 + x / k] = z; } });
+  savePam(out + "jupiter_row.pam", W, H, img); saveDepth(out + "jupiter_row_depth.f32", far); }
 
 // --- The night side of Jupiter. The deck floats between towers of cloud, with the last light of day far away on the left, and
 // lightning on the right. The same clouds three times: around the deck, 12 times as big and 150 times as big. ---------------------
@@ -236,10 +279,11 @@ static void clouds(int W, const string &out) {
 struct Layer { CloudField field; float scale; };
 struct Strike { V at; float reach, power; }; // In metres
 static void night(int W, const string &out, bool flashes) {
-  const vector<Layer> layers{
+  vector<Layer> layers{
     {{{{-180, 8}, {-150, 17}, {-122, 21}, {-98, 5}, {-78, -9}, {-55, -13}, {-32, -5}, {-10, 4}, {10, -3}, {28, -17}, {48, -25}, {80, -28}, {108, -25}, {126, -13}, {143, 4}, {160, 11}, {180, 8}}, -5.6f, 0}, 1},
     {{{{-180, 15}, {-155, 22}, {-126, 25}, {-104, 8}, {-84, 0}, {-60, -4}, {-42, 9}, {-18, 19}, {4, 24}, {24, 15}, {40, -5}, {54, -19}, {68, -15}, {78, 9}, {90, 25}, {102, 21}, {114, 3}, {125, -12}, {138, 6}, {156, 17}, {180, 15}}, -5.6f, 41.3f}, 12},
     {{{{-180, 6}, {-140, 9}, {-110, 3.5f}, {-88, 1.2f}, {-62, 2}, {-30, 6}, {0, 8}, {30, 4.5f}, {52, 2.2f}, {66, 3.5f}, {88, 6}, {112, 7}, {126, 4}, {150, 8}, {180, 6}}, -5.6f, 87.9f}, 150}};
+  if (FRONT) layers[0].field = besideDeck(MOUNDS_NIGHT, 41.3f);
   const V moon = look(28, 47), day = look(-91, 3); // Io shines on the clouds, because there it is still day
   const vector<Strike> strikes{{look(77.5f, 3) * 262, 40, 1.25f}, {look(57, -17) * 330, 52, 1.35f}, {look(-128, 8) * 370, 70, 1.9f}, {look(137, -12) * 18, 4.2f, 1.2f}};
   // The one that you see: it jumps from the big tower on the right down between the clouds
@@ -255,10 +299,12 @@ static void night(int W, const string &out, bool flashes) {
     const CloudField &f0 = layer.field; const float S = layer.scale, near = S > 1 ? 7 : 2.4f, pixel = 2 * PI / size, moonGlow = .55f * phase(dot(d, moon), .55f) + .45f * phase(dot(d, moon), -.15f), dayGlow = .75f * phase(dot(d, day), .5f) + .10f; float t = near, sum = 0, weight = 0, bolt = flashes && S == 12 ? boltAt(d) : 0; if (d.y > .55f) return;
     for (int i = 0; i < 280 && t < 95 && left > .01f; i++) { V p = d * t; if (bolt > 0 && t > BOLT / S) { light[0] += left * bolt; bolt = 0; }
       int n = t * pixel > .10f ? 5 : t * pixel > .035f ? 6 : 7; float f = f0.inside(p, n) * (S > 1 ? step(near, near + 4, t) * 1.f : 1.f) - (S > 1 ? 3 * (1 - step(near, near + 4, t)) : 0); if (f <= 0) { t += std::min(3.f, std::max(.05f + .004f * t, -f * .42f)); continue; }
-      float ds = .10f + .011f * t, k = CloudField::thick(f, t), a = 1 - expf(-k * 2.6f * ds), air = 1 - expf(-t * S / (S > 100 ? 9000.f : 2600.f));
+      float ds = stepIn(t), k = CloudField::thick(f, t), a = 1 - expf(-k * (FRONT ? 9.f : 2.6f) * ds), air = 1 - expf(-t * S / (S > 100 ? 9000.f : 2600.f));
       if (flashes) for (int s = 0; s < 4; s++) { const Strike &l = strikes[s]; V e = l.at * (1 / S) - p; float away = len(e), R = l.reach / S, q = l.power * R * R / (away * away + R * R); if (q < .012f) continue; float tau = f0.between(p, e * (1 / away), 5, .30f, 4, away); light[s] += left * a * q * (.46f * expf(-tau * .60f) + .20f * expf(-tau * .17f) + .02f * expf(-tau * .03f)) * (1 - .5f * air); }
-      else { float open = expf(-std::max(0.f, f) * .55f), up = clamp(.5f + (p.y - f0.SEA) / 22), tm = f0.between(p, moon, 6, .18f, 5), td = f0.between(p, day, 4, .35f, 4), low = S > 100 ? 1.f : S > 1 ? .62f : .40f;
-        V l = V{.80f, .92f, 1.12f} * (.165f * moonGlow * (.74f * expf(-tm * 1.25f) + .20f * expf(-tm * .36f) + .02f * expf(-tm * .08f))) + V{1.f, .42f, .17f} * (.130f * low * dayGlow * (.80f * expf(-td * 1.2f) + .16f * expf(-td * .30f))) + V{.0042f, .0064f, .0115f} * (open * (.35f + .95f * up));
+      else { float open = expf(-std::max(0.f, f) * .55f) * crease(f0, p), up = clamp(.5f + (p.y - f0.SEA) / 22), far = FRONT ? 3.f : 1.f, tm = f0.between(p, moon, 6, FRONT ? .06f : .18f, FRONT ? 6 : 5) * far, td = f0.between(p, day, FRONT ? 5 : 4, FRONT ? .10f : .35f, FRONT ? 5 : 4) * far, low = S > 100 ? 1.f : S > 1 ? .62f : .40f;
+        // Close by, the folds of a cloud are darker than its bulges, as by day. Io shines right on most of them, and without this they are flat
+        const float hollow = FRONT ? crease(f0, p) : 0, folds = FRONT ? .06f + 1.05f * hollow * hollow : 1.f;
+        V l = V{.80f, .92f, 1.12f} * (.165f * folds * moonGlow * (.74f * expf(-tm * 1.25f) + .20f * expf(-tm * .36f) + .02f * expf(-tm * .08f))) + V{1.f, .42f, .17f} * (.130f * low * (FRONT ? .35f + 1.1f * folds : 1.f) * dayGlow * (.80f * expf(-td * 1.2f) + .16f * expf(-td * .30f))) + V{.0042f, .0064f, .0115f} * (open * (.35f + .95f * up));
         float deep = clamp(.55f - (p.y - f0.SEA) / 9 + 1.1f * noise({p.x / 13 + f0.seed, p.y / 6 + 40, p.z / 13}) - .10f * f); V ice = mix(V{.96f, .94f, .90f}, V{.84f, .68f, .54f}, deep * .75f);
         V haze = V{.0085f, .0115f, .0185f} + V{.115f, .048f, .018f} * powf(clamp(.5f + .5f * dot(unit({d.x, 0, d.z}), unit({day.x, 0, day.z}))), 6); c = c + mix(l * ice, haze, air) * (left * a); }
       sum += t * S * left * a; weight += left * a; left *= 1 - a; t += ds; }
@@ -270,16 +316,16 @@ static void night(int W, const string &out, bool flashes) {
     float h = std::max(0.f, high), dusk = powf(clamp(side), 9), wide = powf(clamp(side), 3); c = c * (1 - .85f * clamp(dusk * expf(-h / 9) + .35f * expf(-h / 6)));
     return c + V{.0042f, .0062f, .0120f} * (1 + 1.6f * expf(-h / 14)) + V{.98f, .40f, .13f} * (.62f * dusk * expf(-h / 3.2f)) + V{.62f, .30f, .20f} * (.17f * wide * expf(-h / 8)) + V{.12f, .17f, .34f} * (.16f * wide * expf(-h / 22)); };
 
-  const int H = W / 2, SS = flashes ? 1 : 2; const string name = out + "jupiter_night"; vector<uint8_t> img((size_t)W * H * 4), back(flashes ? (size_t)W * H * 4 : 0); vector<float> far(1024 * 512);
+  const int H = W / 2, SS = flashes ? 1 : 2; const string name = out + "jupiter_night"; const string close = name + (FRONT ? "_front" : "_near"); vector<uint8_t> img((size_t)W * H * 4), back(flashes ? (size_t)W * H * 4 : 0); vector<float> far(1024 * 512);
   auto ray = [&](int x, int y, int i, int j) { float u = ((x + (i + .5f) / SS) / W - .5f) * 2 * PI, v = (.5f - (y + (j + .5f) / SS) / H) * PI; return V{sinf(u) * cosf(v), sinf(v), -cosf(u) * cosf(v)}; };
   // The clouds around the deck: colour and how thick they are, or the light of the strikes on them
   rows(H, [&](int y) { for (int x = 0; x < W; x++) { V c; float a = 0, z = 0, w = 0, l[4] = {}; for (int j = 0; j < SS; j++) for (int i = 0; i < SS; i++) { float left = 1, depth = 0; trace(layers[0], ray(x, y, i, j), W * SS, c, l, left, depth); a += 1 - left; z += depth * (1 - left); w += 1 - left; }
       a /= SS * SS; if (a > .985f) a = 1; const float e = std::max(a, 1e-3f); uint8_t *p = &img[((size_t)y * W + x) * 4];
       if (flashes) { for (int s = 0; s < 4; s++) p[s] = 255 * sqrtf(clamp(l[s] / e)) + .5f; continue; }
       c = film(c * (1.f / (SS * SS))); float grain = ((hash(x, y, 3) & 255) / 255.f - .5f) / 255; p[0] = code(std::min(1.f, c.x / e) + grain * c.x); p[1] = code(std::min(1.f, c.y / e) + grain * c.y); p[2] = code(std::min(1.f, c.z / e) + grain * c.z); p[3] = 255 * a + .5f; const int k = std::max(1, W / 1024); if (x % k == 0 && y % k == 0) far[(size_t)(y / k) * 1024 + x / k] = a > .05f ? z / w : 0; } });
-  if (flashes) { savePam(name + "_near_flash.pam", W, H, img);
+  if (flashes) { savePam(close + "_flash.pam", W, H, img); if (FRONT) return;
     rows(H, [&](int y) { for (int x = 0; x < W; x++) { V c, d = ray(x, y, 0, 0); float l[4] = {}, left = 1, depth; trace(layers[1], d, W, c, l, left, depth); trace(layers[2], d, W, c, l, left, depth); for (int s = 0; s < 4; s++) back[((size_t)y * W + x) * 4 + s] = 255 * sqrtf(clamp(l[s])) + .5f; } }); savePam(name + "_flash.pam", W, H, back); return; }
-  savePam(name + "_near.pam", W, H, img); saveDepth(name + "_near_depth.f32", far);
+  savePam(close + ".pam", W, H, img); saveDepth(close + "_depth.f32", far); if (FRONT) return;
   save("jupiter_night", W, out, [&](V d) { V c; float left = 1, depth, none[4]; trace(layers[1], d, W * 2, c, none, left, depth); trace(layers[2], d, W * 2, c, none, left, depth); return left > .01f ? c + space(d) * left : c; });
 }
 
@@ -289,10 +335,11 @@ static void night(int W, const string &out, bool flashes) {
 // because they move. `shadow` paints how dark it is. `sunlight` paints the light that the sun adds when the edge of the shadow comes by:
 // its colour, and in the fourth channel when it gets there. 1 = first, far away in the west; .5 = at the deck; 0 = far away in the east. ---
 static void shadow(int W, const string &out, bool sunlight) {
-  const vector<Layer> layers{
+  vector<Layer> layers{
     {{{{-180, 12}, {-155, 19}, {-128, 15}, {-108, 1}, {-92, -10}, {-74, -17}, {-52, -20}, {-30, -15}, {-12, -19}, {10, -24}, {30, -17}, {46, -3}, {56, 3}, {66, -8}, {80, -20}, {98, -17}, {114, 0}, {132, 16}, {155, 11}, {180, 12}}, -5.6f, 23.7f}, 1},
     {{{{-180, 17}, {-152, 21}, {-128, 10}, {-112, 13}, {-98, 5}, {-84, -5}, {-60, -9}, {-40, -3}, {-26, 4}, {-13, 11}, {-2, 0}, {14, -9}, {32, -10}, {50, 7}, {60, 13}, {72, 0}, {88, -9}, {104, -4}, {120, 9}, {145, 19}, {180, 17}}, -5.6f, 63.1f}, 12},
     {{{{-180, 5}, {-150, 7}, {-120, 3}, {-96, 5.5f}, {-80, 1.0f}, {-58, -1.5f}, {-38, .5f}, {-22, 3}, {-4, -1}, {16, -1}, {38, 1.5f}, {60, 5}, {80, 0}, {96, -1.5f}, {116, 2.5f}, {150, 6}, {180, 5}}, -5.6f, 119.4f}, 150}};
+  if (FRONT) layers[0].field = besideDeck(MOUNDS_SHADOW, 63.1f);
   const V sun = look(-60, 24), west = look(-90, 0), glows[3] = {look(-60, 5), look(75, 5), look(178, 5)};
   // The light rolls in from the west: first over the clouds far away, last over the ones near the deck. Its edge is not a straight line
   auto arrival = [&](V d, float away) { V flat = unit({d.x, 0, d.z}); return .5f + .47f * dot(flat, west) * std::min(1.f, .10f + .90f * logf(1 + away / 3) / logf(1 + 9000 / 3.f)) + .035f * noise(flat * 6.f + V{0, 2 * logf(1 + away), 0}); };
@@ -300,12 +347,12 @@ static void shadow(int W, const string &out, bool sunlight) {
     const CloudField &f0 = layer.field; const float S = layer.scale, near = S > 1 ? 7 : 2.4f, pixel = 2 * PI / size; float t = near, sum = 0, weight = 0, ring[3]; if (d.y > .55f) return;
     for (int g = 0; g < 3; g++) ring[g] = .80f * phase(dot(d, glows[g]), .55f) + .10f; const float glow = .55f * phase(dot(d, sun), .62f) + .45f * phase(dot(d, sun), -.15f), low = S > 100 ? 1.f : S > 1 ? .85f : .70f;
     for (int i = 0; i < 280 && t < 95 && left > .01f; i++) { V p = d * t; int n = t * pixel > .10f ? 5 : t * pixel > .035f ? 6 : 7; float in = step(near, near + 4, t), f = f0.inside(p, n) * (S > 1 ? in : 1.f) - (S > 1 ? 3 * (1 - in) : 0); if (f <= 0) { t += std::min(3.f, std::max(.05f + .004f * t, -f * .42f)); continue; }
-      const float ds = .10f + .011f * t, k = CloudField::thick(f, t), a = 1 - expf(-k * 2.6f * ds), air = 1 - expf(-t * S / (S > 100 ? 9000.f : 2600.f)), open = expf(-std::max(0.f, f) * .55f), up = clamp(.5f + (p.y - f0.SEA) / 22);
-      float around = 0; for (int g = 0; g < 3; g++) { float tau = f0.between(p, glows[g], 4, .30f, 4); around += ring[g] * (.86f * expf(-tau * 1.45f) + .07f * expf(-tau * .34f)); }
+      const float ds = stepIn(t), k = CloudField::thick(f, t), a = 1 - expf(-k * (FRONT ? 9.f : 2.6f) * ds), air = 1 - expf(-t * S / (S > 100 ? 9000.f : 2600.f)), open = expf(-std::max(0.f, f) * .55f) * crease(f0, p), up = clamp(.5f + (p.y - f0.SEA) / 22);
+      float around = 0; for (int g = 0; g < 3; g++) { float tau = f0.between(p, glows[g], FRONT ? 5 : 4, FRONT ? .09f : .30f, FRONT ? 5 : 4) * (FRONT ? 3.f : 1.f); around += ring[g] * (.86f * expf(-tau * 1.45f) + .07f * expf(-tau * .34f)); }
       V l = V{1.f, .59f, .33f} * (.150f * low * around) + V{.0170f, .0285f, .0640f} * (open * (.25f + 1.1f * up)) + V{.009f, .005f, .005f} * (open * (1 - up));
       float deep = clamp(.55f - (p.y - f0.SEA) / 9 + 1.1f * noise({p.x / 13 + f0.seed, p.y / 6 + 40, p.z / 13}) - .10f * f), old = clamp(.5f + 1.4f * noise({p.x / 21 + 9, p.y / 12, p.z / 21})); V ice = mix(V{.98f, .94f, .87f}, mix(V{.88f, .71f, .52f}, V{.80f, .53f, .37f}, old), deep * .52f);
       const float share = left * a; c = c + mix(l * ice, V{.012f, .017f, .030f} + V{.190f, .098f, .048f} * (S > 100 ? 1.f : .42f), air) * share;
-      if (sunlight) { float tau = f0.between(p, sun, 7, .18f, 5); V s = V{1.f, .860f, .660f} * (.98f * glow * (.62f * expf(-tau * 1.15f) + .30f * expf(-tau * .30f) + .08f * expf(-tau * .06f))) + V{.105f, .108f, .118f} * (open * (.50f + .80f * up)) + V{.110f, .066f, .040f} * (open * (1 - .6f * up)); lit = lit + mix(s * ice, V{.40f, .35f, .30f}, air * .85f) * share; when += arrival(d, t * S) * share; }
+      if (sunlight) { float tau = f0.between(p, sun, 7, FRONT ? .05f : .18f, FRONT ? 6 : 5) * (FRONT ? 3.6f : 1.f); V s = V{1.f, .860f, .660f} * (.98f * glow * (.62f * expf(-tau * 1.15f) + .30f * expf(-tau * .30f) + .08f * expf(-tau * .06f))) + V{.105f, .108f, .118f} * (open * (.50f + .80f * up)) + V{.110f, .066f, .040f} * (open * (1 - .6f * up)); lit = lit + mix(s * ice, V{.40f, .35f, .30f}, air * .85f) * share; when += arrival(d, t * S) * share; }
       sum += t * S * share; weight += share; left *= 1 - a; t += ds; }
     depth = weight > .02f ? sum / weight : 0; };
 
@@ -315,17 +362,17 @@ static void shadow(int W, const string &out, bool sunlight) {
     const float top = .75f + .75f * fbm(flat * 9.f + V{5, 2, 1}, 5) + .12f * noise(flat * 90.f), streak = fbm({flat.x * 14, high * 3.2f, flat.z * 14}, 6); return mix(c, V{1.f, .765f, .49f} * (.74f + .55f * streak), .80f * (1 - step(top - .10f, top + .16f, high))); }; // Clouds in the sun, further away than the shadow reaches
   auto day = [&](V d) { const float h = std::max(0.f, asinf(clamp(d.y, -1, 1)) / DEG), toSun = acosf(clamp(dot(d, sun), -1, 1)) / DEG; return V{.20f, .30f, .47f} * (.42f * expf(-h / 16) + .10f) + V{.80f, .64f, .47f} * (.46f * expf(-h / 6)) + V{1.f, .86f, .66f} * (.30f * expf(-toSun / 7) + .10f * expf(-toSun / 20)); };
 
-  const int H = W / 2, SS = 2; const string name = out + "jupiter_shadow"; vector<uint8_t> img((size_t)W * H * 4), back(sunlight ? (size_t)W * H * 4 : 0); vector<float> far(1024 * 512);
+  const int H = W / 2, SS = 2; const string name = out + "jupiter_shadow", close = name + (FRONT ? "_front" : "_near"); vector<uint8_t> img((size_t)W * H * 4), back(sunlight ? (size_t)W * H * 4 : 0); vector<float> far(1024 * 512);
   auto ray = [&](int x, int y, int i, int j) { float u = ((x + (i + .5f) / SS) / W - .5f) * 2 * PI, v = (.5f - (y + (j + .5f) / SS) / H) * PI; return V{sinf(u) * cosf(v), sinf(v), -cosf(u) * cosf(v)}; };
   auto root = [](float v) { return (uint8_t)(255 * sqrtf(clamp(v)) + .5f); };
   auto keep = [&](uint8_t *p, V dark, V lit, float when, float grain) { V more = film(dark + lit) - film(dark); p[0] = root(more.x); p[1] = root(more.y); p[2] = root(more.z); p[3] = 254 * clamp(when) + grain; }; // Dark and light together are just as bright as a picture in the sun. The grain hides the 255 steps of time in the smooth sky
   rows(H, [&](int y) { for (int x = 0; x < W; x++) { V c, s; float a = 0, z = 0, w = 0, when = 0; for (int j = 0; j < SS; j++) for (int i = 0; i < SS; i++) { float left = 1, depth = 0; trace(layers[0], ray(x, y, i, j), W * SS, c, s, when, left, depth); a += 1 - left; z += depth * (1 - left); w += 1 - left; }
       const float e = std::max(a, 1e-3f); a /= SS * SS; if (a > .985f) a = 1; uint8_t *p = &img[((size_t)y * W + x) * 4]; if (sunlight) { keep(p, c * (1 / e), s * (1 / e), when / e, (hash(x, y, 5) & 255) / 255.f); continue; }
       c = film(c * (1 / e)); float grain = ((hash(x, y, 3) & 255) / 255.f - .5f) / 255; p[0] = code(c.x + grain * c.x); p[1] = code(c.y + grain * c.y); p[2] = code(c.z + grain * c.z); p[3] = 255 * a + .5f; const int k = std::max(1, W / 1024); if (x % k == 0 && y % k == 0) far[(size_t)(y / k) * 1024 + x / k] = a > .05f ? z / w : 0; } });
-  if (sunlight) { savePam(name + "_near_sunlight.pam", W, H, img);
+  if (sunlight) { savePam(close + "_sunlight.pam", W, H, img); if (FRONT) return;
     rows(H, [&](int y) { for (int x = 0; x < W; x++) { V c, s; float when = 0; for (int j = 0; j < SS; j++) for (int i = 0; i < SS; i++) { V d = ray(x, y, i, j); float left = 1, depth; trace(layers[1], d, W * SS, c, s, when, left, depth); trace(layers[2], d, W * SS, c, s, when, left, depth); if (left > .01f) { c = c + space(d) * left; s = s + day(d) * left; when += (.60f + .13f * dot(d, west)) * left; } }
         const float n = 1.f / (SS * SS); keep(&back[((size_t)y * W + x) * 4], c * n, s * n, when * n, (hash(x, y, 7) & 255) / 255.f); } }); savePam(name + "_sunlight.pam", W, H, back); return; }
-  savePam(name + "_near.pam", W, H, img); saveDepth(name + "_near_depth.f32", far);
+  savePam(close + ".pam", W, H, img); saveDepth(close + "_depth.f32", far); if (FRONT) return;
   save("jupiter_shadow", W, out, [&](V d) { V c, s; float left = 1, depth, when = 0; trace(layers[1], d, W * 2, c, s, when, left, depth); trace(layers[2], d, W * 2, c, s, when, left, depth); return left > .01f ? c + space(d) * left : c; });
 }
 // Four loose wisps of the same cloud, seen from the front with the sun on the left: 2 x 2 in one picture
@@ -359,6 +406,14 @@ static void saturn(int W, const string &out) {
 }
 
 
+// How much of the high, pale cloud there is (0 to 1), at a longitude and a place across the wind, both in degrees. PIXEL = the size of a pixel there, in degrees.
+// Two winds pass each other: the place is pushed aside by a slow swirl and then cut into feathers that get finer with every step
+static float highCloud(float lon, float wave, float pixel, float width, float least, int seed) {
+  float w1 = noise({lon / 2.6f, wave * .8f, 71.f + seed}), w2 = noise({lon / 2.6f, wave * .8f, 83.f + seed}), x = lon + 1.5f * w1, y = wave + .55f * w2, c = 0, a = .62f, fx = 1 / width, fy = 2.1f;
+  for (int i = 0; i < 9 && 1 / fx > pixel * 3; i++) { float q = noise({x * fx, y * fy, 33.f + 7 * i + seed}); c += a * (i < 2 ? q : 1.15f * (.32f - fabsf(q))); a *= .66f; x += .22f * q / fx; fx *= 1.95f; fy *= 1.72f; }
+  float lanes = noise({lon / 28, wave * .40f, 51.f + seed}) + .4f * noise({lon / 9, wave * 1.f, 57.f + seed}); return step(0, .71f, c + .85f * lanes - least);
+}
+
 // --- Saturn: in the gap between the clouds and the rings, where Cassini flew 22 times -----------------------------------
 // You are a little north of the plane of the rings, so they rise from behind the planet and go over your head like an arch.
 static void saturnGap(int W, const string &out) {
@@ -368,13 +423,18 @@ static void saturnGap(int W, const string &out) {
   Curve bands{{{0, rgb(0xe9d6ac)}, {8, rgb(0xf0dfb8)}, {17, rgb(0xd9bf8d)}, {23, rgb(0xe6d0a0)}, {30, rgb(0xcbb083)}, {37, rgb(0xdcc797)}, {44, rgb(0xb9a47c)}, {52, rgb(0xc9b88f)}, {60, rgb(0xa79b7c)}, {68, rgb(0xb5a988)}, {90, rgb(0x8f8c78)}}};
   // How much light a ring stops, from the inside out in radii of the planet: D, C, B, the Cassini division, A with its gap
   Curve dense{{{1.11f, {0, 0, 0}}, {1.13f, {.02f, 0, 0}}, {1.235f, {.03f, 0, 0}}, {1.245f, {.16f, 0, 0}}, {1.50f, {.26f, 0, 0}}, {1.525f, {.30f, 0, 0}}, {1.535f, {.86f, 0, 0}}, {1.945f, {.96f, 0, 0}}, {1.952f, {.10f, 0, 0}}, {2.02f, {.16f, 0, 0}}, {2.03f, {.72f, 0, 0}}, {2.21f, {.62f, 0, 0}}, {2.2135f, {.02f, 0, 0}}, {2.2165f, {.02f, 0, 0}}, {2.22f, {.60f, 0, 0}}, {2.267f, {.55f, 0, 0}}, {2.272f, {0, 0, 0}}}};
+  auto squashed = [&](V p) { return p + north * (dot(p, north) * (1 / FLAT - 1)); };
+  auto high = [&](V p, float pixel) { V u = unit(squashed(p)); float lat = asinf(clamp(dot(u, north), -1, 1)) / DEG, lon = atan2f(dot(p, a1) * turn, dot(p, a2) * turn) / DEG; float wave = lat + .7f * noise({lon / 11, lat / 2.2f, 2}) + .22f * noise({lon / 2.6f, lat * 1.2f, 4}) + .05f * noise({lon * 1.6f, lat * 5, 6}); return highCloud(lon, wave, pixel, 2.4f, .16f, 0); };
   save("saturn_gap", W, out, [&](V d) {
     V c = sky(d, .6f) + sunAt(d, sun, .056f, .8f); float far = 1e9f;
     auto squash = [&](V p) { return p + north * (dot(p, north) * (1 / FLAT - 1)); }; V o = squash(centre * -1), e = squash(d); float k = len(e); e = e * (1 / k); float b = dot(o, e), q = b * b - dot(o, o) + 1, miss = sqrtf(std::max(0.f, dot(o, o) - b * b)); V r = c;
     if (b < 0 && q >= 0) { float t = (-b - sqrtf(q)) / k; far = t; V p = d * t - centre, n = unit(squash(squash(p))); float lat = asinf(clamp(dot(squash(p), north), -1, 1)) / DEG, lon = atan2f(dot(p, a1) * turn, dot(p, a2) * turn) / DEG, wide = t * 40;
       float wave = lat + .7f * noise({lon / 11, lat / 2.2f, 2}) + .22f * noise({lon / 2.6f, lat * 1.2f, 4}) + .05f * noise({lon * 1.6f, lat * 5, 6}); V a = bands.at(fabsf(wave));
-      a = a * a * V{1.25f, 1.30f, 1.42f}; a = a * (1 + .26f * fbm({lon / 30, wave * 1.5f, 7}, 6, .62f) + .24f * detail({lon / 3.2f, wave * 6.5f, 9}, 7, .62f, wide * .05f) + .13f * detail({lon * 2.2f, wave * 26, 15}, 6, .6f, wide * .3f)); float curl = step(.16f, .52f, detail({lon / 1.7f + .8f * noise({lon * .8f, lat * 2, 3}), wave * 4.4f, 33}, 7, .6f, wide * .08f)); a = mix(a, V{.98f, .93f, .80f}, .34f * curl);
-      float l = dot(n, sun), mu = std::max(0.f, dot(n, d * -1)); r = a * (powf(std::max(0.f, l), .85f) * 1.02f * (.45f + .55f * powf(mu, .45f))) + a * V{.9f, .95f, 1.1f} * .02f;
+      a = a * a * V{1.25f, 1.30f, 1.42f}; a = a * (1 + .46f * fbm({lon / 30, wave * 1.5f, 7}, 6, .62f) + .34f * detail({lon / 3.2f, wave * 6.5f, 9}, 7, .62f, wide * .05f) + .16f * detail({lon * 2.2f, wave * 26, 15}, 6, .6f, wide * .3f)); const float pixel = t / std::max(.12f, dot(n, d * -1)) * 360.f / W;
+      { float g = 0, k = .5f, fx = 1 / .9f, fy = 7, aside = 1.1f * noise({lon / 2.1f, wave, 91}), across = .35f * noise({lon / 2.1f, wave, 97}); for (int i = 0; i < 7 && 1 / fx > pixel * 3; i++) { g += k * (.3f - fabsf(noise({(lon + aside) * fx, (wave + across) * fy, 101.f + i}))); k *= .7f; fx *= 1.95f; fy *= 1.7f; } a = a * (1 + .30f * g); } a = mix(a, a * V{.80f, .66f, .52f}, step(.05f, .7f, fbm({lon / 45, wave * .9f, 61}, 4)));
+      float l = dot(n, sun), mu = std::max(0.f, dot(n, d * -1)); const float lit = powf(std::max(0.f, l), .85f) * 1.02f * (.45f + .55f * powf(mu, .45f)), TOP = .0011f, reach = TOP / std::max(.18f, l); // The high clouds are 66 km above the bands and throw a shadow on them
+      const float c = high(p, pixel), shade = .5f * high(p + sun * reach, pixel) + .5f * high(p + sun * (reach * 1.18f), pixel), rise = clamp(.60f + 1.3f * (c - high(p + sun * (TOP * .35f), pixel)));
+      r = a * (lit * (1 - .62f * shade)) + a * V{.9f, .95f, 1.1f} * .02f; r = mix(r, V{.99f, .87f, .64f} * (lit * (.40f + .88f * rise)), .66f * c);
       { float s = dot(sun, north); if (fabsf(s) > 1e-3f) { float g = -dot(p, north) / s; if (g > 0) { V h = p + sun * g; r = r * (1 - .62f * dense.at(len(h)).x); } } } // The shadow of the rings on the clouds
       float haze = 1 - expf(-powf(t / 1.05f, 2)); r = mix(r, V{.86f, .74f, .52f} * (.06f + .66f * std::max(0.f, l)), clamp(haze * .55f + .5f * powf(1 - mu, 6))); }
     else if (b < 0) { V n = unit(o + e * -b); r = r + V{.66f, .56f, .38f} * (step(-.1f, .35f, dot(n, sun)) * (.6f * expf(-(miss - 1) * 260) + .07f * expf(-(miss - 1) * 45)) * step(0, .25f, -b)); }
@@ -434,28 +494,175 @@ static void earth(int W, const string &out, const string &map) {
   const int MW = 5400, MH = 3300; const float LON0 = -25, LAT1 = 65, RES = 60; vector<uint8_t> m((size_t)MW * MH * 3); FILE *f = fopen(map.c_str(), "rb"); if (!f || fread(m.data(), 1, m.size(), f) != m.size()) { printf("no map\n"); exit(1); } fclose(f);
   float lin[256]; for (int i = 0; i < 256; i++) lin[i] = rgb(i << 16).x; auto px = [&](int x, int y) { x = std::max(0, std::min(MW - 1, x)); y = std::max(0, std::min(MH - 1, y)); uint8_t *p = &m[((size_t)y * MW + x) * 3]; return V{lin[p[0]], lin[p[1]], lin[p[2]]}; };
   auto ground = [&](float lon, float lat) { float x = (lon - LON0) * RES - .5f, y = (LAT1 - lat) * RES - .5f; int i = (int)floorf(x), j = (int)floorf(y); float u = x - i, v = y - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return mix(mix(px(i, j), px(i + 1, j), u), mix(px(i, j + 1), px(i + 1, j + 1), u), v); };
+  // There is no map of heights, but this map was made in winter: ridges are white and valleys are dark. Without snow the light and dark of the land do the same, much weaker. In metres
+  auto blur = [&](vector<float> a, int r) { vector<float> b(a.size()); for (int turn = 0; turn < 2; turn++) { rows(MH, [&](int y) { float s = 0; float *p = &a[(size_t)y * MW], *q = &b[(size_t)y * MW]; for (int x = -r; x <= r; x++) s += p[std::max(0, std::min(MW - 1, x))]; for (int x = 0; x < MW; x++) { q[x] = s / (2 * r + 1); s += p[std::min(MW - 1, x + r + 1)] - p[std::max(0, x - r)]; } });
+      rows(MW, [&](int x) { float s = 0; for (int y = -r; y <= r; y++) s += b[(size_t)std::max(0, std::min(MH - 1, y)) * MW + x]; for (int y = 0; y < MH; y++) { a[(size_t)y * MW + x] = s / (2 * r + 1); s += b[(size_t)std::min(MH - 1, y + r + 1) * MW + x] - b[(size_t)std::max(0, y - r) * MW + x]; } }); } return a; };
+  vector<float> high((size_t)MW * MH); { vector<float> snow(high.size()), light(high.size()); for (size_t i = 0; i < high.size(); i++) { uint8_t *p = &m[i * 3]; float lo = std::min(p[0], std::min(p[1], p[2])) / 255.f, hi = std::max(p[0], std::max(p[1], p[2])) / 255.f; snow[i] = step(.30f, .66f, lo) * step(.70f, .88f, lo / std::max(.01f, hi)); light[i] = p[2] > p[0] * 1.5f && p[0] < 28 ? .12f : std::min(.6f, (p[0] * .3f + p[1] * .6f + p[2] * .1f) / 255.f) * (1 - snow[i]) + .4f * snow[i]; }
+    // Fields and towns are light and dark too, and there the land is flat: the plain from Flanders to Poland, the plain of the Po, Hungary, and Aquitaine
+    auto hilly = [&](size_t i) { float lon = LON0 + (i % MW) / RES, lat = LAT1 - (i / MW) / RES; auto plain = [&](float x, float y, float w, float h) { return 1 - step(.7f, 1.15f, sqrtf(powf((lon - x) / w, 2) + powf((lat - y) / h, 2))); };
+      return 1 - .88f * clamp(std::max(std::max(step(50.2f, 51.6f, lat) * step(1.f, 2.5f, lon) * (1 - step(56.f, 57.5f, lat)), plain(10.2f, 45.1f, 2.9f, .62f)), std::max(plain(20.3f, 46.9f, 2.3f, 1.3f), plain(-.4f, 44.4f, 1.1f, 1.0f)))); };
+    auto s2 = blur(snow, 1), s8 = blur(snow, 6), s30 = blur(snow, 24), l1 = blur(light, 1), l9 = blur(light, 7); for (size_t i = 0; i < high.size(); i++) high[i] = 600 * s2[i] + 1100 * s8[i] + 1200 * s30[i] + setting("LAND", 3800) * (l1[i] - l9[i]) * hilly(i); }
+  auto rise = [&](float lon, float lat) { float x = (lon - LON0) * RES - .5f, y = (LAT1 - lat) * RES - .5f; int i = std::max(1, std::min(MW - 3, (int)floorf(x))), j = std::max(1, std::min(MH - 3, (int)floorf(y))); float u = clamp(x - i), v = clamp(y - j); auto at = [&](int a, int b) { return high[(size_t)b * MW + a]; };
+    auto east = [&](int a, int b) { return (at(a + 1, b) - at(a - 1, b)) / (3706 * cosf(lat * DEG)); }; auto north = [&](int a, int b) { return (at(a, b - 1) - at(a, b + 1)) / 3706; }; return V{mix(mix(east(i, j), east(i + 1, j), u), mix(east(i, j + 1), east(i + 1, j + 1), u), v), mix(mix(north(i, j), north(i + 1, j), u), mix(north(i, j + 1), north(i + 1, j + 1), u), v), 0}; };
+  const float CELL = setting("CELL", 46), SOFT = setting("SOFT", .66f), POPS = setting("POPS", .44f), HEAP = setting("HEAP", 1), WHITE = setting("WHITE", 1.6f);
+  const float STEEP = setting("STEEP", 5), GAIN = setting("GAIN", 5.5f), HAZE = setting("HAZE", .0024f), SHADE = setting("SHADE", .9f), REACH = setting("REACH", 14), RIM = setting("RIM", .95f), LIT = setting("LIT", 2.1f), RICH = setting("RICH", 1.2f);
   const float R = 6371, H = 410, LAT = 47.6f * DEG, LON = 9.0f * DEG, AIM = 158 * DEG; // AIM = compass direction straight ahead
   const V U = {cosf(LAT) * cosf(LON), cosf(LAT) * sinf(LON), sinf(LAT)}, E = {-sinf(LON), cosf(LON), 0}, N = cross(U, E); const V F = N * cosf(AIM) + E * sinf(AIM), S = E * cosf(AIM) - N * sinf(AIM);
   auto globe = [&](V p) { return S * p.x + U * p.y - F * p.z; }; const V o = {0, R + H, 0}, sun = unit(look(38, 24));
   auto spot = [&](float lat, float lon) { lat *= DEG; lon *= DEG; return V{cosf(lat) * cosf(lon), cosf(lat) * sinf(lon), sinf(lat)} * R; }; const V north = spot(43.6f, 11.6f), south = spot(39.8f, 15.6f); // Italy stays free of cloud, or nobody finds the boot
-  auto cloud = [&](V g, float &thick) { V q = g * (1 / 900.f); V w = q + V{fbm(q * 1.4f, 4), fbm(q * 1.4f + V{7, 1, 3}, 4), fbm(q * 1.4f + V{2, 9, 5}, 4)} * .55f; float italy = std::max(expf(-powf(len(g - north) / 420, 2)), expf(-powf(len(g - south) / 420, 2))); float big = fbm(w * 1.5f + V{4.2f, .6f, 1.7f}, 5, .55f) - .60f * italy, mid = fbm(w * 9.f, 6, .58f), fine = fbm(g * (1 / 14.f), 5, .6f); float cells = fbm(g * (1 / 26.f) + V{3, 3, 3}, 7, .64f);
-    float sheet = step(.10f, .46f, big + .32f * mid + .10f * fine), pop = step(.10f, .40f, cells + .35f * fine) * step(-.30f, .20f, big + .5f * mid) * .9f; thick = std::max(sheet * clamp(.55f + 1.1f * mid + .5f * fine), pop); return thick; };
+  auto cloud = [&](V g, float &thick) { V q = g * (1 / 900.f); V w = q + V{fbm(q * 1.4f, 4), fbm(q * 1.4f + V{7, 1, 3}, 4), fbm(q * 1.4f + V{2, 9, 5}, 4)} * .55f; float italy = std::max(expf(-powf(len(g - north) / 420, 2)), expf(-powf(len(g - south) / 420, 2))); float big = fbm(w * 1.5f + V{4.2f, .6f, 1.7f}, 5, .55f) - .60f * italy, mid = fbm(w * 9.f, 6, .58f), fine = fbm(g * (1 / 14.f), 5, .6f); float cells = fbm(g * (1 / CELL) + V{3, 3, 3}, 7, SOFT);
+    float sheet = step(.10f, .46f, big + .32f * mid + .10f * fine), pop = step(.10f, POPS, cells + .35f * fine) * step(-.30f, .20f, big + .5f * mid) * HEAP; thick = std::max(sheet * clamp(.55f + 1.1f * mid + .5f * fine), pop); return thick; };
   auto air = [&](V a, V d, float t, V light, V &through) { // One bounce of sunlight in the air: blue from the air itself, white from haze
-    const int n = 12; float dt = t / n; V sum, sumM; float dr = 0, dm = 0; const V BR = {.0041f, .0095f, .0232f}; const float BM = .0045f; float c = dot(d, light), pr = .0597f * (1 + c * c), g = .76f, pm = .119f * (1 - g * g) * (1 + c * c) / ((2 + g * g) * powf(1 + g * g - 2 * g * c, 1.5f));
+    const int n = 12; float dt = t / n; V sum, sumM; float dr = 0, dm = 0; const V BR = {.0041f, .0095f, .0232f}; const float BM = HAZE; float c = dot(d, light), pr = .0597f * (1 + c * c), g = .76f, pm = .119f * (1 - g * g) * (1 + c * c) / ((2 + g * g) * powf(1 + g * g - 2 * g * c, 1.5f));
     for (int i = 0; i < n; i++) { V p = a + d * ((i + .5f) * dt); float h = std::max(0.f, len(p) - R), r = expf(-h / 8.4f) * dt, q = expf(-h / 1.5f) * dt; dr += r; dm += q; float b = dot(p, light), k = b * b - dot(p, p) + (R + 80) * (R + 80), s = -b + sqrtf(std::max(0.f, k)); if (hit(p, light, R) > 0) continue; float lr = 0, lm = 0; for (int j = 0; j < 4; j++) { V e = p + light * ((j + .5f) * s / 4); float y = std::max(0.f, len(e) - R); lr += expf(-y / 8.4f) * s / 4; lm += expf(-y / 1.5f) * s / 4; }
       V x = BR * (dr + lr); float y = BM * 1.1f * (dm + lm); V z = {expf(-x.x - y), expf(-x.y - y), expf(-x.z - y)}; sum = sum + z * r; sumM = sumM + z * q; }
     V x = BR * dr; float y = BM * 1.1f * dm; through = {expf(-x.x - y), expf(-x.y - y), expf(-x.z - y)}; return (sum * BR * pr + sumM * (BM * pm * .5f)) * 10.f; };
   save("earth", W, out, [&](V d) {
     V c = sky(d, .3f) + sunAt(d, sun, .53f, 1.5f); float b = dot(o, d), TOPR = R + 80, k = b * b - dot(o, o) + TOPR * TOPR; if (b > 0 || k < 0) return c; float t0 = std::max(0.f, -b - sqrtf(k)), t1 = -b + sqrtf(k), t = hit(o, d, R); V see;
     if (t > 0) { V p = o + d * t, g = globe(p), n = unit(g), nn = unit(p); float lat = asinf(n.z) / DEG, lon = atan2f(n.y, n.x) / DEG; V a = ground(lon, lat); float sea = step(1.15f, 1.7f, a.z / std::max(.001f, a.x)) * step(.12f, .05f, a.x); a = a * (1 + .22f * fbm(g * (1 / 3.f), 4) * (1 - sea)); a = mix(a * 1.75f, rgb(0x061a33) * (1 + .15f * fbm(g * (1 / 60.f), 4)), sea * .75f);
-      float l = std::max(0.f, dot(nn, sun)); float th, sh; cloud(g, th); V moved = globe(p + sun * (9.f / std::max(.15f, l))); cloud(moved, sh); V r = a * (l * 1.9f * (1 - .72f * sh) + .05f);
-      V half = unit(sun - d); float nh = std::max(0.f, dot(nn, half)); float rough = .040f * (1 + .45f * fbm(g * (1 / 120.f), 5, .6f)); float glint = expf((nh * nh - 1) / (rough * nh * nh)) / (4 * rough); float fres = .02f + .98f * powf(1 - std::max(0.f, dot(half, d * -1)), 5); r = r + V{1, .93f, .82f} * (sea * glint * fres * .80f * (1 - .8f * sh));
-      V up = globe(p + sun * 5.f); float rim; cloud(up, rim); r = mix(r, V{1, 1, 1} * (.16f + 1.08f * l * (1 - .45f * clamp(rim - .15f))), clamp(th)); V glow = air(o + d * t0, d, t - t0, sun, see); return r * see + glow; }
+      float l = std::max(0.f, dot(nn, sun)); float th, sh; cloud(g, th); V moved = globe(p + sun * (REACH / std::max(.15f, l))); cloud(moved, sh); V tilt = rise(lon, lat), east = unit(cross(V{0, 0, 1}, n)), north_ = cross(n, east), sunG = globe(sun); V slope = unit(n - (east * tilt.x + north_ * tilt.y) * (STEEP * (1 - sea))); float turned = clamp(dot(slope, sunG) / std::max(.08f, dot(n, sunG)), .12f, 2.4f); { float y = .3f * a.x + .6f * a.y + .1f * a.z; a = V{std::max(0.f, y + (a.x - y) * RICH), std::max(0.f, y + (a.y - y) * RICH), std::max(0.f, y + (a.z - y) * RICH)}; } V r = a * (l * LIT * turned * (1 - SHADE * sh) + .05f);
+      V half = unit(sun - d); float nh = std::max(0.f, dot(nn, half)); float rough = setting("ROUGH", .026f) * (1 + .45f * fbm(g * (1 / 120.f), 5, .6f)); float glint = expf((nh * nh - 1) / (rough * nh * nh)) / (4 * rough); float fres = .02f + .98f * powf(1 - std::max(0.f, dot(half, d * -1)), 5); r = r + V{1, .93f, .82f} * (sea * glint * fres * .80f * (1 - .8f * sh));
+      V up = globe(p + sun * setting("UP", 13)); float rim; cloud(up, rim); r = mix(r, V{1, 1, 1} * (.16f + WHITE * l * (1 - RIM * clamp(rim - .15f))), clamp(th)); V glow = air(o + d * t0, d, t - t0, sun, see); float down = dot(nn, d) * -1; return r * see + glow * mix(1.f, GAIN / 10, step(.02f, .30f, down)); } // LIMB
     V glow = air(o + d * t0, d, t1 - t0, sun, see); return c * see + glow; });
+}
+
+// --- Earth in the night: 230 km high on the first round of Sputnik, just before the sun comes up ahead -------------------
+// what = 0: in the dark, with the first light of the day along the horizon. 1: what the sun adds when it is up. Its alpha tells when that
+// light arrives there: NAME_when.pgm, white is first.
+static void dawn(int W, const string &out, bool sunny) {
+  const float R = 6371, H = setting("HEIGHT", 230), YAW = setting("SUNYAW", 17), LOW = setting("LOW", sunny ? -11.f : -19.6f), AIR = setting("AIR", 2.1f); // The horizon lies 15 degrees below you. AIR makes the air this much higher than it is, or its colours would be a line
+  const V o = {0, R + H, 0}, sun = unit(look(YAW, LOW)), moon = unit(look(YAW - 158, 47));
+  auto air = [&](V a, V d, float t, V light, V &through) { // One bounce of sunlight in the air, and the ozone that keeps the last light blue
+    const int n = 40; float dt = t / n; V sum, sumM; float dr = 0, dm = 0, dz = 0; const V BR = V{.0050f, .0118f, .0280f} * (1 / AIR), BO = V{.00165f, .00300f, .00022f} * (.55f / AIR); const float BM = .0100f / AIR; float c = dot(d, light), pr = .0597f * (1 + c * c), g = .74f, pm = .119f * (1 - g * g) * (1 + c * c) / ((2 + g * g) * powf(1 + g * g - 2 * g * c, 1.5f));
+    auto ozone = [&](float h) { return std::max(0.f, 1 - fabsf(h / AIR - 25) / 15); };
+    for (int i = 0; i < n; i++) { V p = a + d * ((i + .5f) * dt); float h = std::max(0.f, len(p) - R), r = expf(-h / (8.4f * AIR)) * dt, q = expf(-h / (1.9f * AIR)) * dt; dr += r; dm += q; dz += ozone(h) * dt;
+      float b = dot(p, light), k = b * b - dot(p, p) + (R + 90 * AIR) * (R + 90 * AIR), s = -b + sqrtf(std::max(0.f, k)); if (b < 0 && dot(p, p) - b * b < R * R) continue; float lr = 0, lm = 0, lz = 0; const int m = 14; for (int j = 0; j < m; j++) { V e = p + light * ((j + .5f) * s / m); float y = std::max(0.f, len(e) - R); lr += expf(-y / (8.4f * AIR)) * s / m; lm += expf(-y / (1.9f * AIR)) * s / m; lz += ozone(y) * s / m; }
+      V x = BR * (dr + lr) + BO * (dz + lz); float y = BM * 1.1f * (dm + lm); V z = {expf(-x.x - y), expf(-x.y - y), expf(-x.z - y)}; sum = sum + z * r; sumM = sumM + z * q; }
+    V x = BR * dr + BO * dz; float y = BM * 1.1f * dm; through = {expf(-x.x - y), expf(-x.y - y), expf(-x.z - y)}; return (sum * BR * pr + sumM * (BM * pm * .5f)) * 10.f; };
+  auto cloud = [&](V p) { V q = p * (1 / 620.f); V w = q + V{fbm(q * 1.5f + V{3, 1, 8}, 4), fbm(q * 1.5f + V{7, 1, 3}, 4), fbm(q * 1.5f + V{2, 9, 5}, 4)} * .6f; float big = fbm(w * 1.7f + V{1.2f, .6f, 4.7f}, 5, .55f), mid = fbm(w * 8.f, 6, .58f), cells = fbm(p * (1 / 17.f) + V{3, 3, 3}, 7, .62f);
+    return clamp(std::max(step(-.02f, .38f, big + .34f * mid), step(.05f, .36f, cells) * step(-.32f, .12f, big + .5f * mid) * .9f)); };
+  const float power = setting("POWER", sunny ? 2.1f : 9.f);
+  vector<uint8_t> when; const int WW = 2048, WH = 1024;
+  save(sunny ? "dawn_sun" : "dawn", W, out, [&](V d) {
+    float b = dot(o, d), TOPR = R + 90 * AIR, k = b * b - dot(o, o) + TOPR * TOPR; V c = sunny ? sunAt(d, sun, .62f, setting("GLARE", 6), {1, .82f, .57f}) : sky(d, .55f);
+    if (b > 0 || k < 0) return c; float t0 = std::max(0.f, -b - sqrtf(k)), t1 = -b + sqrtf(k), t = hit(o, d, R); V see;
+    if (t > 0) { V p = o + d * t, n = unit(p); float thick = cloud(p); float l = dot(n, sun), low = step(-.115f, .10f, l); low *= low; V r;
+      if (sunny) { float lump = cloud(p + sun * 26.f); V tint = mix(mix(V{.62f, .30f, .52f}, V{1, .40f, .20f}, step(-.10f, -.015f, l)), V{1, .78f, .52f}, step(.0f, .10f, l)); r = tint * (thick * low * 1.5f * (1.25f - .8f * lump)) + V{.05f, .06f, .10f} * low; }
+      else { float m = std::max(0.f, dot(n, moon)), lump = cloud(p + moon * 9.f); r = mix(V{.0022f, .0044f, .0100f}, V{.052f, .066f, .098f} * (1.2f - .55f * lump), thick) * (m * .9f + .12f); }
+      V glow = air(o + d * t0, d, t - t0, sun, see); return r * see + glow * power; }
+    V glow = air(o + d * t0, d, t1 - t0, sun, see); return c * see + glow * power; });
+  if (!sunny) return;
+  when.resize(WW * WH); rows(WH, [&](int y) { for (int x = 0; x < WW; x++) { float a = ((x + .5f) / WW - .5f) * 2 * PI, b = (.5f - (y + .5f) / WH) * PI; V d = {sinf(a) * cosf(b), sinf(b), -cosf(a) * cosf(b)}; float t = hit(o, d, R); V p = t > 0 ? o + d * t : d * 2200; float far = dot(p, unit(look(YAW, 0))); when[y * WW + x] = (uint8_t)(255 * clamp(.12f + .88f * step(-1500, 2100, far))); } });
+  FILE *f = fopen((out + "dawn_when.pgm").c_str(), "wb"); fprintf(f, "P5\n%d %d\n255\n", WW, WH); fwrite(when.data(), 1, when.size(), f); fclose(f);
+}
+
+// --- Below the clouds of Jupiter: a canyon between walls of cloud, some tens of metres wide in the painter's world. High above you there is a
+// strip of sky, and one beam of sunlight comes in. Below you the gas gets thicker and hotter and there is no ground, so the walls get lost in
+// dark red haze. With FRONT only the pillars of cloud beside the deck. With FLASHES the light of four strikes of lightning in the deep. ------
+static const vector<Mound> MOUNDS_DEEP{{-46, 6.4f, -2.3f, 1.35f}, {-68, 5.2f, -1.2f, 1.30f}, {-95, 5.6f, -.35f, 1.75f}, {-124, 6.6f, .7f, 2.05f}, {-156, 5.8f, -.7f, 1.70f}, {176, 6.2f, -.2f, 1.75f}, {146, 5.3f, -1.1f, 1.45f}, {118, 5.8f, -.1f, 1.70f}, {94, 6.9f, -1.2f, 1.45f}};
+static void deep(int W, const string &out, bool flashes) {
+  const V sun = look(-38, 58); const float RIM = 62, ROOF = 100; // Where the walls end, and the pale haze above them
+  const CloudField front = besideDeck(MOUNDS_DEEP, 12.9f);
+  // The walls bend, and towers stand out of them on both sides, so that you never see the end of the canyon
+  struct Tower { float x, z, wide, top; }; const vector<Tower> towers{{-41, -70, 15, 22}, {43, -104, 19, 46}, {-34, -158, 21, 52}, {53, -52, 12, -6}, {33, -228, 27, 66}, {-40, -300, 34, 84}, {4, -430, 56, 88}, {-47, -10, 10, 8}, {45, 36, 14, 30}, {-26, 74, 22, 52}};
+  auto canyon = [&](V p, int n) {
+    const float bend = 15 * sinf(p.z / 58 + .5f) + 9 * sinf(p.z / 23 + 2) * step(20, 90, fabsf(p.z)), half = 35 + 7 * sinf(p.z / 37 + 1) + 8 * noise({p.x / 40, p.y / 26, p.z / 31}) + 17 * step(-14, -80, p.y) - 13 * step(18, 60, p.y);
+    float f = fabsf(p.x - bend) - half; f = std::max(f, p.z - 66 + 8 * noise({p.x / 19, p.y / 19, 5})); // Behind you it is closed
+    for (auto &o : towers) { const float a = sqrtf((p.x - o.x) * (p.x - o.x) + (p.z - o.z) * (p.z - o.z)) / o.wide, y = std::max(0.f, (p.y - o.top) / o.wide + .8f); f = std::max(f, (1 - sqrtf(a * a + y * y * .8f)) * o.wide * (1 + .25f * step(0, -60, p.y))); }
+    // Layers of cloud, one above the other: ledges that stick out
+    const float ledge = p.y + 5 * noise({p.x / 33, 3, p.z / 33}); f += 5.5f * (expf(-powf((ledge - 31) / 6, 2)) + .8f * expf(-powf((ledge + 13) / 5, 2)) + .9f * expf(-powf((ledge + 47) / 8, 2)));
+    f = std::min(f, (RIM + 11 * noise({p.x / 30, 9, p.z / 30}) - p.y) * .8f); if (f < -13) return f + 6; // Nothing but air here
+    return f + 6.2f * CloudField::heads({p.x / 13 + 12.9f, p.y / 11, p.z / 13}, n, .52f); };
+  auto inside = [&](V p, int n) { return FRONT ? front.inside(p, n) : canyon(p, n); };
+  auto between = [&](V p, V to, int steps, float first, int n, float most = 1e9f) { float tau = 0, s = first, at = 0; for (int j = 0; j < steps && at < most; j++) { const float g = inside(p + to * (at + s * .5f), j < 3 ? n : std::min(n, 3)); tau += clamp(g / (FRONT ? .5f : 2.2f)) * s; at += s; s *= 1.8f; } return tau; };
+  auto thickAir = [&](float y) { return expf(-(y - 10) / 46); }; // Compared with the air at 10 m
+  auto haze = [&](float y) { return mix(mix(V{.0085f, .0018f, .0007f}, V{.105f, .030f, .0095f}, step(-128, -26, y)), mix(V{.34f, .195f, .100f}, V{.86f, .76f, .62f}, step(26, 92, y)), step(-50, 36, y)); }; // Its colour: from pale to dark red
+  auto colour = [&](V p, float f) { const float d = p.y + 13 * noise({p.x / 31 + 7, p.y / 14, p.z / 31}) + 6 * noise({p.x / 9, p.y / 6 + 3, p.z / 9}); // Ammonia ice above, then brown clouds, and in the deep the blue-white ones of water
+    V c = mix(rgb(0x9c4b2a), rgb(0xcf8e5a), step(-40, 2, d)); c = mix(c, rgb(0xefd0a0), step(-2, 24, d)); c = mix(c, rgb(0xfdf5e6), step(20, 46, d)); c = mix(c, rgb(0xb9b2b4), .75f * step(-34, -50, d)); return c * (1 - .16f * clamp(.4f - f * .1f)); };
+  struct Light { V at; float reach, power; }; const vector<Light> strikes{{{-13, -66, -58}, 26, 1.5f}, {{21, -78, -128}, 38, 1.9f}, {{8, -60, 30}, 22, 1.2f}, {{-19, -84, -236}, 60, 2.4f}};
+  auto trace = [&](V d, int size, V &c, float *light, float &left, float &depth) {
+    const float pixel = 2 * PI / size, glow = .55f * phase(dot(d, sun), .60f) + .45f * phase(dot(d, sun), -.18f), END = FRONT ? 11.f : 460.f, seedOf = hash((int)(d.x * 9e4f), (int)(d.y * 9e4f), (int)(d.z * 9e4f)) % 1000 / 1000.f; float t = FRONT ? 2.4f : 9, sum = 0, weight = 0, seen = 1, beam = 0;
+    for (int i = 0; i < 420 && t < END && left > .012f; i++) { const V p = d * t; if (!FRONT && (p.y > ROOF || p.y < -150)) break; const float wide = t * pixel; const int n = FRONT ? (wide > .035f ? 6 : 7) : wide > .5f ? 3 : wide > .22f ? 4 : wide > .09f ? 5 : wide > .04f ? 6 : 7; const float f = inside(p, n);
+      const float jump = f <= 0 ? std::min(FRONT ? 3.f : 9.f, std::max(.05f + .004f * t, -f * (FRONT ? .42f : .50f))) : FRONT ? stepIn(t) : .22f + .010f * t;
+      if (!FRONT) { // The air: it takes the colour of the depth that you look into, and where the sun comes in you see the beam
+        const float much = thickAir(p.y) / 330 * jump; if (much > 1e-4f) { const float share = left * (1 - expf(-much)); V a = haze(p.y); if (flashes) { for (int s = 0; s < 4; s++) { const V e = strikes[s].at - p; const float r = strikes[s].reach; light[s] += share * strikes[s].power * .30f * r * r / (dot(e, e) * 2.2f + r * r); } }
+          else { if (i % 3 == 0) beam = expf(-between(p + sun * (2 * seedOf), sun, 5, 2.4f, 3) * .5f) * expf(-std::max(0.f, RIM - p.y) / 68); c = c + (a * mix(.26f, .88f, step(-66, 12, p.y)) + V{1.f, .78f, .50f} * (.24f * beam * glow * step(-52, 26, p.y))) * share; } left *= expf(-much); } }
+      if (f <= 0) { t += jump; continue; }
+      const float k = FRONT ? clamp(f / .16f) : clamp(f / (.9f + .012f * t)), a = 1 - expf(-k * (FRONT ? 9.f : 1.5f) * jump), share = left * a, hollow = FRONT ? crease(front, p) : 1.f, open = expf(-std::max(0.f, f) * (FRONT ? .55f : .16f)) * hollow;
+      if (flashes) for (int s = 0; s < 4; s++) { const Light &l = strikes[s]; const V e = l.at - p; const float away = len(e), q = l.power * l.reach * l.reach / (away * away + l.reach * l.reach); if (q < .012f) continue; const float tau = between(p, e * (1 / away), 5, FRONT ? .3f : 1.6f, 4, away) * (FRONT ? 1.f : .30f); light[s] += share * q * (FRONT ? .45f : 1.f) * (.62f * expf(-tau * .9f) + .22f * expf(-tau * .22f)); }
+      else { const float tau = between(p, sun, FRONT ? 6 : 6, FRONT ? .06f : .9f, FRONT ? 6 : std::min(5, n)) * (FRONT ? 3.4f : .42f), down = expf(-std::max(0.f, RIM - p.y) / 74), up = step(-70, 74, p.y), folds = FRONT ? .10f + .95f * hollow * hollow : 1.f;
+        V l = V{1.f, .86f, .64f} * ((FRONT ? 1.72f : 2.05f) * down * folds * glow * (.62f * expf(-tau * 1.1f) + .28f * expf(-tau * .30f) + .07f * expf(-tau * .06f))); // The sun
+        const float above = FRONT ? 1.f : .30f + 1.15f * expf(-between(p, {.18f, .98f, 0}, 4, 1.1f, std::min(5, n)) * .34f); // Billows are lighter on top, also in the shadow
+        l = l + V{.50f, .40f, .29f} * (above * open * (.05f + .95f * up * up)) + V{.150f, .046f, .016f} * (open * (.75f - .4f * up)); // The strip of sky above, and the glow of the haze below
+        c = c + l * colour(p, f) * share; }
+      sum += t * share; weight += share; left *= 1 - a; t += jump; }
+    depth = weight > .02f ? sum / weight : 0; };
+  auto space = [&](V d) { const float up = d.y > 0 ? 1.f : 0.f; V c = haze(d.y > 0 ? 40 + 80 * d.y : -128) * mix(.42f, 1.0f, step(-.2f, .9f, d.y)); const float a = acosf(clamp(dot(d, sun), -1, 1)) / DEG; return c + V{1.f, .86f, .62f} * (up * (.85f * expf(-a / 5) + .30f * expf(-a / 16))) + V{.05f, .04f, .03f} * (up * fbm(d * 7.f, 6, .6f)); };
+  const int H = W / 2; const string name = out + "jupiter_deep"; auto ray = [&](float x, float y) { const float u = (x / W - .5f) * 2 * PI, v = (.5f - y / H) * PI; return V{sinf(u) * cosf(v), sinf(v), -cosf(u) * cosf(v)}; };
+  if (flashes) { vector<uint8_t> img((size_t)W * H * 4); rows(H, [&](int y) { for (int x = 0; x < W; x++) { V c; float l[4] = {}, left = 1, depth; trace(ray(x + .5f, y + .5f), W, c, l, left, depth); const float e = FRONT ? std::max(1 - left, 1e-3f) : 1; for (int s = 0; s < 4; s++) img[((size_t)y * W + x) * 4 + s] = 255 * sqrtf(clamp(l[s] / e)) + .5f; } }); savePam(name + (FRONT ? "_front" : "") + "_flash.pam", W, H, img); return; }
+  if (FRONT) { vector<uint8_t> img((size_t)W * H * 4); vector<float> far(1024 * 512);
+    rows(H, [&](int y) { for (int x = 0; x < W; x++) { V c; float a = 0, z = 0, w = 0; for (int s = 0; s < 4; s++) { float left = 1, depth = 0, none[4]; trace(ray(x + (s % 2 + .5f) / 2, y + (s / 2 + .5f) / 2), W * 2, c, none, left, depth); a += 1 - left; z += depth * (1 - left); w += 1 - left; }
+        a *= .25f; if (a > .985f) a = 1; const float e = std::max(a, 1e-3f); c = film(c * (.25f / e)); const float grain = ((hash(x, y, 3) & 255) / 255.f - .5f) / 255; uint8_t *p = &img[((size_t)y * W + x) * 4]; p[0] = code(c.x + grain * c.x); p[1] = code(c.y + grain * c.y); p[2] = code(c.z + grain * c.z); p[3] = 255 * a + .5f; const int k = std::max(1, W / 1024); if (x % k == 0 && y % k == 0) far[(size_t)(y / k) * 1024 + x / k] = a > .05f ? z / w : 0; } });
+    savePam(name + "_front.pam", W, H, img); saveDepth(name + "_front_depth.f32", far); return; }
+  save("jupiter_deep", W, out, [&](V d) { V c; float left = 1, depth, none[4]; trace(d, W, c, none, left, depth); return c + space(d) * left; }, W > 5000 ? 1 : 2);
+}
+
+// --- Above the north pole of Jupiter, 13,000 km high, on the way of Juno. Eight storms stand around a ninth, as Juno saw them in 2017: each is as
+// wide as a continent. The Sun never gets high here, so half of the pole is in the night. The polar lights are not in the picture: they move.
+// With GLOW the light that they throw on the clouds, and jupiter_pole_lights.json with where they hang. --------------------------------------
+static void pole(int W, const string &out, bool glow) {
+  const float D = setting("HEIGHT", 1.18f), tilt = setting("TILT", -55), AHEAD = setting("AHEAD", 6) * DEG; const V centre = look(0, tilt) * D, up = unit(centre * -1), away = unit(look(0, tilt + 90)), right = cross(away, up);
+  const V axis = up * cosf(AHEAD) + away * sinf(AHEAD), north0 = away * cosf(AHEAD) - up * sinf(AHEAD); // The pole itself lies a little ahead of the point below you
+  const V sun = unit(axis * setting("SUN", .085f) + right * -.86f + north0 * -.50f); // Io itself is not here: in the game it is a real ball
+  struct Storm { float x, y, r, s; }; vector<Storm> storms{{.35f, -.2f, 1.75f, 1.f}}; // In degrees from the pole, how wide and how strong
+  for (int i = 0; i < 8; i++) { const float a = (i * 45 + 14 + 5 * sinf(i * 2.3f)) * DEG, r = 6.45f + .42f * sinf(i * 1.9f + 1); storms.push_back({r * sinf(a), r * cosf(a), (i % 2 ? 1.62f : 1.95f) + .12f * sinf(i * 5.f), 1.f}); }
+  auto rnd = [](int i, int k) { return (hash(i, k, 91) & 0xffff) / 65535.f; }; vector<Storm> small; for (int i = 0; i < 230; i++) { const float a = rnd(i, 1) * 2 * PI, r = 10.5f + 34 * powf(rnd(i, 2), .75f); small.push_back({r * sinf(a), r * cosf(a), .35f + 1.0f * rnd(i, 3) * rnd(i, 4), rnd(i, 5) < .62f ? 1.f : -1.f}); }
+  const float REACH = 50; const int N = std::min(4096, W / 2); const float STEP = 2 * REACH / N;
+  auto stream = [&](float x, float y) { float p = 0; for (auto &o : storms) { const float q = ((x - o.x) * (x - o.x) + (y - o.y) * (y - o.y)) / (o.r * o.r); if (q < 16) p -= 1.55f * o.r * o.r * o.s * expf(-q * .62f); } for (auto &o : small) { const float dx = x - o.x, dy = y - o.y, q = (dx * dx + dy * dy) / (o.r * o.r); if (q < 9) p -= 1.1f * o.r * o.r * o.s * expf(-q); }
+    const float r = sqrtf(x * x + y * y), calm = step(6, 14, r); p += (.5f + .8f * calm) * (1.1f * noise({x / 4.6f, y / 4.6f, 1}) + .42f * noise({x / 2.1f, y / 2.1f, 9}) + .15f * noise({x / .9f, y / .9f, 21}) + .05f * noise({x / .4f, y / .4f, 33})); return p + 1.1f * sinf(r * .55f) * step(14, 26, r); }; // Further out the winds blow around the pole, in rings
+  Grid psi(N + 1, N + 1, 1); rows(N + 1, [&](int j) { for (int i = 0; i <= N; i++) *psi.at(i, j) = stream(-REACH + STEP * i, -REACH + STEP * j); }); Grid wind(N, N, 2); rows(N, [&](int j) { for (int i = 0; i < N; i++) { wind.at(i, j)[0] = -(*psi.at(i, j + 1) - *psi.at(i, j)) / STEP; wind.at(i, j)[1] = (*psi.at(i + 1, j) - *psi.at(i, j)) / STEP; } });
+  auto blow = [&](float x, float y, float *v) { wind.get((x + REACH) / STEP - .5f, (y + REACH) / STEP - .5f, v); };
+  Grid from(N, N, 6); rows(N, [&](int j) { for (int i = 0; i < N; i++) { float sx = -REACH + STEP * (i + .5f), sy = -REACH + STEP * (j + .5f), v[2], *o = from.at(i, j); auto back = [&](int n, float dt) { for (int k = 0; k < n; k++) { blow(sx, sy, v); const float ax = sx - v[0] * dt / 2, ay = sy - v[1] * dt / 2; blow(ax, ay, v); sx -= v[0] * dt; sy -= v[1] * dt; } }; back(26, .035f); o[4] = sx; o[5] = sy; back(46, .045f); o[2] = sx; o[3] = sy; back(90, .06f); o[0] = sx; o[1] = sy; } });
+  auto clouds = [&](float x, float y, float pixel, V &c) {
+    const float gx = (x + REACH) / STEP - .5f, gy = (y + REACH) / STEP - .5f; float o[6], a[6], b[6], m[6]; from.smooth(gx, gy, o); from.get(gx + .5f, gy, a); from.get(gx, gy + .5f, b); from.get(gx, gy, m); auto spread = [&](int k) { return std::max(std::max(fabsf(a[k] - m[k]), fabsf(a[k + 1] - m[k + 1])), std::max(fabsf(b[k] - m[k]), fabsf(b[k + 1] - m[k + 1]))) / (.5f * STEP) * pixel; }; const float p0 = spread(0), p1 = spread(2), p2 = spread(4);
+    const float r = sqrtf(x * x + y * y), old = detail({o[0] / 2.6f, o[1] / 2.6f, 3}, 8, .60f, p0 / 2.6f), mid = detail({o[2] / 1.5f, o[3] / 1.5f, 11}, 9, .60f, p1 / 1.5f), fresh = detail({o[4] * 1.5f + 1.2f * mid, o[5] * 1.5f, 23}, 9, .62f, p2 * 1.5f), fine = detail({o[4] * 5.5f, o[5] * 5.5f + mid, 37}, 7, .68f, p2 * 5.5f);
+    c = mix(rgb(0x5f7387), rgb(0x8f9ca5), clamp(.5f + 1.2f * old)); c = mix(c, rgb(0xb79a7c), step(9, 30, r + 7 * old) * (.55f + .5f * clamp(.5f + mid))); c = mix(c, rgb(0x3e5266), .75f * step(.05f, .42f, -mid - .4f * old)); // Blue-grey at the pole, brown further away
+    const float white = step(.02f, .46f, mid + .55f * fresh), top = step(.10f, .60f, fresh + .3f * mid); c = mix(c, rgb(0xd6d9d8), white * .70f); c = mix(c, rgb(0xfaf6ee), top * .72f); float in = 0, eye = 0; for (auto &s : storms) { const float q = sqrtf((x - s.x) * (x - s.x) + (y - s.y) * (y - s.y)) / s.r; in = std::max(in, 1 - step(.55f, 1.25f, q)); eye = std::max(eye, expf(-powf(q / .13f, 2))); }
+    c = mix(c, c * V{.90f, 1.0f, 1.12f}, in * .6f) * (1 + .34f * mid + .26f * fresh + .30f * fine); c = mix(c, rgb(0x2c3a48), eye * .8f); c = {std::max(0.f, c.x), std::max(0.f, c.y), std::max(0.f, c.z)}; return .62f * mid + .50f * white + .46f * top + .26f * fresh + .10f * fine - .7f * eye + .28f * in; };
+  auto place = [&](V n, float &x, float &y) { const float a = acosf(clamp(dot(n, axis), -1, 1)) / DEG, e = dot(n, right), f = dot(n, north0), k = a / std::max(1e-6f, sqrtf(e * e + f * f)); x = e * k; y = f * k; };
+  auto onBall = [&](float x, float y) { const float a = sqrtf(x * x + y * y), k = sinf(a * DEG) / std::max(1e-6f, a); return axis * cosf(a * DEG) + right * (x * k) + north0 * (y * k); };
+  // The polar lights, in degrees from the pole: a circle that is not quite round and not quite in the middle. Outside it, on the field lines of Io, is a spot with a tail
+  auto oval = [&](float q, float &x, float &y) { const float r = 13.4f - 1.3f * cosf(q - 1) + .6f * cosf(2 * q + .7f) + .3f * sinf(5 * q + 1); x = .3f + r * sinf(q); y = r * cosf(q); };
+  auto tail = [&](float k, float &x, float &y) { const float q = (60 - 50 * k) * DEG, r = 21.5f + .8f * k + .25f * sinf(k * 19); x = r * sinf(q); y = r * cosf(q); }; // From the spot (0) to the end of its tail (1)
+  if (glow) {
+    const float HIGH = .012f; const int RING = 240, TAIL = 60; vector<V> ring, trail; for (int i = 0; i < RING; i++) { float x, y; oval(2 * PI * i / RING, x, y); ring.push_back(onBall(x, y) * (1 + HIGH)); } for (int i = 0; i < TAIL; i++) { float x, y; tail(i / (TAIL - 1.f), x, y); trail.push_back(onBall(x, y) * (1 + HIGH)); }
+    const int H = W / 2; vector<uint8_t> img((size_t)W * H * 4);
+    rows(H, [&](int j) { for (int i = 0; i < W; i++) { uint8_t *to = &img[((size_t)j * W + i) * 4]; to[0] = to[1] = to[2] = to[3] = 0; const float u = ((i + .5f) / W - .5f) * 2 * PI, v = (.5f - (j + .5f) / H) * PI; const V d = {sinf(u) * cosf(v), sinf(v), -cosf(u) * cosf(v)};
+      const float b = dot(centre, d), miss = sqrtf(std::max(0.f, D * D - b * b)); if (b < 0 || miss > 1) continue; const float t = b - sqrtf(1 - miss * miss); const V n = unit(d * t - centre); float x, y; place(n, x, y); if (x * x + y * y > 38 * 38) continue;
+      const float mu = std::max(1e-3f, dot(n, d * -1)), pixel = t * (2 * PI / W) / DEG * std::min(5.f, powf(mu, -.6f)), e = std::max(.045f, pixel); V a, z; clouds(x, y, pixel, a); const float o = clouds(x, y, e, z), px = (clouds(x + e, y, e, z) - o) / e, py = (clouds(x, y + e, e, z) - o) / e;
+      const V ex = unit(onBall(x + .05f, y) - onBall(x - .05f, y)), ny = unit(onBall(x, y + .05f) - onBall(x, y - .05f)); auto soft = [](float g) { g *= .30f; return g / (1 + .6f * fabsf(g)); }; const V m = unit(n - ex * soft(px) * .34f - ny * soft(py) * .34f);
+      auto from = [&](V at) { const V w = at - n; const float q = dot(w, w); return std::max(0.f, dot(m, w) / sqrtf(q) + .08f) / (q + .00035f); }; float circle = 0, spot = 0; for (const V &at : ring) circle += from(at); for (int k = 0; k < TAIL; k++) spot += from(trail[k]) * ((k < 3 ? 5.f : 0.f) + powf(1 - k / (TAIL - 1.f), 1.6f));
+      const float bright = .3f * a.x + .4f * a.y + .3f * a.z, dark = step(.20f, -.02f, dot(n, sun)); to[0] = 255 * sqrtf(clamp(circle * bright * .62e-4f * (.25f + .75f * dark))) + .5f; to[1] = 255 * sqrtf(clamp(spot * bright * 1.15e-4f)) + .5f; } });
+    savePam(out + "jupiter_pole_flash.pam", W, H, img);
+    FILE *f = fopen((out + "jupiter_pole_lights.json").c_str(), "w"); auto point = [&](float x, float y, float h) { const V p = unit(centre + onBall(x, y) * (1 + h)); fprintf(f, "%.5f,%.5f,%.5f", p.x, p.y, -p.z); }; // Seen from the eyes, with +Z ahead
+    auto band = [&](const char *name, int count, std::function<void(float, float &, float &)> way, std::function<float(float, V)> light) { fprintf(f, "\"%s\":[", name); for (int i = 0; i <= count; i++) { float x, y; way(i / (float)count, x, y); const V n = onBall(x, y); fprintf(f, "%s[", i ? "," : ""); point(x, y, .003f); fprintf(f, ","); point(x, y, .036f); fprintf(f, ",%.3f]", light(i / (float)count, n)); } fprintf(f, "]"); };
+    fprintf(f, "{"); band("oval", 300, [&](float k, float &x, float &y) { oval(k * 2 * PI, x, y); }, [&](float, V n) { return .16f + .84f * step(.17f, -.03f, dot(n, sun)); }); fprintf(f, ","); band("spot", 60, tail, [&](float k, V) { return step(0, .05f, k) * (1.9f * expf(-k * 24) + .62f * powf(1 - k, 1.6f)); }); fprintf(f, "}\n"); fclose(f); return; }
+  auto paint = [&](V d) {
+    V c = sky(d, .85f) + sunAt(d, sun, .103f, .8f);
+    const float b = dot(centre, d), miss = sqrtf(std::max(0.f, D * D - b * b)); if (b < 0) return c;
+    if (miss > 1) { const V n = unit(d * b - centre); const float l = step(-.14f, .3f, dot(n, sun)), h = miss - 1; return c * (1 - .8f * l * expf(-h * 700)) + V{.52f, .56f, .62f} * (l * .55f * expf(-h * 700)) + V{.22f, .33f, .48f} * (l * .22f * expf(-h * 190)); }
+    const float t = b - sqrtf(1 - miss * miss); const V n = unit(d * t - centre); float x, y; place(n, x, y); const float mu = std::max(1e-3f, dot(n, d * -1)), l0 = dot(n, sun), pixel = t * (2 * PI / W) / DEG * std::min(5.f, powf(mu, -.6f)), e = std::max(.045f, pixel); V a, z; clouds(x, y, pixel, a); const float o = clouds(x, y, e, z), px = (clouds(x + e, y, e, z) - o) / e, py = (clouds(x, y + e, e, z) - o) / e;
+    const V ex = unit(onBall(x + .05f, y) - onBall(x - .05f, y)), ny = unit(onBall(x, y + .05f) - onBall(x, y - .05f)); auto soft = [](float v) { v *= .30f; return v / (1 + .6f * fabsf(v)); }; const float relief = .13f + .30f * step(.0f, .30f, l0); const V m = unit(n - ex * soft(px) * relief - ny * soft(py) * relief);
+    float shade = 1; { const V flat = sun - n * l0; const float f = len(flat), sx = dot(flat, ex) / f, sy = dot(flat, ny) / f, rise = std::max(.07f, l0) / f; for (int i = 1; i <= 5; i++) { const float s = .10f * i * i; V q; const float h = clouds(x + sx * s, y + sy * s, std::max(e, .05f * i), q); shade = std::min(shade, 1 - .45f * clamp((h - o - rise * s * 5.5f) * 1.1f)); } } // Tall clouds throw long shadows here
+    const float l = std::max(0.f, (dot(m, sun) + .10f) / 1.10f) * step(-.055f, .10f, l0); V r = a * (powf(l, .72f) * setting("BRIGHT", 2.05f) * shade * (.52f + .48f * powf(mu, .42f))); r = r + a * V{.0105f, .0170f, .0300f} * setting("NIGHT", 1.f) * (.7f + .5f * powf(mu, .5f)) * (1 + .9f * o); // In the night only the stars and the moons shine
+    r = r * mix(V{1, 1, 1}, V{1.28f, .80f, .55f}, .60f * expf(-powf((l0 - .03f) / .07f, 2))); return mix(r, V{.44f, .50f, .58f} * std::max(0.f, l0 * 1.4f + .10f), .55f * powf(1 - mu, 4)); };
+  save("jupiter_pole", W, out, paint);
+  saveFlow("jupiter_pole", out, [&](V d, V &e) { const float b = dot(centre, d), miss = sqrtf(std::max(0.f, D * D - b * b)); if (b < 0 || miss > .995f) return false; const float t = b - sqrtf(1 - miss * miss); const V n = unit(d * t - centre); float x, y, v[2]; place(n, x, y); blow(x, y, v); e = unit(centre + onBall(x + v[0] * .12f, y + v[1] * .12f)); return true; });
 }
 
 int main(int n, char **a) {
   string what = a[1], out = a[3]; NEAR = what.find("_voyager") != string::npos; if (NEAR) what = what.substr(0, what.find("_voyager")); int W = atoi(a[2]); makeStars();
-  if (what == "jupiter") jupiter(W, out); if (what == "clouds") clouds(W, out); if (what == "night") night(W, out, false); if (what == "flashes") night(W, out, true); if (what == "shadow") shadow(W, out, false); if (what == "sunlight") shadow(W, out, true); if (what == "wisps") wisps(W, out); if (what == "saturn") saturn(W, out); if (what == "saturn_gap") saturnGap(W, out); if (what == "uranus") uranus(W, out); if (what == "neptune") neptune(W, out); if (what == "earth") earth(W, out, a[4]);
+  if (what.rfind("front_", 0) == 0) { FRONT = true; what = what.substr(6); } // The heads of cloud beside the deck: front_clouds, front_night, front_flashes, front_shadow, front_sunlight
+  if (what == "jupiter") jupiter(W, out); if (what == "clouds") clouds(W, out); if (what == "row") row(W, out); if (what == "night") night(W, out, false); if (what == "flashes") night(W, out, true); if (what == "shadow") shadow(W, out, false); if (what == "sunlight") shadow(W, out, true); if (what == "wisps") wisps(W, out); if (what == "deep") deep(W, out, false); if (what == "deepflashes") deep(W, out, true); if (what == "pole") pole(W, out, false); if (what == "poleglow") pole(W, out, true); if (what == "saturn") saturn(W, out); if (what == "saturn_gap") saturnGap(W, out); if (what == "uranus") uranus(W, out); if (what == "neptune") neptune(W, out); if (what == "earth") earth(W, out, a[4]); if (what == "dawn") dawn(W, out, false); if (what == "dawn_sun") dawn(W, out, true);
   if (what == "stars") save("stars", W, out, [](V d) { return sky(d); });
 }

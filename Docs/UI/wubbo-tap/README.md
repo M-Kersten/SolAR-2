@@ -19,11 +19,13 @@ Built on 25 December 2026, at the request of the user: a tap on Wubbo has to be 
 | While the player places the Sun | He explains it again |
 | **Another tap** | He tells something about this planet, about space, or about his name. The tap after that shows the way again |
 | He holds a poster, or holds out his hand | Yes |
-| He has something in his hands, somebody else talks, or the passport is open | He giggles |
+| He has something in his hands, somebody else talks, or the passport is open | He giggles, without a sound |
 
 The way back to space is still on the signpost and in the passport.
 
 ![Everything seen: shall we fly on?](images/leave.jpg)
+
+**A hand that stays with him after a yes is no tap,** since 26 December 2026. It first has to be away from him for a second. Otherwise he would giggle while the player holds his hand in the dark.
 
 ## His chest icon
 
@@ -55,7 +57,8 @@ Everything he says is in `Assets/Settings/Guide.asset`.
 | `GuideController` | Decides what he answers, and what he does by himself when it is quiet. What comes next is from `MapGuide`, the same as on the map in the passport |
 | `GuideInfo` | What he can say |
 | `RobotOnPlanetView` | Where he floats on a planet, and where he points |
-| `RobotHandView` | His hand with the ring of light, and when it is taken |
+| `RobotHandView` | His hand with the drawn circle, and when it is taken |
+| `SteadyHandView` | Pointing at him and holding still is a tap too |
 | `RetrobotView.PointAt` | Turns his arm to a planet |
 
 ## Voices

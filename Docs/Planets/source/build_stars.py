@@ -1,5 +1,6 @@
 """The stars above the meadow on Earth, as small squares that turn around the Pole Star, and where the evening sky is.
-   /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P build_stars.py -- OUT
+   /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P build_stars.py -- OUT [launch]
+With launch: the stars above the rocket of Sputnik, in the minute that it left.
 Writes OUT/Stars.fbx. Each star is a square on a ball of 1 m around the eyes. First UV map: the place in the square. Second: how bright it
 is, and how warm its colour is. x = right, y = ahead, z = up. Ahead is AHEAD degrees from north."""
 import math
@@ -11,6 +12,10 @@ AHEAD = 310.  # Northwest
 LATITUDE, LONGITUDE = 45.9, 8.5  # In the foothills of the Alps
 UTC = 17 + 40 / 60  # 18:40 on the clock of the farm
 JULIAN = 2436123.5 + UTC / 24  # 12 October 1957
+if "launch" in sys.argv:  # The steppe near Tyuratam, 4 October 1957. Ahead is where the rocket went
+    AHEAD, LATITUDE, LONGITUDE = 37., 45.92, 63.342
+    UTC = 19 + 28 / 60 + 34 / 3600
+    JULIAN = 2436115.5 + UTC / 24
 
 # Right ascension in hours, declination in degrees, magnitude, colour (B-V)
 BRIGHT = """

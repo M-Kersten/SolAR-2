@@ -1,0 +1,22 @@
+# S4: this is no jungle
+cam -1.2 .25 -.7 -2.4 .95 6 40
+wait .3
+roll s4
+move -.85 -.48 .5 -1.12 -.74 2.5 40 3.4
+wait 2.6
+say wubbo Venus Present_Left
+voice .2
+face wubbo -4 -1 5
+wait 1
+face wubbo -.6 -1 8
+wait 1.1
+face wubbo cam
+wait .3
+cam -.85 -.7 1.05 -1.05 -.83 2.5 36
+move -.88 -.72 1.2 -1.05 -.83 2.5 34 4
+say wubbo Suitcase_Wrong Shock_And_Awe
+voice .2
+cam -.35 -.6 .75 -1.0 -.8 2.5 42
+say wubbo Suitcase_Melted Talking_Head_Hands
+voice .25
+cut

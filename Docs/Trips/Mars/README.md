@@ -21,7 +21,7 @@ The second complete trip, with the minigame of Curiosity: **follow the lost rive
 | Feel | Wubbo gives you a mug of cold water. It boils, freezes, and is gone in 10 seconds | "It boils, but it is ice cold!" |
 | Meet | Far away in the dry river stands Curiosity. You travel to it | "I follow a river that got lost. Only its stones are left." |
 | Play | Three places along the river, three dusty stones at each | "Which one did water make?" |
-| Stamp | A wheel of Curiosity rolls over the page. Its track says J P L in Morse code, as on the real wheels | "You found my river! This is my own stamp." |
+| Stamp | A wheel of Curiosity rolls over the page. Its track says J P L in Morse code, as on the real wheels | "You found my river! This is my own stamp." When Wubbo has told what the code means, the page goes into his backpack |
 | Afterwards | Optional: point at Curiosity for its own story, or go back to space | "A girl from Kansas gave me my name. She was twelve." |
 
 The answer to the guess comes after the first stop, when the river has come back.
@@ -86,7 +86,7 @@ Directions are yaw in degrees from straight ahead, to the right. Eyes at 1.5 m. 
 | Wubbo | −26, 1.3 m away |
 | Three stones | −21, 1 and 22, about 3 m away. They are 80 cm wide, all about the same size, so size gives nothing away |
 | Labels | On the ground in front of the stones |
-| Curiosity | 55, 4.9 m away, 2.2 m high like the real one. You look up at it |
+| Curiosity | 55, 5 m away, 2.2 m high like the real one. You look up at it. Its nose points at the stones, 24 degrees beside the player |
 | The four places of the story | The landing place, the first stones (24 m on), downstream (26 m more) and the lake (30 m more) |
 | The four places to explore | See [Places in the distance](#places-in-the-distance) |
 
@@ -104,6 +104,9 @@ The crater is real 3D for 80 m around, so travelling to landmarks keeps working.
 - **The dust devil** is real for this crater, but Curiosity only saw them from far away.
 - **The high rock** is made up, like the other table mountains. The stones fly as on Mars, with its real gravity. On Earth the same throw goes half as far.
 - **The lava stone** is there as a wrong answer. We have no source for such a stone at this place.
+- **The air is thicker than the real one on a clear day,** and a thin haze lies on the ground. Far things get paler, so you see how far away they are.
+- **The ground close to the player is rougher** than where it was measured from the painting: the cracks are 1.6 to 1.7 times as deep, and the waves in the sand near the dust devil 2.5 times. Otherwise two eyes don't notice them.
+- **A strip of the parachute** hangs on the mast of the camp. Somebody of the camp found it. It shows the wind.
 - A real mug of water would do the same, but how fast depends on its temperature. The 10 seconds are made up.
 
 ## In this folder
@@ -124,7 +127,9 @@ The crater is real 3D for 80 m around, so travelling to landmarks keeps working.
 | `build_things.py` | Blender: the mug, the page and the wheel of the stamp |
 | `build_stamp.py` | The ink of the wheel |
 | `convert.py`, `pack.py`, `build_sounds.py` | Models, pictures and recordings of the game, small enough for the web |
-| `build_unity.py` | Blender: the same land, stones and things with fewer triangles, for the headset |
+| `build_ground.py`, `net.cpp` | The ground near every stop with its real cracks, stones and heaps of sand, and the heights for the feet. How to compile it is at the top of the script |
+| `build_unity.py` | Blender: the same land, stones and things with fewer triangles, for the headset. After `build_ground.py` |
+| `shade_balanced.py` | Paints the shadow of the rock in balance into `Mars_Ground_Lookout.jpg`, once after `build_gale.py`. It needs `balanced.npz` from `build_unity.py` |
 | `pack_unity.py` | Puts the pictures and models in the right folders of `Assets` |
 | `build_game_sounds.py` | The first sounds of the game, such as the laser and the river. The game has [those of ElevenLabs](../../Sound/README.md#things-places-and-games) now |
 | `test_rules.mjs` | Checks the rules, the length of every sentence, and that recorded sentences are the same as in `lines.json` |
@@ -142,7 +147,7 @@ Mars in the game is Gale crater since 24 December 2026. The old Mars surface is 
 | Keys "Let's play!" and "Not now" at the stones | Point at the first stone to say yes. Going to the next place still has "Not now" |
 | Curiosity tells its story when you point at it | The same. It tells about its birthday by itself, after the stamp. Then Wubbo tells his secret |
 | | New, not in the demo: at the end Curiosity gives an answer for Sputnik, and sends the player on to Venera 13 at [Venus](../Venus/README.md) |
-| About 660,000 triangles | At most about 240,000 in view, and up to 184,000 more for the shadows, in the views that we measured |
+| About 660,000 triangles | 247,000 to 291,000 for a whole place, in all directions together. What the shadows add was not measured again after the ground got its real shape |
 
 The places along the river open one by one. From the next place you can go back to base camp, but not to an earlier stop. The four places in the distance open when Curiosity has answered [Sputnik's question](../../Story/README.md).
 
@@ -151,6 +156,9 @@ The places along the river open one by one. From the next place you can go back 
 | The land, with the four places | `Assets/Resources/Places/Mars.prefab`, with `CraterView` and `CraterStop` |
 | The order of the game | `RiverView` |
 | The places in the distance: what they do, and the order of what Wubbo says | `ParachuteView`, `MeteoriteView`, `WhirlwindView`, `LookoutView`, and `SightsView` |
+| The air | `Air.hlsl`, for everything that stands on Mars. `CraterView` sets how thick it is. On all other planets it is 0 |
+| Sand that runs with the wind, and slow shade | `GaleLand.shader` and `Gale.hlsl` |
+| The shadow of the player on the ground | `PlayerShadowView` |
 | A stone, the laser, the mug, the wheel | `DustyStoneView`, `LaserView`, `ColdWaterView`, `WheelStampView` |
 | What Curiosity says | `Mouth` on the rover. Its words are low in view, like everybody's: see [One question, eight stops](../../Story/README.md) |
 | Pointing for one second, or pressing | `PatientButton` |
@@ -159,11 +167,31 @@ The places along the river open one by one. From the next place you can go back 
 
 **To change a sentence,** change its file in `Settings/Dialogs/River`. Text on things is printed on one shared sheet when the planet opens. If the sheet is full, the Console shows an error.
 
+**The ground near a stop** is one net of 11,000 to 33,000 triangles. The corners are close together where the player sees a difference, and far apart elsewhere. The painting lies on it from above, so a new height never moves the picture. A mesh has two numbers for every point: how much sand lies there, and how much lighter or darker the painting has to be. Only the ground of the stop where the player stands is shown like this. The other stops show their simple version, with simple rocks.
+
+**The rock in balance** on the high rock is 4 metres high and stands 10 metres from the player. It is 30 cm deep in the ground, so that its foot is broad. The shadow map of the headset ends about there, and the painted ground did not have its shadow, so `shade_balanced.py` adds that: 14 metres long, because the sun is 14 degrees high.
+
+**The edge of the high rock** is not the painted one. The painted rock has deep gullies, and from above the ribs in between look like pointed heaps of sand that hide the depth. Where the player looks over the edge, `broken_edge()` in `build_ground.py` breaks it off in straight pieces, as far back as the gullies: 3.4 to 4.6 metres from the player. Five flat slabs lie on it (`EDGE_SLABS` in `build_unity.py`).
+
+**The parachute** has two waves that run faster in a gust. `ParachuteView` adds up how far they are and gives that to the shader. Never multiply the time of the game with the strength of the wind: after ten minutes the cloth would shake instead of wave.
+
+**Sand that runs with the wind** goes in long, thin and faint streaks (`InRunningSand` in `GaleLand.shader`, worked out per corner of the land). The painted waves lie right across the wind, so short or bright streaks make squares with them.
+
+**The dust in the air** has to stay close to the colour of the sky behind it, at most a fifth lighter. Brighter dust looks like stars or snow by day.
+
 **A new picture for the Quest** needs a width and a height that are a power of two, or `Non-Power of 2` on `To larger`. Otherwise Unity can't compress it. That once made the pictures of Mars 743 MB instead of 274 MB. With the places in the distance they are 369 MB now.
+
+## After the trip
+
+A player who wants to know more points at the stamp of Mars in the passport. Wubbo then shows a lesson of seven slides about this trip: see [Learn more](../../Lessons/README.md). When a fact or a size changes here, change it there too.
 
 ## Tested
 
 **The game**, in the editor, by a script that points and presses like a player: the whole trip from landing to the last story, a wrong and a right answer at every stop, skipping the mug, "Not now", leaving halfway and coming back, a recenter in the middle, a hand that stays on a stone, and going back to space. Every place in the distance too, by day and in the evening, and with the demo on. At all eight places nothing stands between the hand and another place. The other seven planets still open. The shaders and the scripts also compile for the Quest.
+
+**After the ground got its real shape,** the whole trip and Wubbo's questions ran again in the editor without a fault. After that run only the rocks, the edge of the high rock and the colour of the dust in the air changed. Those were only looked at in pictures.
+
+**Not measured:** how many see-through layers lie over each other now. The tool that counts them also sees the shapes that make the shadow of the player, so its numbers for Mars are wrong.
 
 **Not tested:** the headset. So we don't know the frame rate, how the water feels around your feet, or how well the labels read. Nobody has played it, also no child. That also goes for the places in the distance: does a gust of dust right over you feel nice or scary?
 

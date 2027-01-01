@@ -13,9 +13,9 @@ SolAR is a small travel agency in space and the robot is your tour guide. Nothin
 ## Six rules
 
 1. **Everything has a place.** A panel is always attached to an object. When it appears it turns to face the player once, then stays still.
-2. **Pointing always works.** Pressing a key with a finger is an extra. Pointing is easier when your arm gets tired or you cannot reach.
+2. **Pointing always works.** Point at something and hold still for one second: that is a press. See [Pointing and holding still](#pointing-and-holding-still). Pinching, the trigger and pressing with a finger are extras.
 3. **Dark posters, light paper.** Large surfaces are dark, because a large light panel is glaring in black space. Sand-coloured paper is for smaller things you hold or press.
-4. **You can see what is pressable.** Only these things can be pressed: a key in a brass frame (thick, small or rocker), a bell, a board with an arrow point, and the corner of a page with an arrow on it. The closed passport on the wrist can be pressed as a whole. Nothing else may have those shapes.
+4. **You can see what is pressable.** Only these things can be pressed: a key in a brass frame (thick, small or rocker), a bell, a board with an arrow point, and the corner of a page with an arrow on it. A closed passport, on the wrist or in the stand at the kiosk, can be pressed as a whole. Nothing else may have those shapes. One exception: at the kiosk the player can point at the posters, books and other things, and Wubbo tells about them. They don't look pressable, because nothing happens to the trip, and he asks the player to try it.
 5. **Text is large and easy to read.** It is printed, painted or cut into the object, so it bends and wears with it, but never so much that you have to look twice.
 6. **Nothing is new.** Every object has been used: see Materials.
 
@@ -24,17 +24,55 @@ SolAR is a small travel agency in space and the robot is your tour guide. Nothin
 | Screen | Object | Attached to | How it looks |
 |---|---|---|---|
 | Main menu | Travel kiosk | The floor of the player's own room | Striped awning, name board, lamps, and the robot on the counter. Explore (coral) and Settings (cream) are keys on the front of the counter. On the first visit a card "Ring the bell" hangs over them. |
-| Settings | Wooden box with an enamel plate, on two leather straps | The rail under the kiosk's roof, or a rod that the robot holds on a trip | One line per setting. On or off is a rocker key. Sound is a row of five keys, of which one stays down. "Tutorial" and "Done" are cream keys below. |
-| Wrist or pause menu | Passport | Opens above the wrist, then stays fixed in the room | A leather case. Left: paper pages with stamps, on two rings. Right: a name plate and four keys. Closed and small above the wrist. |
+| Settings | Wooden box with an enamel plate, on two leather straps | The rail under the kiosk's roof, or a rod that the robot holds on a trip | One line per setting. On or off is a rocker key. Sound is a row of five keys, of which one stays down. "Start over" and "Done" are cream keys below. |
+| Wrist or pause menu | Passport | Opens above the wrist, then stays fixed in the room | A leather case. Left: wide paper pages with the journey and the stamps, on four rings, folded in the middle. Right: a name plate and four keys. Closed and small above the wrist. |
 | What somebody says | Words without a panel, with a soft dark patch behind them | Low in the view of the player, always in the same place | At most two lines in Poppins, with the name of who speaks above them in their own colour. An arrow points at them when they are out of view. The same for Wubbo and for everybody the player meets. |
-| What Wubbo asks | His hand | Wubbo | He holds it out, with a ring of light around it. Taking it is a yes. No keys. |
-| Placing the sun | Luggage tag on a string | The sun | Paper tag that moves along while you hold the sun. The string lets go once the sun is placed. |
+| What Wubbo asks | His hand | Wubbo | He holds it out, with a drawn circle around it. Taking it is a yes. No keys. |
+| Placing the sun | Wubbo's hand | Wubbo | When you let go of the sun, he asks "Is that a good place?" and holds out his hand. Move the sun again, and he waits. |
 | Planet name | Small luggage tag | The planet | Name only. |
 | Planet card | Printed poster on a wooden rod, with two buttons below | Beside the planet | A landscape in grainy ink, then the name and up to three facts. The poster uses the planet's own two colours. |
+| Lesson about a trip | Wide screen on a wooden rod, with three buttons below | The robot's hand | Dark, like the posters. Left: one large picture on paper. Right: a heading and about 65 words. See [Learn more](../Lessons/README.md) |
+| What comes after the ending | The same screen, with two buttons | The robot's hand | One page: a picture, three steps, and a worn-out button for what is not there yet. See [The way home](../Trips/Home/README.md#the-page-after-it) |
 | Planet surface | Signpost | The ground | An arrow board "Back to space", and below it a plain plate with the planet's name. |
 | Tutorial | Folded aeroplane safety card | The robot's hand | One drawing and one or two words per fold. A fold opens when you have done the one before it. |
 
 Settings names and planet facts in the pictures are sample text.
+
+## Pointing and holding still
+
+Pinching is hard for young players. So nothing in the game needs a pinch, except the key that starts the journey over.
+
+| What | How it works |
+|---|---|
+| Point | With one finger, the beam comes out of your fingertip and goes where the finger goes. With an open hand it goes where the whole hand goes |
+| Hold still | Point at something for one second. A circle is drawn around it, and when it is round, that counts as a press. Move away, and it stops |
+| Finger | Close by, a key goes down when your finger pushes it |
+| Pinch or trigger | Still works, and a pinch counts sooner than before |
+| The sun | Hold still on it, or put your hand in it, and it comes along. Keep it still for 1.4 seconds, and it stays there |
+
+**The circles look drawn by hand, like the ones on the map in the passport.** They don't give light. One line that is not quite even, a little open where it ends, in cream or in coral. They are drawn when they appear, they never blink, and the ones around places stay soft.
+
+| Circle | When |
+|---|---|
+| Around a place that you can go to | Always, thin and cream. A place where you have been has a softer one, with a tick. When a new place is in the same direction, that one makes room |
+| Around what you hold still on | It is drawn while you wait |
+| Around Wubbo's hand | When he asks something. The rest of him counts too. He floats up and down, so you don't have to follow his hand |
+| Around "Learn more" in the passport | Only the first time, while Wubbo asks to press it. Drawn with a teal pen, because the stamp itself is red and round |
+| Around something in a game | It shows how far you are |
+
+A circle always means that you can point here. So nothing else gets one: while you place the sun, a pool of its own light on the floor or table shows the spot below it, and no longer a grey target.
+
+On land a circle marks a spot, because around a whole mountain it would be huge. Around a loose thing, like the balloon on Venus, it goes all the way around: switch on "Is Loose" in `LandmarkView`.
+
+In front of something bright, a faint cream line would disappear. So its dark edge stays clearer than the line itself.
+
+`DrawnRingView` draws all of them, with `DrawnRing.shader`.
+
+**A finger that points wins from the hand.** The toolkit turned the beam off for a pointing finger, because it expected a finger to touch things. `PointingHandView`, on both hands in the rig, keeps it on and turns it to the finger. The other fingers don't have to make a tight fist. When the finger bends for a pinch, the beam stays where it was for a moment. The white dot between thumb and finger is away while a finger points.
+
+**No beams where you strike a pose.** While Juno takes a photo, the beams from the hands are away (`ShowBeams` in `PlayerRig`). They come back for the passport, and that can open at any moment. The white dot between two pinching fingers goes away together with the beams.
+
+**A hand that does something asks nothing.** A snowball with a beam out of it looks strange, and by accident that beam also points at Wubbo or at another place. So as long as the hands of the player are busy, the beams are away, the circles too, and holding still is no press. For a place on the side that is `KeepsHandsBusy` in its `SightView`, see [Saturn](../Trips/Saturn/places.md#in-the-game). Where the player points at something, like the rings that sound as a harp, the beams stay.
 
 ## Colour
 
@@ -160,7 +198,7 @@ Starting sizes in px (try): settings box 540 x 448, poster 480 x 520, sign up to
 | Arrow curving back | Go back |
 | Star | Back to the galaxy |
 | Tick | Done |
-| Arrow in a circle | Tutorial, play again |
+| Arrow in a circle | Start over |
 
 ## States
 
@@ -169,9 +207,9 @@ Starting sizes in px (try): settings box 540 x 448, poster 480 x 520, sign up to
 | **Key** | Stands 21 mm out of the box | A lamp behind it goes on, and it comes up 2 mm | Sinks 12 mm in 70 ms, the box swings | Stays down, with the lamp on | Worn grey key, lamp stays off, hardly moves. Says "Coming soon" on a planet that has no landscape yet. |
 | **Small key** | Stands out of the frame | Its lamp goes on, and it comes up 2 mm | Sinks 10.5 mm, and the last one pops up | Stays 7 mm down. The lamps of 1 up to this key are on; "Off" has no lamp. | – |
 | **Rocker key** | One half is low | Light around both halves | Tips over in 80 ms | "On" is low and its lamp is on | – |
-| **Bell** | Glows softly until the first ring | Glows brighter | The button sinks, the bell rocks and rings | – | – |
+| **Bell** | Glows softly until the first ring, like breathing | Glows brighter | The button sinks, the bell rocks and rings | – | – |
 | **Passport key** | Stands 2.4 mm out of the case | Its lamp goes on, and it comes up 1 mm | Sinks 4.8 mm, the case rocks | – | A brass plate closes the hole |
-| **Corner of a page** | Arrow on the paper | Corner curls up | The page turns in 520 ms | – | No arrow |
+| **Corner of a page** | Arrow on the paper | Corner curls up | The loose end comes up at once, the page turns in 600 ms | – | No arrow |
 | **Arrow board** | Points back | Swings 2 degrees on its nail | Swings further, then the trip starts | – | – |
 
 - A press acts **at once**, within about a tenth of a second. What follows (a ticket that slides out, a box that swings) plays along and never makes the player wait.
@@ -183,11 +221,28 @@ Starting sizes in px (try): settings box 540 x 448, poster 480 x 520, sign up to
 |---|---|---|
 | `--motion-fast` | 140 ms | Pointed at, a lamp going on |
 | `--motion-normal` | 260 ms | Passport opening, sign and tag appearing |
-| `--motion-slow` | 420 ms | Ticket sliding out, poster rolling down, settings box swinging down or up, safety card unfolding |
+| `--motion-slow` | 420 ms | Ticket sliding out, poster falling open, settings box falling down or going up, safety card unfolding |
 
 - Things that arrive slow down at the end (`ease-out`). Things that fall or hit speed up (`ease-in`): the key going down and the settings box.
 - Paper is light and quick; it does not bounce.
+- **A press needs an answer that you see within a tenth of a second,** also when the movement itself is slow. A page comes up at its loose end first.
+- **A key is a spring.** It comes back a tenth too far and is still after 300 ms. Its lamp is on after 50 ms, and cools down slower and redder.
+- **Large things come out of the robot's backpack** and go back into it: the poster, the settings box and the stamp. Nothing appears in the air.
+- **A thing that lies or stands somewhere has a soft dark spot under it.** Without it, it seems to float.
+- **What hangs is a pendulum.** All of them use `Swing`: a push or a movement of what they hang on makes them go, and they are still within about a second. Do not make a new one with fixed angles.
+
+| What hangs | Length | Fades by |
+|---|---|---|
+| Box with keys, under the kiosk or a poster | 93 mm | 6 per second |
+| Lamp of the kiosk. The only one that swings on for longer | 90 mm | 2.6 per second |
+| Card "RING THE BELL" | 60 mm | 6 per second |
+| Tag on a planet | 118 mm times the size of the planet's tag | 3.6 per second |
+| Paper of a poster | 350 mm | 5 per second |
+| Settings box | 337 mm | 5 per second |
+
 - Nothing flies towards the player's face, and panels never follow the head.
+- **A thing that is out of sight makes no sound.** The poster of a planet makes room for the passport and the settings box: it stays rolled up, and falls open once when the player closes them.
+- **After a trip, count from `FaderModel.OnReveal`,** and not from the moment that the state changes. In slow frames it stays black for up to 1.5 seconds longer.
 - **The words that somebody says are the only exception,** since 25 December 2026. They stay where they are while the player looks around a little (9 degrees to the side, 6 up or down), and then come along slowly. See [One question, eight stops](../Story/README.md#talking-words-low-in-view).
 
 ## Sound and touch
@@ -228,7 +283,7 @@ Paper, wood, brass and leather. No beeps.
 ## Still to make or decide
 
 - **To build:** the kiosk and the settings box in [kiosk](kiosk/README.md).
-- **3D objects:** the large tag for placing the sun. The safety card can be flat paper.
+- **3D objects:** the safety card can be flat paper. The large tag for placing the sun is not needed any more, because Wubbo asks that.
 - **Pictures:** the star icon, and landscapes for the planets other than Mars.
 - **Sounds:** the bell, small key, rocker key and settings box. The game has the others for the trip to Mars.
 - **To approve:** any bought or downloaded sounds or models.

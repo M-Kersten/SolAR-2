@@ -55,6 +55,8 @@ There are 20 ways to choose and one is right. A player who only guesses, and doe
 
 The guess stays in the passport, also when it was wrong. It is a memory, not a mark.
 
+**After the trip** there is a [lesson about Venus](../../Lessons/README.md#the-slides-of-venus) behind the photo in the passport: why it is so hot, how hard the air presses, how a real lander was packed, and the volcano that changed. While the passport or the lesson is open, nobody begins a new line after the landing, in the talk before you pack, or in a story of Venera. The lines while the clock runs and right after it don't wait yet.
+
 ## You land, and then you go to Venera
 
 ![Venera 13 at work in the distance](images/landing.jpg)
@@ -161,8 +163,14 @@ This is at the drill site. Directions are yaw in degrees from straight ahead, to
 | What you can do there | `TwinView`, `LavaLakeView`, `PancakeView`, `SnowmanView` and `ToyBalloonView` |
 | The order of what Wubbo says | `SightsView`, the same as for the places on Mars. The sentences are in `Suitcase.asset`, for example `Twin_Fact` and `Twin_More` |
 | The question and the welcome of every place | `Assets/Settings/Landmarks/Venus_*.asset`, and `Stops` in the settings of Venus |
-| Moving lava, for the lake and the pancakes | `SolAR/Lava`. `Heat` goes from 0 (cold) to 1.5 |
-| The light of the lava on the crater | `Venus_Volcano_Glow.png`. Red is the lake, green is the fountain |
+| Moving lava of the pancakes | `SolAR/Lava`. `Heat` goes from 0 (cold) to 1.5 |
+| The crack that the lava comes out of | `Vent_Crust.asset`: a mound of broken plates, 2 m wide and about 25 cm high, with loose pieces around it. The rim is low on the side of the player, so you see the lava. The outside is cold crust, the inside glows (two materials with `SolAR/Lava`) |
+| The lake of the volcano | `SolAR/Molten Lake` is the hot lava, `SolAR/Lava Crust` are the thick dark plates that drift on it, tilt and sink, and `SolAR/Lava Drops` are the small fountains. All of it moves in the shader, so it costs no time on the processor |
+| Smoke in the crater, tufts of cloud that pass the balloon, and powder that blows off the rocks of the silver top | `SolAR/Rising Smoke` |
+| The glitter in the metal frost | `SolAR/Frost Sparks`. `source/Summit_Crystals.txt` says where the crystals are. The mesh is made from it, so the game itself does not need the list. Each one shines only when you see it from the right side, so they come and go when you move your head. Both eyes see the same ones |
+| The bags of sand that swing | `HangingThing` |
+| The clouds that drift | `Venus_Clouds_Wind.png`: close clouds go faster than far ones |
+| The light of the lava on the crater | `Venus_Volcano_Glow.png`. Red is the left half of the lake, blue the right half, green the fountain, and alpha the hot cracks at your feet. `LavaLakeView` lets each of them grow brighter and darker slowly |
 | The dark patch under a ball of frost | `SnowmanView` tells `SolAR/Painted Ground` where the balls are. On Venus the light comes from all sides, so without that patch they seem to float |
 | Pictures and models | `Assets/Art/Places`, `Assets/Art/Planets/VenusSights` and `Assets/Art/Planets/Venera14` |
 
@@ -182,7 +190,7 @@ A painting only looks right from one point. That is why every place has its own,
 
 **The places in the distance**, on 25 December 2026, with the same kind of script: the whole visit with all five places, everything you can do there, going back to Venera from every place, and seeing them a second time. Also: travelling to Venera with and without the rocket of lead, and the complete game after Earth and Mars. In the running game we measured that the feet of both landers and the snowman stand on the painted ground. After that the other planets still opened, and the trip to Mars with its four places, the fixed order of the planets and the demo still worked. The heaviest views are the landing place (about 183,000 triangles) and the clouds (57 draw calls).
 
-**Not tested for the places in the distance:** the headset. While the player is on Venus, the seven paintings take about 280 MB of memory. That is more than on any other planet, so look at that first when it stutters or stops.
+**Not tested for the places in the distance:** the headset. While the player is on Venus, the seven paintings take about 280 MB of memory. Only Mercury takes a little more, so look at that first when it stutters or stops.
 
 **The try-out**, in a browser on this computer: all 20 choices for Venus and all 15 for Mercury, 90 random jumps between the moments, with a mouse, with the keyboard, on the size of a phone, and with less motion switched on.
 
@@ -201,8 +209,16 @@ All scripts are in `source/`. [`venus_land.py`](source/venus_land.py) has the sh
 | `venus_land.py` | The volcano, the pancakes, the mountain and the plain. Run it with `python3` to see the directions and distances |
 | `build_things.py` | Blender: the snowman, the bottle and the balloons, with their skins |
 | `build_places.py` | Blender: paints a place from the eyes of the player, and makes the simple shapes under the painting. Uses the tools of `build_land.py` of the [planets](../../Planets/README.md) |
+| `venus_rocks.py` | The broken ground of the four places on the plain: plates, outcrops, leaning slabs and the front of the lava at the pancakes. Only numbers. Run it with `python3` to work the rocks out beforehand |
+| `venus_plains.py` | Blender: makes stone of those numbers, with the colours, the loose stones and the haze. It also makes the simple shapes for the headset |
 | `less_memory.py` | Lets Blender paint with half of the memory |
 | `ready_places.py` | Makes the paintings ready for the game |
+| `high_places.py` | The rocks close by at the volcano and the silver top |
+| `ready_high.py` | The same as `ready_places.py`, for the volcano and the silver top. It also paints air between near and far |
+| `mend_summit.py` | Two repairs in the finished paintings of the silver top: frost around the foot of the tall rock on the right, and more air in front of the walls. Run it once, after `ready_high.py` |
+| `under_stones.py` | Turns the black spots under loose stones into a soft shade in the colour of the ground |
+| `mend_clouds.py` | Takes three loose scraps of cloud out of the sky of the balloon trip |
+| `wind_clouds.py` | How fast every cloud in the painting drifts, from its true distance |
 | `paint_clouds.cpp` | Paints the clouds. After that `prep_clouds.py` and `build_clouds.py` of the planets, as for Jupiter |
 | `build_lava.py` | The picture of the lava |
 
@@ -222,6 +238,44 @@ Then paint it. This goes in parts, so after an interruption the same command goe
 
 ```bash
 /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P build_places.py -- Volcano 8192 24 out/ paint
+```
+
+### The ground of the four places on the plain
+
+The landing, Venera 13, the twin and the pancakes stand on the same plain, but every place has rocks of its own. They are in the tables at the top of `venus_rocks.py`:
+
+- **Plates.** The ground is broken into plates, and every plate lies a little higher or lower than the next one. Some are tilted. Between them you look into dark gaps.
+- **Outcrops.** Layers of rock, from knee height to chest height, on both sides of the player. They stay out of the free circle, out of the way to the next place and away from where Wubbo stands.
+- **Leaning slabs.** Loose plates that lie on another one.
+- **The front of the lava.** The pancakes have a wall of 1 to 2 metres on the right, where thick lava stopped, with blocks in front of it.
+
+The rocks are the same in the painting and in the headset. The painting uses them with fine edges. The headset gets a simple version of the same shapes.
+
+First work the rocks out. That takes half a minute, and Blender finds them by itself if they are in the same `out/`:
+
+```bash
+python3 -B venus_rocks.py out/ 1.2,3.4 Landing DrillSite Twin Pancakes
+```
+
+### What moves there
+
+| What | How |
+|---|---|
+| Lava on the far volcano | `LavaRiver.shader`: a strip over the painted river. Waves of light go down it, and the haze above it glows along |
+| Dust that creeps over the ground | `LowDust.shader`: low, thin veils that go with the wind at walking speed or slower. The probes measured that wind |
+| The closed suitcase | The things in it are only drawn when the lid is open. That saves 53,700 triangles |
+
+Grains of dust in the air (`Motes`) are darker than the sky and only a little lighter than the ground. Lighter ones look like stars or snow. The rule: `_Color` is less than `_Cover` times the colour of the sky.
+
+There are no moving shades of clouds on the ground. The clouds are 50 km up and the light comes from all sides, so you would never see those shades on Venus.
+
+For the volcano and the silver top, `ready_high.py` then makes the pictures for the game. The clouds have four steps:
+
+```bash
+./paint_clouds 8192 out/ && ./paint_clouds 1024 out/ layers
+python3 wind_clouds.py out/ out/Venus_Clouds_Wind.png
+python3 ../../../Planets/source/prep_clouds.py out/ ready/ venus_clouds
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P ../../../Planets/source/build_clouds.py -- ready/venus_clouds_shape.npz ready/Venus_Clouds
 ```
 
 ## Sources

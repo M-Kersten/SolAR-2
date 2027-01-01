@@ -8,7 +8,7 @@ import soundfile
 
 # How loud, in LUFS. The game has been mixed with these numbers. Music also has its beats per minute and per bar
 MUSIC = {"Kiosk": (-20, 104, 4), "Space": (-22, 84, 3), "Earth": (-21, 76, 4), "Mars": (-22, 69, 4), "Venus": (-22, 52, 4),
-         "Mercury": (-22, 126, 4), "Jupiter": (-20.5, 58, 4), "Saturn": (-22, 92, 3), "Uranus": (-22, 82, 5), "Neptune": (-22, 56, 4)}
+         "Mercury": (-22, 126, 4), "Jupiter": (-20.5, 58, 4), "Saturn": (-22, 108, 4), "Uranus": (-22, 82, 5), "Neptune": (-22, 56, 4)}
 AROUND = {"Sun_Hold": -22, "Mars_Wind": -28, "Venus_Wind": -26, "Jupiter_Wind": -27, "Neptune_Wind": -27, "Deck_Creaks": -36}
 ONCE = {"Trip_Leave": -21, "Trip_Land": -21, "Space_Open": -22, "Sun_Grab": -20, "Planet_Point": -22, "Wubbo_Appear": -21,
         "Wubbo_Giggle": -22, "New_Stamp": -20}

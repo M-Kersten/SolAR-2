@@ -1,8 +1,8 @@
 """Paints the places on Venus, each from the eyes of a player who stands there, and makes the simple shapes to lay the paintings over.
    /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P build_places.py -- SPOT WIDTH SAMPLES OUT [quick, land, look or paint]
 SPOT is one of the names in venus_land.py. It writes OUT/SPOT_far.ppm, OUT/SPOT_near.ppm and OUT/SPOT.fbx, like build_land.py of the
-planets, whose tools it uses. For the volcano also OUT/Volcano_glow.ppm: red = the light of the lake of lava on everything around
-it, green = the light of a fountain in the middle of the lake. It is the square root of the light, which leaves more steps for faint light.
+planets, whose tools it uses. For the volcano also OUT/Volcano_glow.npy, with light on everything around the lake of lava: red = the
+left half of the lake, blue = its right half, green = a fountain in the middle, alpha = the hot seams in the ground and the chimney. It is the square root of the light, which leaves more steps for faint light.
 "quick" makes one small picture to look at, and "crop=.4,.6,.2,.4" only that part of the big one. At full size, first "land" and then
 "paint", in two programs: that takes half of the memory, and after an interruption "paint" goes on where it was. "look" makes one small
 picture in between. OUT/things has balloon.glb and venera.glb and suitcase.glb, for what the player sees in the distance."""
@@ -23,22 +23,35 @@ sys.argv = [*sys.argv[:sys.argv.index("--") + 1], "venus", str(WIDTH), str(SAMPL
 sys.dont_write_bytecode = True
 sys.path[:0] = [HERE, os.environ.get("SOLAR_PLANETS", os.path.join(HERE, "..", "..", "..", "Planets", "source"))]
 import build_land as land  # noqa: E402
+import high_places  # noqa: E402
 import less_memory  # noqa: E402
 import venus_land as world  # noqa: E402
+import venus_plains as plains  # noqa: E402
+import venus_rocks as rocks  # noqa: E402
 
 rgb = land.rgb
 MADE = {}      # What the ground is made of, for the last sheet
 CLOSER = {"Landing": ((9, 24, 2), (1000, 2400, 3), (2400, 9500, 2.5)), "DrillSite": ((1000, 2400, 3), (2400, 9500, 2.5)), "Twin": ((1000, 2400, 3), (2400, 9500, 2.5)), "Volcano": ((1, 14, 2.6), (60, 420, 3.5), (3000, 9000, 1.6)), "Pancakes": ((250, 2600, 3),), "Summit": ((1, 14, 2.6), (40, 1500, 2.2))}
+# Between these distances the rings of the light sheet lie closer to each other. The edge of the crater hides a part of the moving lava, and the snowy
+# rocks have so many edges behind each other that a measured net comes out ragged. A fine sheet is better there
+SHEETS = {"Volcano": (1.8, 40, 2.4), "Summit": (4, 60, 2.5)}
 HAZE = {"Summit": 9000., "Volcano": 6200.}  # Higher up there is less air
+
+
+PLAIN = SPOT in plains.PLACES  # The landing, Venera 13, the twin and the pancakes: their rocks are things of their own
+land_at = rocks.ground if PLAIN else world.ground
+if PLAIN:
+    CLOSER[SPOT] = plains.RINGS
+    plains.OUT[0] = OUT
 
 
 def ground(x, y, rings=None):
     if np.ndim(x) == 2 and np.size(x) > 500000:  # In slices, because the whole land at once takes a lot of memory
-        slices = [world.ground(SPOT, x[i:i + 100], y[i:i + 100]) for i in range(0, len(x), 100)]
+        slices = [land_at(SPOT, x[i:i + 100], y[i:i + 100]) for i in range(0, len(x), 100)]
         z = np.concatenate([part for part, _ in slices])
         made = {label: np.concatenate([part[label] for _, part in slices]) for label in slices[0][1]}
     else:
-        z, made = world.ground(SPOT, x, y)
+        z, made = land_at(SPOT, x, y)
     if np.ndim(x) == 2 and np.shape(x)[0] > 1:
         MADE.clear()
         MADE.update(made)
@@ -49,12 +62,14 @@ land.ground = ground
 land.BANDS["venus"] = ((.3, 17000, 1), *CLOSER[SPOT])
 land.HAZE["venus"] = HAZE.get(SPOT, 4200.)
 plain_sheet = land.sheet
+if PLAIN:
+    land.through_air = plains.through_air(land, 5200.)
 
 
 def sheet(name, turns, count, reach=None, extra=True):
-    if name == "GroundLow" and SPOT == "Volcano":  # The edge of the crater hides a part of the moving lava, so it has to be right
+    if name == "GroundLow" and SPOT in SHEETS:
         turns, count = 288, 150
-        land.BANDS["venus"] = ((.3, 17000, 1), (1.8, 40, 2.4))
+        land.BANDS["venus"] = ((.3, 17000, 1), SHEETS[SPOT])
     made = plain_sheet(name, turns, count, reach, extra)
     if extra:
         for label in ("black", "ember", "cake", "frost", "rock"):
@@ -99,23 +114,36 @@ def soil():
     c = n.mix(n.step(n.math("ADD", plate, n.math("MULTIPLY", dirt, .3)), .35, .75), n.mix(grit, rgb("2e2925"), rgb("5a4f46")), rock)
     # The pancakes: lighter, with a brown skin in clouds
     dough = n.mix(n.step(wide, .35, .65), rgb("a88a5e"), rgb("dcb87c"))
-    dough = n.mix(n.math("MULTIPLY", n.step(n.upward(), .45, .90), n.step(n.noise(p, .011, 8, .66), .25, .52)), dough, rgb("7d5029"))
+    if PLAIN:
+        dough = plains.dough(n, rgb, p, wide)
+    dough = n.mix(n.math("MULTIPLY", n.step(n.upward(), .45, .90), n.step(n.noise(p, .011, 8, .66), .25, .52)), dough, rgb("7d5029" if not PLAIN else "8a6442"))
     c = n.mix(cake, c, dough)
     # Fresh lava
     fresh = n.mix(n.step(n.noise(p, .9, 8, .64), .35, .7), rgb("120e0c"), rgb("332a25"))
     fresh = n.mix(n.math("MULTIPLY", n.step(wide, .5, .68), .6), fresh, rgb("553c2e"))
+    if SPOT == "Volcano":  # Here it is younger, and black
+        fresh = n.mix(n.math("MULTIPLY", n.step(wide, .5, .7), .4), n.mix(n.step(n.noise(p, .9, 8, .64), .35, .7), rgb("040404"), rgb("121010")), rgb("29160f"))
     c = n.mix(n.math("MULTIPLY", black, .94), c, fresh)
     # The mountain: bare dark rock in layers, and frost that shines
     bare = n.mix(n.step(n.noise(p, .02, 9, .66, (1, 1, 6)), .38, .62), rgb("3c3530"), rgb("6b5e52"))
     c = n.mix(n.number("rock"), c, bare)
     c = n.mix(n.math("MULTIPLY", n.step(grit, .6, .74), .55), c, rgb("25201d"))
+    if SPOT == "Volcano":  # The wall shows all the flows that made the mountain: black, grey and rusty ones on top of each other
+        flows = n.noise(p, .11, 6, .62, (.10, .10, 3.2))
+        band = n.mix(n.step(flows, .34, .47), rgb("3b1a10"), n.mix(n.step(flows, .50, .60), rgb("171311"), rgb("5a4a40")))
+        c = n.mix(n.math("MULTIPLY", n.step(n.upward(), .90, .62), .8), c, band)
     patches = n.step(n.math("ADD", frost, n.math("MULTIPLY", n.math("SUBTRACT", n.noise(p, 3.2, 9, .66), .5), .7)), .40, .62)
+    if SPOT == "Summit":  # Frost doesn't stay on what is steep. Without this its edges run straight down the slope, like a curtain
+        steep = n.step(n.math("ADD", n.upward(), n.math("MULTIPLY", n.math("SUBTRACT", n.noise(p, .22, 8, .66), .5), .9)), .80, .62)
+        patches = n.math("MULTIPLY", patches, n.math("SUBTRACT", 1., steep))
     silver = n.mix(n.step(n.noise(p, 1.1, 7, .6), .3, .7), rgb("a9a39b"), rgb("ece6dc"))
     c = n.mix(patches, c, silver)
     rough = n.mix(patches, n.math("ADD", .62, n.math("MULTIPLY", dirt, .3)), n.math("ADD", .30, n.math("MULTIPLY", grit, .25)))
     up = n.bump(n.math("ADD", grit, dirt), .010)
+    if SPOT == "Volcano":  # Threads of glass, a few millimetres apart, and bubbles
+        up = n.bump(n.noise(p, 19, 7, .7), .035, n.bump(n.noise(p, 3.1, 7, .62), .06, up))
     up = n.bump(n.noise(p, .16, 7, .60), .45, up) if SPOT in ("Volcano", "Summit") else up
-    rough = n.mix(n.math("MULTIPLY", black, .8), rough, n.math("ADD", .38, n.math("MULTIPLY", n.noise(p, 2.2, 6), .34))) if SPOT == "Volcano" else rough
+    rough = n.mix(n.math("MULTIPLY", black, .8), rough, n.math("ADD", .26, n.math("MULTIPLY", n.noise(p, 2.2, 6), .42))) if SPOT == "Volcano" else rough
     # The rivers of lava
     _, glow, heat = lava(n, p, 9 if SPOT == "Volcano" else 60)
     hot = n.math("MULTIPLY", ember, n.math("ADD", .55, heat))
@@ -125,6 +153,8 @@ def soil():
     n.put(skin.inputs["Roughness"], rough)
     n.put(skin.inputs["Metallic"], n.math("MULTIPLY", patches, .55))
     skin.inputs["Specular IOR Level"].default_value = .25
+    if SPOT == "Volcano":  # Fresh lava is black, and in some places its skin is like glass
+        n.put(skin.inputs["Specular IOR Level"], n.math("ADD", .05, n.math("MULTIPLY", n.step(n.noise(p, 1.3, 7, .62), .47, .64), .46)))
     n.put(skin.inputs["Normal"], up)
     n.put(skin.inputs["Emission Color"], glow)
     n.put(skin.inputs["Emission Strength"], n.math("MULTIPLY", n.math("MULTIPLY", hot, seen), RIVER_POWER))
@@ -132,6 +162,7 @@ def soil():
     return made
 
 
+FINENESS = 1.2 if land.FINE else 2.2  # Of the rocks on the plains
 FOUNTAIN = 88.  # Straight ahead, in metres: closer than the middle of the lake, so that it is really big
 RIVER_POWER = 5.5 if SPOT != "Volcano" else 2.2  # Far away the haze takes most of it
 land.soil = soil
@@ -144,7 +175,7 @@ def stone(kind):
     n = land.Nodes(made.node_tree)
     p, own = n.local(), n.add("ShaderNodeObjectInfo").outputs["Random"]
     grit, dirt = n.noise(p, 26, 8, .68), n.noise(p, 3.1, 8, .62)
-    dark, light, top = {"Volcano": ("17120f", "463a32", "5a4335"), "Summit": ("37312c", "685c51", "e4ddd2")}.get(SPOT, ("3e3834", "6e645c", "857767"))
+    dark, light, top = {"Volcano": ("17120f", "463a32", "5a4335"), "Summit": ("37312c", "685c51", "e4ddd2")}.get(SPOT, ("463b34", "83735f", "a08d79"))
     c = n.mix(n.step(dirt, .3, .7), rgb(dark), rgb(light))
     c = n.mix(n.math("MULTIPLY", own, .35), c, rgb(dark))
     c = n.mix(n.math("MULTIPLY", n.step(grit, .56, .72), .45), c, rgb(dark))
@@ -238,23 +269,30 @@ def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     land.sky_picture()
     land.log("sky")
-    made = sheet("Ground", *((2200, 1400) if land.FINE else (1500, 1000)))
+    made = sheet("Ground", *((2200, 1400) if land.FINE else (1100, 800) if PLAIN else (1500, 1000)))
     made.data.materials.append(soil())
     MADE.clear()
     world._away = 0.
     gc.collect()
     land.log("ground")
+    if PLAIN:
+        plains.build(land, SPOT, stone("stone"), FINENESS)
+        craft()
+        return
     stones = [land.rock(i, 5) for i in range(10)]
     # Room for the robot, the signpost, and what there is to see
-    clear = {"Landing": [(0, 1.1, .75), (1.3, 6, 1.1), (2.1, 10, 1.5), (3.3, 15.6, 2.6)], "DrillSite": [(0, 1.1, .75), (-2.4, 6.2, 1.6)], "Twin": [(0, 1.1, .8), (0, 3.7, 1.35)], "Volcano": [(0, 1.1, 1.)], "Pancakes": [(0, 1.1, .8), (0, 4.6, 2.3)],
-             "Summit": [(0, 1.1, .8), (0, 3.4, 1.3)]}[SPOT]
+    clear = {"Volcano": [(0, 1.1, 1.)], "Summit": [(0, 1.1, .8), (0, 3.4, 1.3)]}[SPOT] + high_places.clear(SPOT)
     keep = lambda x, y, s: np.all([np.hypot(x - cx, y - cy) > cr + s for cx, cy, cr in clear], 0)
-    many = {"Volcano": (1500, .03, .7, 120), "Summit": (700, .03, .6, 160)}.get(SPOT, (900, .025, .5, 160))
-    # The first two places are close together, so they need other stones around the player
-    land.scatter(stones, stone("stone"), *many, 23 if SPOT == "Landing" else 11, keep=keep)
+    many = {"Volcano": (1500, .03, .7, 120), "Summit": (700, .03, .6, 160)}[SPOT]
+    land.scatter(stones, stone("stone"), *many, 11, keep=keep)
+    high_places.dress(SPOT, land, ground)
     if SPOT == "Volcano":
         lake()
-    elif SPOT == "Landing":
+
+
+def craft():
+    """Who the player sees in the distance on the plains."""
+    if SPOT == "Landing":
         bring("venera.glb", world.VENERA, 12, 1.5, seen=False)  # Only its shadow: in the game it moves
     elif SPOT == "DrillSite":
         bring("venera.glb", world.TWIN, 12, 1.5)
@@ -290,7 +328,13 @@ def glow():
     skin.inputs[0].default_value = (.32, .30, .28, 1)
     p = n.place()
     n.put(skin.inputs["Normal"], n.bump(n.noise(p, .16, 7, .60), .45, n.bump(n.math("ADD", n.noise(p, 70, 8, .68), n.noise(p, 5.5, 8, .6)), .010)))
-    n.put(n.add("ShaderNodeOutputMaterial").inputs[0], skin.outputs[0])
+    seams, both = n.add("ShaderNodeEmission"), n.add("ShaderNodeAddShader")
+    hot = n.add("ShaderNodeValue")
+    n.put(seams.inputs[1], n.math("MULTIPLY", n.number("ember"), hot.outputs[0]))
+    n.put(both.inputs[0], skin.outputs[0])
+    n.put(both.inputs[1], seams.outputs[0])
+    n.put(n.add("ShaderNodeOutputMaterial").inputs[0], both.outputs[0])
+    white.cycles.emission_sampling = "NONE"
     for made in scene.objects:
         if made.type == "MESH" and made.name != "Lake":
             for slot in range(len(made.data.materials)):
@@ -299,10 +343,18 @@ def glow():
     shine = bpy.data.materials.new("Shine")
     shine.use_nodes = True
     n = land.Nodes(shine.node_tree)
-    light = n.add("ShaderNodeEmission")
-    n.put(light.inputs[1], n.math("SUBTRACT", 1., n.add("ShaderNodeLightPath").outputs["Is Camera Ray"]))
+    light, half = n.add("ShaderNodeEmission"), n.add("ShaderNodeSeparateXYZ")
+    n.put(half.inputs[0], n.place())
+    side = n.add("ShaderNodeValue")
+    share = n.step(n.math("MULTIPLY", half.outputs[0], side.outputs[0]), -45, 45)
+    n.put(light.inputs[1], n.math("MULTIPLY", share, n.math("SUBTRACT", 1., n.add("ShaderNodeLightPath").outputs["Is Camera Ray"])))
     n.put(n.add("ShaderNodeOutputMaterial").inputs[0], light.outputs[0])
     pool.data.materials[0] = shine
+    chimney = bpy.data.lights.new("Chimney", "POINT")
+    chimney.energy, chimney.shadow_soft_size = 0, .15
+    mouth = bpy.data.objects.new("ChimneyLight", chimney)
+    mouth.location, mouth.visible_camera = scene["mouth"], False
+    scene.collection.objects.link(mouth)
     x, y = 0, FOUNTAIN
     lamp = bpy.data.lights.new("Fountain", "POINT")
     lamp.energy, lamp.shadow_soft_size = 0, 7
@@ -323,15 +375,19 @@ def glow():
         bpy.data.images.remove(shot)
         os.remove(path)
         return data.reshape(size[1], size[0], -1)[::-1, :, 0]
-    for source in ("lake", "fountain"):
-        pool.hide_render = source != "lake"
-        lamp.energy = 0 if source == "lake" else 5.2e5
+    for source in ("left", "fountain", "right", "seams"):
+        pool.hide_render = source not in ("left", "right")
+        side.outputs[0].default_value = -1 if source == "left" else 1
+        lamp.energy = 5.2e5 if source == "fountain" else 0
+        chimney.energy = 60 if source == "seams" else 0
+        hot.outputs[0].default_value = 6 if source == "seams" else 0
         out.append(in_parts(f"Volcano_glow_{source}", light, w, h, 4, 2))
         land.log(f"light of the {source}: at most {out[-1].max():.2f}, 99% below {np.percentile(out[-1], 99):.2f}")
-    code = [np.sqrt(np.clip(c / max(1e-6, np.percentile(c, 99.7)), 0, 1)) for c in out]
-    picture = np.stack([*code, np.zeros_like(code[0])], -1)
-    with open(os.path.join(OUT, "Volcano_glow.ppm"), "wb") as f:
-        f.write(f"P6\n{w} {h}\n255\n".encode() + (picture * 255 + .5).astype(np.uint8).tobytes())
+    # The two halves of the lake keep their strength beside each other
+    most = [max(np.percentile(out[0], 99.7), np.percentile(out[2], 99.7)), np.percentile(out[1], 99.7), 0, max(1e-6, np.percentile(out[3], 99.9))]
+    most[2] = most[0]
+    code = [np.sqrt(np.clip(c / m, 0, 1)) for c, m in zip(out, most)]
+    np.save(os.path.join(OUT, "Volcano_glow.npy"), (np.stack(code, -1) * 255 + .5).astype(np.uint8))
 
 
 def in_parts(name, take, wide, high, columns, rows, edge=64):
@@ -357,37 +413,17 @@ def in_parts(name, take, wide, high, columns, rows, edge=64):
     return made
 
 
-def shoot(name, columns=8, rows=4):
-    if WIDTH < 4096:
-        return land.shoot(name)
-    path = os.path.join(OUT, name + ".ppm")
-
-    def colours(size):
-        land.shoot(name)
-        with open(path, "rb") as f:
-            f.readline()
-            assert size == tuple(int(v) for v in f.readline().split()), size
-            f.readline()
-            shot = np.frombuffer(f.read(), np.uint8).reshape(size[1], size[0], 3)
-        os.remove(path)
-        return shot
-    made = in_parts(name, colours, WIDTH, WIDTH // 2, columns, rows)
-    with open(path, "wb") as f:
-        f.write(f"P6\n{WIDTH} {WIDTH // 2}\n255\n".encode())
-        f.write(made.tobytes())
-
-
 def paint():
     names = {"near": f"{SPOT}_near", "far": f"{SPOT}_far"}
     if not os.path.exists(os.path.join(OUT, names["far"] + ".ppm")):
         for made in land.NEAR:
             made.visible_camera = False
-        shoot(names["far"])
+        land.shoot(names["far"])
         for made in land.NEAR:
             made.visible_camera = True
     if not os.path.exists(os.path.join(OUT, names["near"] + ".ppm")):
-        shoot(names["near"])
-    if SPOT == "Volcano":
+        land.shoot(names["near"])
+    if SPOT == "Volcano" and not os.path.exists(os.path.join(OUT, "Volcano_glow.npy")):
         glow()
 
 
@@ -420,16 +456,30 @@ def main():
             frame.border_min_x, frame.border_max_x, frame.border_min_y, frame.border_max_y = CROP
         land.shoot(f"{SPOT}_near")
         return
-    land.export()
-    for end in (".fbx", ".glb"):
-        os.replace(os.path.join(OUT, "venus" + end), os.path.join(OUT, SPOT + end))
+    land.camera()
+    loose = [made for made in bpy.context.scene.objects if made.name == "Lake"]  # In the game a moving one lies there
+    back = plains.light_shapes(land, SPOT) if PLAIN else lambda: None
+    land.export(true=SPOT != "Summit", loose=loose)
+    back()
+    for end in (".fbx", ".glb", "_distance.npz"):
+        if os.path.exists(os.path.join(OUT, "venus" + end)):
+            os.replace(os.path.join(OUT, "venus" + end), os.path.join(OUT, SPOT + end))
     if SPOT == "Volcano":
         export_lake()
-    for low in ("GroundLow", "Near"):
-        bpy.data.objects[low].hide_render = True
+    if SPOT == "Summit":  # A sheet is not measured, and ready_high.py wants to know how far away everything is: for the haze, and for the crystals
+        import relief
+        for name, hidden in (("Summit_distance", land.NEAR), ("Summit_all", ())):
+            simple = [bpy.data.objects[low] for low in ("GroundLow", "Rim", "Near") if low in bpy.data.objects]
+            np.savez_compressed(os.path.join(OUT, name + ".npz"), near=relief.measure(OUT, [*hidden, *simple]).astype(np.float16))
+    if land.SAMPLES == 0:  # Only the shapes
+        return
+    for low in ("GroundLow", "Rim", "Near"):
+        if low in bpy.data.objects:
+            bpy.data.objects[low].hide_render = True
     for made in land.NEAR:
         made["near"] = True
     no_lamps()
+    bpy.context.scene["mouth"] = high_places.MOUTH
     bpy.ops.wm.save_as_mainfile(filepath=LAND, compress=True)
     land.log("the land is ready to paint")
 

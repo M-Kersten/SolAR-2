@@ -131,13 +131,18 @@ def volcano(X, Y):
     rough = smooth(5400, 3000, d) * smooth(rim * 1.5, rim * 4.5, d)
     z = wide + cone + rough * (52 * fbm(X, Y, 760, 7, .55, True, seed=13) + 9 * fbm(X, Y, 90, 6, .55, seed=17))
     top = np.clip(1 - RIM / 5400, 0, 1) ** 1.35 * 780 + np.clip(1 - RIM / 1650, 0, 1) ** 1.12 * 760
-    # The crater: a steep wall in steps, and a flat floor that the lake covers
+    # The crater: a wall of old flows on top of each other, in steps, and a flat floor that the lake covers. Pieces of the edge fell in,
+    # but not where the player stands
+    other = smooth(20, 45, np.abs((np.degrees(a) - BESIDE + 180) % 360 - 180))
+    rim = rim * (1 - other * .055 * smooth(-.05, .30, fbm(a * 150, a * 0, 70, 3, .5, True, seed=91)))
     inside = smooth(rim * 1.012, rim * .985, d)
     down = np.clip((rim - d) / np.maximum(rim - shore, 1), 0, 2.2)
     ledges = .16 * np.sin(down * 13 + 1.2 * np.sin(a * 4)) * smooth(0, .15, down) * smooth(1.25, .9, down)
-    gullies = 4.5 * fbm(a * 170, d * .5, 24, 5, .55, True, seed=23) * smooth(0, .3, down) * smooth(1.3, .8, down)
-    wall = top - LAKE_BELOW_RIM * (down ** .9 + ledges * .5) - 9 * smooth(1, 1.7, down) + gullies
-    lip = top + 1.6 * fbm(X, Y, 40, 5, .5, seed=29)
+    flows = down * 7 + 1.1 * fbm(a * 150, d * 0, 60, 4, seed=92)
+    flows = (np.floor(flows) + smooth(.30, .62, flows % 1) - flows) / 7 * smooth(1.3, 1., down) * other
+    gullies = (4.5 - 1.9 * other) * fbm(a * 170, d * .5, 24, 5, .55, True, seed=23) * smooth(0, .3, down) * smooth(1.3, .8, down)
+    wall = top - LAKE_BELOW_RIM * (down ** .9 + ledges * .5 * (1 - .6 * other) + flows * .85) - 9 * smooth(1, 1.7, down) + gullies
+    lip = top + 1.6 * fbm(X, Y, 40, 5, .5, seed=29) + other * 6.5 * np.maximum(-.2, fbm(a * 150, a * 0, 46, 4, .55, True, seed=93))
     z = np.where(d < rim * 1.25, np.minimum(np.maximum(z, lip - 70 * smooth(rim * 1.02, rim * 1.16, d)), lip + 1.5), z)
     z = z * (1 - inside) + np.minimum(wall, lip) * inside
     # The river of lava: down the slope to the landing place, with a branch
@@ -177,6 +182,18 @@ def pancakes(X, Y):
     return z, share
 
 
+def round_ridges(X, Y):
+    """Hills on hills with a crest, like fbm with ridged, but the crest is round."""
+    height, total, size = np.zeros(X.shape), 0., 1500.
+    seen = _away * .0042 + .002
+    for i in range(4):
+        layer = grad(X / size + i * 7.3, Y / size - i * 3.1, 53 + i)
+        height += .52 ** i * np.clip(size / seen / 2 - 1, 0, 1) * (1 - np.sqrt(4 * layer ** 2 + .03) + .06)
+        total += .52 ** i
+        size /= 2.07
+    return height / total
+
+
 def mountain(X, Y):
     """Height, and how much frost there is."""
     x, y = X - MOUNTAIN[0], Y - MOUNTAIN[1]
@@ -185,8 +202,11 @@ def mountain(X, Y):
     q = np.clip(1 - d / 3700, 0, 1)
     if not np.any(q > 0):
         return np.zeros(X.shape), np.zeros(X.shape)
-    ridges = fbm(X, Y, 1500, 8, .52, True, seed=53)
-    small = fbm(X, Y, 330, 8, .55, True, seed=59)
+    # The smallest folds are 160 metres wide: on a slope as steep as this, smaller ones become a curtain of thin pillars
+    # The crests wind and are round. A sharp straight one that runs towards the player looks like a folded card
+    ridges = round_ridges(X + 110 * fbm(X, Y, 520, 2, seed=54), Y + 110 * fbm(X, Y, 520, 2, seed=55)) * .930 + .035
+    # Real rocks stick out here too (high_places.py)
+    small = (fbm(X, Y, 330, 2, .55, True, seed=59) * 1.55 + fbm(X, Y, 18, 5, .5, seed=62) * .035) / 2.2
     z = 1950 * q ** 1.45 + (430 * ridges + 120 * small) * smooth(0, .25, q) * (1 - .35 * smooth(.8, 1, q))
     frost = smooth(SNOW_LINE - 110, SNOW_LINE + 170, z + 210 * fbm(X, Y, 420, 6, .6, seed=61))
     return np.maximum(z, 0) * smooth(0, .06, q), frost
@@ -218,6 +238,17 @@ def ropes(X, Y, away):
     blocks = smooth(.0, .06, edge) * (.03 + .12 * r[..., 0] ** 2)
     z = patch * .036 * folds * smooth(13, 6, away) + (1 - patch) * blocks * smooth(60, 16, away)
     return z * (.35 + .65 * stand) + .08 * fbm(X, Y, 4, 5, .5, seed=75) * stand + .006 * fbm(X, Y, .22, 3, .5, seed=77)
+
+
+def fresh_ropes(X, Y, away):
+    """At the edge of the crater: thick ropes of lava in lobes that flowed over each other. Also where it is still hot in between."""
+    lobe, r = cells(X + .5 * fbm(X, Y, 1.9, 3, seed=83), Y + .5 * fbm(X, Y, 1.9, 3, seed=84), 1.7, 9)
+    turn = r[..., 0] * 2 * np.pi
+    along = X * np.cos(turn) + Y * np.sin(turn) + .55 * fbm(X, Y, 1.6, 3, .5, seed=85)
+    folds = np.abs(np.sin(along / (.15 + .10 * r[..., 1]) * np.pi)) ** .55 * smooth(-.25, .15, fbm(X, Y, 1.5, 3, seed=86))
+    round_ = smooth(.0, .34, lobe) ** .5
+    z = (.075 * folds * round_ + .10 * round_ + .10 * r[..., 2]) * smooth(24, 9, away)
+    return z, smooth(.045, .0, lobe) * smooth(-.05, .12, fbm(X, Y, 2.4, 3, seed=87))
 
 
 def big(X, Y):
@@ -258,12 +289,26 @@ def ground(spot, x, y):
     folds = ropes(X, Y, away)
     bare = np.clip(np.maximum(made["black"], made["rock"]), 0, 1)
     z = z + flat * (1 - bare) + folds * bare * (1 - made["ember"]) + 2.6 * fbm(X, Y, 85, 6, .5, seed=7) * smooth(6, 120, away) * (1 - .6 * bare)
+    if spot == "Volcano":  # The lava around the player is fresh, and it is still hot in the seams beside the place where the words stand
+        near_, seam = fresh_ropes(X, Y, away)
+        share = smooth(17, 9, away) * made["black"]
+        yaw = np.abs(np.degrees(np.arctan2(x, y)))
+        z = z + (near_ * (.30 + .70 * smooth(.8, 2.6, away)) - .10 - folds * .8) * share
+        made["ember"] = np.maximum(made["ember"], .8 * seam * share * smooth(19, 30, yaw) * smooth(118, 96, yaw) * smooth(1.5, 2.2, away) * smooth(7, 4, away))
     if spot == "Landing":  # Room for the feet of Venera 13
         z = z * (.3 + .7 * smooth(1.4, 3.2, np.hypot(X - VENERA[0], Y - VENERA[1])))
-    if spot == "Summit":  # Frost lies like a thin blanket over the rock
+    if spot == "Summit":
+        flat_part = folds * bare
+        lumps = flat * (1 - bare) + folds * bare
+        # Frost lies like a thin blanket over the rock: it fills up the small lumps, and leaves the slope as it is
         drift = smooth(-.24, .02, fbm(X, Y, 2.6, 5, .55, seed=81)) * made["frost"]
         drift = np.maximum(drift, smooth(2.3, 1.3, np.hypot(x, y - 3.4) + .5 * fbm(X, Y, 1.1, 4, seed=82)))  # Enough for a snowman
-        z = z * (1 - .55 * drift * smooth(40, 8, away)) + .07 * drift * smooth(60, 10, away)
+        z = z - lumps * .55 * drift * smooth(40, 8, away) + .07 * drift * smooth(60, 10, away)
+        # Further from the feet and from the snowman the blanket is as thick as a hand, with an edge, and the wind made ripples in it
+        room = smooth(1.7, 2.8, away) * smooth(2.0, 2.9, np.hypot(x, y - 3.4)) * smooth(60, 12, away)
+        waves = np.abs(np.sin((X * .75 + Y * .66 + .9 * fbm(X, Y, 2.6, 3, seed=88)) / .42 * np.pi)) ** .8
+        z = z + room * (smooth(.18, .42, drift) * (.15 + .10 * fbm(X, Y, 1.7, 4, seed=89) + .025 * waves) - .45 * flat_part * drift)
+        drift = np.maximum(drift, smooth(7, 15, away))  # On the slope the frost lies everywhere but on the steep rock: the painter leaves it out there
         made["frost"] = np.where(away < 90, np.maximum(drift, made["frost"] * smooth(20, 90, away)), made["frost"])
     return z - away ** 2 / (2 * 6.05e6), made | {"plate": plate}
 

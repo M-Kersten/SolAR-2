@@ -1,31 +1,53 @@
 """The Moon: the plain at Hadley, where Apollo 15 landed in 1971. What the astronauts left behind is still there."""
+import json
 import math
+import os
 
 import numpy as np
 from mathutils import Matrix, Vector
 
 import build_stops as b
-from build_stops import at, land, lathe, meadow, paint, put, rgb, ring, rounded, skin, smooth, fbm, tube
+import far_tools as far
+import moon_things as things
+from build_stops import at, land, paint, rgb, smooth, fbm
 
 SUN = (-72, 21, .53, 7.0, (1, .97, .92))
-EARTH = (47., 35., 4.6)  # Yaw, height and size in degrees. Really twice as high in the sky, and half as big
-DROP = (3., 4.7)          # Where the hammer and the feather fall: yaw and distance
-LANDER, ROVER, FLAG = (31, 23), (-13, 10.5), (14, 17)
+EARTH = (47., 35.)        # Yaw and height of the Earth in the sky. In the game it is a real ball. Really twice as high in the sky, and half as big
+DROP = (5.5, 4.5)         # Where the hammer and the feather fall: yaw and distance
+LANDER, ROVER, FLAG = (46, 15.5), (-13.5, 9.2), (28.5, 12.)
+PIT = (37., 6.6, 1.15)    # A small young crater close to the deck: yaw, distance and radius
+# What there is to point at. The robot stands at -25 degrees and the lanterns of the deck at 45 and 135 on both sides, so nothing can be there
+EAR = (20., 4.7)          # It felt the ground shake
+MIRRORS = (-55., 4.5)     # The panel with 300 small mirrors. Observatories on Earth still shine a laser at it
+FACING = (98., 56.)       # Where that panel looks. Really straight at the Earth, but then the player only sees its back
+HITS = ((15., 16.5, 1.0), (8., 22., 1.15), (23., 21., .95))  # Where the stones from space fall in the game: yaw, distance, radius of the new crater
+# The stone that broke in two, as at Taurus-Littrow, higher than the player, and lower ones: yaw, distance, (wide, deep, high), turn, seed, triangles
+SPLIT = (86., 4.2, (3.0, 2.5, 2.95), 21, 5200)
+STONES = ((-75, 4.6, (1.35, 1.0, .72), 1.1, 3, 1800), (-84, 3.3, (.62, .5, .40), .2, 4, 900), (-94, 5.3, (1.9, 1.35, 1.25), 2.2, 5, 2200), (-114, 3.6, (.9, .7, .55), .7, 6, 900),
+          (-141, 4.5, (1.9, 1.5, 1.35), 2.9, 7, 1800), (-167, 4.9, (1.3, .95, .7), 1.9, 28, 1200), (57, 7.4, (1.0, .8, .6), 1.4, 10, 700),
+          (-57, 8.2, (.9, .8, .5), .3, 11, 700), (99, 8.8, (1.5, 1.2, .95), 2.4, 12, 1100), (2, 13.2, (1.1, .9, .6), .9, 13, 500))
+# Behind the player, where the sun shines on everything: the station with its instruments, the drill, and a white stone
+HIT_PART = (-2., 33., -9.5, 1.5)  # The part of the painting around them, in degrees: left, right, below and above
+WHITE, STATION, POWER, MAGNET, DRILL = (141., 3.0), (122., 7.2), (113., 10.2), (133., 9.4), (157., 5.4)
+ROVER_TURN = 72           # The way that its nose looks
 SIZE = 24.                # How wide the picture of the footprints is, in metres
 
 
 def pits():
     out = []
-    for low, high, reach, count in ((.08, .45, 15, 520), (.45, 2.6, 95, 420), (2.6, 22, 900, 420), (22, 160, 7000, 260)):
+    for low, high, reach, count in ((.08, .45, 15, 620), (.45, 2.6, 95, 520), (2.6, 22, 900, 520), (22, 160, 7000, 420), (160, 800, 27000, 130)):
         for _ in range(count):
             size = 1 / (1 / low + (1 / high - 1 / low) * land.rng.random())
             away, angle = reach * math.sqrt(land.rng.random()), land.rng.random() * 2 * math.pi
             x, y = away * math.sin(angle), away * math.cos(angle)
-            clear = [(0, 0, 2.6), (*at_flat(*DROP), 1.2), (*at_flat(*LANDER), 5.5), (*at_flat(*ROVER), 2.6)]
+            clear = [(0, 0, 2.6), (*at_flat(*DROP), 1.2), (*at_flat(*LANDER), 5.5), (*at_flat(*ROVER), 2.6), (*at_flat(*PIT[:2]), PIT[2] * 2.4), (*at_flat(*SPLIT[:2]), 2.0), (*at_flat(*FLAG), .8)]
+            clear += [(*at_flat(*spot), .9) for spot in (EAR, MIRRORS, WHITE, STATION, POWER, MAGNET, DRILL)] + [(*at_flat(*hit[:2]), hit[2] * 2.2) for hit in HITS]
+            if size > 160 and away < 6000:
+                continue
             if any(math.hypot(x - cx, y - cy) < size * 1.7 + free for cx, cy, free in clear):
                 continue
             out.append((x, y, size, land.rng.random() ** 2.1 * .85))
-    return out + [(-7.5, 15.5, 2.6, .8), (7.6, 31, 6.5, .7), (*at_flat(47, 9300), 1050, .55), (*at_flat(-31, 760), 60, .7)]
+    return out + [(*at_flat(*PIT[:2]), PIT[2], .97), (-16.5, 13., 2.6, .8), (7.6, 33, 6.5, .7), (*at_flat(-122, 7.4), 1.3, .9), (*at_flat(172, 13.), 2.2, .85), (*at_flat(47, 9300), 1050, .55), (*at_flat(-31, 760), 60, .7)]
 
 
 def at_flat(yaw, away):
@@ -34,6 +56,8 @@ def at_flat(yaw, away):
 
 land.PITS = pits()
 land.LEVEL = land.craters(np.zeros((1, 1)), np.zeros((1, 1)))[0][0, 0]
+if "hits" in b.ARGS:  # The same place, after the stones from space
+    land.PITS += [(*at_flat(yaw, away), size, 1.) for yaw, away, size in HITS]
 land.BANDS["mercury"] = ((.3, 34000, 1), (2.5, 30, 1.7), (400, 2200, 2), (4500, 22000, 3))
 land.EXPOSURE = 1.55
 
@@ -42,23 +66,48 @@ def hill(x, y, yaw, away, wide, high, seed):
     """The mountains of the Moon are round: four billion years of small impacts wore them down."""
     cx, cy = at_flat(yaw, away)
     q = np.hypot((x - cx), (y - cy) / 1.15) / wide * (1 + .10 * fbm(x, y, wide * 1.1, 4, seed=seed))
-    return high * np.exp(-q ** 1.7 * 1.3) * (1 + .20 * fbm(x, y, wide * .55, 6, .5, seed=seed + 1))
+    rough = .20 * fbm(x, y, wide * .55, 9, .54, seed=seed + 1) + .035 * fbm(x, y, wide * .12, 6, .6, True, seed=seed + 2)
+    return high * np.exp(-q ** 1.7 * 1.3) * (1 + rough)
 
 
 FLOOR = 0.
+PRESSED = []  # The picture of prints(), a bit softer
+
+
+def pressed(x, y):
+    """Footprints and tracks are real hollows with an edge, so the low sun finds them."""
+    if "prints_deep" not in globals():
+        return 0  # Only the height under the player is measured before the rest of this file is read
+    if not PRESSED:
+        deep = prints_deep()
+        for axis in (0, 1):
+            deep = sum(np.roll(deep, k, axis) for k in range(-2, 3)) / 5
+        PRESSED.append(deep)
+    deep = PRESSED[0]
+    n = deep.shape[0]
+    i, j = (np.asarray(y) / SIZE + .5) * n - .5, (np.asarray(x) / SIZE + .5) * n - .5
+    inside = (i > 1) & (i < n - 2) & (j > 1) & (j < n - 2)
+    i, j = np.where(inside, i, 1), np.where(inside, j, 1)
+    a, c = np.floor(i).astype(int), np.floor(j).astype(int)
+    u, v = i - a, j - c
+    value = (deep[a, c] * (1 - u) + deep[a + 1, c] * u) * (1 - v) + (deep[a, c + 1] * (1 - u) + deep[a + 1, c + 1] * u) * v
+    return value * inside * .030
 
 
 def ground(x, y, rings=None):
     away = np.hypot(x, y)
     stand = smooth(1.6, 5, away)
     holes, fresh = land.craters(x, y, rings)
-    z = 2.4 * fbm(x, y, 210, 6, .5, seed=1) * smooth(4, 120, away) + .075 * fbm(x, y, 2.6, 7, .55, seed=3) * stand + .012 * fbm(x, y, .22, 4, .6, seed=9)
-    z = z + (holes - land.LEVEL) * (.1 + .9 * stand)
+    # Soft bumps and hollows close by: a low sun lays its long shadows over them
+    z = 2.4 * fbm(x, y, 210, 6, .5, seed=1) * smooth(4, 120, away) + .13 * fbm(x, y, 2.6, 7, .55, seed=3) * stand + .34 * fbm(x, y, 8.5, 4, .5, seed=12) * smooth(3, 11, away) + .012 * fbm(x, y, .22, 4, .6, seed=9)
+    z = z + (holes - land.LEVEL) * (.1 + .9 * stand) + pressed(x, y)
     front = y + .18 * x  # The plain goes down to Hadley Rille, a valley that lava once made
     z = z - 24 * smooth(60, 430, front) * smooth(2600, 1500, np.abs(x))
     middle = 1050 + 170 * np.sin(x / 620 + 1.1) + 70 * np.sin(x / 250)
     inside = np.abs(front - middle)
     z = z - 300 * smooth(640, 150, inside + 46 * fbm(x, y, 260, 6, .55, seed=6)) * (1 + .10 * fbm(x, y, 120, 6, .6, True, seed=7)) + 24 * smooth(middle + 350, middle + 800, front) * smooth(2600, 1500, np.abs(x))
+    ledge = np.clip((front - middle - 330) / 320, 0, 1) * smooth(2600, 1500, np.abs(x))
+    z = z + 9 * (smooth(.2, .8, (ledge * 7) % 1) - (ledge * 7) % 1) * (ledge > 0) * (ledge < 1) * (.5 + fbm(x, y, 150, 5, .6, seed=8))
     for spec in ((47, 10800, 4300, 3300, 11), (76, 15500, 5200, 2900, 13), (108, 14000, 4200, 2300, 15), (-26, 19500, 4300, 3300, 17), (-2, 24500, 5200, 2700, 19), (20, 23000, 4600, 1700, 21), (-58, 17500, 3900, 1900, 23), (-112, 21000, 6000, 2600, 25), (160, 23000, 7000, 2300, 27), (-150, 15000, 3600, 1100, 29)):
         z = z + hill(x, y, *spec)
     return z - FLOOR - b.BELOW - away ** 2 / (2 * 1.737e6), {"fresh": fresh, "high": np.clip(z / 1500, 0, 1).astype(np.float32)}
@@ -72,55 +121,18 @@ def sky():
         """Black, also when the sun shines: there is no air to light up. The Earth hangs in it."""
         turn = np.degrees(np.arccos(np.clip(d @ land.direction(*SUN[:2]), -1, 1)))
         c = np.array([1, .97, .92]) * (34 * smooth(SUN[2] / 2 + .05, SUN[2] / 2 - .05, turn) + .5 * np.exp(-turn / 1.1) + .02 * np.exp(-turn / 6))[..., None]
-        return c + earth(d)
+        return c
     b.sky_picture(colour, 1., SUN)
-
-
-def earth(d):
-    """Our own planet: seas, land, clouds and the night on its far side."""
-    middle = land.direction(*EARTH[:2])
-    side = np.cross(middle, [0, 0, 1.])
-    side /= np.linalg.norm(side)
-    up = np.cross(side, middle)
-    scale = 1 / math.tan(math.radians(EARTH[2] / 2))
-    x, y, ahead = (d @ side) * scale, (d @ up) * scale, d @ middle
-    q = np.sqrt(x * x + y * y)
-    on = (ahead > .9) & (q < 1.25)
-    c = np.zeros(d.shape)
-    x, y, q = x[on], y[on], q[on]
-    z = np.sqrt(np.clip(1 - q * q, 0, 1))
-    tilt = math.radians(23)
-    p = np.stack([x * math.cos(tilt) - y * math.sin(tilt), x * math.sin(tilt) + y * math.cos(tilt), z], -1)
-    lon, lat = np.arctan2(p[:, 0], p[:, 2]) + math.radians(12), np.arcsin(np.clip(p[:, 1], -1, 1))
-    ground_colour = world_map(np.degrees(lon), np.degrees(lat))
-    sun = land.direction(*SUN[:2])
-    light = np.clip(x * (sun @ side) + y * (sun @ up) + z * (-(sun @ middle) + .15), 0, None)
-    light = smooth(0, .75, light)
-    disc = smooth(1.0, 1 - .035 * EARTH[2] / 4.4, q)
-    air = np.exp(-np.clip(q - .985, 0, None) / .035) * smooth(1.25, 1.0, q) * smooth(-.15, .5, x * (sun @ side) + y * (sun @ up))
-    rim = (1 - z) ** 2.4
-    seen = (ground_colour * (1 - .55 * rim[:, None]) + np.array(rgb("6fb4ff")) * .55 * rim[:, None]) * light[:, None] * 1.15
-    c[on] = seen * disc[:, None] + np.array(rgb("58a6ff")) * (.55 * air * (1 - disc))[:, None]
-    return c
-
-
-def world_map(lon, lat):
-    """The picture of the Earth that the game has. Longitude 0 is in the middle of it."""
-    import os
-    ours = os.path.join(b.HERE, "..", "..", "..", "..", "Assets", "Art", "Textures", "Space", "earthTexture.jpg")
-    picture = b.bpy.data.images.load(os.environ.get("SOLAR_EARTH_MAP", os.path.abspath(ours)))
-    w, h = picture.size
-    data = np.empty(w * h * picture.channels, np.float32)
-    picture.pixels.foreach_get(data)
-    data = data.reshape(h, w, -1)[..., :3]
-    i = ((lon / 360 + .5) % 1 * (w - 1)).astype(int)
-    j = np.clip((lat / 180 + .5) * (h - 1), 0, h - 1).astype(int)
-    c = data[j, i]
-    return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4) * 1.5
+    # A little light comes back from the hills and from the Earth. It has no shadow of its own, and it shows what stands in the shade
+    back = b.bpy.data.lights.new("Back", "SUN")
+    back.energy, back.color, back.use_shadow = .20, (.86, .93, 1), False
+    made = b.bpy.data.objects.new("Back", back)
+    made.rotation_euler = Vector(-land.direction(SUN[0] + 165, 42)).to_track_quat("-Z", "Y").to_euler()
+    b.bpy.context.scene.collection.objects.link(made)
 
 
 # --- Footprints and the tracks of the rover ----------------------------------------------------------------------------
-def prints():
+def prints_deep():
     """How deep the dust is pressed down, as a picture of SIZE by SIZE metres around the player."""
     n = 4096 if b.FINE else 2048
     deep = np.zeros((n, n), np.float32)
@@ -176,21 +188,31 @@ def prints():
                     return old * (1 - here) - here * (.55 + .35 * smooth(-.3, .3, chevron))
                 stamp(spot.x, spot.y, .17, make)
 
-    drop, rover, flag = (Vector(at_flat(*v)) for v in (DROP, ROVER, FLAG))
-    curve = [rover + Vector((-.92 + .2, -1.6)), rover + Vector((-1.5, -4)), rover + Vector((-2.8, -6.6)), rover + Vector((-5.2, -9)), rover + Vector((-9, -11))]
-    for shift in (Vector((0, 0)), Vector((1.75, .35))):
-        wheel([Vector(p) + shift for p in smooth_path(curve)])
-    ahead = [Vector(p) for p in smooth_path([rover + Vector((.2, 1.8)), rover + Vector((.9, 4.5)), rover + Vector((2.6, 7))])]
-    wheel(ahead), wheel([p + Vector((1.7, -.2)) for p in ahead])
-    walk(smooth_path([rover + Vector((1.5, 0)), rover + Vector((2.0, -2.5)), drop + Vector((-.3, 1.4)), drop + Vector((0, .5))]))
-    walk(smooth_path([drop + Vector((.7, .35)), drop + Vector((1.8, 2)), drop + Vector((4.2, 4.4)), Vector((8.4, 11.5))]))
-    walk(smooth_path([rover + Vector((1.7, -.8)), rover + Vector((3.2, .5)), Vector((2.9, 11.6))]))
-    walk(smooth_path([Vector((3.4, 5.6)), Vector((3.5, 3.0)), Vector((4.7, .4)), Vector((8, -1.6)), Vector((11.6, -1.9))]))
-    for _ in range(26):
-        a, d = r.uniform(0, 6.283), r.uniform(.25, .95)
-        foot(drop.x + d * math.cos(a), drop.y + .45 + d * math.sin(a) * .8, r.uniform(0, 6.283))
-    for _ in range(22):
-        foot(rover.x + r.uniform(1.25, 2.1), rover.y + r.uniform(-1.5, 1.6), r.uniform(0, 6.283))
+    drop, rover, pit, split, ear, glass, white, station, magnet, drill, flag, lander = (Vector(at_flat(*v[:2])) for v in (DROP, ROVER, PIT, SPLIT, EAR, MIRRORS, WHITE, STATION, MAGNET, DRILL, FLAG, LANDER))
+    way = lambda *points: walk(smooth_path(points))
+    # The rover came from the left, and stopped with its nose to the right
+    turn = Matrix.Rotation(math.radians(-ROVER_TURN), 2)
+    curve = [rover + turn @ Vector(p) for p in ((0, -1.4), (-.2, -3.4), (-1.3, -6.0), (-3.6, -8.0), (-6.5, -9.0))]
+    for side in (-.92, .92):
+        wheel([p for p in smooth_path([c + (turn @ Vector((side, 0))) for c in curve])])
+    way(rover + Vector((.6, -1.5)), rover + Vector((1.5, -2.6)), drop + Vector((-.3, 1.2)), drop + Vector((0, .5)))
+    way(drop + Vector((.5, .3)), ear + Vector((-.9, .4)), ear + Vector((-.5, 1.0)), pit + Vector((-1.75, -.2)), pit + Vector((-1.4, 1.2)), flag + Vector((-.3, -.6)), Vector((8.0, 11.2)))
+    way(ear + Vector((.6, -.9)), pit + Vector((-1.0, -1.8)), split + Vector((-.9, 2.2)), split + Vector((-1.75, .6)), split + Vector((-1.7, -.9)), split + Vector((-.6, -2.3)), white + Vector((1.2, .2)), white + Vector((.4, .75)))
+    way(rover + Vector((-1.7, -.8)), rover + Vector((-2.6, -2.6)), glass + Vector((.2, 1.1)), glass + Vector((.9, .5)))
+    way(white + Vector((.9, -.2)), station + Vector((-.9, .2)), station + Vector((-.2, -1.0)), magnet + Vector((.2, .9)))
+    way(white + Vector((.2, -.8)), drill + Vector((.7, .4)), drill + Vector((-.6, -.7)), Vector((-1.0, -7.4)), Vector((-3.6, -6.2)), Vector((-6.3, -3.0)), Vector((-7.6, -1.0)), Vector((-8.6, 3.0)))
+    way(Vector((11.6, 6.4)), Vector((9.2, 4.2)), Vector((8.6, 1.0)), station + Vector((1.6, 1.6)), station + Vector((.9, .3)))
+    for spot, count, low, high in ((drop + Vector((0, .45)), 26, .25, .95), (rover + turn @ Vector((1.65, 0)), 26, 0, .9), (rover + turn @ Vector((0, -2.1)), 14, .1, .6), (ear, 12, .95, 1.4), (glass + Vector((.6, .1)), 9, .5, .9), (white, 14, .55, 1.0),
+                                   (station, 20, .6, 1.2), (magnet, 9, .6, 1.0), (drill, 20, .45, 1.1), (split + Vector((-1.9, 0)), 9, .0, .7), (flag, 14, .3, .9)):
+        for _ in range(count):
+            a, d = r.uniform(0, 6.283), r.uniform(low, high)
+            foot(spot.x + d * math.cos(a), spot.y + d * math.sin(a), r.uniform(0, 6.283))
+    return deep
+
+
+def prints():
+    deep = prints_deep()
+    n = deep.shape[0]
     picture = b.bpy.data.images.new("Prints", n, n, alpha=False, float_buffer=True)
     picture.colorspace_settings.name = "Non-Color"
     out = np.ones((n, n, 4), np.float32)
@@ -219,7 +241,11 @@ def soil(n):
     c = n.mix(n.math("MULTIPLY", n.step(n.noise(p, .0035, 9, .62), .42, .66), .4), c, rgb("5a5856"))
     c = n.mix(n.math("MULTIPLY", n.step(dirt, .45, .75), .3), c, rgb("8f8b85"))
     c = n.mix(n.math("MULTIPLY", fresh, .6), c, rgb("bdb8b0"))
-    c = n.mix(n.step(high, .1, .8), c, rgb("8f8b86"))
+    bands = n.noise(p, .0030, 6, .55, (.6, .6, 2.2))  # The mountains have slanted layers
+    slope = n.mix(n.step(bands, .30, .70), rgb("86827d"), rgb("959089"))
+    slope = n.mix(n.math("MULTIPLY", n.step(n.noise(p, .0016, 9, .66), .50, .66), .6), slope, rgb("6d6a66"))
+    c = n.mix(n.step(high, .04, .5), c, slope)
+    c = n.mix(n.math("MULTIPLY", n.step(n.noise(p, 21, 4, .6), .64, .70), .35), c, rgb("aaa59d"))  # Pale crumbs
     c = n.mix(n.math("MULTIPLY", n.step(grit, .56, .72), .35), c, rgb("4a4744"))
     wrap = n.add("ShaderNodeVectorMath", operation="MULTIPLY_ADD")
     n.put(wrap.inputs[0], p)
@@ -247,97 +273,106 @@ def gravel(n):
     land.finish(n, n.mix(n.math("MULTIPLY", dust, .55), c, rgb("77736e")), .9, n.bump(grit, .035, n.bump(dirt, .09)))
 
 
-# --- What the astronauts left --------------------------------------------------------------------------------------------
-def lander():
-    """The lower half of the lander Falcon. The upper half took the two astronauts home."""
-    gold = paint("Foil", skin("c08a3a", "e0b060", .34, 3., .85, .05, .6))
-    dark = paint("FoilDark", skin("2b2926", "45403a", .5, 3., .6, .05, .4))
-    grey = paint("Strut", skin("9b978f", "b9b4ab", .5, 4., .5))
-    corner = lambda w, cut: [(w, cut), (cut, w), (-cut, w), (-w, cut), (-w, -cut), (-cut, -w), (cut, -w), (w, -cut)]
-
-    def box(w, cut, z0, z1):
-        points = [(x, y, z0) for x, y in corner(w, cut)] + [(x, y, z1) for x, y in corner(w, cut)]
-        return points, [(k, (k + 1) % 8, (k + 1) % 8 + 8, k + 8)[::-1] for k in range(8)] + [tuple(range(8)), tuple(range(8, 16))[::-1]]
-    side = [([Vector(p) for p in box(2.12, 1.0, 1.45, 3.1)[0]], [f]) for f in box(2.12, 1.0, 1.45, 3.1)[1]]
-    pieces = [("LanderGold", side[1::2] + [box(2.0, .9, 3.1, 3.16)], gold), ("LanderDark", side[0::2] + [lathe([(.75, 1.5), (.5, 1.25), (.62, .95), (.78, .62)], 24), box(1.0, .5, 3.16, 3.30)], dark)]
-    legs = []
-    for k in range(4):
-        a = math.radians(90 * k)
-        u, v = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0))
-        foot = u * 4.55 + Vector((0, 0, .17))
-        legs += [tube([u * 2.3 + Vector((0, 0, 3.0)), foot], .085, 10), tube([u * 2.1 + v * .95 + Vector((0, 0, 1.6)), foot.lerp(u * 2.3 + Vector((0, 0, 3)), .42)], .05, 8), tube([u * 2.1 - v * .95 + Vector((0, 0, 1.6)), foot.lerp(u * 2.3 + Vector((0, 0, 3)), .42)], .05, 8),
-                 tube([u * 2.1 + v * .95 + Vector((0, 0, 3.0)), foot.lerp(u * 2.3 + Vector((0, 0, 3)), .72)], .04, 8), tube([u * 2.1 - v * .95 + Vector((0, 0, 3.0)), foot.lerp(u * 2.3 + Vector((0, 0, 3)), .72)], .04, 8), lathe([(.05, .22), (.30, .16), (.47, .05), (.40, .0), (.01, 0)], 20, u * 4.55)]
-    a = Vector((1, 0, 0))  # The ladder is on one leg
-    p, q = a * 2.42 + Vector((0, 0, 3.05)), a * 4.15 + Vector((0, 0, .85))
-    for s in (-.2, .2):
-        legs.append(tube([p + Vector((.1, s, 0)), q + Vector((.1, s, 0))], .022, 6))
-    legs += [tube([p.lerp(q, k / 9) + Vector((.1, -.2, 0)), p.lerp(q, k / 9) + Vector((.1, .2, 0))], .018, 6) for k in range(10)]
-    pieces.append(("LanderLegs", legs, grey))
-    where = at(*LANDER)
-    frame = Matrix.Translation(where) @ Matrix.Rotation(math.radians(-LANDER[0] - 128), 4, "Z") @ Matrix.Rotation(math.radians(5), 4, "Y")
-    for name, parts, material in pieces:
-        put(name, meadow.shapes(name, parts, material)).matrix_world = frame
+# --- Stones ------------------------------------------------------------------------------------------------------------------
+def breccia(n):
+    """The large stones at the foot of the mountains are pieces of many older stones, melted together by an impact. Dust lies on top."""
+    p, w = n.local(), n.place()
+    grit, dirt, wide = n.noise(p, 34, 8, .7), n.noise(p, 5.5, 8, .62), n.noise(p, 1.3, 5, .55)
+    c = n.mix(n.step(wide, .32, .68), rgb("5d5a57"), rgb("837e78"))
+    c = n.mix(n.math("MULTIPLY", n.step(n.noise(p, 4.1, 3, .5), .60, .645), .42), c, rgb("a5a097"))  # Pale pieces
+    c = n.mix(n.math("MULTIPLY", n.step(n.noise(p, 6.3, 3, .5, (1.3, 1, .8)), .62, .655), .5), c, rgb("3f3c3a"))  # Dark ones
+    c = n.mix(n.math("MULTIPLY", n.step(grit, .58, .72), .30), c, rgb("413e3b"))
+    pits = n.step(n.noise(p, 58, 2, .5), .66, .74)  # Holes of grains of dust that hit it
+    c = n.mix(n.math("MULTIPLY", pits, .5), c, rgb("b9b4aa"))
+    dust = n.step(n.math("ADD", n.upward(), n.math("MULTIPLY", dirt, .55)), .92, 1.22)
+    c = n.mix(n.math("MULTIPLY", dust, .8), c, rgb("716e6a"))
+    land.finish(n, c, .92, n.bump(n.math("SUBTRACT", grit, n.math("MULTIPLY", pits, .5)), .02, n.bump(dirt, .07)))
 
 
-def rover():
-    """The first car on another world."""
-    metal, wire = paint("Frame", skin("a29d94", "c7c1b6", .45, 5., .6)), paint("Wire", skin("6f6b65", "8f8a82", .6, 9., .4))
-    cloth, orange, dish = paint("Cloth", skin("b9b2a4", "d4cdbf", .9, 12., 0, .02)), paint("Fender", skin("b5622c", "cc7b3e", .6)), paint("Dish", skin("c9a35a", "e2c27a", .4, 6., .7))
-    glass = paint("Lens", skin("101114", "22242a", .2, 6., 0, 0, .6))
-    block = lambda x0, x1, y0, y1, z0, z1: meadow.block(x0, x1, y0, y1, z0, z1)
-    wheels = []
-    for x in (-.92, .92):
-        for y in (-1.15, 1.15):
-            wheels += [lathe_x([(.34, -.12), (.405, -.08), (.41, 0), (.405, .08), (.34, .12)], 36, (x, y, .41)), lathe_x([(.05, -.10), (.36, -.04), (.36, .04), (.05, .10)], 18, (x, y, .41))]
-    pieces = [("RoverWheels", wheels, wire),
-              ("RoverFrame", [block(-.62, .62, -1.5, 1.5, .50, .58), block(-.62, .62, 1.0, 1.55, .58, .84), block(-.55, .55, -1.55, -.85, .58, 1.12), tube([(-.62, -1.15, .5), (-.9, -1.15, .41)], .04), tube([(.62, -1.15, .5), (.9, -1.15, .41)], .04), tube([(-.62, 1.15, .5), (-.9, 1.15, .41)], .04), tube([(.62, 1.15, .5), (.9, 1.15, .41)], .04),
-                              tube([(0, .52, .55), (0, .60, 1.08)], .03), block(-.16, .16, .48, .72, 1.05, 1.28), tube([(-.46, 1.45, .8), (-.46, 1.45, 1.95)], .02), tube([(.42, 1.45, .8), (.42, 1.45, 1.42)], .02)], metal),
-              ("RoverSeats", [block(-.58, -.08, -.55, -.05, .82, .87), block(.08, .58, -.55, -.05, .82, .87), block(-.58, -.08, -.62, -.56, .87, 1.42), block(.08, .58, -.62, -.56, .87, 1.42)], cloth),
-              ("RoverFenders", [([(x + s, y + .50 * math.cos(t), .41 + .50 * math.sin(t)) for t in np.linspace(.5, 2.64, 9) for s in (-.15, .15)], [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(8)]) for x in (-.92, .92) for y in (-1.15, 1.15)], orange),
-              ("RoverDish", [tilted(lathe([(.02, 0), (.18, .02), (.34, .07), (.48, .15)], 28), (-.46, 1.45, 1.95), -35)], dish),
-              ("RoverCamera", [block(.32, .52, 1.32, 1.62, 1.42, 1.60)], metal), ("RoverLens", [lathe([(.01, 0), (.05, 0), (.05, .1), (.01, .1)], 12, (.42, 1.68, 1.46))], glass)]
-    frame = Matrix.Translation(at(*ROVER)) @ Matrix.Rotation(math.radians(158), 4, "Z")
-    for name, parts, material in pieces:
-        mesh = meadow.shapes(name, parts, material)
-        if name in ("RoverWheels", "RoverDish"):
-            rounded(mesh)
-        put(name, mesh).matrix_world = frame
-
-
-def lathe_x(rows, n, middle):
-    """The same as lathe, but lying down: a wheel."""
-    points, quads = lathe(rows, n)
-    return [(z + middle[0], x + middle[1], y + middle[2]) for x, y, z in points], quads
-
-
-def tilted(part, where, turn):
-    frame = Matrix.Translation(where) @ Matrix.Rotation(math.radians(turn), 4, "X")
-    return [frame @ Vector(p) for p in part[0]], part[1]
-
-
-def flag():
-    """Fifty years of sunlight without any air took nearly all of its colour."""
-    def cloth(n):
-        split = n.add("ShaderNodeSeparateXYZ")
-        n.put(split.inputs[0], n.local())
-        stripe = n.step(n.math("SINE", n.math("MULTIPLY", split.outputs[2], 2 * math.pi / .137)), -.2, .2)
-        c = n.mix(stripe, rgb("dcd6cc"), rgb("cbb3a8"))
-        corner = n.math("MULTIPLY", n.step(split.outputs[0], .50, .48), n.step(split.outputs[2], 1.64, 1.66))
-        land.finish(n, n.mix(corner, c, rgb("a9adb6")), .9)
-    pole = paint("Pole", skin("b7b2a8", rough=.4, metal=.6))
-    wave = lambda u, v: Vector((u * 1.25, .05 * math.sin(u * 9 + v * 2) * (.3 + u) + .03 * math.sin(v * 7), 1.35 + v * .82))
-    points = [wave(i / 24, j / 10) for j in range(11) for i in range(25)]
-    faces = [(j * 25 + i, j * 25 + i + 1, (j + 1) * 25 + i + 1, (j + 1) * 25 + i) for j in range(10) for i in range(24)]
-    frame = Matrix.Translation(at(*FLAG)) @ Matrix.Rotation(math.radians(-18), 4, "Z") @ Matrix.Rotation(math.radians(2.5), 4, "Y")
-    put("Flag", rounded(meadow.shapes("Flag", [(points, faces)], paint("Cloth2", cloth)))).matrix_world = frame
-    put("FlagPole", meadow.shapes("FlagPole", [tube([(-.02, 0, -.3), (-.02, 0, 2.22)], .014, 8), tube([(-.02, 0, 2.18), (1.27, 0, 2.18)], .010, 8)], pole)).matrix_world = frame
+def stones_close():
+    """Large stones on both sides. They are what the player leans past to see more."""
+    skin_, detail = paint("Breccia", breccia), 7 if b.FINE else 6
+    yaw, away, size, seed, faces = SPLIT
+    x, y = at_flat(yaw, away)
+    a = math.radians(yaw)
+    along = Vector((math.cos(a), -math.sin(a), 0))   # The crack looks at the player, so the land behind it shows through
+    lean = Vector((math.cos(a) * .96 + math.sin(a) * .2, -math.sin(a) * .96 + math.cos(a) * .2, .22))
+    for name, normal, reach, shift, tip in (("SplitLeft", lean, -.05, -.10, -.03), ("SplitRight", -lean, .05, .26, .075)):
+        mesh = far.boulder(name, seed, size, detail, ((normal, reach),), slices=15)
+        mesh.materials.append(skin_)
+        spot = Vector((x, y, 0)) + along * shift
+        axis = Vector((math.sin(a), math.cos(a), 0))
+        made = far.stand(name, mesh, spot.x, spot.y, 0, .40, faces)
+        made.rotation_euler = Matrix.Rotation(tip, 4, axis).to_euler()
+    for yaw, away, size, turn, seed, faces in STONES:
+        mesh = far.boulder(f"Stone{seed}", seed, size, 6 if away < 5 else 5)
+        mesh.materials.append(skin_)
+        far.stand(f"Stone{seed}", mesh, *at_flat(yaw, away), turn, size[2] * .17, faces)
+    r = b.random.Random(8)  # Pieces that broke off
+    chips = [far.boulder(f"Chip{i}", i + 40, (1, .8, .6), 4) for i in range(5)]
+    for mesh in chips:
+        mesh.materials.append(skin_)
+    for _ in range(34):
+        turn, out, s = r.uniform(0, 6.283), r.uniform(1.35, 2.7), .05 + .22 * r.random() ** 3
+        px, py = x + out * math.cos(turn), y + out * math.sin(turn)
+        if math.hypot(px, py) > 2.2:
+            made = far.stand(f"Chip", chips[r.randrange(5)], px, py, r.uniform(0, 6.283), s * .12, 220)
+            made.scale = (s,) * 3
+            if s < .09:
+                land.NEAR.remove(made)
 
 
 def build():
     stones = [land.rock(i, 5) for i in range(10)]
-    x, y = at_flat(*DROP)
-    clear = [(0, 0, 1.75), (x, y, 1.1), (*at_flat(*ROVER), 1.7), (*at_flat(*LANDER), 3.2)]
-    keep = lambda px, py, s: np.all([np.hypot(px - cx, py - cy) > cr + s for cx, cy, cr in clear], 0) & ((s < .075) | (np.abs(np.degrees(np.arctan2(px, py))) > 33) | (np.hypot(px, py) > 12))  # Nothing big in front of what there is to see
-    land.scatter(stones, paint("stone", gravel), 760, .03, 1.1, 700, 11, keep=keep)
-    lander(), rover(), flag()
-    b.deck()
+    clear = [(0, 0, 1.75), (*at_flat(*DROP), 1.1), (*at_flat(*ROVER), 2.3), (*at_flat(*LANDER), 3.2), (*at_flat(*PIT[:2]), PIT[2] * 1.3), (*at_flat(*SPLIT[:2]), 1.7), (*at_flat(*FLAG), .4)]
+    clear += [(*at_flat(*spot), size) for spot, size in ((EAR, 1.0), (MIRRORS, .8), (WHITE, 1.05), (STATION, .8), (POWER, .7), (MAGNET, .9), (DRILL, 1.0))]
+    clear += [(*at_flat(yaw, away), max(size[:2]) * .55) for yaw, away, size, *_ in STONES] + [(*at_flat(yaw, away), size * 2.4) for yaw, away, size in HITS]
+
+    def keep(px, py, s):
+        yaw = np.degrees(np.arctan2(px, py))
+        in_view = (np.abs(yaw) < 33) & (np.hypot(px, py) < 12)  # Nothing big in front of what there is to see
+        return np.all([np.hypot(px - cx, py - cy) > cr + s for cx, cy, cr in clear], 0) & ((s < .075) | ~in_view) & (s < .004 + .010 * np.hypot(px, py) ** 1.25)
+    land.scatter(stones, paint("stone", gravel), 1500, .022, 1.0, 700, 11, keep=keep)
+    count = len(land.NEAR)
+    pebbles = [mesh.copy() for mesh in stones[:6]]
+    for mesh in pebbles:
+        mesh.materials.clear()
+    land.scatter(pebbles, paint("pebble", gravel), 2200, .008, .05, 14, 0, sink=.12, keep=keep, smallest=.0035)   # Only painted
+    blocks = [mesh.copy() for mesh in stones[:5]]
+    for mesh in blocks:
+        mesh.materials.clear()
+    edge = lambda px, py, s: (np.hypot(px, py) > 60) & (np.abs(py + .18 * px - 640) < 330)  # Along the edge of the valley
+    land.scatter(blocks, paint("block", gravel), 2600, .5, 6., 1500, 0, keep=edge, smallest=.002)
+    del land.NEAR[count:]
+    stones_close()
+    things.skins()
+    earth = land.direction(*EARTH)
+    things.lander(*LANDER)
+    things.rover(*ROVER, ROVER_TURN, earth)
+    things.flag(*FLAG)
+    things.ear(*EAR)
+    glass = things.mirrors(*MIRRORS, FACING)
+    things.white_stone(*WHITE)
+    things.station(STATION, POWER, MAGNET, earth)
+    hole = things.drill(*DRILL)
+    station = at_flat(*STATION)
+    things.cable([at_flat(*EAR), at_flat(38, 4.3), at_flat(60, 6.2), at_flat(78, 7.0), at_flat(104, 6.6), station], .04, "EarCable")
+    things.cable([hole, at_flat(134, 6.0), station], .03, "HeatCable")
+    places(glass)
+
+
+def places(glass):
+    """For Unity: where things are, measured from the eyes of the painter, with y up."""
+    unity = lambda p: [round(float(v), 4) for v in (p[0], p[2] - land.EYE, p[1])]
+    out = {"glass": [unity(p) for p in glass], "ear": unity(at(*EAR)), "earth": unity(land.direction(*EARTH) + np.array([0, 0, land.EYE])), "hits": [{"at": unity(at(yaw, away)), "size": size} for yaw, away, size in HITS]}
+    # A sheet over the ground where the new craters come. It hangs a little towards the eyes, so the ground never shows through
+    yaws, aways = np.radians(np.linspace(HIT_PART[0], HIT_PART[1], 40)), np.linspace(12.6, 26.6, 36)
+    x, y = np.outer(aways, np.sin(yaws)), np.outer(aways, np.cos(yaws))
+    points = np.stack([x, ground(x, y)[0] - land.EYE, y], -1) * .985
+    out["sheet"] = {"columns": 40, "rows": 36, "points": np.round(points, 4).ravel().tolist()}
+    out["part"] = [(HIT_PART[0] + 180) / 360, (HIT_PART[2] + 90) / 180, (HIT_PART[1] - HIT_PART[0]) / 360, (HIT_PART[3] - HIT_PART[2]) / 180]
+    with open(os.path.join(b.OUT, "Moon_places.json"), "w") as f:
+        json.dump(out, f)
+
+
+far.install()
