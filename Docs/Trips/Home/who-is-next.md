@@ -4,7 +4,7 @@
 
 - What the player sees at the end now: [The way home](README.md)
 - The step before this one: [You are the guide](../Guide/README.md)
-- How it fits the age of the player: [One trip, told in three ways](../../Levels/README.md)
+- How it fits the age of the player: [One trip, told in two ways](../../Levels/README.md)
 
 ## The idea
 

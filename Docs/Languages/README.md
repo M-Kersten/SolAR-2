@@ -78,6 +78,9 @@ English ones, and are listed in `Dutch.asset`.
 `Assets/Art/Props/Source~/build_kiosk_prints.py dutch` does the same for the posters, books, magazines and map around the kiosk. They are
 together on one picture, and `TranslatedPrintsView` shows the right one.
 
+`Assets/Art/Lessons/Source~/build_sure.py` paints the last slide of every lesson, "How sure are we?", in both languages at once. The
+drawings in the air of an [explanation](../Levels/explanations.md) have no words, only numbers.
+
 ## Another language
 
 1. Add it to `Language.cs`, with a new number.

@@ -35,6 +35,7 @@ The first idea was to press at the moment that the storm comes past. Then the pl
 | Oops | The strips come out of Juno one by one, and stick on a card. Wubbo jumped along with the light | "Is that me? I look like chewing gum!" |
 | His hand | Wubbo asks for your hand. It thunders again, but now he stands still | "That was the thunder. Will you hold my hand?" |
 | Photo 2 | The two of you, hand in hand | "My first real holiday photo!" |
+| 13 and older | Juno tells [how it makes a photo](../../Levels/explanations.md#jupiter-how-juno-makes-a-photo). Wubbo lets go of your hand, so a tap on him can stop it | "I spin twice every minute. A normal photo would become a smear." |
 | Photo 3 | Everybody may move. Wave, and you get more arms | "One more? Now wave to everybody at home!" |
 
 Then the photos hang on the cord, and the story goes on with [Sputnik's question](../../Story/README.md). It takes a bit less than two minutes.

@@ -21,6 +21,7 @@ It is an evening in October 1957. The first satellite ever flies over, and you c
 | 9 | The hands of the clock race, and the stars turn | It flies around the whole Earth now... |
 | 10 | It comes up on the same side as before. Find it again | 96 minutes later. Do you hear it? |
 | 11 | Sputnik comes down and hangs beside the deck. This is where you meet it: it does not wait in orbit | Once around the Earth in 96 minutes! |
+|  | Who is 13 or older hears [why it doesn't fall down](../../Levels/explanations.md#earth-why-sputnik-doesnt-fall-down). The antenna goes back to its stand first, or it is in front of the words. Sputnik stays in the sky until it is over | That's 27,000 kilometres an hour. Amsterdam to Paris: one minute! |
 | 12 | It tells how it came into space. In the middle of that you go back to the night of [its launch](launch.md), and press the button yourself | How does a beach ball get into space? Come along! |
 | 13 | Its question comes in the passport, and you are back in the meadow | Let's ask on Mars. Somebody there writes beeps! |
 

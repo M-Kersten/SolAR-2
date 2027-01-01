@@ -34,6 +34,7 @@ At the end Voyager gives you a greeting for Sputnik. Then it asks for something 
 | 2. Another note | Voyager comes closer, and gets a bit colder. Now it hears a higher note | "Is somebody there? Speak up!" |
 | 3. All at once | You find the third note, and all three pipes call together. Wubbo is blown away | "And I turned back. G'day, Earth! I'm still here." |
 | Every week | Voyager tells that this is no game | "Twice a week they look for my note. Just like you!" |
+| 13 and older | Voyager tells [how you talk with it](../../Levels/explanations.md#neptune-how-you-talk-with-voyager) | "In 1978 my receiver broke. The spare one is hard of hearing." |
 | The record | After the greeting for Sputnik the golden record comes off its chest. The back is empty. You hold your hand in front of it, and the line around your hand is cut into the gold | "Put it on the back. There is still room." |
 | Wubbo too | He puts his little hand next to yours. The record goes back to its place | "Now you both come along. For a billion years!" |
 

@@ -19,8 +19,10 @@ The second complete trip, with the minigame of Curiosity: **follow the lost rive
 |---|---|---|
 | Guess | The poster asks a question, with two equal cream keys. The guess comes out on a slip | "Did Mars ever have rivers? Take a guess!" |
 | Feel | Wubbo gives you a mug of cold water. It boils, freezes, and is gone in 10 seconds | "It boils, but it is ice cold!" |
+| 13 and older | Wubbo tells [why water boils and freezes at once](../../Levels/explanations.md#mars-why-water-boils-and-freezes-at-once) | "At home the air pushes on the water, like a heavy lid." |
 | Meet | Far away in the dry river stands Curiosity. You travel to it | "I follow a river that got lost. Only its stones are left." |
 | Play | Three places along the river, three dusty stones at each | "Which one did water make?" |
+| 13 and older | After the first place Curiosity tells [what a round stone tells](../../Levels/explanations.md#mars-what-a-round-stone-tells) | "Wind can't do this. Some are as large as a golf ball!" |
 | Stamp | A wheel of Curiosity rolls over the page. Its track says J P L in Morse code, as on the real wheels | "You found my river! This is my own stamp." When Wubbo has told what the code means, the page goes into his backpack |
 | Afterwards | Optional: point at Curiosity for its own story, or go back to space | "A girl from Kansas gave me my name. She was twelve." |
 
@@ -183,7 +185,7 @@ The places along the river open one by one. From the next place you can go back 
 
 ## After the trip
 
-A player who wants to know more points at the stamp of Mars in the passport. Wubbo then shows a lesson of seven slides about this trip: see [Learn more](../../Lessons/README.md). When a fact or a size changes here, change it there too.
+A player who wants to know more points at the stamp of Mars in the passport. Wubbo then shows a lesson of seven slides about this trip, and an eighth for who is 13 or older: see [Learn more](../../Lessons/README.md). When a fact or a size changes here, change it there too.
 
 ## Tested
 

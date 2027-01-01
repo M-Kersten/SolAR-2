@@ -2,9 +2,9 @@
 
 Players learn by playing. A player who wants to know more can ask for it: press the photo of a trip in the passport, and Wubbo rolls out a screen with a lesson. It reads like a chapter of a textbook, one page at a time.
 
-Every planet has one since 30 December 2026. Mars was the first, then came Earth, Venus and Mercury (28 December), Jupiter, Saturn and Uranus (29 December), and Neptune (30 December). Each has seven slides. Wubbo tells what every slide says, in English or Dutch.
+Every planet has one since 30 December 2026. Mars was the first, then came Earth, Venus and Mercury (28 December), Jupiter, Saturn and Uranus (29 December), and Neptune (30 December). Each has seven slides, and since 1 January 2027 [one more for teens & up](#one-more-slide-for-teens--up). Wubbo tells what every slide says, in English or Dutch.
 
-- Pictures: [the screen](images/view-lesson.jpg), [on Mars](images/view-on-mars.jpg), [the photo in the passport](../UI/passport/wide/images/game-trip.jpg), [all slides of Earth](images/earth-slides.jpg), [all slides of Mars](images/mars-slides.jpg), [all slides of Venus](images/venus-slides.jpg), [all slides of Mercury](images/mercury-slides.jpg), [all slides of Jupiter](images/jupiter-slides.jpg), [all slides of Saturn](images/saturn-slides.jpg), [all slides of Uranus](images/uranus-slides.jpg), [all slides of Neptune](images/neptune-slides.jpg)
+- Pictures: [the screen](images/view-lesson.jpg), [on Mars](images/view-on-mars.jpg), [the photo in the passport](../UI/passport/wide/images/game-trip.jpg), [all slides of Earth](images/earth-slides.jpg), [all slides of Mars](images/mars-slides.jpg), [all slides of Venus](images/venus-slides.jpg), [all slides of Mercury](images/mercury-slides.jpg), [all slides of Jupiter](images/jupiter-slides.jpg), [all slides of Saturn](images/saturn-slides.jpg), [all slides of Uranus](images/uranus-slides.jpg), [all slides of Neptune](images/neptune-slides.jpg), [the eighth slide of every planet](images/sure-slides.jpg)
 
 ## How it works
 
@@ -199,6 +199,28 @@ They follow what the player did, and say each time what we know and what we don'
 
 **Neptune has a page of its own in the passport since 30 December 2026.** Until then it shared one with Uranus, with one stamp and one photo. So the last planet of the trip gave no stamp, and there was no place for this lesson. Both have a stamp of their own now.
 
+## One more slide for teens & up
+
+A player who told Wubbo that they are [13 or older](../Levels/README.md) gets an eighth slide, after "Try it at home": **"How sure are we?"** / "Hoe zeker is dat?". It sorts what the lesson told. In a textbook everything looks equally sure, and it isn't.
+
+![The eighth slide of every planet](images/sure-slides.jpg)
+
+The picture is a sheet with three strips. **In ink:** what people measured. **In pencil:** what they worked out from that. **In the dark:** what nobody knows yet.
+
+| Planet | Measured | Worked out | Still a mystery |
+|---|---|---|---|
+| Earth | Sputnik came by every 96 minutes, and its beep got lower while it passed | Where exactly it flew, with that beep alone | Where it burned up |
+| Mars | How large and how round the stones are | How deep the river was, and how far the stones rolled | If anything ever lived in it |
+| Venus | The heat and the heavy air | That volcanoes still erupt | If it ever had seas |
+| Mercury | The dark craters shine back radar, and there is hydrogen | That there is ice in them | Where the ice came from |
+| Jupiter | Something in Europa reacts to Jupiter's magnetism | That it is a salty sea | If anything lives there, and why the middle of Jupiter is a blur |
+| Saturn | The rings are losing ice | That they may be gone in 100 million years | How old they are |
+| Uranus | It lies on its side, with its rings and moons | That another world knocked it over, or that a large moon pulled it over | If it rains diamonds, and what is on the other half of its moons |
+| Neptune | It gives off over twice as much heat as it gets, and Triton goes the wrong way round | That Triton was caught | Why the dark storms vanish |
+
+- **For kids nothing changes.** Their lesson still counts to seven.
+- **This slide gets old faster than the others.** BepiColombo is in orbit around Mercury since November 2026, so maybe somebody knows soon where that ice comes from. Look at all eight again before a new version goes in the store.
+
 ## A lesson for another planet
 
 1. **Draw the pictures.** Copy `build_earth.py` or `build_venus.py` in `Assets/Art/Lessons/Source~`. The first one can draw the Earth, a child and a rocket, the second one a lander, clouds and broken ground. `build_mercury.py` can draw craters, orbits and Mariner 10, `build_jupiter.py` moons, clouds, ice and a spacecraft that turns, `build_saturn.py` rings, a house, a tower, a parachute and a drone, `build_uranus.py` a planet on its side, an orange on a skewer, a cliff next to Mount Everest, and a map with an empty half, and `build_neptune.py` a quill with a sum on paper, ribbons of wind, a storm, a paint brush, and a child with a torch and its shadow. Both have paper labels for words on a busy place. `ink_kit.py` next to it has the paper, the grain and the stones. A picture is a square of 1024 pixels: a power of two, so that Unity can compress it for the Quest. Words in a picture are at least 46 units high.
@@ -206,7 +228,8 @@ They follow what the player did, and say each time what we know and what we don'
 3. **Link it.** Open `Assets/Settings/Passport.asset` and put the lesson in the field "Lesson" of its trip. The photo comes by itself: fill in "Photo" (a slide of the lesson is fine), "Photo Name" (under about 16 letters) and "Photo Part", which part of the picture stays in view.
 4. **Translate it.** Every text goes in `Assets/Settings/Languages/Dutch.txt`. The Dutch pictures have the same names, in a folder `Dutch`, and stand in the list of `Assets/Resources/Languages/Dutch.asset`.
 5. **Let the minigame wait.** A line that comes after a fixed time also comes when a lesson is open. Wait for the menu first, as `SuitcaseView` does, or use `WaitForLine`.
-6. **Give it a voice.** Add a scene "lesson-" with the name of the planet to both files `lines.json` in [Docs/Characters/Voices](../Characters/Voices), with one line for every slide. Write numbers as words.
+6. **Make the eighth slide.** `build_sure.py` draws the three strips for all planets, in both languages. Put the slide at the end of the lesson and switch on "Is For Teens". Its text has three parts, and each begins with a word between `<b>` and `</b>`.
+7. **Give it a voice.** Add a scene "lesson-" with the name of the planet to both files `lines.json` in [Docs/Characters/Voices](../Characters/Voices), with one line for every slide. Write numbers as words.
 
 | Part of a slide | Room |
 |---|---|
@@ -247,7 +270,9 @@ The lesson about Uranus went through them on the same day too, in both languages
 
 The lesson about Neptune went through them on 30 December 2026, in both languages: seven slides, all their pictures, and every text fits. For this one the shared page was split. So we looked at the pages of all planets again, with their stamps and photos. A passport that was saved before still has all its stamps.
 
-**Not tested:** the headset. So we don't know how well the words read there, or whether seven slides are too many. No child has read it.
+The eighth slide went through them on 1 January 2027, for all planets and in both languages: the picture, the text that fits, and its voice. The lesson still has seven slides for kids. On the last slide the key "Next" is worn out, for both.
+
+**Not tested:** the headset. So we don't know how well the words read there, or whether seven or eight slides are too many. No child has read it.
 
 ## Sources
 
@@ -337,3 +362,16 @@ The five places have [their own list](../Trips/Neptune/places.md#sources): the w
 - Conglomerate: [geology.com](https://geology.com/rocks/conglomerate.shtml)
 - Sugar cubes and gravel in a jar: [University of California, Berkeley, station 6](https://undsci.berkeley.edu/lessons/pdfs/lab_station_instructions.pdf)
 - What we changed: [the trip to Mars](../Trips/Mars/README.md)
+
+### The eighth slide
+
+Looked up on 1 January 2027, unless it is already in the lists above:
+
+- Earth: two people in Maryland needed only the beep, and it became satellite navigation: [Guier and Weiffenbach](https://secwww.jhuapl.edu/techdigest/Content/techdigest/pdf/V18-N02/18-02-Guier.pdf). No piece of Sputnik was ever confirmed: [NPR](https://www.npr.org/2007/10/04/14949891/did-sputnik-have-a-fiery-or-fractured-end)
+- Mars: the stones are 2 to 40 millimetres, and people measured them on the photos: [USGS](https://www.usgs.gov/publications/martian-fluvial-conglomerates-gale-crater)
+- Venus: the gas of its volcanoes is so dry that it maybe never had seas. Not everybody agrees: [the university of Cambridge](https://www.cam.ac.uk/research/news/researchers-deal-a-blow-to-theory-that-venus-once-had-liquid-water-on-its-surface)
+- Mercury: BepiColombo arrived on 21 November 2026: [ESA](https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury). Where the ice comes from is one of its questions: [ESA](https://sci.esa.int/web/bepicolombo/-/59928-science-with-bepicolombo). Dust, asteroids and comets could all have brought it: [the university of Groningen](https://www.rug.nl/news/2022/04/space-dust-asteroids-and-comets-can-account-for-all-water-on-mercury)
+- Jupiter: why Europa must have a salty sea: [JPL](https://www.jpl.nasa.gov/news/galileo-findings-boost-idea-of-other-worldly-ocean/). The blurred middle of Jupiter: [a study with the measurements of Juno](https://authors.library.caltech.edu/records/sa0ey-17g31)
+- Saturn: 300 million years with the rain alone, and less than 100 million with what Cassini measured: [NASA](https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate). Cassini caught dust of the rings: [the university of Colorado](https://www.colorado.edu/today/2018/10/04/its-final-days-cassini-bathed-ring-rain). They can look younger than they are: [the institute of geophysics in Paris](https://www.ipgp.fr/en/news-and-agenda/news/a-new-perspective-on-the-age-of-saturns-rings)
+- Uranus: a crash or a large moon: [Scientific American](https://www.scientificamerican.com/article/uranus-axial-tilt-obliquity/) and [Space.com](https://www.space.com/uranus-tilt-from-lost-moon-not-impact)
+- Neptune: its dark storms come and go: [NASA](https://science.nasa.gov/missions/hubble/hubble-tracks-the-lifecycle-of-giant-storms-on-neptune/)

@@ -34,6 +34,7 @@ The first idea was to turn the dish so that Huygens stays dry behind it. But the
 | Seven big ones | High in the ring a light comes on, and a piece of ice falls down. You catch it in the dish. Each one is the next note of a tune, and you feel it in your hand | "Got it! What a keeper!" |
 | As big as a house | One piece doesn't fit in the dish. It glides past, slowly | "Too big for my umbrella. But it will miss us!" |
 | Scusi! | Cassini flies to Wubbo, bows to you, and forgets that its dish is full of snow | "Oops! Scusi, Wubbo!" |
+| 13 and older | Cassini tells [how the rings rain down](../../Levels/explanations.md#saturn-how-the-rings-rain-down), right after it has told that they may be gone one day | "As far away as the dinosaurs, but in the other direction!" |
 
 Then they tell where the ice goes, and the story goes on with [what happens to you two after the trip](../../Story/README.md). It takes about two minutes.
 

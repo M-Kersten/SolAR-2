@@ -31,6 +31,7 @@ At the end Wubbo gets what he never had: a poster of Uranus. The one in space wa
 | 1. Still | A drawn frame hangs in the air, and in it a small moon goes past. Voyager stands still. Its photo comes out with a stripe on it | "Is that a moon? It looks like a noodle." |
 | 2. Turn along | You point at the moon, and Voyager turns along with its whole body. The longer you follow, the lighter the photo gets | "Point at the moon. I'll turn wherever you point." |
 | The photo | It hangs beside the first one, on a cord. Now you see what the noodle was | "That's Miranda. As if somebody glued it together." |
+| 13 and older | Voyager tells [how to take a photo in the dark](../../Levels/explanations.md#uranus-how-to-take-a-photo-in-the-dark) | "Twice as far from a lamp is four times as dark." |
 | 3. Behind Uranus | The deck sails through the clouds to the dark side. The Sun is behind the planet | "Where did the Sun go?" |
 | The rings | A spark goes around: the moon Cordelia. Follow it, and where it has been the rings light up | "Follow that little moon, Cordelia. All the way round." |
 | The poster | Wubbo unrolls his new poster, with your photo on it. Later it also hangs in space | "And now I have a poster of Uranus. You made it!" |

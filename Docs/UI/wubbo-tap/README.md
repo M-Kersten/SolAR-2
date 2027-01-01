@@ -13,11 +13,13 @@ Built on 25 December 2026, at the request of the user: a tap on Wubbo has to be 
 | On a planet, with something left to see | "I know the way!" Then he flies there, points and holds out his hand |
 | The next one is right here | "Look, there is Juno! Point at it." |
 | During a game | He says again what to do |
+| Somebody explains something, for [who is 13 or older](../../Levels/README.md#teens--up-goes-on-telling) | It stops, and half a second later the story goes on. Only a real press does this, not holding still |
+| Right after such an explanation | He tells it again. That is once, and the tap after that shows the way |
 | Somebody else asked something in a game | "Somebody here needs your help. Look around!" |
 | The question of the story is answered here | "Shall we fly on?", or "We saw everything here! Shall we fly on?" with his hand out. Only a yes flies back to space |
 | In space | He names the next planet, points at it, and the yellow arrow shows the way |
 | While the player places the Sun | He explains it again |
-| **Another tap** | He tells something about this planet, about space, or about his name. The tap after that shows the way again |
+| **Another tap** | He tells something about this planet, about space, or about his name. What was explained here comes first. The tap after that shows the way again |
 | He holds a poster, or holds out his hand | Yes |
 | He has something in his hands, somebody else talks, or the passport is open | He giggles, without a sound |
 
@@ -26,6 +28,10 @@ The way back to space is still on the signpost and in the passport.
 ![Everything seen: shall we fly on?](images/leave.jpg)
 
 **A hand that stays with him after a yes is no tap,** since 26 December 2026. It first has to be away from him for a second. Otherwise he would giggle while the player holds his hand in the dark.
+
+**Why the first tap after an explanation repeats it,** since 1 January 2027: in the test it showed the way, and then the next tap meant "yes, let's go". So who wanted to hear it again was flown away. Who has stopped it halfway gets the way at once.
+
+**When he holds the hand of the player,** a tap says nothing. So he lets go when somebody starts to explain something. That happens at Jupiter.
 
 ## His chest icon
 

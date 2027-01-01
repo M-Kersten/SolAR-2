@@ -30,6 +30,7 @@ The first idea was to open and close Mariner's parasol. That game was about keep
 | The mirror | Wubbo takes his travel mirror out of his backpack, and holds it out. Take it, or point at it | "Take my mirror. I always use it for my hair!" |
 | Play | The mirror catches the Sun. Where your hand points, there is a spot of sunlight | "You caught some sunlight! Shine it into the dark." |
 | Three finds | Something twinkles. Shine on it until the circle around it is drawn, and Mariner takes a photo | See below |
+| 13 and older | Mariner tells [how there can be ice](../../Levels/explanations.md#mercury-how-there-can-be-ice) | "Earth leans 23 degrees. Mercury not even 1: it stands upright!" |
 | The end | Three photos hang on the cord, and the mirror goes back | "Can I have my mirror back? My hair is a mess!" |
 
 Then the story goes on with [Sputnik's question](../../Story/README.md).

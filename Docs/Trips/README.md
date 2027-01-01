@@ -1,6 +1,6 @@
 # Trips and minigames
 
-A trip is complete when the player guesses something, sees the answer, meets somebody and does something with them. This page says how every trip works. [Venus](Venus/README.md), [Earth](Earth/README.md), [Mars](Mars/README.md), [Mercury](Mercury/README.md), [Jupiter](Jupiter/README.md), [Saturn](Saturn/README.md), [Uranus](Uranus/README.md) and [Neptune](Neptune/README.md) are worked out in full, and so is [the way home](Home/README.md). Two trips for after the story are only a design: [a ticket to the space station](Station/README.md), and a second trip on which [the player is the guide](Guide/README.md). The guide trip belongs to the ending, and leads to a design for who wants to do more at home: [Who is next?](Home/who-is-next.md). How the trips could fit three ages is in [One trip, told in three ways](../Levels/README.md). So is another game for Neptune, [The last bend](Neptune/the-last-bend.md).
+A trip is complete when the player guesses something, sees the answer, meets somebody and does something with them. This page says how every trip works. [Venus](Venus/README.md), [Earth](Earth/README.md), [Mars](Mars/README.md), [Mercury](Mercury/README.md), [Jupiter](Jupiter/README.md), [Saturn](Saturn/README.md), [Uranus](Uranus/README.md) and [Neptune](Neptune/README.md) are worked out in full, and so is [the way home](Home/README.md). Two trips for after the story are only a design: [a ticket to the space station](Station/README.md), and a second trip on which [the player is the guide](Guide/README.md). The guide trip belongs to the ending, and leads to a design for who wants to do more at home: [Who is next?](Home/who-is-next.md). So is another game for Neptune, [The last bend](Neptune/the-last-bend.md). Who is 13 or older hears more about how everything works: see [One trip, told in two ways](../Levels/README.md).
 
 **The minigames of [Earth](Earth/README.md), [Mars](Mars/README.md) and [Venus](Venus/README.md) are in the game since 24 December 2026, and those of [Mercury](Mercury/README.md), [Jupiter](Jupiter/README.md), [Saturn](Saturn/README.md), [Uranus](Uranus/README.md) and [Neptune](Neptune/README.md) since 26 December.** The guess is not. Try the designs here (private): [the Venus trip](https://claude.ai/artifact/VgrPweJ1aQyKEWBpFvYbv1) and [the Mars trip](https://claude.ai/artifact/UQkkWNvGpvRhJEspTr9XvJ).
 
@@ -15,6 +15,8 @@ A trip is complete when the player guesses something, sees the answer, meets som
 | 3. Meet | Points at the robot of this planet | It asks for help, so there is a reason to play |
 | 4. Play | Does the robot's own famous job, together | This is where the learning happens |
 | 5. Stamp | Gets the robot's own stamp in the passport, beside the guess | One sentence to remember |
+
+**Who is 13 or older hears half a minute more** after the step that shows the answer, mostly 2 or 4. Somebody tells how it works inside, with a drawing in the air. See [the nine explanations](../Levels/explanations.md).
 
 Aim for 4 to 6 minutes, of which 1 to 2 for the minigame. In the try-out of Venus the player waits or reads for a little more than a minute in total. How long children take for the rest is not measured yet.
 

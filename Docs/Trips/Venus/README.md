@@ -21,6 +21,7 @@ The minigame of Venus: **pack the suitcase of Venera 13**.
 | Feel | The guide holds out an iron ladle with a small toy rocket of lead. Take it, and it melts in 6 seconds | "Lead melts at 327 °C. Here it is 464, day and night!" |
 | Meet | Point at Venera 13. It lifts its hat, and a suitcase on a hotel stand opens | "They built me for 32 minutes here. I lasted two hours!" |
 | Play | Pick three things, press the coral key, watch the clock in the lid | "What helps against hot air on all sides?" |
+| 13 and older | Wubbo tells [why it is so hot](../../Levels/explanations.md#venus-why-it-is-so-hot) | "This air is 96 percent carbon dioxide. That gas traps heat!" |
 | Second round | Optional: pack two things for Mercury | "No air there, only bright Sun." |
 | Stamp | Venera 13 puts its own stamp in the passport | "Thick air makes Venus the hottest planet." |
 

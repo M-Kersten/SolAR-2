@@ -30,6 +30,7 @@ The kiosk replaces the main menu and the settings box replaces the settings pane
 | Press the bell | The button sinks 6.5 mm, springs back and the bell rocks | 60 ms down, 300 ms back, rocks for 700 ms |
 | | The guide jumps up from behind the counter and lands on it. It bends, the wood gives way, and the keys and the lamp swing along. Then it waves and says "Hi, I'm Wubbo, your travel guide!" | 260 ms wait, then 620 ms |
 | | The card drops off its hooks and lands flat on the floor in front of the kiosk, with its words up. Now the keys can be pressed. It stays there until the kiosk leaves. | As long as a real fall: about 450 ms |
+| A new passport | Right after "Hi" he asks how old the player is. A board with two keys falls down on two cords, and swings until it is still. The pressed key stays down and glows, he answers, and the board goes up again. See [how Wubbo asks](../../Levels/README.md#how-wubbo-asks). | After 7 s without an answer he goes on. The board stays. |
 | Press "Explore" | The key sinks. A ticket "ONE WAY / SPACE" comes out of the slot in four pulls. Then the lamp of the kiosk becomes the sun, see [below](#the-lamp-becomes-the-sun). | 420 ms for the ticket, the lamps go off after 1.1 s |
 | Press "Settings" | The key stays down with its lamp on. A latch clicks, the box falls open and swings until it hangs still. | 90 ms, then 360 ms, still after about 1 s |
 | Press "Done", or "Settings" again | The box swings back up under the roof and the key pops up | 430 ms |
@@ -47,7 +48,7 @@ Added on 28 December 2026, because the kiosk said too little about what this pla
 
 **The name on the board** is "WUBBO'S TOURS / TO EVERY PLANET, AND BACK", in Dutch "WUBBO'S REIZEN / NAAR ELKE PLANEET, EN TERUG". It was "SolAR / TRAVEL AGENCY". SolAR is still the name on the passport and of the magazine.
 
-**On the first visit** he tells what this place is, in 28 seconds: who he is, welcome, eight planets, he knows the way, a stamp at every stop, and look around. "Explore" works all that time. The lines are in [Stories](../../Characters/Stories.md#what-he-says).
+**On the first visit** he tells what this place is, in 28 seconds: who he is, a question (since 1 January 2027, see [how Wubbo asks](../../Levels/README.md#how-wubbo-asks)), welcome, eight planets, he knows the way, a stamp at every stop, and look around. "Explore" works all that time. The lines are in [Stories](../../Characters/Stories.md#what-he-says).
 
 **After that the player can point at eight things**, and he looks at it and tells about it. A pinch works, and so does pointing and holding still.
 
@@ -164,6 +165,7 @@ How it really went: [a cloud of dust and gas](https://spaceplace.nasa.gov/solar-
 | Sound | Off, 1, 2, 3, 4 | `Volume` 0, .25, .5, .75, 1 | The click of the key itself has the new volume |
 | Controller vibration | Off, On | `Vibration` | Two short buzzes when it goes on |
 | Darken edges while moving | Off, On | `ComfortVignette` | The edges go dark for 0.9 s when it goes on. After that it works while the deck sails, on Jupiter and down to the meadow on Earth. Not when the kiosk leaves: there the player sees their own room, which stands still |
+| How old the player is, for this passport | Up to 12, 13 and older. They hang under the box, on a board of their own | `Audience` in `PassportModel` | Wubbo says what it means. On a trip too, as soon as nobody else is talking |
 
 - An older saved volume can lie between two keys. Take the nearest one, but never turn a soft volume into "Off".
 - "Off" has no lamp. It is down and all the lamps are out.
