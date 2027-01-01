@@ -39,6 +39,13 @@ public class RobotOnPlanetView : MonoBehaviour
     private const float LongestFlight = 1.8f;
     // Around the signpost, which may stand between here and there
     private const float Detour = .35f;
+    /// <summary>It goes down a bit on its way, more when it goes far, and so it passes under what the player looks at. In metres</summary>
+    private const float LowestArc = -.14f;
+    /// <summary>When it has to pass what the player looks at, it goes well below that.</summary>
+    private const float LowestCrossing = -.36f;
+    private const float FarFlight = 1.4f;
+    /// <summary>The robot follows this place with a spring, so it is there this much later. In seconds</summary>
+    private const float TimeBehind = .3f;
     /// <summary>When it is already there: time for the player to hear what it is about.</summary>
     private const float AskingDelay = .8f;
 
@@ -56,6 +63,7 @@ public class RobotOnPlanetView : MonoBehaviour
     private PlayerRig _playerRig;
     private PlayerStateModel _playerStateModel;
     private Vector3 _placeBesidePlayer;
+    private bool _hasPlaceInGame;
     private Tween _flight;
 
     private void Awake()
@@ -76,8 +84,11 @@ public class RobotOnPlanetView : MonoBehaviour
         _landmarkModel.OnInvitedChanged += UpdateQuestion;
         _botModel.OnFlightOfferedChanged += UpdateQuestion;
         _botModel.OnHandAskedChanged += UpdateQuestion;
+        _botModel.OnThingOfferedChanged += UpdateQuestion;
         _botModel.OnShowedWay += PointOut;
         _minigameModel.OnToldLine += ComeBack;
+        _minigameModel.OnRobotMoved += FlyToOwnPlace;
+        _minigameModel.OnEnded += LeavePlaceInGame;
         _playerStateModel.OnStateChanged += LeavePlanet;
     }
 
@@ -91,8 +102,11 @@ public class RobotOnPlanetView : MonoBehaviour
         _landmarkModel.OnInvitedChanged -= UpdateQuestion;
         _botModel.OnFlightOfferedChanged -= UpdateQuestion;
         _botModel.OnHandAskedChanged -= UpdateQuestion;
+        _botModel.OnThingOfferedChanged -= UpdateQuestion;
         _botModel.OnShowedWay -= PointOut;
         _minigameModel.OnToldLine -= ComeBack;
+        _minigameModel.OnRobotMoved -= FlyToOwnPlace;
+        _minigameModel.OnEnded -= LeavePlaceInGame;
         _playerStateModel.OnStateChanged -= LeavePlanet;
     }
 
@@ -135,8 +149,27 @@ public class RobotOnPlanetView : MonoBehaviour
     /// <summary>During a game it only talks about the game, and it may still be next to something that it told about before.</summary>
     private void ComeBack(MinigameInfo game, string line)
     {
-        if (_landmarkModel.Invited == null && !_botModel.IsFlightOffered && !_botModel.IsHandAsked)
-            FlyTo(_placeBesidePlayer);
+        if (_landmarkModel.Invited == null && !_botModel.IsFlightOffered && !_botModel.IsHandAsked && _botModel.Thing == null)
+            FlyToOwnPlace();
+    }
+
+    /// <summary>In some games that is another place, because it would be in front of what the player looks for.</summary>
+    private void FlyToOwnPlace()
+    {
+        var angle = AngleInGame;
+        _hasPlaceInGame = angle != 0;
+        FlyTo(_hasPlaceInGame
+            ? PlaceAt(TurnAside(_playerRig.FlatDirectionTo(_landmarkModel.Current.Sight), angle), Distance, BelowEyes)
+            : _placeBesidePlayer);
+    }
+
+    private float AngleInGame => _minigameModel.Current != null ? _minigameModel.RobotAngle : 0;
+
+    /// <summary>There it can be in front of what the player can point at again.</summary>
+    private void LeavePlaceInGame()
+    {
+        if (_hasPlaceInGame)
+            UpdateQuestion();
     }
 
     private void LeavePlanet(PlayerState state) => _flight.Kill();
@@ -166,8 +199,14 @@ public class RobotOnPlanetView : MonoBehaviour
     /// <summary>The robot asks something else now, or nothing any more.</summary>
     private void UpdateQuestion()
     {
-        if (_playerStateModel.CurrentPlayerState != PlayerState.Surface || _landmarkModel.IsSailing)
+        if (_playerStateModel.CurrentPlayerState != PlayerState.Surface)
             return;
+
+        if (_landmarkModel.IsSailing)
+        {
+            ComeForHand();
+            return;
+        }
 
         if (_landmarkModel.Invited != null || _botModel.IsFlightOffered)
         {
@@ -175,15 +214,27 @@ public class RobotOnPlanetView : MonoBehaviour
             return;
         }
 
-        // Hand in hand they look at the place where they are
-        if (_botModel.IsHandAsked)
+        // Hand in hand they look at the place where they are, and what the robot gives is for that place too
+        if (_botModel.IsHandAsked || _botModel.Thing != null)
         {
             PointOut(_landmarkModel.Current, _botController.WaitForYes);
             return;
         }
 
         _botController.WaitOnSurface(transform);
-        FlyTo(_placeBesidePlayer);
+        FlyToOwnPlace();
+    }
+
+    /// <summary>On the way there is nothing to point at. So it comes to where the player looks, on the side where it already is.</summary>
+    private void ComeForHand()
+    {
+        if (_botModel.IsHandAsked)
+        {
+            var side = Mathf.Sign(Vector3.SignedAngle(_playerRig.FlatForward, _playerRig.FlatDirectionTo(transform.position), Vector3.up));
+            FlyTo(PlaceAt(TurnAside(_playerRig.FlatForward, side * Angle), AskingDistance, AskingBelowEyes), _botController.WaitForYes);
+        }
+        else if (_botModel.CurrentBotState is BotState.OfferHand or BotState.HoldHand)
+            _botController.WaitOnSurface(transform);
     }
 
     private void PointOut(LandmarkView goal) => PointOut(goal, null);
@@ -210,6 +261,10 @@ public class RobotOnPlanetView : MonoBehaviour
     /// <summary>Beside the goal, where nothing else is in the way. On both sides? Then where the player already looks.</summary>
     private float ChooseSide(Vector3 ahead, float angle, LandmarkView goal)
     {
+        // It stays on the same side as during the rest of the game
+        if (AngleInGame != 0)
+            return Mathf.Sign(AngleInGame) * angle;
+
         return new[] { -angle, angle }
             .OrderByDescending(side => Mathf.Min(EnoughRoom, RoomAround(TurnAside(ahead, side), goal)))
             .ThenBy(side => Vector3.Angle(TurnAside(ahead, side), _playerRig.FlatForward))
@@ -263,12 +318,21 @@ public class RobotOnPlanetView : MonoBehaviour
         var endDistance = new Vector2(end.x, end.z).magnitude;
         // The further it has to go, the wider it goes around
         var detour = Detour * Mathf.InverseLerp(0, 90, Mathf.Abs(turn));
+        var arc = LowestArc * Mathf.InverseLerp(0, FarFlight, Vector3.Distance(transform.position, place));
+        // Somebody may be talking right there, where the player looks now
+        var ahead = _playerRig.Camera.transform.forward;
+        var look = Mathf.DeltaAngle(startAngle, Mathf.Atan2(ahead.x, ahead.z) * Mathf.Rad2Deg);
+        if (look * turn > 0 && Mathf.Abs(look) < Mathf.Abs(turn))
+            arc = LowestCrossing;
 
-        _flight = DOVirtual.Float(0, 1, Mathf.Lerp(ShortestFlight, LongestFlight, Mathf.Abs(turn) / 180), time =>
+        var duration = Mathf.Lerp(ShortestFlight, LongestFlight, Mathf.Abs(turn) / 180) - TimeBehind;
+        var way = DOVirtual.Float(0, 1, duration, time =>
         {
-            var distance = Mathf.Lerp(startDistance, endDistance, time) + detour * Mathf.Sin(time * Mathf.PI);
-            var offset = new Vector3(0, Mathf.Lerp(start.y, end.y, time), distance);
+            var halfway = Mathf.Sin(time * Mathf.PI);
+            var distance = Mathf.Lerp(startDistance, endDistance, time) + detour * halfway;
+            var offset = new Vector3(0, Mathf.Lerp(start.y, end.y, time) + arc * halfway, distance);
             transform.position = eyes + Quaternion.AngleAxis(startAngle + turn * time, Vector3.up) * offset;
-        }).SetEase(Ease.InOutQuad).OnComplete(onArrived).SetLink(gameObject);
+        }).SetEase(Ease.InOutSine);
+        _flight = DOTween.Sequence().Append(way).AppendInterval(TimeBehind).OnComplete(onArrived).SetLink(gameObject);
     }
 }

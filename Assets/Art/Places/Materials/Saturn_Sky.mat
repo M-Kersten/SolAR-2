@@ -23,8 +23,20 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _NightSky:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Painting:
-        m_Texture: {fileID: 2800000, guid: 61ea316e38079410ca9b026430071a4b, type: 3}
+        m_Texture: {fileID: 2800000, guid: 3a3fcfca44d5428ba809687a5ad6cd3c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Strikes:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Sunlight:
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Wind:
@@ -33,9 +45,14 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _HasLightning: 0
+    - _HasNight: 0
+    - _HasRipple: 0
+    - _HasSunlight: 0
     - _HasWind: 0
     - _WindReach: 0.007
     - _WindRound: 26
-    m_Colors: []
+    m_Colors:
+    - _StrikeColor: {r: 2, g: 2, b: 2.9, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

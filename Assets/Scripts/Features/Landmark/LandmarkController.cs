@@ -7,8 +7,8 @@ using UnityEngine;
 /// </summary>
 public class LandmarkController : MonoBehaviour
 {
-    /// <summary>A hand that only passes by doesn't mean anything.</summary>
-    private const float PointingTime = .7f;
+    /// <summary>In seconds. A hand that only passes by doesn't mean anything.</summary>
+    public const float PointingTime = 1;
 
     private DialogController _dialogController;
     private FaderModel _faderModel;
@@ -93,8 +93,24 @@ public class LandmarkController : MonoBehaviour
             _faderModel.FadeThrough(() => Arrive(landmark));
     }
 
+    /// <summary>There is something to see in the clouds on this way, so the deck sails slowly.</summary>
+    public void Drift() => _landmarkModel.Drift();
+
     /// <summary>The deck is there, but the player only sees clouds.</summary>
     public void ComeNear(LandmarkView sight, LandmarkView[] landmarks) => _landmarkModel.ComeNear(sight, landmarks);
+
+    /// <summary>
+    /// The deck sails to another side of the place where it is, because that belongs to what somebody tells there. So nobody
+    /// says goodbye or welcome.
+    /// </summary>
+    public void GoAround() => _landmarkModel.CloseClouds();
+
+    /// <summary>It is there.</summary>
+    public void ComeAround() => _landmarkModel.OpenClouds();
+
+    /// <summary>The player leaves the deck for a while, or comes back to it.</summary>
+    /// <param name="amount">From 0 to 1: how far the rail is in the floor</param>
+    public void OpenDeck(float amount) => _landmarkModel.Open(amount);
 
     /// <summary>The clouds open.</summary>
     public void Dock()

@@ -5,15 +5,19 @@ public class MenuController : MonoBehaviour
 {
     private FaderModel _faderModel;
     private MenuModel _menuModel;
+    private PassportModel _passportModel;
+    private PlacementModel _placementModel;
     private PlayerStateModel _playerStateModel;
 
     public bool CanPause => _playerStateModel.CurrentPlayerState is PlayerState.Placing or PlayerState.Space or PlayerState.Surface
-        && !_faderModel.IsFading;
+        && !_faderModel.IsFading && !_placementModel.IsBirth;
 
     private void Awake()
     {
         _faderModel = App.Get<FaderModel>();
         _menuModel = App.Get<MenuModel>();
+        _passportModel = App.Get<PassportModel>();
+        _placementModel = App.Get<PlacementModel>();
         _playerStateModel = App.Get<PlayerStateModel>();
 
         _playerStateModel.OnStateChanged += OpenForState;
@@ -60,6 +64,23 @@ public class MenuController : MonoBehaviour
     public void CloseSettings()
     {
         _menuModel.Open(_playerStateModel.CurrentPlayerState == PlayerState.Intro ? MenuScreen.Main : MenuScreen.Pause);
+    }
+
+    /// <summary>The guide shows more about a trip, in the place of the passport.</summary>
+    public void OpenLesson(LessonInfo lesson)
+    {
+        _passportModel.Open(lesson);
+        _menuModel.Open(lesson);
+    }
+
+    /// <summary>The passport comes back, on the same page.</summary>
+    public void CloseLesson() => _menuModel.Open(MenuScreen.Pause);
+
+    /// <summary>The journey is over, and the guide explains what comes after it. Who closes it just stays where they are.</summary>
+    public void OpenNextTrip()
+    {
+        if (CanPause)
+            _menuModel.Open(MenuScreen.NextTrip);
     }
 
     public void Close()

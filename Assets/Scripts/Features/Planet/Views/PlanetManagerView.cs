@@ -25,11 +25,11 @@ public class PlanetManagerView : MonoBehaviour
         _playerStateModel.OnStateChanged -= UpdateSurface;
     }
 
-    /// <summary>The ticket and the fade to black take about a second. Loading in that time keeps the picture steady.</summary>
+    /// <summary>The ticket and the departure take more than two seconds. Loading in that time keeps the picture steady.</summary>
     private void LoadAhead()
     {
         if (_planetModel.CurrentPlanetInfo.HasPaintedPlace)
-            Resources.LoadAsync<PlanetSurfaceView>(PaintedPlaces + _planetModel.CurrentPlanetInfo.PaintedPlace);
+            _planetModel.Loading = Resources.LoadAsync<PlanetSurfaceView>(PaintedPlaces + _planetModel.CurrentPlanetInfo.PaintedPlace);
     }
 
     private void UpdateSurface(PlayerState state)
@@ -42,6 +42,8 @@ public class PlanetManagerView : MonoBehaviour
             _activeSurface = Instantiate(SurfaceOf(_planetModel.CurrentPlanetInfo), transform);
         else if (_activeSurface != null)
             StartCoroutine(RemoveSurface());
+
+        _planetModel.Loading = null;
     }
 
     private static PlanetSurfaceView SurfaceOf(PlanetInfo planet)

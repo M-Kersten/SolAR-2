@@ -10,13 +10,13 @@ using UnityEngine;
 /// </summary>
 public class SightsView : MonoBehaviour
 {
-    // The last part of the names of the lines, in the settings of the game
-    private const string FactMoment = "Fact";
+    // The name of the line, in the settings of the game
     private const string ExplorerLine = "Explorer";
 
     // The robot first says where the player is
     private const float WelcomeTime = 2.6f;
-    private const float ReadingTime = 5.2f;
+    /// <summary>After what the player did last, before the robot goes on.</summary>
+    private const float QuietTime = 1.2f;
 
     [SerializeField]
     private MinigameInfo _game;
@@ -28,15 +28,20 @@ public class SightsView : MonoBehaviour
     private readonly HashSet<LandmarkInfo> _seen = new();
 
     private LandmarkModel _landmarkModel;
+    private MenuModel _menuModel;
     private MinigameController _minigameController;
     private SightView[] _sights = { };
     private Coroutine _visit;
     private bool _isChosen;
     private bool _isExplorer;
 
+    /// <summary>Nobody says anything, and the player doesn't read in the passport or in a lesson.</summary>
+    private bool CanTalk => !_minigameController.IsTalking && !_menuModel.IsOpen;
+
     private void Awake()
     {
         _landmarkModel = App.Get<LandmarkModel>();
+        _menuModel = App.Get<MenuModel>();
         _minigameController = App.Get<MinigameController>();
 
         _landmarkModel.OnTravelled += Leave;
@@ -109,15 +114,26 @@ public class SightsView : MonoBehaviour
     {
         yield return new WaitForSeconds(WelcomeTime);
         var hasPlayed = false;
-        yield return Play(sight, _ => hasPlayed && sight.IsFinished && !_minigameController.IsVoiceHeard, () => hasPlayed = true);
-        foreach (var line in LinesFor(sight))
+        yield return Play(sight, _ => hasPlayed && sight.IsFinished && CanTalk, () => hasPlayed = true);
+        yield return Tell(sight, sight.FirstMoment);
+        yield return Tell(sight, sight.SecondMoment);
+        if (IsNewExplorer())
         {
-            _minigameController.Tell(_game, line);
-            yield return Play(sight, waited => waited >= ReadingTime && !_minigameController.IsVoiceHeard);
+            _minigameController.Tell(_game, ExplorerLine);
+            yield return Play(sight, IsQuiet);
         }
 
         yield return Play(sight, _ => false);
     }
+
+    private IEnumerator Tell(SightView sight, string moment)
+    {
+        _minigameController.Tell(_game, LineOf(sight, moment));
+        sight.Illustrate(moment);
+        yield return Play(sight, IsQuiet);
+    }
+
+    private bool IsQuiet(float waited) => waited >= QuietTime && CanTalk;
 
     /// <summary>The player can point at it as often as they like, until it is enough.</summary>
     /// <param name="isEnough">Gets the seconds in which the player did nothing</param>
@@ -143,15 +159,14 @@ public class SightsView : MonoBehaviour
         }
     }
 
-    private IEnumerable<string> LinesFor(SightView sight)
+    /// <summary>The player just saw the last of all the places on the side.</summary>
+    private bool IsNewExplorer()
     {
-        yield return LineOf(sight, FactMoment);
-        yield return LineOf(sight, sight.SecondMoment);
         if (_isExplorer || !_sights.All(other => other.IsSeen) || !_sailedPlaces.All(_seen.Contains))
-            yield break;
+            return false;
 
         _isExplorer = true;
-        yield return ExplorerLine;
+        return true;
     }
 
     private static string LineOf(SightView sight, string moment) => $"{sight.Stop.Name}_{moment}";

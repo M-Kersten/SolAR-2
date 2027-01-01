@@ -18,6 +18,9 @@ MonoBehaviour:
   Remarks:
   - Dialog: {fileID: 11400000, guid: c4097c0c140745fda2663a3861ab188d, type: 2}
     AsksForHand: 0
+    QuietAfter: 2.2
+  - Dialog: {fileID: 11400000, guid: 2e9104f3ec6054f3eb8e35ab95df4b85, type: 2}
+    AsksForHand: 0
     QuietAfter: 0
   PaintedStop: Neptune_Ribbons
   Climb: 0

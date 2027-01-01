@@ -9,6 +9,7 @@ Shader "SolAR/Prop Poster"
         [Normal][NoScaleOffset] _NormalMap("Folds", 2D) = "bump" {}
         _Open("Unrolled", Range(0, 1)) = 1
         _Height("Paper Height", Float) = .52
+        [HideInInspector] _Ripple("Height, How Far It Is", Vector) = (0, 0, 0, 0) // Set by PosterPaper
         _PaperColor("Paper", Color) = (.933, .851, .690, 1)
         _BackColor("Back", Color) = (.851, .741, .541, 1)
 
@@ -61,6 +62,7 @@ Shader "SolAR/Prop Poster"
                 half4 _GroundColor;
                 half4 _SunColor;
                 half4 _WordsColor;
+                float4 _Ripple;
                 float _Open;
                 float _Height;
                 half _WordsWear;
@@ -98,7 +100,9 @@ Shader "SolAR/Prop Poster"
             float3 Bend(float x, float along)
             {
                 float bow = .013 * cos(x * 6.2) - .004 + .0035 * sin(x * 15 + along * 5);
-                return float3(x, -Hanging() * along, lerp(.012 + .010 * (1 - _Open), 0, along) - _Open * sin(PI * along) * bow);
+                // The knock of the bar runs through the paper
+                float ripple = _Ripple.x * sin(6.28319 * (1.3 * along - _Ripple.y)) * along * (1 - .4 * along);
+                return float3(x, -Hanging() * along, ripple + lerp(.012 + .010 * (1 - _Open), 0, along) - _Open * sin(PI * along) * bow);
             }
 
             Varyings Vertex(Attributes input)
@@ -156,7 +160,13 @@ Shader "SolAR/Prop Poster"
                 lamps.sky = _SkyColor.rgb;
                 lamps.ground = _GroundColor.rgb;
                 lamps.sun = _SunColor.rgb;
-                return half4(PropShade(surface, input.positionWS, lamps), 1);
+                half3 color = PropShade(surface, input.positionWS, lamps);
+
+                // Paper in front of a lamp glows: the light of the model sun behind it comes through, a bit warmer
+                float3 toSun = _ModelSun.xyz - input.positionWS;
+                half behind = saturate(-dot(surface.normal, toSun) * rsqrt(max(dot(toSun, toSun), .0001)));
+                color += surface.albedo * lamps.sun * half3(1, .86h, .66h) * (ModelSunlight(toSun) * behind * .26h * input.shade);
+                return half4(color, 1);
             }
             ENDHLSL
         }

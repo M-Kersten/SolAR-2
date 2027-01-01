@@ -22,8 +22,18 @@ public class HelpArrowView : MonoBehaviour
     private const float TurnDistance = 1;
 
     private const float FollowSpeed = 7;
-    private const float NodLength = .024f;
-    private const float NodSpeed = 4.4f;
+    // It taps twice and then waits, like the finger of somebody who shows something. In metres and seconds
+    private const float TapLength = .026f;
+    private const float TapForward = .12f;
+    private const float TapBack = .2f;
+    private const int Taps = 2;
+    private const float TapEvery = 2.6f;
+    /// <summary>Time to get there first, before it taps.</summary>
+    private const float FirstTap = .5f;
+    /// <summary>How flat it gets for a moment when it touches.</summary>
+    private const float Squash = .08f;
+    private const float FloatLength = .003f;
+    private const float FloatSpeed = 1.7f;
     private const float AppearDuration = .34f;
     private const float DisappearDuration = .16f;
 
@@ -39,6 +49,8 @@ public class HelpArrowView : MonoBehaviour
     /// <summary>From the eyes of the player.</summary>
     private Vector3 _place;
     private Vector3 _pointing;
+    /// <summary>In seconds, since the arrow came.</summary>
+    private float _time;
     private bool _isShown;
     private bool _isInView;
 
@@ -76,6 +88,7 @@ public class HelpArrowView : MonoBehaviour
             return;
         }
 
+        _time = 0;
         _arrow.gameObject.SetActive(true);
         _arrow.DOScale(1, AppearDuration).SetEase(Ease.OutBack).SetLink(gameObject);
         _audioSource.PlayOneShot(_sound);
@@ -123,10 +136,28 @@ public class HelpArrowView : MonoBehaviour
     private void Hang()
     {
         var size = _place.magnitude / RealDistance;
-        var nod = NodLength * (1 + Mathf.Sin(Time.time * NodSpeed)) / 2;
+        _time += Time.deltaTime;
+        var touch = TouchAt(_time);
+        var away = TapLength * (1 - touch) + FloatLength * (1 + Mathf.Sin(_time * FloatSpeed));
+        var flat = Squash * Mathf.InverseLerp(.75f, 1, touch);
         transform.SetPositionAndRotation(
-            _playerRig.Camera.transform.position + _place - _pointing * ((Gap + nod) * size),
+            _playerRig.Camera.transform.position + _place - _pointing * ((Gap + away) * size),
             Quaternion.LookRotation(Vector3.ProjectOnPlane(_place, _pointing), -_pointing));
-        transform.localScale = Vector3.one * size;
+        transform.localScale = new Vector3(1 + flat / 2, 1 - flat, 1 + flat / 2) * size;
+    }
+
+    /// <summary>From 0 to 1: how close its tip is to what it points at. Quickly there, slower back.</summary>
+    private static float TouchAt(float time)
+    {
+        if (time < FirstTap)
+            return 0;
+
+        time = (time - FirstTap) % TapEvery;
+        var tap = Mathf.FloorToInt(time / (TapForward + TapBack));
+        if (tap >= Taps)
+            return 0;
+
+        time -= tap * (TapForward + TapBack);
+        return time < TapForward ? Mathf.SmoothStep(0, 1, time / TapForward) : Mathf.SmoothStep(1, 0, (time - TapForward) / TapBack);
     }
 }

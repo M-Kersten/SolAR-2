@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Mercury
+  m_Shader: {fileID: 4800000, guid: 1f6615612cefc4a5a94f0302e6f4b77e, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _RELIEF
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 36c642cdeca2345fd9ee6c3f6e508f6b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ReliefMap:
+        m_Texture: {fileID: 2800000, guid: c40cebc8cd8b441bfb45a6d157465256, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RingMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SkyMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _CloudSpin: 0.48000002
+    - _HasClouds: 0
+    - _HasRelief: 1
+    - _HasRings: 0
+    - _Heat: 0
+    - _Light: 2.3
+    - _LimbDark: 1
+    - _LimbPower: 1
+    - _ReliefStrength: 1.3
+    - _Rim: 0
+    - _Shown: 1
+    - _Soft: 0.02
+    - _Spin: 0.4
+    m_Colors:
+    - _MoonShadow: {r: 0, g: 40, b: 35, a: -0.12}
+    - _NightLight: {r: 0.23999995, g: 0.25999996, b: 0.31999996, a: 1}
+    - _RimColor: {r: 0, g: 0, b: 0, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

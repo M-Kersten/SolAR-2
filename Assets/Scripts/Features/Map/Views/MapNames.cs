@@ -51,24 +51,37 @@ public class MapNames
 
     public void Settle()
     {
+        if (_names.Count == 0)
+            return;
+
         var paper = _layer.contentRect;
         var options = _names.Select(name => Options(name.Label, name.Place, name.Offsets, paper).ToArray()).ToArray();
-        var places = new Rect[_names.Count];
-        for (var round = 0; round < Rounds; round++)
-        {
-            for (var i = 0; i < places.Length; i++)
-            {
-                // Until it has a place, it is not in the way of the others
-                places[i] = default;
-                places[i] = options[i]
-                    .OrderBy(option => option.Penalty + places.Sum(other => Overlap(option.Area, other)))
-                    .First()
-                    .Area;
-            }
-        }
-
+        // Who goes first takes the best spot, and that can leave no room for the last one. So every name goes first once
+        var places = Enumerable.Range(0, options.Length)
+            .Select(first => Arrange(options, first))
+            .OrderBy(arrangement => arrangement.Penalty)
+            .First()
+            .Places;
         for (var i = 0; i < places.Length; i++)
             _names[i].Label.PutAt(places[i]);
+    }
+
+    private static (Rect[] Places, float Penalty) Arrange((Rect Area, float Penalty)[][] options, int first)
+    {
+        var places = new Rect[options.Length];
+        var penalties = new float[options.Length];
+        for (var turn = 0; turn < Rounds * places.Length; turn++)
+        {
+            var i = (first + turn) % places.Length;
+            // Until it has a place, it is not in the way of the others
+            places[i] = default;
+            (places[i], penalties[i]) = options[i]
+                .OrderBy(option => option.Penalty + places.Sum(other => Overlap(option.Area, other)))
+                .First();
+        }
+
+        var covered = places.Select((place, i) => places.Take(i).Sum(other => Overlap(place, other))).Sum();
+        return (places, penalties.Sum() + covered);
     }
 
     private IEnumerable<(Rect Area, float Penalty)> Options(Label label, Vector2 place, Vector2[] offsets, Rect paper)

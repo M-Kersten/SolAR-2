@@ -22,10 +22,13 @@ public class NorthernLightsView : SightView
     private const float Breathing = .22f;
     private const float BreathingSpeed = .23f;
     private const float BuzzStrength = .10f;
+    /// <summary>The light on the snow wanders from left to right and back: how much of it, and how often in a second.</summary>
+    private const float Wandering = .42f;
+    private const float WanderingSpeed = .035f;
 
     private static readonly int Strength = Shader.PropertyToID("_Strength");
     private static readonly int Moved = Shader.PropertyToID("_Moved");
-    /// <summary>For the painting: the light on the snow of the quiet curtains, and of the bright ones.</summary>
+    /// <summary>For the painting: the light on the snow of the curtains on the left, of those on the right, and of the bright ones.</summary>
     private static readonly int StrikeLight = Shader.PropertyToID("_StrikeLight");
     private static readonly int PassingLight = Shader.PropertyToID("_PassingLight");
 
@@ -104,7 +107,9 @@ public class NorthernLightsView : SightView
         _moved += Mathf.Lerp(QuietSpeed, FullSpeed, _power) * Time.deltaTime;
         SkinOf(0).SetFloat(Strength, light);
         SkinOf(0).SetFloat(Moved, _moved);
-        Shader.SetGlobalVector(StrikeLight, new Vector4(light, _power * breath));
+        // Two slow waves that don't go together, so it never repeats itself
+        var side = .7f * Mathf.Sin(Time.time * WanderingSpeed * 2 * Mathf.PI) + .3f * Mathf.Sin(Time.time * WanderingSpeed * 15.3f);
+        Shader.SetGlobalVector(StrikeLight, new Vector4(light * (.72f + Wandering * side), light * (.72f - Wandering * side), _power * breath));
         Shader.SetGlobalVector(PassingLight, _shine * (light / FullLight));
     }
 }

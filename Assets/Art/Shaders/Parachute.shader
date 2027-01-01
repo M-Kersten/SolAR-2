@@ -12,6 +12,8 @@ Shader "SolAR/Parachute"
         _FromSky("Light From Above", Color) = (.62, .44, .36, 1)
         _FromGround("Light From Below", Color) = (.40, .20, .12, 1)
         _Gust("Wind In It", Range(0, 1)) = 0
+        [HideInInspector] _Hurry("How Much Further Its Two Waves Are, Because Of The Wind", Vector) = (0, 0, 0, 0)
+        _Flutter("How Far A Loose Strip Waves (metres)", Float) = 0
         _Glow("Light Up", Range(0, 1)) = 0
     }
 
@@ -30,9 +32,8 @@ Shader "SolAR/Parachute"
             #pragma fragment Fragment
             #pragma multi_compile_instancing
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
-            #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #include "Gale.hlsl"
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Sunlight.hlsl"
 
             #define STRIPS 24
             // The cloth close to the rocks comes up later than its edge
@@ -45,7 +46,9 @@ Shader "SolAR/Parachute"
                 half4 _FromSky;
                 half4 _FromGround;
                 half _Sun;
+                float4 _Hurry;
                 float _Gust;
+                float _Flutter;
                 half _Glow;
             CBUFFER_END
 
@@ -68,6 +71,7 @@ Shader "SolAR/Parachute"
                 float3 positionWS : TEXCOORD1;
                 float3 normalWS : TEXCOORD2;
                 float2 onCloth : TEXCOORD3; // in metres
+                half4 air : TEXCOORD4;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -83,13 +87,21 @@ Shader "SolAR/Parachute"
                 float3 normal = normalize(lerp(input.normalOS, float3(input.blown, input.blownAhead.x), lift));
                 float3 place = rest + float3(input.way, input.wayAndLoose.x) * lift;
 
-                // It is never quite still
-                float ripple = sin(dot(rest.xz, float2(1.7, 1.1)) - _Time.y * (2.2 + 4 * lift))
-                    + .6 * sin(dot(rest.xz, float2(-1.2, 2.3)) - _Time.y * (3.1 + 5 * lift));
+                // It is never quite still. In a gust the waves run faster, and ParachuteView adds up how much further they are. Never multiply
+                // the time itself with the wind: after some minutes every small change of the wind would throw the waves far ahead
+                float ripple = sin(dot(rest.xz, float2(1.7, 1.1)) - _Time.y * 2.2 - _Hurry.x)
+                    + .6 * sin(dot(rest.xz, float2(-1.2, 2.3)) - _Time.y * 3.1 - _Hurry.y);
                 place += normal * (ripple * loose * (.018 + .11 * lift));
+
+                // A narrow strip that is tied at one end waves from there to its loose end
+                float along = input.uv.x * STRIPS;
+                float phase = along * 2.3 - _Time.y * 3.4, second = along * 3.9 - _Time.y * 5.3 + rest.y * 4;
+                place += normal * (_Flutter * loose * (sin(phase) + .4 * sin(second)));
+                normal = normalize(normal - float3(WindWay.x, 0, WindWay.y) * (_Flutter * 7 * loose * (cos(phase) + .7 * cos(second))));
 
                 output.positionWS = TransformObjectToWorld(place);
                 output.positionCS = TransformWorldToHClip(output.positionWS);
+                output.air = AirBetween(output.positionWS);
                 output.normalWS = TransformObjectToWorldNormal(normal);
                 output.uvAndLift = float3(input.uv, lift);
                 output.onCloth = rest.xz;
@@ -113,13 +125,13 @@ Shader "SolAR/Parachute"
                 cloth = lerp(cloth, _Dust.rgb, dust);
 
                 half3 normal = normalize(input.normalWS) * (isFront ? 1 : -1);
-                Light sun = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
+                Light sun = SunOn(input.positionWS, normal);
                 half toSun = dot(normal, sun.direction);
                 // The light that comes through takes the color of the cloth along
                 half3 light = sun.color * (_Sun * sun.shadowAttenuation) * (saturate(toSun) + saturate(-toSun) * .8h * (1 - dust) * cloth);
                 light += Dusk(lerp(_FromGround.rgb, _FromSky.rgb, normal.y * .5h + .5h));
                 half3 color = SoftWhite(cloth * (light + _Glow));
-                return half4(lerp(color, GaleAir(), AirTo(input.positionWS)), 1);
+                return half4(color * input.air.a + input.air.rgb, 1);
             }
             ENDHLSL
         }

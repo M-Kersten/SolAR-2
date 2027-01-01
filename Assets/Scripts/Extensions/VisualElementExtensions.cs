@@ -21,6 +21,28 @@ public static class VisualElementExtensions
             place.height / whole.height);
     }
 
+    /// <summary>
+    /// Words on one line that are wider than their place get smaller letters, because in another language they are longer.
+    /// Only works when the layout is there, so a frame after the words are.
+    /// </summary>
+    public static void ShrinkToFit(this VisualElement sheet)
+    {
+        // A list, because it changes them
+        foreach (var words in sheet.Query<TextElement>().ToList())
+        {
+            var style = words.resolvedStyle;
+            if (style.whiteSpace != WhiteSpace.NoWrap || string.IsNullOrEmpty(words.text))
+                continue;
+
+            var width = words.MeasureTextSize(words.text, 0, VisualElement.MeasureMode.Undefined, 0,
+                VisualElement.MeasureMode.Undefined).x;
+            // Beside an icon they can also run off the side of what they stand on
+            var room = Mathf.Min(words.contentRect.width, words.parent.contentRect.xMax - words.layout.xMin);
+            if (width > room + 1 && room > 0)
+                words.style.fontSize = style.fontSize * (room / width);
+        }
+    }
+
     public static void PutAt(this VisualElement element, Rect place)
     {
         element.style.position = Position.Absolute;
@@ -42,9 +64,29 @@ public static class VisualElementExtensions
 
     public static VisualElement AddCircle(this VisualElement parent, string style, Vector2 middle, float radius)
     {
-        var circle = parent.AddMark(style, middle, radius * 2);
-        circle.style.borderTopLeftRadius = circle.style.borderTopRightRadius = radius;
-        circle.style.borderBottomLeftRadius = circle.style.borderBottomRightRadius = radius;
-        return circle;
+        return parent.AddEllipse(style, middle, Vector2.one * radius);
+    }
+
+    /// <param name="radius">To the side and up</param>
+    public static VisualElement AddEllipse(this VisualElement parent, string style, Vector2 middle, Vector2 radius)
+    {
+        var ellipse = parent.AddMark(style, middle, 0);
+        ellipse.PutAt(new Rect(middle - radius, radius * 2));
+        var round = Length.Percent(50);
+        ellipse.style.borderTopLeftRadius = ellipse.style.borderTopRightRadius = round;
+        ellipse.style.borderBottomLeftRadius = ellipse.style.borderBottomRightRadius = round;
+        return ellipse;
+    }
+
+    /// <summary>Adds the photo of a lesson. It has the size from the style sheet, so a part of the picture falls off.</summary>
+    public static VisualElement AddPhoto(this VisualElement parent, string style, LessonInfo lesson)
+    {
+        var photo = new VisualElement();
+        photo.AddToClassList(style);
+        photo.style.backgroundImage = lesson.Photo;
+        photo.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
+        photo.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Top, Length.Percent(lesson.PhotoPart * 100));
+        parent.Add(photo);
+        return photo;
     }
 }

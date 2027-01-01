@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53671d191e95545779f5d68939f1cd54, type: 3}
+  m_Name: Launch
+  m_EditorClassIdentifier: Assembly-CSharp::MinigameInfo
+  Lines:
+  - Name: Nose
+    Dialog: {fileID: 11400000, guid: 40b62d305df6c467387e01480be3ec4e, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Key
+    Dialog: {fileID: 11400000, guid: e6efb0fa693f048e1a87f6371f6ddbf9, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Button
+    Dialog: {fileID: 11400000, guid: 63d4cce89a21c492b868fafbf4f588dd, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Count5
+    Dialog: {fileID: 11400000, guid: f969e1d3652ce4abfb40a62ab7463971, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Count4
+    Dialog: {fileID: 11400000, guid: e4163e0736abd47f18a04ef954d6ad2f, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Count3
+    Dialog: {fileID: 11400000, guid: 489c6489e43a94d418af0ab6e2669dd1, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Count2
+    Dialog: {fileID: 11400000, guid: 445044f4792c14d99acb3be0f784c0e8, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Count1
+    Dialog: {fileID: 11400000, guid: 01f20a616957a4d329c0e2b3e2cdbb42, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Lean
+    Dialog: {fileID: 11400000, guid: a9e81688f051b4aa0a55c924ad17e57c, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Cross
+    Dialog: {fileID: 11400000, guid: dd02c7fc5260e448d9379baf1d3f604e, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Space
+    Dialog: {fileID: 11400000, guid: e5c2843af719541ab8b6ca3b558adfc2, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Small
+    Dialog: {fileID: 11400000, guid: 4faca0be984e043c495a4df93c18f897, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Silence
+    Dialog: {fileID: 11400000, guid: adafcc9eeb7d645b5a51c967c9ffe753, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Question
+    Dialog: {fileID: 11400000, guid: 93b899476807d4c5da6505e253c6828d, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  Story: []
+  Labels: []
+  Strips: []
+  HidesLandmarks: 1
+  LowestWords: 21
+  RobotAngle: -42
+  MusicVolume: 0

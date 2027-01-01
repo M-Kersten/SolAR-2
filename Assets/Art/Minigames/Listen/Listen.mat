@@ -11,7 +11,8 @@ Material:
   m_Shader: {fileID: 4800000, guid: 75beef6cb8d7f47d08285e30d1013d8b, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _DECKLANTERNS_LIT
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -42,6 +43,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cutoff: 0.5
+    - _DeckLanterns: 1
     - _Faded: 0
     - _GlowFrom: -100
     - _HasWords: 0

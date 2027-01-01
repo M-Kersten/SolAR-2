@@ -12,7 +12,6 @@ public class MapPrints : MonoBehaviour
 {
     // The first frame makes the layout, the second one draws it. One more, because a panel can be late.
     private const int FramesToDraw = 3;
-    private const int LongestShortTitle = 14;
 
     [SerializeField]
     private RenderTexture _sheet;
@@ -58,7 +57,7 @@ public class MapPrints : MonoBehaviour
         _document.enabled = false;
         _document.enabled = true;
         var sheet = _document.rootVisualElement.Q("sheet");
-        var page = AddPage(sheet, _guide.Here.Name.ToString(), _guide.Advise(ahead));
+        var page = AddPage(sheet, Translation.Of(_guide.Here.Name.ToString()), _guide.Advise(ahead));
 
         // The fonts and the size of the map are only known after a frame
         yield return null;
@@ -66,6 +65,7 @@ public class MapPrints : MonoBehaviour
         new PlaceMap(page, names, _guide).Draw(page.Q("map").contentRect.center, ahead);
         yield return null;
         names.Settle();
+        page.Q(className: "map__help").ShrinkToFit();
 
         for (var frame = 0; frame < FramesToDraw; frame++)
             yield return null;
@@ -81,11 +81,10 @@ public class MapPrints : MonoBehaviour
     private VisualElement AddPage(VisualElement sheet, string title, MapAdvice advice)
     {
         var page = _page.Instantiate().Q("page");
+        page.Translate();
         page.Q<Label>("title").text = title;
         page.Q<Label>("advice").text = advice.Title;
-        page.Q<Label>("advice").EnableInClassList("map__advice--long", advice.Title.Length > LongestShortTitle);
-        page.Q<Label>("first-line").text = advice.FirstLine;
-        page.Q<Label>("second-line").text = advice.SecondLine;
+        page.Q<Label>("line").text = $"{advice.FirstLine} {advice.SecondLine}";
         var symbol = page.Q("symbol");
         symbol.AddToClassList($"map__symbol--{advice.Symbol.ToString().ToLowerInvariant()}");
         symbol.style.rotate = new Rotate(advice.Direction);

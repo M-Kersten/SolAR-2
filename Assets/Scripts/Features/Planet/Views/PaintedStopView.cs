@@ -10,6 +10,10 @@ public class PaintedStopView : MonoBehaviour
     // The ball of clouds around the deck is 3.3 m
     private const float FlyingHeight = 3.2f;
     private const float LastClouds = .12f;
+    // The ground gives way a little under the deck. In metres, and per second
+    private const float Bounce = .012f;
+    private const float BounceSpeed = 18;
+    private const float BounceFade = 6;
 
     [Tooltip("The shapes with the painting on them. Their origin is the point that it was painted from")]
     public Transform Painting;
@@ -28,6 +32,9 @@ public class PaintedStopView : MonoBehaviour
 
     [Tooltip("The sun or the moon")]
     public Light Light;
+
+    [Tooltip("From all sides, measured in the painting. For everybody who is here")]
+    public PlaceLight LightAround;
 
     [Header("Light on the deck from the sky and the clouds")]
     public Color FromAbove = Color.grey;
@@ -53,8 +60,14 @@ public class PaintedStopView : MonoBehaviour
     [SerializeField]
     private AudioSource _touchdown;
 
+    [SerializeField, Tooltip("Flies up from under the deck")]
+    private LandingDustView _dust;
+
+    private DriftingWispsView[] _wisps;
     private Vector3 _neighborPlace;
     private bool _isFlying;
+    /// <summary>In seconds, since the deck came down.</summary>
+    private float _standing;
     private float _brightness;
 
     /// <summary>How thick the clouds are that the deck sails through: 0 = nothing, 1 = nothing else to see.</summary>
@@ -77,17 +90,31 @@ public class PaintedStopView : MonoBehaviour
     private void Awake()
     {
         _brightness = Light.intensity;
+        _wisps = GetComponentsInChildren<DriftingWispsView>(true);
         if (_neighbor != null)
             _neighborPlace = _neighbor.localPosition;
     }
 
     /// <summary>In thick clouds (1) there are no sunbeams, and a neighbor is out of sight.</summary>
-    public void Hide(float clouds)
+    /// <returns>Whether the deck comes down on the ground right now.</returns>
+    public bool Hide(float clouds)
     {
         Clouds = clouds;
         ShowLight();
-        if (_land != null)
-            Lift(clouds);
+        FlyAway(clouds);
+        return _land != null && Lift(clouds);
+    }
+
+    /// <summary>Loose wisps around the deck come past together with the clouds that it sails through.</summary>
+    /// <param name="travelled">By the deck, in the world</param>
+    public void Drift(Vector3 travelled)
+    {
+        foreach (var wisps in _wisps)
+            wisps.Drift(travelled, Clouds);
+    }
+
+    private void FlyAway(float clouds)
+    {
         if (_neighbor == null)
             return;
 
@@ -97,13 +124,22 @@ public class PaintedStopView : MonoBehaviour
     }
 
     /// <summary>In thick clouds the deck is so high that the ground is below them too. It lands just before the last ones are gone.</summary>
-    private void Lift(float clouds)
+    private bool Lift(float clouds)
     {
         var height = FlyingHeight * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(LastClouds, 1, clouds));
-        _land.localPosition = Vector3.down * height;
-        if (_isFlying && height <= 0)
-            _touchdown.Play();
+        var isDown = _isFlying && height <= 0;
         _isFlying = height > 0;
+        _standing = _isFlying ? 0 : _standing + Time.deltaTime;
+        // With no clouds left nobody calls this any more
+        var bounce = _isFlying || clouds <= 0 ? 0 : Bounce * Mathf.Exp(-BounceFade * _standing) * Mathf.Sin(BounceSpeed * _standing);
+        _land.localPosition = Vector3.down * (height + bounce);
+        if (!isDown)
+            return false;
+
+        _touchdown.Play();
+        if (_dust != null)
+            _dust.Blow();
+        return true;
     }
 
     // Never quite off: without a sun, the signs would get the light that they have in space

@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 909c52db8924542ba89e033b57a9baf6, type: 3}
+  m_Name: Lesson_Jupiter
+  m_EditorClassIdentifier: Assembly-CSharp::LessonInfo
+  Photo: {fileID: 2800000, guid: dc775daa144552b5a6665ecb58ea97a5, type: 3}
+  PhotoName: 'Hi from Juno!'
+  PhotoPart: .8
+  Slides:
+  - Title: 'The giant planet'
+    Text: 'Jupiter is the biggest planet of all. You need eleven Earths in a row to get across it. All other planets together weigh less than half of what it weighs!
+
+
+      In 2016 the spacecraft <b>Juno</b> came to fly around it. It is named after a goddess who could look through the clouds of her husband Jupiter. That is what it does too: it measures what is hidden below.'
+    Voice: {fileID: 8300000, guid: ac4570e1dbac40fa8cad5263c58862be, type: 3}
+    Picture: {fileID: 2800000, guid: dc775daa144552b5a6665ecb58ea97a5, type: 3}
+    Caption: 'Juno in our game, above the night side of Jupiter.'
+  - Title: 'Photos in strips'
+    Text: 'Juno turns around twice a minute, like a slow spinning top. That keeps it steady, without using fuel. But how do you take a photo when you keep turning?
+
+
+      Its camera, <b>JunoCam</b>, looks through a narrow slit. While Juno turns, it catches one strip after another. On Earth they are put together into one photo. Everybody may help: the strips are on the internet!'
+    Voice: {fileID: 8300000, guid: a16c705ba554469d8288da56cae2db8d, type: 3}
+    Picture: {fileID: 2800000, guid: b2a46674b3cf5b2180e3c52116f30e17, type: 3}
+    Caption: 'Strip after strip, until the photo is complete.'
+  - Title: 'A planet without ground'
+    Text: 'Jupiter is a <b>gas giant</b>. It is made mostly of hydrogen and helium, just like the Sun. If you fell in, the gas would get thicker and hotter, until it was like a liquid. You would never hit the ground.
+
+
+      In 1995 the <b>Galileo probe</b> tried it. It fell through the clouds on a parachute, and kept measuring for 58 minutes. Then it got too hot, and its radio fell silent.'
+    Voice: {fileID: 8300000, guid: 428db8e5aa9f4b2a852eb53c0c2b577c, type: 3}
+    Picture: {fileID: 2800000, guid: ca9e1053a0e55f6ab7cad4cf1f4bd90c, type: 3}
+    Caption: 'The probe on its way down. To the middle of Jupiter is 450 times as far.'
+  - Title: 'The kneaded moon'
+    Text: 'Jupiter pulls hard at Io, and two other moons pull along. So Io is squeezed and stretched all the time. Its ground goes up and down as much as 100 metres!
+
+
+      Kneading makes things warm. That is called <b>tidal heating</b>. The rock inside Io melts, and comes out of about 400 volcanoes. Linda Morabito saw the first one in 1979, on a photo of Voyager 1.'
+    Voice: {fileID: 8300000, guid: 73dc6a76191f4e109cefcdec132f9a71, type: 3}
+    Picture: {fileID: 2800000, guid: 1006781ab9905a47b042e17284ea2033, type: 3}
+    Caption: 'Close to Jupiter, Io gets stretched. It is drawn much too strong.'
+  - Title: 'The hidden sea'
+    Text: 'Europa is kneaded too, but more softly. It is covered in ice, many kilometres thick. Below it there is almost surely a salty sea, with twice as much water as all seas on Earth!
+
+
+      Could anything live there? Life needs water, energy and the right building blocks. <b>Europa Clipper</b> gets there in 2030. It will fly past about 50 times, to find out if life is possible.'
+    Voice: {fileID: 8300000, guid: f3743107833d4880a24cd3585e78522a, type: 3}
+    Picture: {fileID: 2800000, guid: 1ae2c7dd77cb534b9ceb7750ce3a2682, type: 3}
+    Caption: 'Europa, cut open. The ice and the sea are drawn too thick.'
+  - Title: 'What we changed'
+    Text: 'Near Jupiter there is so much <b>radiation</b> that nobody could survive a day on Io or Europa. And in our sky the moons are three times too wide, so that you can find them.
+
+
+      Nobody has ever seen the sea below the ice of Europa, so ours is a guess. And our anchor? A real chain of 100 kilometres would break under its own weight.'
+    Voice: {fileID: 8300000, guid: 1e396ecca6d24502a7f1e37c2061501d, type: 3}
+    Picture: {fileID: 2800000, guid: afd01ac7dd765845a1b17a969296a828, type: 3}
+    Caption: 'Io in our sky, and how wide it really looks.'
+  - Title: 'Try it at home'
+    Text: 'Take a paper clip, and bend it to and fro ten times, fast. Now feel the bend. That is how Io gets warm!
+
+
+      And look for Jupiter in the night sky: a bright dot that doesn''t twinkle. With <b>binoculars</b> you can see up to four small dots in a row next to it. Galileo saw them in 1610. Draw them tonight, and again tomorrow. What has changed?'
+    Voice: {fileID: 8300000, guid: 314f801f7e5243c6a9037f7490242782, type: 3}
+    Picture: {fileID: 2800000, guid: 33be5d38dc105d4291b400660c53e6d4, type: 3}
+    Caption: 'A paper clip, and Jupiter with its four large moons.'

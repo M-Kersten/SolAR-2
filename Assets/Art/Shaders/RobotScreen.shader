@@ -74,7 +74,6 @@ Shader "SolAR/Robot Screen"
             #pragma fragment Fragment
             #pragma multi_compile_instancing
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
-            #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Fog.hlsl"
             #include "PropLighting.hlsl"
             #include "MascotLed.hlsl"

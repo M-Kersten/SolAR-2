@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,6 +9,8 @@ using UnityEngine.InputSystem.XR;
 using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using UnityEngine.XR.Interaction.Toolkit.Interactors.Visuals;
+using UnityEngine.XR.Interaction.Toolkit.Samples.Hands;
 
 /// <summary>
 /// The player in the scene. The headset drives the camera, so anything that moves the player moves the XR Origin.
@@ -15,21 +18,21 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 [RequireComponent(typeof(XROrigin))]
 public class PlayerRig : MonoBehaviour
 {
-    /// <summary>What is further to the side than this, in degrees, the player only sees when they look around.</summary>
-    public const float FurthestAside = 60;
-
     private const float TrackingTimeout = 2;
     private const float Clearance = .1f;
 
     // Between a landmark and the middle of a sign, in degrees: half a sign, the width of the pointer, and the hand that
     // points is not between the eyes but beside them
     private const float EnoughRoom = 30;
-    private const float AsideStep = 1;
+    private const float FurthestFromBehind = 65;
 
     private readonly List<XRInputSubsystem> _inputSubsystems = new();
     private XROrigin _origin;
     private HapticImpulsePlayer[] _controllerMotors;
     private NearFarInteractor[] _pointers;
+    private CurveVisualController[] _beams;
+    /// <summary>Between the thumb and the finger of a hand, to show how far they pinch.</summary>
+    private Renderer[] _pinchDots;
     private LandmarkModel _landmarkModel;
     private PlanetModel _planetModel;
     private PlayerStateModel _playerStateModel;
@@ -50,11 +53,41 @@ public class PlayerRig : MonoBehaviour
     /// <summary>Where the player is heading, without looking up or down.</summary>
     public Vector3 FlatForward => Vector3.ProjectOnPlane(Camera.transform.forward, Vector3.up).normalized;
 
+    /// <summary>Whether the player sees what their hands point at.</summary>
+    public bool HasBeams { get; private set; } = true;
+
+    /// <summary>
+    /// They hold or do something, so what they happen to point at means nothing. Somebody who throws a snowball doesn't ask
+    /// the robot where they are.
+    /// </summary>
+    public bool HasBusyHands { get; set; }
+
+    /// <summary>
+    /// Something large goes past the player while they stand still, like a cliff during a fall. The edges of the view get dark
+    /// for who asked for that.
+    /// </summary>
+    public bool IsWorldMoving { get; set; }
+
+    /// <summary>
+    /// Something long in the hand of the player that goes straight through their view, from one end to the other. What
+    /// somebody says hangs in front of it. Null when there is nothing like that.
+    /// </summary>
+    public (Vector3 From, Vector3 To)? HeldUp { get; set; }
+
+    /// <summary>
+    /// What the player uses now and has to see: its middle, and how wide and how high it is in metres. What somebody says hangs
+    /// beside something tall, and below everything else. Null when there is nothing like that.
+    /// </summary>
+    public (Vector3 Middle, Vector2 Size)? InUse { get; set; }
+
     private void Awake()
     {
         _origin = GetComponent<XROrigin>();
         _controllerMotors = GetComponentsInChildren<HapticImpulsePlayer>(true);
         _pointers = GetComponentsInChildren<NearFarInteractor>(true);
+        _beams = GetComponentsInChildren<CurveVisualController>(true);
+        _pinchDots = GetComponentsInChildren<PinchPointFollow>(true)
+            .SelectMany(dot => dot.GetComponentsInChildren<Renderer>(true)).ToArray();
         _landmarkModel = App.Get<LandmarkModel>();
         _planetModel = App.Get<PlanetModel>();
         _playerStateModel = App.Get<PlayerStateModel>();
@@ -124,25 +157,28 @@ public class PlayerRig : MonoBehaviour
     }
 
     /// <summary>
-    /// A spot for a sign beside what the player looks at. It moves further to the side when it is in front of a landmark,
-    /// because then the player can't point at that landmark. It never goes so far that the player doesn't see it.
+    /// A spot for a sign on the other side of the player than what they look at, so it is never in front of that. It moves
+    /// aside when it is in front of a landmark, because then the player can't point at that landmark.
     /// </summary>
-    public Pose Beside(Vector3 ahead, float distance, float drop, float angle)
+    public Pose Behind(Vector3 ahead, float distance, float drop)
     {
-        var best = angle;
+        const float StraightBehind = 180;
+        var best = StraightBehind;
         var mostRoom = 0f;
-        for (var aside = Mathf.Abs(angle); aside <= FurthestAside && mostRoom < EnoughRoom; aside += AsideStep)
+        for (var aside = 0; aside <= FurthestFromBehind && mostRoom < EnoughRoom; aside++)
         {
-            var candidate = aside * Mathf.Sign(angle);
-            var room = RoomAround(Quaternion.AngleAxis(candidate, Vector3.up) * ahead);
-            if (room <= mostRoom)
-                continue;
-
-            best = candidate;
-            mostRoom = room;
+            TryAngle(StraightBehind - aside);
+            TryAngle(StraightBehind + aside);
         }
 
         return Around(ahead, distance, drop, best);
+
+        void TryAngle(float angle)
+        {
+            var room = RoomAround(Quaternion.AngleAxis(angle, Vector3.up) * ahead);
+            if (room > mostRoom)
+                (best, mostRoom) = (angle, room);
+        }
     }
 
     /// <summary>The angle to the nearest landmark that the player can go to.</summary>
@@ -200,6 +236,21 @@ public class PlayerRig : MonoBehaviour
                 return pointer;
 
         return null;
+    }
+
+    /// <summary>The hands can still point at things without their beams.</summary>
+    public void ShowBeams(bool isVisible)
+    {
+        HasBeams = isVisible;
+        foreach (var beam in _beams.Where(beam => beam != null))
+        {
+            // The beam turns on the line in every frame, but it never turns it off
+            beam.enabled = isVisible;
+            beam.lineRenderer.enabled = isVisible;
+        }
+
+        foreach (var dot in _pinchDots.Where(dot => dot != null))
+            dot.enabled = isVisible;
     }
 
     /// <summary>Both controllers buzz, for something that doesn't come from one hand.</summary>

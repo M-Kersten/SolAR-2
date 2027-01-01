@@ -34,13 +34,19 @@ Material:
     m_Ints: []
     m_Floats:
     - _Change: 0
+    - _CircleDrawn: 0
+    - _CircleWidth: 1.25
+    - _LowestLight: 0.5
     - _StampAngle: 0
     - _StampInk: 0
     - _StampWear: 0.24
     - _Wet: 0
     m_Colors:
+    - _CircleColor: {r: 0.089999996, g: 0.38799998, b: 0.41599998, a: 1}
+    - _CirclePlace: {r: 64, g: 91, b: 33, a: 28}
     - _GroundColor: {r: 0.15, g: 0.12, b: 0.1, a: 1}
     - _KeyColor: {r: 0.98, g: 0.92, b: 0.83, a: 1}
+    - _NewStop: {r: 0, g: 0, b: 0, a: 0}
     - _NextPageOnSheet: {r: 0, g: 0, b: 1, a: 1}
     - _PageOnSheet: {r: 0, g: 0, b: 1, a: 1}
     - _PaperColor: {r: 0.9372549, g: 0.8509804, b: 0.67058825, a: 1}
@@ -48,6 +54,7 @@ Material:
     - _SkyColor: {r: 0.3, g: 0.33, b: 0.4, a: 1}
     - _StampColor: {r: 0.6117647, g: 0.14117648, b: 0.09411765, a: 1}
     - _StampPlace: {r: 58, g: 89, b: 54, a: 0}
-    - _SunColor: {r: 0.3, g: 0.15, b: 0.05, a: 1}
+    - _StampShade: {r: 0, g: 0, b: 0, a: 0}
+    - _SunColor: {r: 1, g: 0.8, b: 0.52, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

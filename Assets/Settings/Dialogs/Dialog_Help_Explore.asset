@@ -12,11 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
   m_Name: Dialog_Help_Explore
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
-  Text: 'First Earth, then Mars.
-
-    Press Explore,
-
-    and off we go!'
+  Text: 'First Earth, then Mars. Point at Explore, and off we go!'
   Animation: 12
   Sound: {fileID: 8300000, guid: be73de535e2e4745a8ce7ac2cebcbe11, type: 3}
   CustomDuration: 0

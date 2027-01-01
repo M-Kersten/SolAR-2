@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Jupiter_FrontEdges
+  m_Shader: {fileID: 4800000, guid: ca339acd63a6948cca89ab1205845b47, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _DECK
+  - _EDGE
+  - _SHADE
+  - _STILL
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2995
+  stringTagMap:
+    RenderType: Transparent
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Cover:
+        m_Texture: {fileID: 2800000, guid: d10922114d5c492c9f5d05aeb100b642, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Painting:
+        m_Texture: {fileID: 2800000, guid: dc16e8a06acd4b74bf84e5e8b5ce9190, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Strikes:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Sunlight:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Depth: 0
+    - _DriftRound: 20
+    - _HasDeck: 1
+    - _HasLightning: 0
+    - _HasShade: 1
+    - _HasSunlight: 0
+    - _IsEdge: 1
+    - _IsPlanet: 0
+    - _IsStill: 1
+    - _LanternStrength: 1.8
+    - _Source: 5
+    - _Target: 10
+    - _Turn: 1
+    m_Colors:
+    - _Axis: {r: 1, g: 0, b: 0, a: 0}
+    - _Drift: {r: 0.7, g: 0, b: 0, a: 0}
+    - _InFront: {r: 12, g: 0.25, b: 0.02, a: 0}
+    - _Middle: {r: 0, g: -1000, b: 0, a: 0}
+    - _Shade: {r: 0.85, g: 7.5, b: 0.45, a: 0}
+    - _ShadeColor: {r: 0.47, g: 0.43, b: 0.43, a: 0}
+    - _ShadeSun: {r: -0.9095821, g: 0.30229658, b: -0.28509158, a: 0}
+    - _StrikeColor: {r: 2, g: 2, b: 2.9, a: 0}
+    - _Swing: {r: 0.22, g: 0.06, b: 0.14, a: 46}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

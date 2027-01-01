@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Jupiter_Io_Lake
+  m_Shader: {fileID: 4800000, guid: 3f52d71ff13ad4e6fa6998c79c8ca626, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Lava:
+        m_Texture: {fileID: 2800000, guid: 5434c7f429595445bb3831103ae8a33b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Seen:
+        m_Texture: {fileID: 2800000, guid: 096e893cd9ab544d886610a5e7736618, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Glow: 0
+    - _Power: 0
+    - _Round: 26
+    - _Size: 46
+    m_Colors:
+    - _Flow: {r: -0.35, g: 0, b: -0.5, a: 0}
+    - _Part: {r: 0.31518555, g: 0.45507812, b: 0.42773438, a: 0.053710938}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

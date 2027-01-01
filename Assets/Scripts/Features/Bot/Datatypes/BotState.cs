@@ -15,5 +15,9 @@ public enum BotState
     /// <summary>Yes, let's look around hand in hand.</summary>
     OfferHand,
     /// <summary>Nothing useful: it holds the hand of the player.</summary>
-    HoldHand
+    HoldHand,
+    /// <summary>Yes, the sun stays where it is.</summary>
+    OfferPlace,
+    /// <summary>Take what the robot has in its hand.</summary>
+    OfferThing
 }

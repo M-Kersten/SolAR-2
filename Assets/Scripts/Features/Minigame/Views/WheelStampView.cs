@@ -15,12 +15,7 @@ public class WheelStampView : MonoBehaviour
     private const float LeansBack = 10;
     private const float ComesFromBelow = .85f;
     private const float PageDuration = .62f;
-    // At the end it makes room for Curiosity, and next to it comes the passport of the robot
-    private const float AwayAngle = 23;
-    private const float AwayBelowEyes = .38f;
-    private const float AwayDistance = .64f;
-    private const float AwayLeansBack = 44;
-    private const float AwayDuration = .7f;
+    private const float PackDuration = .5f;
 
     private const float WheelRadius = .0385f;
     private const float HalfTrack = .13f;
@@ -62,13 +57,16 @@ public class WheelStampView : MonoBehaviour
     private AudioSource _rollSound;
 
     private MaterialPropertyBlock _properties;
+    private BotModel _botModel;
     private PlanetModel _planetModel;
     private PlayerRig _playerRig;
+    private Tween _packing;
     private Vector3 _middleOfTrack;
     private Quaternion _wheelTurn;
 
     private void Awake()
     {
+        _botModel = App.Get<BotModel>();
         _planetModel = App.Get<PlanetModel>();
         _playerRig = App.Get<PlayerRig>();
         _properties = new MaterialPropertyBlock();
@@ -80,6 +78,7 @@ public class WheelStampView : MonoBehaviour
     public IEnumerator ShowPage(Vector3 ahead)
     {
         gameObject.SetActive(true);
+        transform.localScale = Vector3.one;
         _stamp.gameObject.SetActive(false);
         _title.Show(_planetModel.CurrentPlanetInfo);
         _learned.Show(_learnedLabel, _game);
@@ -100,21 +99,20 @@ public class WheelStampView : MonoBehaviour
         {
             Place(Mathf.Lerp(-HalfTrack, HalfTrack, time), 0);
             ShowTrack(time);
-        }, Ease.Linear);
+        }, Ease.InOutSine);
         yield return Move(FlyOutDuration, time => Place(Mathf.Lerp(HalfTrack, FlyOutTo, time), FlyOutHeight * time));
         _stamp.gameObject.SetActive(false);
     }
 
-    /// <summary>The page goes down a bit. It stays in sight, because the player did it.</summary>
-    public void PutAside(Vector3 ahead)
+    /// <summary>The robot keeps the page in its backpack, so the player sees who talks now.</summary>
+    public void PutAway()
     {
-        var end = PoseOf(ahead, AwayDistance, AwayBelowEyes, AwayAngle, AwayLeansBack);
-        transform.DOMove(end.position, AwayDuration).SetEase(Ease.InOutQuad).SetLink(gameObject);
-        transform.DORotateQuaternion(end.rotation, AwayDuration).SetEase(Ease.InOutQuad).SetLink(gameObject);
+        _packing = transform.DOPack(_botModel.Backpack, PackDuration).OnComplete(Hide);
     }
 
     public void Hide()
     {
+        _packing.Kill();
         transform.DOKill();
         gameObject.SetActive(false);
     }

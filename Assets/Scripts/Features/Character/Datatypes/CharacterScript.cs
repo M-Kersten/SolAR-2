@@ -24,6 +24,8 @@ public class CharacterScript
     public readonly List<string[]> Blinks = new();
     /// <summary>What drives a part: X is the speed, and with Y at 1 it stops at the goal. With less it swings past it.</summary>
     public readonly Dictionary<string, Vector2> Springs = new();
+    /// <summary>How it differs from the others while it does nothing special: Breath in seconds, and Depth and Nod, that are 1 for most.</summary>
+    public readonly Dictionary<string, float> Temper = new();
     /// <summary>For parts that only go up and down, like a wing: the direction that they point, in degrees to the left.</summary>
     public readonly Dictionary<string, float> Headings = new();
 
@@ -102,6 +104,9 @@ public class CharacterScript
             case "Springs":
                 Springs[item[0]] = new Vector2(Number(item[1]), Number(item[2]));
                 break;
+            case "Temper":
+                Temper[item[0]] = Number(item[1]);
+                break;
             default:
                 throw Mistake($"'{name}' is not something of a body");
         }
@@ -156,6 +161,15 @@ public class CharacterScript
                 break;
             case "Spin":
                 mood.Spin = Number(value);
+                break;
+            case "Bursts":
+                mood.Bursts = Number(value);
+                break;
+            case "Quick":
+                mood.IsQuick = true;
+                break;
+            case "Still":
+                mood.IsStill = true;
                 break;
             default:
                 throw Mistake($"'{name}' is not something of a mood");

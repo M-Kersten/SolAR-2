@@ -47,6 +47,17 @@ Shader "SolAR/Gale Sky"
             half4 Fragment(Varyings input) : SV_Target
             {
                 half3 color = GaleSky(input.direction, 0);
+                // The haze on the ground also lies in front of the mountains. The land ends at a kilometre, and the picture goes on below the
+                // horizon: there is nothing but haze there
+                float3 way = normalize(input.direction);
+                // Higher than this there is less than half a percent of it
+                UNITY_BRANCH
+                if (way.y < .15 && _Air.x > 1e-9)
+                {
+                    half haze = .60h * exp(-max(way.y, 0) * 34) + .38h * smoothstep(-.002, -.014, way.y);
+                    color = lerp(color, AirColor(way.xz), haze);
+                }
+
                 // Without this, the glow around the Sun has stripes
                 float2 pixel = input.positionCS.xy;
                 half grain = frac(52.9829189 * frac(dot(pixel, float2(.06711056, .00583715)))) - .5h;

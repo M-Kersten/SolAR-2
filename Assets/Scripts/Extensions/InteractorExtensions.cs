@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Interactors.Casters;
+using UnityEngine.XR.Interaction.Toolkit.Interactors.Visuals;
 
 public static class InteractorExtensions
 {
@@ -13,18 +14,25 @@ public static class InteractorExtensions
             haptics.SendHapticImpulse(strength, duration);
     }
 
-    /// <summary>Where the beam starts, and where it goes to.</summary>
+    /// <summary>
+    /// Where the beam starts, and where it goes to. The toolkit keeps that steady for a hand that trembles, but only while the
+    /// beam is used. For a hand that touches something it would stay behind, so then this is the hand without that.
+    /// </summary>
     public static Transform BeamOrigin(this NearFarInteractor pointer)
     {
-        return ((InteractionCasterBase)pointer.farInteractionCaster).effectiveCastOrigin;
+        var caster = (InteractionCasterBase)pointer.farInteractionCaster;
+        return pointer.IsTouching() ? caster.castOrigin : caster.effectiveCastOrigin;
     }
 
-    /// <summary>
-    /// Where the hand itself is, or the controller. Close to something that the player can touch the beam is not used, and
-    /// then its origin stays behind.
-    /// </summary>
+    /// <summary>Where the hand itself is, or the controller.</summary>
     public static Transform HandOrigin(this NearFarInteractor pointer)
     {
         return ((InteractionCasterBase)pointer.nearInteractionCaster).effectiveCastOrigin;
+    }
+
+    /// <summary>The hand is so close to something that it touches it. The beam is not used then, and where it ended is old.</summary>
+    public static bool IsTouching(this NearFarInteractor pointer)
+    {
+        return pointer.interactablesHovered.Count > 0 && pointer.TryGetCurveEndPoint(out _) == EndPointType.None;
     }
 }

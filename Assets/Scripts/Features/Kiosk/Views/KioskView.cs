@@ -19,18 +19,58 @@ public class KioskView : MonoBehaviour
     private const float ShortestLegs = .25f;
 
     private const float GuideDelay = .26f;
+    /// <summary>Somebody behind the counter looks for something to stand on.</summary>
+    private const float KnockDelay = .08f;
+    private const float KnockVolume = .15f;
     /// <summary>Time to see the kiosk again, after the view has faded in.</summary>
     private const float FarewellDelay = 1.6f;
+    /// <summary>For a guide who is already there. The player first sees where they are.</summary>
+    private const float GreetDelay = 1.5f;
     private const float CardDuration = .62f;
-    private const float KeysSway = -2.6f;
-    private const float KeysSwayDuration = .7f;
-    private const float LampSway = 1.1f;
-    private const float LampSwaySpeed = 1.1f;
+
+    // What hangs in the kiosk: from its hook to its middle in metres, and how fast it comes to rest, per second
+    private const float KeysLength = .093f;
+    private const float KeysDamping = 6;
+    private const float LampLength = .09f;
+    private const float LampDamping = 2.6f;
+    private const float CardLength = .06f;
+    private const float CardDamping = 6;
+
+    // Pushes, in degrees per second
+    private const float PressOnKeys = -42;
+    private const float PressOnLamp = 12;
+    private const float TicketOnKeys = 7;
+    private const float BellOnLamp = 19;
+    private const float GuideOnLamp = 41;
+    private const float GuideOnCard = 45;
+    private const float SettingsOnLamp = 25;
+    private const float CardOnHooks = 80;
+    // A lamp never hangs quite still in a room
+    private const float Draught = 6;
+    private const float DraughtEvery = 5;
+
+    // The wood gives way when the guide lands on it: 1.5 millimetres, for a moment
+    private const float WoodSpeed = 44;
+    private const float WoodDamping = .2f;
+    private const float GuideOnWood = -.088f;
+    private const float LandingBuzz = .12f;
+    private const float LandingBuzzDuration = .03f;
+    /// <summary>The card comes up behind the counter, and drops on its hooks at this part of its way.</summary>
+    private const float CardAboveHooks = .84f;
+    private const float CardLift = .03f;
+    // Where the card lands: this far in front of its hooks, and a little crooked
+    private const float CardForward = .14f;
+    private const float CardTurn = -7;
+    private const float CardThickness = .006f;
+    private const float CardLandVolume = .4f;
     // Of the light from the lamp on the back wall, compared to the sun in space
     private const float LampPower = .1f;
     /// <summary>When the light has left the lamp and flies in front of the kiosk.</summary>
     private const float FlyingPower = .45f;
     private const float PowerSpeed = .5f;
+
+    private const string ExplorePrint = "explore";
+    private const string ContinuePrint = "continue";
 
     private static readonly int ModelSun = Shader.PropertyToID("_ModelSun");
 
@@ -59,6 +99,15 @@ public class KioskView : MonoBehaviour
     private MachineKey _settingsKey;
 
     [SerializeField]
+    private LanguageKeysView _languageKeys;
+
+    [SerializeField, Tooltip("On the first key")]
+    private PropWords _exploreWords;
+
+    [SerializeField]
+    private PassportRackView _passports;
+
+    [SerializeField]
     private PaperTicket _ticket;
 
     [SerializeField]
@@ -66,6 +115,9 @@ public class KioskView : MonoBehaviour
 
     [SerializeField]
     private KioskGuideView _guide;
+
+    [SerializeField, Tooltip("What the guide tells about when the player points at it")]
+    private KioskThingView[] _things;
 
     [SerializeField, Tooltip("Hangs over the keys until the guide is there")]
     private Transform _card;
@@ -79,19 +131,31 @@ public class KioskView : MonoBehaviour
     [SerializeField]
     private AudioClip _cardSound;
 
+    [SerializeField]
+    private AudioClip _knockSound;
+
     private AudioSource _audioSource;
     private KioskDepartureView _departure;
     private float _power;
     private Vector3 _cardPlace;
     private Sequence _welcome;
-    private Tween _sway;
+    private readonly Swing _keysSwing = new(KeysLength, KeysDamping);
+    private readonly Swing _lampSwing = new(LampLength, LampDamping);
+    private readonly Swing _cardSwing = new(CardLength, CardDamping);
+    private readonly Spring _wood = new(WoodSpeed, WoodDamping);
+    private float _nextDraught;
+    private bool _cardHangs;
+    /// <summary>On the floor, out of the way. It leaves together with the kiosk.</summary>
+    private bool _cardLies;
 
     private KioskController _kioskController;
     private KioskModel _kioskModel;
     private MenuModel _menuModel;
+    private PassportModel _passportModel;
     private PlacementModel _placementModel;
     private PlayerRig _playerRig;
     private PlayerStateModel _playerStateModel;
+    private SettingsModel _settingsModel;
 
     private void Awake()
     {
@@ -101,6 +165,7 @@ public class KioskView : MonoBehaviour
         _kioskController = App.Get<KioskController>();
         _kioskModel = App.Get<KioskModel>();
         _menuModel = App.Get<MenuModel>();
+        _passportModel = App.Get<PassportModel>();
         _placementModel = App.Get<PlacementModel>();
         _playerRig = App.Get<PlayerRig>();
         _playerStateModel = App.Get<PlayerStateModel>();
@@ -114,14 +179,21 @@ public class KioskView : MonoBehaviour
         _kioskModel.OnTicketPrinted += PrintTicket;
         _kioskModel.OnSunrise += SwitchOffKey;
         _kioskModel.OnFarewell += SayFarewell;
+        _passportModel.OnTaken += FollowPassport;
+        _settingsModel = App.Get<SettingsModel>();
+        _settingsModel.OnLanguageChanged += GreetAgain;
     }
 
     private void Start()
     {
         _exploreKey.OnPressed += _kioskController.Explore;
         _settingsKey.OnPressed += App.Get<MenuController>().ToggleSettings;
-        _settingsKey.OnPressed += SwayKeys;
+        _settingsKey.OnPressed += () => PushKeys(PressOnKeys);
         _bell.OnRung += AnswerBell;
+        _ticket.OnPulled += () => _keysSwing.Push(TicketOnKeys);
+        _guide.OnIntroduced += UpdateKeys;
+        foreach (var thing in _things)
+            thing.OnPointedOut += () => _guide.TellAbout(thing);
 
         UpdateKeys();
         _visuals.SetActive(false);
@@ -136,6 +208,8 @@ public class KioskView : MonoBehaviour
         _kioskModel.OnTicketPrinted -= PrintTicket;
         _kioskModel.OnSunrise -= SwitchOffKey;
         _kioskModel.OnFarewell -= SayFarewell;
+        _passportModel.OnTaken -= FollowPassport;
+        _settingsModel.OnLanguageChanged -= GreetAgain;
     }
 
     private bool IsHere => _playerStateModel.CurrentPlayerState == PlayerState.Intro;
@@ -151,6 +225,7 @@ public class KioskView : MonoBehaviour
     private void Leave()
     {
         _welcome.Kill();
+        _guide.StopTalking();
         _visuals.SetActive(false);
         UpdateKeys();
         Shader.SetGlobalVector(ModelSun, Vector4.zero);
@@ -164,17 +239,36 @@ public class KioskView : MonoBehaviour
         _ticket.PutBack();
         _exploreKey.Prepare(true);
         _settingsKey.Prepare(true);
+        _languageKeys.Prepare();
+        _passports.Prepare();
+        NameExploreKey();
 
         var isGuideThere = _kioskModel.IsGuideThere;
         _card.SetLocalPositionAndRotation(_cardPlace, Quaternion.identity);
+        _cardHangs = true;
+        _cardLies = false;
+        _keysSwing.Rest();
+        _lampSwing.Rest();
+        _cardSwing.Rest();
+        _wood.Jump(Vector3.zero);
         _card.gameObject.SetActive(!isGuideThere);
         _bell.SetWaiting(!isGuideThere);
         if (isGuideThere)
+        {
             _guide.Stand();
+            _welcome = DOTween.Sequence().AppendInterval(GreetDelay).AppendCallback(Greet).SetLink(gameObject);
+        }
         else
             _guide.Hide();
 
         UpdateKeys();
+    }
+
+    /// <summary>Unless the player has already pressed Explore.</summary>
+    private void Greet()
+    {
+        if (!_kioskModel.IsDeparting)
+            Introduce();
     }
 
     private void LateUpdate()
@@ -182,8 +276,9 @@ public class KioskView : MonoBehaviour
         if (!IsHere)
             return;
 
+        _wood.Move(Vector3.zero, Time.deltaTime);
         StandOnFloor();
-        _lampHook.localRotation = Quaternion.AngleAxis(LampSway * Mathf.Sin(Time.time * LampSwaySpeed), Vector3.forward);
+        LetHang();
 
         // The props have no real lights. They know one glowing thing at a time: here the lamp, in space the sun.
         var light = _placementModel.Light;
@@ -193,21 +288,65 @@ public class KioskView : MonoBehaviour
         Shader.SetGlobalVector(ModelSun, glow);
     }
 
+    /// <summary>After the kiosk has moved, because everything hangs on that.</summary>
+    private void LetHang()
+    {
+        if (Time.time > _nextDraught)
+        {
+            _nextDraught = Time.time + DraughtEvery * Random.Range(.8f, 1.4f);
+            var direction = Random.insideUnitCircle.normalized * Draught;
+            _lampSwing.Push(direction.x, direction.y);
+        }
+
+        var rest = transform.rotation;
+        _lampHook.localRotation = _lampSwing.Move(_lampHook.position, rest, Time.deltaTime);
+        _keys.localRotation = _keysSwing.Move(_keys.position, rest, Time.deltaTime);
+        _languageKeys.Hang(rest);
+        if (_cardHangs)
+            _card.localRotation = _cardSwing.Move(_card.position, rest, Time.deltaTime);
+        else if (_cardLies)
+            _card.localPosition = CardOnFloor;
+    }
+
     /// <summary>The height of the floor changes when the player looks for a new place for the kiosk with the Meta button.</summary>
     private void StandOnFloor()
     {
         var floor = _playerRig.FloorHeight;
         var lowest = floor + FeetHeight + ShortestLegs + LegsBelowCounter;
         var counter = Mathf.Max(-CounterBelowEyes, lowest);
-        transform.position = new Vector3(0, counter - _departure.Depth, Distance);
+        var place = new Vector3(_departure.Shake, counter - _departure.Depth + _wood.Value.y, Distance);
+        transform.SetPositionAndRotation(place, Quaternion.AngleAxis(_departure.Tilt, Vector3.forward));
         _legs.localScale = new Vector3(1, (counter - LegsBelowCounter - FeetHeight - floor) / ModelLegs, 1);
         _feet.localPosition = Vector3.up * (floor - counter);
     }
 
+    /// <summary>So the player hears at once that the guide speaks their language.</summary>
+    private void GreetAgain()
+    {
+        if (IsHere && _kioskModel.IsGuideThere && !_welcome.IsActive())
+            Introduce();
+    }
+
+    private void Introduce()
+    {
+        _guide.Introduce(_passportModel.IsStarted);
+        UpdateKeys();
+    }
+
+    /// <summary>The player took another passport, so the guide greets who that is. Or it is empty again, and nobody is there.</summary>
+    private void FollowPassport()
+    {
+        NameExploreKey();
+        GreetAgain();
+    }
+
+    private void NameExploreKey() => _exploreWords.Show(_passportModel.IsStarted ? ContinuePrint : ExplorePrint);
+
     private void AnswerBell()
     {
+        _lampSwing.Push(0, BellOnLamp);
         if (_kioskModel.IsGuideThere)
-            _guide.Introduce();
+            _guide.AnswerBell();
         else
             _kioskController.RingBell();
     }
@@ -217,38 +356,83 @@ public class KioskView : MonoBehaviour
         _bell.SetWaiting(false);
         UpdateKeys();
         _welcome = DOTween.Sequence()
-            .AppendInterval(GuideDelay)
+            .AppendInterval(KnockDelay)
+            .AppendCallback(() => _audioSource.PlayOneShot(_knockSound, KnockVolume))
+            .AppendInterval(GuideDelay - KnockDelay)
             .AppendCallback(() => _audioSource.PlayOneShot(_jumpSound))
             .Append(_guide.JumpUp())
+            .AppendCallback(FeelGuide)
             .AppendCallback(() =>
             {
-                _guide.Introduce();
+                Introduce();
                 _audioSource.PlayOneShot(_landSound);
                 _audioSource.PlayOneShot(_cardSound);
+                _cardHangs = false;
             })
-            .Append(DOVirtual.Float(0, 1, CardDuration, DropCard).SetEase(Ease.Linear))
+            .Append(DOVirtual.Float(0, 1, CardFallDuration, DropCard).SetEase(Ease.Linear))
             .AppendCallback(() =>
             {
-                _card.gameObject.SetActive(false);
+                _cardLies = true;
+                _audioSource.PlayOneShot(_cardSound, CardLandVolume);
                 UpdateKeys();
             })
             .SetLink(gameObject);
     }
 
-    /// <summary>The card goes up off its hooks, over the counter, and falls behind it.</summary>
+    /// <summary>The guide lands, and everything on and around the counter notices.</summary>
+    private void FeelGuide()
+    {
+        _wood.Push(Vector3.up * GuideOnWood);
+        _bell.Shake();
+        _lampSwing.Push(GuideOnLamp);
+        _cardSwing.Push(GuideOnCard);
+        _keysSwing.Push(GuideOnCard / 2);
+        _languageKeys.Push(GuideOnCard / 2);
+        _playerRig.Vibrate(LandingBuzz, LandingBuzzDuration);
+    }
+
+    /// <summary>The card comes off its hooks, falls in front of the kiosk and lands flat on the floor, with its words up.</summary>
     private void DropCard(float time)
     {
-        const float lift = .45f;
-        var up = DOVirtual.EasedValue(0, 1, Mathf.Min(1, time / lift), Ease.OutCubic);
-        var fall = Mathf.InverseLerp(lift, 1, time);
-        var over = Mathf.Sin(fall * Mathf.PI / 2);
-        _card.localPosition = _cardPlace + new Vector3(0, .20f * up - .42f * fall * fall, .36f * over - .02f * Mathf.Sin(Mathf.PI * up));
-        _card.localRotation = Quaternion.AngleAxis(29 * fall, Vector3.right);
+        var fallen = time * time;
+        _card.localPosition = Vector3.Lerp(_cardPlace, CardOnFloor, fallen) + Vector3.back * (CardForward * (time - fallen));
+        _card.localRotation = Quaternion.Euler(90 * fallen, 0, CardTurn * time);
+    }
+
+    private Vector3 CardOnFloor => new(_cardPlace.x, _feet.localPosition.y + CardThickness, _cardPlace.z - CardForward);
+
+    /// <summary>As long as a real card needs to fall that far.</summary>
+    private float CardFallDuration => Mathf.Sqrt(2 * (_cardPlace.y - CardOnFloor.y) / -Physics.gravity.y);
+
+    /// <summary>It comes up behind the counter, goes over the edge and drops on its hooks.</summary>
+    private void HangCard(float time)
+    {
+        const float over = .3f;
+        const float height = .2f;
+        var way = Mathf.InverseLerp(0, CardAboveHooks, time);
+        var up = DOVirtual.EasedValue(-.22f, height, Mathf.InverseLerp(0, .5f, way), Ease.OutQuad);
+        var down = DOVirtual.EasedValue(0, height - CardLift, Mathf.InverseLerp(.45f, 1, way), Ease.InOutSine);
+        var drop = Mathf.InverseLerp(CardAboveHooks, 1, time);
+        var forward = Mathf.SmoothStep(.36f, 0, Mathf.InverseLerp(over, 1, way));
+        // In front of the hooks, or it would go through the edge of the counter
+        var around = .025f * Mathf.Sin(Mathf.PI * Mathf.InverseLerp(.6f, 1, way));
+        _card.localPosition = _cardPlace + new Vector3(0, up - down - CardLift * drop * drop, forward - around);
+        _card.localRotation = Quaternion.AngleAxis(25 * (1 - Mathf.InverseLerp(over, 1, way)), Vector3.right);
+    }
+
+    private void CatchCard()
+    {
+        _card.localPosition = _cardPlace;
+        _cardSwing.Rest();
+        _cardSwing.Push(CardOnHooks);
+        _cardHangs = true;
+        _audioSource.PlayOneShot(_knockSound, KnockVolume);
     }
 
     /// <summary>The end of the demo: the guide goes back behind the counter, and the card comes up again.</summary>
     private void SayFarewell()
     {
+        _welcome.Kill();
         UpdateKeys();
         _welcome = DOTween.Sequence()
             .AppendInterval(FarewellDelay)
@@ -258,10 +442,13 @@ public class KioskView : MonoBehaviour
             .AppendCallback(() =>
             {
                 _guide.Hide();
+                _cardHangs = _cardLies = false;
+                HangCard(0);
                 _card.gameObject.SetActive(true);
                 _audioSource.PlayOneShot(_cardSound);
             })
-            .Append(DOVirtual.Float(1, 0, CardDuration, DropCard).SetEase(Ease.Linear))
+            .Append(DOVirtual.Float(0, 1, CardDuration, HangCard).SetEase(Ease.Linear))
+            .AppendCallback(CatchCard)
             .AppendCallback(() =>
             {
                 _kioskController.WaitForNextPlayer();
@@ -282,28 +469,39 @@ public class KioskView : MonoBehaviour
     private void PrintTicket()
     {
         _ticket.Print();
-        SwayKeys();
+        PushKeys(PressOnKeys);
     }
 
     private void SwitchOffKey() => _exploreKey.Rest(false, false);
 
-    private void SwayKeys()
+    private void PushKeys(float push)
     {
-        _sway.Kill();
-        _sway = _keys.DOSway(KeysSway, KeysSwayDuration);
+        _keysSwing.Push(push);
+        _lampSwing.Push(PressOnLamp);
     }
 
-    private void OnMenuChanged(MenuScreen screen) => UpdateKeys();
+    private void OnMenuChanged(MenuScreen screen)
+    {
+        // The box with the settings falls down under the same roof
+        if (IsHere && screen == MenuScreen.Settings)
+            _lampSwing.Push(SettingsOnLamp);
+
+        UpdateKeys();
+    }
 
     private void UpdateKeys()
     {
         var isOpen = IsHere && !_kioskModel.IsDeparting && !_kioskModel.IsClosing && _menuModel.IsOpen;
         var isSettingsOpen = _menuModel.CurrentScreen == MenuScreen.Settings;
-        var hasCard = _card.gameObject.activeSelf;
+        var hasCard = _card.gameObject.activeSelf && !_cardLies;
         _exploreKey.SetEnabled(isOpen && !hasCard);
         _settingsKey.SetEnabled(isOpen && !hasCard);
+        _languageKeys.SetEnabled(isOpen);
         _settingsKey.Rest(IsHere && isSettingsOpen, IsHere && isSettingsOpen);
-        // The settings box hangs in front of the bell
+        // The settings box hangs in front of the bell and the passports
         _bell.SetEnabled(isOpen && !isSettingsOpen);
+        _passports.SetEnabled(isOpen && !isSettingsOpen && !hasCard);
+        foreach (var thing in _things)
+            thing.SetEnabled(isOpen && !isSettingsOpen && !hasCard && !_guide.IsIntroducing);
     }
 }

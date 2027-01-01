@@ -5,8 +5,8 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 /// <summary>
-/// Prints the page of the passport with the story: when the game starts, and after every new trip or answer. There are two of
-/// them on the sheet: the page as it is, and as it was before the last line. So the player can see how that line is written.
+/// Prints the page of the passport with the story: when the game starts, and after every new trip, answer or lesson. There are two of
+/// them on the sheet: the page as it is, and as it was before the last answer. So the player can see how that one is written.
 /// </summary>
 [RequireComponent(typeof(UIDocument))]
 public class StoryPrints : MonoBehaviour
@@ -25,6 +25,7 @@ public class StoryPrints : MonoBehaviour
 
     private UIDocument _document;
     private PassportModel _passportModel;
+    private SettingsModel _settingsModel;
     private TourModel _tourModel;
     private Coroutine _printing;
 
@@ -32,6 +33,8 @@ public class StoryPrints : MonoBehaviour
     /// <summary>Where the page is on the sheet: X, Y, width and height in texture coordinates.</summary>
     public Vector4 Place { get; private set; }
     public Vector4 PlaceBefore { get; private set; }
+    /// <summary>Of the answer that is on the page and wasn't there before. See StoryPage.PlaceOf.</summary>
+    public Vector2 NewStop { get; private set; }
     public bool IsPrinting => _printing != null;
 
     private void Awake()
@@ -40,18 +43,23 @@ public class StoryPrints : MonoBehaviour
         _document.enabled = false;
         _passportModel = App.Get<PassportModel>();
         _tourModel = App.Get<TourModel>();
+        _settingsModel = App.Get<SettingsModel>();
+        _settingsModel.OnLanguageChanged += Print;
         _passportModel.OnTripsChanged += Print;
         _passportModel.OnAnswered += Print;
         _passportModel.OnWritten += Print;
+        _passportModel.OnLessonOpened += Print;
     }
 
     private void Start() => Print();
 
     private void OnDestroy()
     {
+        _settingsModel.OnLanguageChanged -= Print;
         _passportModel.OnTripsChanged -= Print;
         _passportModel.OnAnswered -= Print;
         _passportModel.OnWritten -= Print;
+        _passportModel.OnLessonOpened -= Print;
     }
 
     private void Print()
@@ -72,13 +80,17 @@ public class StoryPrints : MonoBehaviour
         var isTold = _passportModel.IsStoryTold;
         var page = AddPage(sheet, out var story);
         story.Draw(answers, _tourModel.NextAnswer, isTold);
+        NewStop = StoryPage.PlaceOf(isTold || answers.Count == 0 ? 0 : StopOf(answers[^1]));
 
         var pageBefore = AddPage(sheet, out var storyBefore);
         if (isTold || answers.Count == 0)
             storyBefore.Draw(answers, null, false);
         else
-            storyBefore.Draw(answers.SkipLast(1).ToArray(), PlanetOf(answers[^1]), false);
+            storyBefore.Draw(answers.SkipLast(1).ToArray(), _passportModel.Info.Friends[StopOf(answers[^1])].Planet, false);
 
+        // The fonts are only known after a frame
+        yield return null;
+        sheet.ShrinkToFit();
         for (var frame = 0; frame < FramesToDraw; frame++)
             yield return null;
 
@@ -91,15 +103,13 @@ public class StoryPrints : MonoBehaviour
         OnPrinted?.Invoke();
     }
 
-    private PlanetInfo PlanetOf(PlanetName name)
-    {
-        return _passportModel.Info.Friends.Single(friend => friend.Planet.Name == name).Planet;
-    }
+    private int StopOf(PlanetName planet) => Array.FindIndex(_passportModel.Info.Friends, friend => friend.Planet.Name == planet);
 
     private VisualElement AddPage(VisualElement sheet, out StoryPage story)
     {
         var page = _page.Instantiate().Q("page");
-        story = new StoryPage(page, _passportModel.Info);
+        page.Translate();
+        story = new StoryPage(page, _passportModel);
         // While somebody writes in it there are no pages to turn
         page.Q("footer").visible = !_passportModel.IsWriting;
         sheet.Add(page);

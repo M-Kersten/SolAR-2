@@ -73,9 +73,20 @@ MonoBehaviour:
     GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
+  - Name: Place
+    Dialog: {fileID: 11400000, guid: 89901431a9bda4d07beb12c7c0a97065, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Wave
+    Dialog: {fileID: 11400000, guid: 79d41d9153a424c868cf1b25632e00e2, type: 2}
+    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
   Story: []
   Labels: []
   Strips: []
   HidesLandmarks: 1
   LowestWords: 60
+  RobotAngle: 0
   MusicVolume: 0.3

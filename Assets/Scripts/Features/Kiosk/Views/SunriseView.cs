@@ -2,8 +2,8 @@ using DG.Tweening;
 using UnityEngine;
 
 /// <summary>
-/// The light of the lamp in the kiosk. It gets brighter, flies out past the player and becomes the sun in the middle of the
-/// room. On its way it lights the kiosk, which is already dark.
+/// The light of the lamp in the kiosk. It gets brighter, takes a breath, flies out past the player and becomes the sun in the
+/// middle of the room. On its way it lights the kiosk, which is already dark.
 /// </summary>
 [RequireComponent(typeof(AudioSource))]
 public class SunriseView : MonoBehaviour
@@ -18,6 +18,16 @@ public class SunriseView : MonoBehaviour
     private const float LoopSize = .3f;
 
     private const float LampSize = .5f;
+    // The breath before it goes: it pulls back, gets smaller and trembles. In seconds and metres
+    private const float BreathDuration = .2f;
+    private const float BreathSize = .4f;
+    private const float PullBack = .024f;
+    private const float TrembleSize = .004f;
+    private const float TrembleSpeed = 11;
+    // The faster it goes, the longer it is
+    private const float Stretch = .16f;
+    private const float MostStretch = 1.6f;
+    private const float StretchSpeed = 12;
     private const float FlashSize = 5;
     private const float Flicker = .07f;
     private const float FlickerSpeed = 17;
@@ -51,6 +61,8 @@ public class SunriseView : MonoBehaviour
     private Material _glowMaterial;
     private Material _coreMaterial;
     private float _size;
+    private Vector3 _lastPlace;
+    private Vector3 _speed;
     private Sequence _flight;
 
     private KioskController _kioskController;
@@ -121,20 +133,27 @@ public class SunriseView : MonoBehaviour
             spot
         };
 
-        transform.position = lamp;
+        transform.position = _lastPlace = lamp;
+        _speed = Vector3.zero;
         _placementModel.Light = transform;
         SetStrength(1);
         Show(true);
 
         _flight = DOTween.Sequence()
-            .Append(DOVirtual.Float(0, LampSize, KioskModel.LampDuration, size => _size = size).SetEase(Ease.InQuad))
+            .Append(DOVirtual.Float(0, LampSize, KioskModel.LampDuration - BreathDuration, size => _size = size).SetEase(Ease.InQuad))
+            .Append(DOVirtual.Float(0, 1, BreathDuration, time =>
+            {
+                _size = Mathf.Lerp(LampSize, BreathSize, time);
+                var tremble = Vector3.up * (TrembleSize * time * Mathf.Sin(2 * Mathf.PI * TrembleSpeed * Time.time));
+                transform.position = lamp + (lamp - eyes).normalized * (PullBack * time) + tremble;
+            }).SetEase(Ease.OutQuad))
             .AppendCallback(() =>
             {
                 _trail.Play();
                 _audioSource.PlayOneShot(_flySound);
             })
-            .Append(transform.DOPath(way, FlightDuration, PathType.CatmullRom).SetEase(Ease.InOutSine))
-            .Join(DOVirtual.Float(LampSize, 1, FlightDuration, size => _size = size))
+            .Append(transform.DOPath(way, FlightDuration, PathType.CatmullRom).SetEaseCarry())
+            .Join(DOVirtual.Float(BreathSize, 1, FlightDuration, size => _size = size))
             .AppendCallback(Rise)
             .Append(DOVirtual.Float(1, 0, FlashDuration, SetStrength).SetEase(Ease.OutQuad))
             .Join(DOVirtual.Float(1, FlashSize, FlashDuration, size => _size = size).SetEase(Ease.OutCubic))
@@ -163,7 +182,18 @@ public class SunriseView : MonoBehaviour
             return;
 
         var fromPlayer = transform.position - _playerRig.Camera.transform.position;
-        _ball.rotation = Quaternion.LookRotation(fromPlayer);
-        _ball.localScale = Vector3.one * (_size * (1 + Flicker * Mathf.Sin(Time.time * FlickerSpeed)));
+        if (Time.deltaTime > 0)
+        {
+            _speed = Vector3.Lerp(_speed, (transform.position - _lastPlace) / Time.deltaTime, Smoothing.Step(StretchSpeed));
+            _lastPlace = transform.position;
+        }
+
+        // Only the part across the view: what comes at the player looks round
+        var across = Vector3.ProjectOnPlane(_speed, fromPlayer.normalized);
+        var up = across.magnitude > .01f ? across : Vector3.up;
+        var stretch = Mathf.Min(MostStretch, 1 + Stretch * across.magnitude);
+        var size = _size * (1 + Flicker * Mathf.Sin(Time.time * FlickerSpeed));
+        _ball.rotation = Quaternion.LookRotation(fromPlayer, up);
+        _ball.localScale = new Vector3(size / Mathf.Sqrt(stretch), size * stretch, size);
     }
 }

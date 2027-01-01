@@ -2,16 +2,22 @@ using DG.Tweening;
 using UnityEngine;
 
 /// <summary>
-/// The passport of the player, for the moment that somebody answered the question of the story. It comes out of their pocket,
-/// the player sees how the answer is written on the first page, and then it goes back. They don't have to do anything.
+/// The passport of the player, for the moment that somebody answered the question of the story. It comes out of their pocket and
+/// unfolds, the player sees how the answer is written on the first page, and then it goes back. They don't have to do anything.
 /// </summary>
 [RequireComponent(typeof(AudioSource))]
 public class AnswerPageView : MonoBehaviour
 {
     private const float FlightDuration = .8f;
     private const float BackDuration = .6f;
+    /// <summary>It unfolds when it is almost there.</summary>
+    private const float UnfoldDelay = .5f;
+    private const float UnfoldDuration = .42f;
+    private const float FoldDuration = .26f;
     /// <summary>To see the page as it was, and who is next on it.</summary>
-    private const float LookDuration = 1;
+    private const float LookDuration = .7f;
+    /// <summary>What was at this stop goes away, and then there is an empty place for the answer.</summary>
+    private const float RoomDuration = .4f;
     private const float WriteDuration = 1.5f;
     private const float ReadDuration = 3.6f;
 
@@ -20,6 +26,9 @@ public class AnswerPageView : MonoBehaviour
 
     [SerializeField, Tooltip("Everything that the player sees")]
     private GameObject _visuals;
+
+    [SerializeField]
+    private JournalView _journal;
 
     [SerializeField]
     private PaperSheet _page;
@@ -86,26 +95,33 @@ public class AnswerPageView : MonoBehaviour
         _movement.Kill();
         _visuals.SetActive(true);
         _page.Show(_prints.Sheet, _prints.PlaceBefore);
+        Unfold(0);
         transform.SetPositionAndRotation(PassportPlace.PocketOf(_playerRig), place.rotation);
         transform.localScale = Vector3.zero;
         _audioSource.PlayOneShot(_openSound);
         _movement = DOTween.Sequence()
-            .Append(transform.DOFly(place, FlightDuration))
+            .Append(transform.DOFly(place, _playerRig.Camera.transform.position, FlightDuration))
             .Join(transform.DOScale(size, FlightDuration * .6f).SetEase(Ease.OutQuad))
+            .Insert(UnfoldDelay, DOVirtual.Float(0, 1, UnfoldDuration, Unfold).SetEase(Ease.InOutSine))
             .AppendInterval(LookDuration)
-            .AppendCallback(Write)
+            .AppendCallback(() => _page.Write(_prints.Place, _prints.NewStop, RoomDuration, WriteDuration))
+            .AppendInterval(RoomDuration)
+            .AppendCallback(() => _audioSource.PlayOneShot(_writeSound))
             .AppendInterval(WriteDuration + ReadDuration)
             .AppendCallback(() => _audioSource.PlayOneShot(_closeSound))
-            .Append(transform.DOMove(PassportPlace.PocketOf(_playerRig), BackDuration).SetEase(Ease.InOutCubic))
+            .Append(DOVirtual.Float(1, 0, FoldDuration, Unfold).SetEase(Ease.InOutSine))
+            .Append(transform.DOMove(PassportPlace.PocketOf(_playerRig), BackDuration).SetEaseCarry())
             .Join(transform.DOScale(0, BackDuration).SetEase(Ease.InCubic))
             .OnComplete(PutAway)
             .SetLink(gameObject);
     }
 
-    private void Write()
+    /// <summary>Its middle stays where it is.</summary>
+    /// <param name="open">From 0 to 1</param>
+    private void Unfold(float open)
     {
-        _audioSource.PlayOneShot(_writeSound);
-        _page.Dry(_prints.Place, WriteDuration);
+        _journal.Fold(JournalView.Closed * (1 - open));
+        _journal.transform.localPosition = Vector3.right * (JournalView.HalfWidth * Mathf.Lerp(.5f, 1, open));
     }
 
     private void StayBehind(Vector3 ground) => PutAway();

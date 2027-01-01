@@ -1,4 +1,4 @@
-// The bank of clouds that the lookout deck sails through: a ball around the deck with five layers of cloud in it, each further
+// The bank of clouds that the lookout deck sails through: a ball around the deck with three layers of cloud in it, each further
 // away. Everything on the deck is inside the ball, so it stays visible.
 Shader "SolAR/Cloud Bank"
 {
@@ -34,10 +34,12 @@ Shader "SolAR/Cloud Bank"
             #pragma fragment Fragment
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-            #define LAYERS 5
-            static const float Distances[LAYERS] = { 3.1, 4, 5.3, 7.2, 10 };
+            #include "LanternLight.hlsl"
+
+            #define LAYERS 3
+            static const float Distances[LAYERS] = { 3.1, 5, 9 };
             // The near layers never close completely, or the player would only see the first one
-            static const half Thickest[LAYERS] = { .34, .42, .55, .75, 1 };
+            static const half Thickest[LAYERS] = { .46, .68, 1 };
 
             TEXTURE3D(_Noise);
             SAMPLER(sampler_Noise);
@@ -47,6 +49,20 @@ Shader "SolAR/Cloud Bank"
             half _Cover;
             float3 _First;
             float3 _Travelled;
+            /// Seen through a cloud, a lantern has a glow around it: the closer the line from the eye passes the flame, the more of it
+            half3 LanternsInFog(float3 direction)
+            {
+                float3 eye = mul(_ToDeck, float4(GetCameraPositionWS(), 1)).xyz;
+                float3 along = mul((float3x3)_ToDeck, direction);
+                float4 x = LanternsX - eye.x;
+                float y = LanternsY - eye.y;
+                float4 z = LanternsZ - eye.z;
+                float4 near = max(x * along.x + y * along.y + z * along.z, 0);
+                float4 miss = x * x + y * y + z * z - near * near;
+                half4 seen = .05h / (miss + .06) * (near / (near + .5));
+                return LanternColor * dot(_Lanterns, seen);
+            }
+
             /// Set by ThunderstormView and MovingShadowView
             half4 _PassingLight;
 
@@ -98,6 +114,14 @@ Shader "SolAR/Cloud Bank"
                     color += lerp(_Shade, _Light, light) * (thickness * through);
                     through *= 1 - thickness;
                 }
+
+                // Towards the sun they are brighter
+                half toSun = saturate(dot(direction, _MainLightPosition.xyz));
+                toSun *= toSun;
+                color *= 1 + .45h * toSun * toSun;
+                UNITY_BRANCH
+                if (any(_Lanterns))
+                    color += LanternsInFog(direction) * (1 - through) * .5h;
 
                 color *= 1 + 5 * _PassingLight.rgb;
                 return half4(color, 1 - through);

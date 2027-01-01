@@ -18,7 +18,11 @@ public class ParachuteView : SightView
     private const float BreezeDuration = 4.5f;
     private const float BreezeStrength = .42f;
 
+    /// <summary>How much faster the two waves in the cloth run in the strongest wind, in radians per second.</summary>
+    private static readonly Vector2 HurryInWind = new(4, 5);
+
     private static readonly int Gust = Shader.PropertyToID("_Gust");
+    private static readonly int Hurry = Shader.PropertyToID("_Hurry");
 
     [SerializeField]
     private ParticleSystem _dust;
@@ -26,6 +30,7 @@ public class ParachuteView : SightView
     [SerializeField]
     private AudioSource _wind;
 
+    private Vector2 _hurry;
     private float _dustToCome;
     private float _loudest;
     private bool _isShowing;
@@ -63,7 +68,14 @@ public class ParachuteView : SightView
         Blow(0);
     }
 
-    private void Blow(float strength) => SkinOf(0).SetFloat(Gust, strength);
+    private void Blow(float strength)
+    {
+        // Added up here, because the wind changes all the time. After a full turn a wave is where it was
+        _hurry.x = Mathf.Repeat(_hurry.x + HurryInWind.x * strength * Time.deltaTime, 2 * Mathf.PI);
+        _hurry.y = Mathf.Repeat(_hurry.y + HurryInWind.y * strength * Time.deltaTime, 2 * Mathf.PI);
+        SkinOf(0).SetFloat(Gust, strength);
+        SkinOf(0).SetVector(Hurry, _hurry);
+    }
 
     private void BringDust(float strength)
     {

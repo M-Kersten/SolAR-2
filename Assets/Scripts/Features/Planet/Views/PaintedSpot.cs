@@ -12,6 +12,9 @@ public class PaintedSpot : PlaceStop
     [Tooltip("How high the eyes of the painter were above the painted ground, in metres. 0 when there is no ground")]
     public float PainterHeight;
 
+    [Tooltip("From all sides, measured in the painting. For everybody who is here")]
+    public PlaceLight LightAround;
+
     /// <summary>Everything that the player can travel to from here, and the place itself.</summary>
     public LandmarkView[] Landmarks => GetComponentsInChildren<LandmarkView>(true);
 }

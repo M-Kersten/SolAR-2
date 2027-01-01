@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
   m_Name: Dialog_Tour_Earth_Find
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
-  Text: Follow my arrow to Earth. Point at it and press!
+  Text: Follow my arrow to Earth. Point at it!
   Animation: 6
-  Sound: {fileID: 8300000, guid: 1eecc38e7e2441a589d95bdd63e20621, type: 3}
+  Sound: {fileID: 8300000, guid: fa7d3571182146d8975e557b5ebbe9a5, type: 3}
   CustomDuration: 0
   EndlessDuration: 0

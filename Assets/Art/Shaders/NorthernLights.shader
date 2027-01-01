@@ -1,4 +1,5 @@
-// Curtains of northern lights, on a ball around the player. They are endlessly far away, and hills and trees are in front.
+// Curtains of northern lights, on a ball around the player. They are endlessly far away, and hills and trees are in front. The polar lights of
+// Jupiter are the same, only much further away.
 Shader "SolAR/Northern Lights"
 {
     Properties
@@ -10,6 +11,7 @@ Shader "SolAR/Northern Lights"
         _Strength("Brightness", Range(0, 3)) = 1
         _Rays("Rays In A Curtain", Float) = 34
         _Speed("They Move By Themselves", Float) = 0
+        _Swing("How far they swing in the wind", Float) = .028
         _Glow("Pointed At", Range(0, 1)) = 0
         [HideInInspector] _Moved("Time", Float) = 0
     }
@@ -44,6 +46,7 @@ Shader "SolAR/Northern Lights"
                 half _Strength;
                 float _Rays;
                 float _Speed;
+                float _Swing;
                 half _Glow;
                 float _Moved;
             CBUFFER_END
@@ -100,7 +103,7 @@ Shader "SolAR/Northern Lights"
                 float number = input.light.x * 37;
                 float3 direction = normalize(mul((float3x3)UNITY_MATRIX_M, input.positionOS.xyz));
                 // A curtain in a very slow wind
-                direction.y += .028 * sin(input.curtain.x * 9 + time * .21 + number);
+                direction.y += _Swing * sin(input.curtain.x * 9 + time * .21 + number);
                 output.positionCS = TransformWorldToHClip(GetCameraPositionWS() + direction * 50);
                 // As far away as the sky
                 output.positionCS.z = UNITY_RAW_FAR_CLIP_VALUE * output.positionCS.w;

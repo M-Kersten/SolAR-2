@@ -3,17 +3,36 @@ using UnityEngine;
 
 /// <summary>
 /// A wooden box with a key for every setting. At the kiosk it lies flat under the roof, like an attic hatch, and swings
-/// down on its straps. During a trip the robot brings the same box on a rod.
+/// down on its straps. During a trip the robot takes the same box out of its backpack, on a rod.
 /// </summary>
 [RequireComponent(typeof(AudioSource))]
 public class SettingsBoxView : MonoBehaviour
 {
     // At the kiosk
     private const float StoredAngle = -88;
-    private const float SwingDownDuration = .46f;
-    private const float SwingUpDuration = .43f;
-    private const float LandingSway = 7.5f;
-    private const float LandingSwayDuration = 1.1f;
+    // First the latch opens, and then it falls like a door of this size: slow at first, and it knocks when the sound is loudest
+    private const float LatchAngle = 1.5f;
+    private const float LatchDuration = .09f;
+    private const float FallDuration = .36f;
+    private const float FallCurve = 1.54f;
+    // Somebody pulls it up, and at the end it clicks
+    private const float PullUpDuration = .37f;
+    private const float ClickAngle = 3;
+    private const float ClickDuration = .06f;
+
+    // From its hinge to its middle in metres, and per second how fast it comes to rest
+    private const float Length = .337f;
+    private const float Damping = 5;
+    // In degrees per second
+    private const float LandingPush = 75;
+    private const float PressPush = -14;
+
+    /// <summary>In seconds. The key asks if the player is sure, and after this it is as it was.</summary>
+    private const float AskDuration = 5;
+    /// <summary>In seconds. A second press that comes sooner is the same press.</summary>
+    private const float AskPause = .5f;
+    private const string StartOverPrint = "start-over";
+    private const string ErasePrint = "erase";
 
     // During a trip
     private const float Distance = 1.12f;
@@ -22,13 +41,9 @@ public class SettingsBoxView : MonoBehaviour
     private const float RodAboveEyes = .235f;
     private const float HalfSize = .35f;
     private const float FlightDuration = .85f;
-    private const float ArrivalSway = 3;
-    private const float StowDuration = .14f;
+    private const float PackDuration = .32f;
     // Where to look for a free place, from straight ahead. The first one leaves room for the robot at the left.
     private static readonly float[] Angles = { 8, 35, -30, 60, -55, 90, -85 };
-
-    private const float PressSway = -1.2f;
-    private const float PressSwayDuration = .4f;
 
     public Transform Robot;
 
@@ -57,7 +72,10 @@ public class SettingsBoxView : MonoBehaviour
     private RockerKey _edgesKey;
 
     [SerializeField]
-    private MachineKey _tutorialKey;
+    private MachineKey _startOverKey;
+
+    [SerializeField]
+    private PropWords _startOverWords;
 
     [SerializeField]
     private MachineKey _doneKey;
@@ -70,12 +88,19 @@ public class SettingsBoxView : MonoBehaviour
 
     private AudioSource _audioSource;
     private Transform _tripParent;
-    /// <summary>The only thing that moves the box, or a press that still makes it sway wins from putting it away.</summary>
     private Tween _movement;
+    private readonly Swing _swing = new(Length, Damping);
+    /// <summary>How far it is up under the roof, in degrees. It swings on top of that.</summary>
+    private float _hatch;
     private bool _isOpen;
+    /// <summary>When the key asked if the player is sure. Null when it didn't.</summary>
+    private float? _askedAt;
 
     private BotController _botController;
+    private BotModel _botModel;
     private MenuModel _menuModel;
+    private PassportController _passportController;
+    private PassportModel _passportModel;
     private PlayerRig _playerRig;
     private PlayerStateModel _playerStateModel;
     private SettingsController _settingsController;
@@ -86,7 +111,10 @@ public class SettingsBoxView : MonoBehaviour
         _audioSource = GetComponent<AudioSource>();
         _tripParent = transform.parent;
         _botController = App.Get<BotController>();
+        _botModel = App.Get<BotModel>();
         _menuModel = App.Get<MenuModel>();
+        _passportController = App.Get<PassportController>();
+        _passportModel = App.Get<PassportModel>();
         _playerRig = App.Get<PlayerRig>();
         _playerStateModel = App.Get<PlayerStateModel>();
         _settingsController = App.Get<SettingsController>();
@@ -103,14 +131,14 @@ public class SettingsBoxView : MonoBehaviour
         {
             var volume = (float)i / LoudestKey;
             _soundKeys[i].OnPressed += () => _settingsController.SetVolume(volume);
-            _soundKeys[i].OnPressed += () => Sway(PressSway);
+            _soundKeys[i].OnPressed += GiveWay;
         }
 
         _vibrationKey.OnPressed += () => _settingsController.SetVibration(!_settingsModel.Vibration);
-        _vibrationKey.OnPressed += () => Sway(PressSway);
+        _vibrationKey.OnPressed += GiveWay;
         _edgesKey.OnPressed += () => _settingsController.SetComfortVignette(!_settingsModel.ComfortVignette);
-        _edgesKey.OnPressed += () => Sway(PressSway);
-        _tutorialKey.OnPressed += App.Get<KioskController>().StartOver;
+        _edgesKey.OnPressed += GiveWay;
+        _startOverKey.OnPressed += StartOver;
         _doneKey.OnPressed += App.Get<MenuController>().CloseSettings;
 
         PutInPlace(_playerStateModel.CurrentPlayerState);
@@ -134,14 +162,67 @@ public class SettingsBoxView : MonoBehaviour
         transform.SetParent(IsAtKiosk ? _kioskRail : _tripParent, false);
         transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         transform.localScale = Vector3.one;
-        _box.localRotation = IsAtKiosk ? Stored : Quaternion.identity;
+        _hatch = IsAtKiosk ? StoredAngle : 0;
+        _swing.Rest();
+        Hang(0);
         _rod.SetActive(!IsAtKiosk);
         _visuals.SetActive(IsAtKiosk);
         SetKeysEnabled(false);
         ShowSettings();
+        StopAsking();
     }
 
-    private static Quaternion Stored => Quaternion.AngleAxis(StoredAngle, Vector3.right);
+    private void Update()
+    {
+        if (Time.time > _askedAt + AskDuration)
+            StopAsking();
+    }
+
+    /// <summary>
+    /// Holding still is not enough for this key, and when there is something in the passport it asks first. An empty one has
+    /// nothing to lose.
+    /// </summary>
+    private void StartOver()
+    {
+        GiveWay();
+        if (_passportModel.IsStarted && _askedAt == null)
+        {
+            _askedAt = Time.time;
+            _startOverWords.Show(ErasePrint);
+            _startOverKey.Rest(false, true);
+            return;
+        }
+
+        if (Time.time < _askedAt + AskPause)
+            return;
+
+        StopAsking();
+        _passportController.StartOver();
+    }
+
+    private void StopAsking()
+    {
+        _askedAt = null;
+        _startOverWords.Show(StartOverPrint);
+        _startOverKey.Rest(false, false);
+    }
+
+    /// <summary>After the kiosk and the robot, because it hangs on them.</summary>
+    private void LateUpdate()
+    {
+        if (_visuals.activeSelf)
+            Hang(Time.deltaTime);
+    }
+
+    /// <summary>Lying under the roof it can't swing.</summary>
+    private void Hang(float time)
+    {
+        var swing = _swing.Move(_box.position, transform.rotation, time);
+        var isDown = 1 - Mathf.Clamp01(_hatch / StoredAngle);
+        _box.localRotation = Quaternion.AngleAxis(_hatch, Vector3.right) * Quaternion.Slerp(Quaternion.identity, swing, isDown);
+    }
+
+    private void GiveWay() => _swing.Push(PressPush);
 
     private void OnMenuChanged(MenuScreen screen)
     {
@@ -151,6 +232,7 @@ public class SettingsBoxView : MonoBehaviour
 
         _isOpen = isOpen;
         _movement.Kill();
+        StopAsking();
         SetKeysEnabled(false);
         ShowSettings();
         if (IsAtKiosk)
@@ -166,43 +248,51 @@ public class SettingsBoxView : MonoBehaviour
         _audioSource.PlayOneShot(_isOpen ? _downSound : _upSound);
         if (!_isOpen)
         {
-            _movement = _box.DOLocalRotateQuaternion(Stored, SwingUpDuration).SetEase(Ease.InOutCubic).SetLink(gameObject);
+            _movement = DOTween.Sequence()
+                .Append(Turn(StoredAngle + ClickAngle, PullUpDuration).SetEaseCarry())
+                .Append(Turn(StoredAngle, ClickDuration).SetEase(Ease.InQuad))
+                .SetLink(gameObject);
             return;
         }
 
+        _swing.Rest();
         _movement = DOTween.Sequence()
-            .Append(_box.DOLocalRotateQuaternion(Quaternion.identity, SwingDownDuration).SetEase(Ease.InCubic))
-            .AppendCallback(() => SetKeysEnabled(true))
-            .Append(_box.DOSway(LandingSway, LandingSwayDuration))
+            .Append(Turn(StoredAngle + LatchAngle, LatchDuration).SetEase(Ease.OutQuad))
+            .Append(Turn(0, FallDuration).SetEase((time, duration, _, _) => Mathf.Pow(time / duration, FallCurve)))
+            .AppendCallback(() =>
+            {
+                _swing.Push(LandingPush);
+                SetKeysEnabled(true);
+            })
             .SetLink(gameObject);
     }
+
+    private Tween Turn(float angle, float duration) => DOTween.To(() => _hatch, value => _hatch = value, angle, duration);
 
     private void Bring()
     {
         var place = FindPlace();
-        transform.SetPositionAndRotation(Robot.position, place.rotation);
-        transform.localScale = Vector3.zero;
-        _box.localRotation = Quaternion.identity;
+        transform.PutIn(_botModel.Backpack, place.rotation);
+        _hatch = 0;
+        _swing.Rest();
         _visuals.SetActive(true);
         _botController.Bring(_handle, BotHand.Left);
 
         _movement = DOTween.Sequence()
-            .Append(transform.DOFly(place, FlightDuration))
-            .Join(transform.DOScale(1, FlightDuration * .6f).SetEase(Ease.OutQuad))
+            .Append(transform.DOFly(place, _playerRig.Camera.transform.position, FlightDuration, PropTweenExtensions.LittleSwing))
+            .Join(transform.DOUnpack(FlightDuration))
             .AppendCallback(() =>
             {
                 _audioSource.PlayOneShot(_upSound);
                 SetKeysEnabled(true);
             })
-            .Append(_box.DOSway(ArrivalSway, LandingSwayDuration))
             .SetLink(gameObject);
     }
 
     private void Stow()
     {
         _botController.PutAway(_handle);
-        _movement = transform.DOScale(0, StowDuration)
-            .SetEase(Ease.InQuad)
+        _movement = transform.DOPack(_botModel.Backpack, PackDuration)
             .OnComplete(() => _visuals.SetActive(false))
             .SetLink(gameObject);
     }
@@ -226,12 +316,6 @@ public class SettingsBoxView : MonoBehaviour
         return _playerRig.FreeDistance(direction, Distance, HalfSize, Robot);
     }
 
-    private void Sway(float degrees)
-    {
-        _movement.Kill();
-        _movement = _box.DOSway(degrees, PressSwayDuration);
-    }
-
     private void ShowSettings()
     {
         // A volume from an older version can lie between two keys. A soft one must not turn into "Off".
@@ -251,7 +335,7 @@ public class SettingsBoxView : MonoBehaviour
 
         _vibrationKey.SetEnabled(isEnabled);
         _edgesKey.SetEnabled(isEnabled);
-        _tutorialKey.SetEnabled(isEnabled);
+        _startOverKey.SetEnabled(isEnabled);
         _doneKey.SetEnabled(isEnabled);
     }
 }

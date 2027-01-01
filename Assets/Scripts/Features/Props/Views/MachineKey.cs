@@ -4,7 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// A thick key of an old machine. A lamp behind it goes on when the player points at it, and it sinks into its box when
-/// they press it. It comes back up, or stays down like the pressed button of an old radio. A key that doesn't work stays
+/// they press it. A spring brings it back up, or it stays down like the pressed button of an old radio. A key that doesn't work stays
 /// dark, is worn grey and hardly moves.
 /// </summary>
 [RequireComponent(typeof(PropButton), typeof(AudioSource))]
@@ -12,9 +12,16 @@ public class MachineKey : MonoBehaviour
 {
     // Along Z, away from the player
     private const float StuckDepth = .003f;
-    private const float LampDuration = .14f;
+    private const float LiftDuration = .14f;
     private const float SinkDuration = .07f;
-    private const float ReturnDuration = .19f;
+    // The spring under the key: up in .07 seconds, a tenth too far, and still again
+    private const float ReturnDuration = .3f;
+    private const float SpringFade = 18;
+    private const float SpringSpeed = 24;
+    // A bulb is hot at once, and then glows on for a moment. In seconds, until a third is left
+    private const float LampWarms = .05f;
+    private const float LampCools = .17f;
+    private const float LampFade = 5;
     private const float StuckVolume = .4f;
     // The lamp of a key that is on, compared to one that the player points at
     private const float RestingLight = .8f;
@@ -62,6 +69,8 @@ public class MachineKey : MonoBehaviour
 
     /// <summary>The player pressed the key, and it works.</summary>
     public event Action OnPressed;
+    /// <summary>The player pressed the key, but it is worn out.</summary>
+    public event Action OnStuck;
 
     private void Awake()
     {
@@ -89,7 +98,10 @@ public class MachineKey : MonoBehaviour
         _isWorking = isWorking;
         _isDown = _isLampOn = _isSinking = false;
         _capMaterial.SetFloat(Faded, isWorking ? 0 : 1);
-        Settle(0);
+        _movement.Kill();
+        _fade.Kill();
+        _cap.transform.localPosition = Vector3.zero;
+        ShowLight(0);
     }
 
     /// <summary>How the key is when the player leaves it alone.</summary>
@@ -97,7 +109,7 @@ public class MachineKey : MonoBehaviour
     {
         _isDown = isDown;
         _isLampOn = isLampOn;
-        SettleUnlessSinking(LampDuration);
+        SettleUnlessSinking();
     }
 
     private void PointAt(bool isPointedAt)
@@ -106,7 +118,7 @@ public class MachineKey : MonoBehaviour
         if (isPointedAt && _isWorking)
             _audioSource.PlayOneShot(_lampSound);
 
-        SettleUnlessSinking(LampDuration);
+        SettleUnlessSinking();
     }
 
     private void Press()
@@ -118,27 +130,54 @@ public class MachineKey : MonoBehaviour
             .OnComplete(() =>
             {
                 _isSinking = false;
-                Settle(ReturnDuration);
+                SwitchLamp();
+                SpringBack();
             });
 
         if (_isWorking)
             OnPressed?.Invoke();
+        else
+            OnStuck?.Invoke();
     }
 
     /// <summary>A key that did its work can be switched off at once. It still finishes its movement.</summary>
-    private void SettleUnlessSinking(float duration)
+    private void SettleUnlessSinking()
     {
-        if (!_isSinking)
-            Settle(duration);
+        if (_isSinking)
+            return;
+
+        SwitchLamp();
+        Move(RestingDepth, LiftDuration).SetEase(Ease.OutQuad);
     }
 
-    private void Settle(float duration)
-    {
-        var isLit = _isPointedAt && _isWorking;
-        Move((_isDown ? _downDepth : 0) - (isLit ? _lift : 0), duration).SetEase(Ease.OutQuad);
+    private bool IsLit => _isPointedAt && _isWorking;
+    private float RestingDepth => (_isDown ? _downDepth : 0) - (IsLit ? _lift : 0);
 
+    private void SpringBack()
+    {
+        var goal = RestingDepth;
+        var depth = _cap.transform.localPosition.z - goal;
+        _movement.Kill();
+        _movement = DOVirtual.Float(0, ReturnDuration, ReturnDuration, time =>
+        {
+            var spring = Mathf.Exp(-SpringFade * time) * Mathf.Cos(SpringSpeed * time);
+            _cap.transform.localPosition = Vector3.forward * (goal + depth * spring);
+        }).SetEase(Ease.Linear).SetLink(gameObject);
+    }
+
+    private void SwitchLamp()
+    {
+        var goal = IsLit ? 1 : _isLampOn ? RestingLight : 0;
+        var start = _light;
+        var speed = goal > start ? LampWarms : LampCools;
         _fade.Kill();
-        _fade = DOVirtual.Float(_light, isLit ? 1 : _isLampOn ? RestingLight : 0, duration, ShowLight).SetLink(gameObject);
+        if (Mathf.Approximately(goal, start))
+            return;
+
+        _fade = DOVirtual.Float(0, LampFade, LampFade * speed, time => ShowLight(goal + (start - goal) * Mathf.Exp(-time)))
+            .SetEase(Ease.Linear)
+            .OnComplete(() => ShowLight(goal))
+            .SetLink(gameObject);
     }
 
     private Tween Move(float depth, float duration)
@@ -154,6 +193,13 @@ public class MachineKey : MonoBehaviour
         _lampMaterial.SetFloat(Lit, light);
         // An unlit lamp is only a transparent layer that costs time
         _lamp.enabled = light > 0;
-        _capMaterial.SetColor(GlowColor, _glow * light);
+        _capMaterial.SetColor(GlowColor, Glow(light));
+    }
+
+    /// <summary>The less light a bulb gives, the redder it is.</summary>
+    private Color Glow(float light)
+    {
+        var heat = Mathf.Min(1, light / RestingLight);
+        return new Color(_glow.r * light, _glow.g * light * Mathf.Sqrt(heat), _glow.b * light * heat);
     }
 }

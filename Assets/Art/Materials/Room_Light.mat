@@ -22,9 +22,15 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _Gas:
+        m_Texture: {fileID: 8900000, guid: 1718040ebe2514aaa9754cf8dddfef83, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
-    m_Floats: []
+    m_Floats:
+    - _GasLight: 0.35
+    - _GasShade: 0.45
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1

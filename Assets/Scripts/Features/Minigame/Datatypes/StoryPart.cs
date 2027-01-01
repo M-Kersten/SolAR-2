@@ -8,6 +8,8 @@ public class StoryPart
     [Tooltip("Only for a player who was on all of these planets. Otherwise they don't know who it is about. Empty = for everybody")]
     public PlanetName[] OnlyAfter = { };
     public StoryLine[] Lines = { };
+    [Tooltip("What the player does after these lines, before the next part. Empty when they only listen")]
+    public StoryGameView Game;
 }
 
 [Serializable]

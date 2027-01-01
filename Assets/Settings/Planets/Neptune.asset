@@ -15,6 +15,7 @@ MonoBehaviour:
   Name: 8
   Picture: 2
   Poster: {fileID: 2800000, guid: 10d43d759b3124940a1afd5ceaf74be0, type: 3}
+  PosterBefore: {fileID: 0}
   LightInk: {r: 0.7058824, g: 0.8117647, b: 0.9019608, a: 1}
   DarkInk: {r: 0.11372549, g: 0.24705882, b: 0.47843137, a: 1}
   Facts:
@@ -30,9 +31,15 @@ MonoBehaviour:
   HasFog: 0
   PlanetWelcomeDialog: {fileID: 11400000, guid: 9c91606212bed4881a7a847ed19d9251, type: 2}
   DepartureDialog: {fileID: 0}
+  MoreDialog: {fileID: 11400000, guid: 471900165d4c94401ac21a69fe55647f, type: 2}
   Neighbor: {fileID: 11400000, guid: f579a60c95e32493ca167219d88f115c, type: 2}
   Stops:
   - {fileID: 11400000, guid: ca21175aff878463eb20a4efc432b999, type: 2}
   - {fileID: 11400000, guid: 3da2beabcfcc84653981122661e31bf7, type: 2}
+  - {fileID: 11400000, guid: 775c466e906ad4481a4308ea630ea7e7, type: 2}
+  - {fileID: 11400000, guid: 32206c6948bb4480f86d92f22cc858ca, type: 2}
+  - {fileID: 11400000, guid: 70922e5da837145368e6b21f1430844c, type: 2}
+  - {fileID: 11400000, guid: 888804bccfb4b40f19b6ae9c6c06ba50, type: 2}
+  - {fileID: 11400000, guid: fe050c6bf6be24b76bfb877df4b8f04f, type: 2}
   Minigame: {fileID: 0}
   Music: {fileID: 8300000, guid: 3a28e318c742f489780fe6f9fe953775, type: 3}

@@ -21,5 +21,7 @@ public enum HelpStep
     StampGuidePassport,
     BackToSpace,
     /// <summary>Point at what there is to see, at a place on the side.</summary>
-    TrySight
+    TrySight,
+    /// <summary>The robot gives something, such as its mirror.</summary>
+    TakeThing
 }

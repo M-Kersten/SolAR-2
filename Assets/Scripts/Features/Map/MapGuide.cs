@@ -45,7 +45,12 @@ public class MapGuide
             var known = places.Where(place => !place.IsNearby && !place.Info.IsDetour).ToArray();
             var sailsTo = known.FirstOrDefault(place => place.Info.IsPaintedStop);
             var isAside = _landmarkModel.IsAtBaseCamp || _landmarkModel.Current.Info.IsDetour;
-            return sailsTo != null || !isAside ? sailsTo : known.LastOrDefault();
+            if (sailsTo != null || !isAside)
+                return sailsTo;
+
+            // From some places on the side the deck only sails to another one of those
+            var last = known.LastOrDefault();
+            return last != null ? last : places.FirstOrDefault(place => !place.IsNearby && place.Info.IsPaintedStop);
         }
     }
 
@@ -91,38 +96,56 @@ public class MapGuide
     public MapAdvice Advise(Vector3 ahead)
     {
         if (_landmarkModel.IsSailing)
-            return new MapAdvice { Title = "Hold on!", FirstLine = "We are sailing", SecondLine = "to a new place.", Symbol = MapSymbol.Cloud };
+            return new MapAdvice
+            {
+                Title = Translation.Of("Hold on!"),
+                FirstLine = Translation.Of("We are sailing"),
+                SecondLine = Translation.Of("to a new place."),
+                Symbol = MapSymbol.Cloud
+            };
 
         var place = NextPlace;
         if (place != null)
             return PointAt(place.Info.Name, DirectionTo(place.Middle, ahead));
 
         if (IsSomebodyHiding)
-            return new MapAdvice { Title = "Look around!", FirstLine = "Somebody is near.", SecondLine = "Find out who!", Symbol = MapSymbol.Sun };
+            return new MapAdvice
+            {
+                Title = Translation.Of("Look around!"),
+                FirstLine = Translation.Of("Somebody is near."),
+                SecondLine = Translation.Of("Find out who!"),
+                Symbol = MapSymbol.Sun
+            };
 
         if (!_minigameModel.IsComplete)
-            return new MapAdvice { Title = "Look around!", FirstLine = "Help who you met.", SecondLine = "Then you can go on.", Symbol = MapSymbol.Sun };
+            return new MapAdvice
+            {
+                Title = Translation.Of("Look around!"),
+                FirstLine = Translation.Of("Help who you met."),
+                SecondLine = Translation.Of("Then you can go on."),
+                Symbol = MapSymbol.Sun
+            };
 
         var canStay = HasMoreInSight;
         return new MapAdvice
         {
-            Title = $"{Here.Name} is done!",
-            FirstLine = canStay ? "Look around, or" : "Press \"To space\"",
-            SecondLine = canStay ? "press \"To space\"." : "for the next trip.",
+            Title = Translation.Of("{0} is done!", Translation.Of(Here.Name.ToString())),
+            FirstLine = Translation.Of(canStay ? "Look around, or" : "Press \"To space\""),
+            SecondLine = Translation.Of(canStay ? "press \"To space\"." : "for the next trip."),
             Symbol = MapSymbol.Check
         };
     }
 
     private static MapAdvice PointAt(string name, float direction) => new()
     {
-        Title = $"Next: {name}",
-        FirstLine = Mathf.Abs(direction) switch
+        Title = Translation.Of("Next: {0}", Translation.Of(name)),
+        FirstLine = Translation.Of(Mathf.Abs(direction) switch
         {
             <= Ahead => "Look ahead",
             >= Behind => "Look behind you",
             _ => direction < 0 ? "Look to your left" : "Look to your right"
-        },
-        SecondLine = "and point at it.",
+        }),
+        SecondLine = Translation.Of("and point at it."),
         Symbol = MapSymbol.Arrow,
         Direction = direction
     };

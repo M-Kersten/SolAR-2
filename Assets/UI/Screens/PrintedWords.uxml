@@ -17,6 +17,12 @@
                 <ui:Label text="Let's go!" class="print-key__text" />
             </ui:VisualElement>
             <ui:Label name="space" text="SPACE" class="print print-ticket" />
+            <ui:VisualElement name="language-nl" class="print print-key">
+                <ui:Label text="Nederlands" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="language-en" class="print print-key">
+                <ui:Label text="English" class="print-key__text" />
+            </ui:VisualElement>
             <ui:VisualElement name="explore" class="print print-key">
                 <ui:VisualElement class="print-key__icon print-key__icon--explore" />
                 <ui:Label text="Explore" class="print-key__text" />
@@ -25,13 +31,36 @@
                 <ui:VisualElement class="print-key__icon print-key__icon--settings" />
                 <ui:Label text="Settings" class="print-key__text" />
             </ui:VisualElement>
-            <ui:VisualElement name="tutorial" class="print print-key">
-                <ui:VisualElement class="print-key__icon print-key__icon--tutorial" />
-                <ui:Label text="Tutorial" class="print-key__text" />
+            <ui:VisualElement name="continue" class="print print-key">
+                <ui:VisualElement class="print-key__icon print-key__icon--explore" />
+                <ui:Label text="Continue" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="start-over" class="print print-key">
+                <ui:VisualElement class="print-key__icon print-key__icon--start-over" />
+                <ui:Label text="Start over" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="erase" class="print print-key">
+                <ui:Label text="Erase trip?" class="print-key__text" />
             </ui:VisualElement>
             <ui:VisualElement name="done" class="print print-key">
                 <ui:VisualElement class="print-key__icon print-key__icon--done" />
                 <ui:Label text="Done" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="slide-back" class="print print-key">
+                <ui:VisualElement class="print-key__icon print-key__icon--slide print-key__icon--slide-back" />
+                <ui:Label text="Back" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="slide-next" class="print print-key">
+                <ui:Label text="Next" class="print-key__text" />
+                <ui:VisualElement class="print-key__icon print-key__icon--slide print-key__icon--slide-next" />
+            </ui:VisualElement>
+            <ui:VisualElement name="to-kiosk" class="print print-key print-key--long">
+                <ui:VisualElement class="print-key__icon print-key__icon--kiosk" />
+                <ui:Label text="To the kiosk" class="print-key__text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="continue-soon" class="print print-key print-key--soon">
+                <ui:Label text="Continue" class="print-key__text" />
+                <ui:Label text="Coming soon" class="print-key__text print-key__text--soon" />
             </ui:VisualElement>
             <ui:VisualElement name="rocker" class="print print-rocker">
                 <ui:Label text="Off" class="print-rocker__side" />
@@ -43,12 +72,24 @@
             <ui:Label name="sound-3" text="3" class="print print-key--sound" />
             <ui:Label name="sound-4" text="4" class="print print-key--sound" />
             <ui:VisualElement name="board" class="print print-board">
-                <ui:Label text="SolAR" class="print-headline print-board__name" />
-                <ui:Label text="TRAVEL AGENCY" class="print-board__business" />
+                <ui:Label text="WUBBO&apos;S TOURS" class="print-headline print-board__name" />
+                <ui:Label text="TO EVERY PLANET, AND BACK" class="print-board__business" />
             </ui:VisualElement>
             <ui:VisualElement name="passport-cover" class="print print-passport">
                 <ui:Label text="PASSPORT" class="print-headline print-passport__name" />
                 <ui:Label text="SolAR TRAVEL" class="print-passport__business" />
+            </ui:VisualElement>
+            <ui:VisualElement name="passport-cover-1" class="print print-passport print-passport--numbered">
+                <ui:VisualElement class="print-passport__line" />
+                <ui:Label text="1" class="print-headline print-passport__number" />
+            </ui:VisualElement>
+            <ui:VisualElement name="passport-cover-2" class="print print-passport print-passport--numbered">
+                <ui:VisualElement class="print-passport__line" />
+                <ui:Label text="2" class="print-headline print-passport__number" />
+            </ui:VisualElement>
+            <ui:VisualElement name="passport-cover-3" class="print print-passport print-passport--numbered">
+                <ui:VisualElement class="print-passport__line" />
+                <ui:Label text="3" class="print-headline print-passport__number" />
             </ui:VisualElement>
             <ui:VisualElement name="card" class="print print-card">
                 <ui:VisualElement class="print-card__arrow">
@@ -103,6 +144,8 @@
             </ui:VisualElement>
             <ui:Label name="passport-in-space" text="IN SPACE" class="print print-headline print-passport-plate" />
             <ui:Label name="passport-at-home" text="AT HOME" class="print print-headline print-passport-plate" />
+            <ui:Label name="learn-more" text="Learn more" class="print print-learn-more" />
+            <ui:Label name="photo-new" text="New" class="print print-photo-new" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

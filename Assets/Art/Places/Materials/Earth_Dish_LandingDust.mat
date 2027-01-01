@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Earth_Dish_LandingDust
+  m_Shader: {fileID: 4800000, guid: 820e89a839a84c9ca0c4af0a002d74c4, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: fb24c268f4d8e4bca86ac540d4824d8d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Began: -100
+    - _Gravity: 9.8
+    - _Lie: 0.5
+    - _Life: 2.6
+    - _Thick: 0.7
+    m_Colors:
+    - _Color: {r: 0.55, g: 0.44, b: 0.3, a: 1}
+    - _GrainColor: {r: 0.4, g: 0.32, b: 0.2, a: 1}
+    - _GrainSize: {r: 0.006, g: 0.015, b: 0, a: 0}
+    - _GrainThrow: {r: 2, g: 2.6, b: 0.6, a: 0}
+    - _Ring: {r: 1.25, g: 1.6, b: 0, a: 0}
+    - _Size: {r: 0.25, g: 1.1, b: 0, a: 0}
+    - _Throw: {r: 3.4, g: 0.8, b: 2, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

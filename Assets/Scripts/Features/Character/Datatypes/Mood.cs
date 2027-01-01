@@ -13,6 +13,12 @@ public class Mood
     public float SwaySpeed;
     /// <summary>Around its own axis, in degrees per second.</summary>
     public float Spin;
+    /// <summary>In seconds. So often it waves a few times, and then its arm rests a moment. 0 when it goes on all the time.</summary>
+    public float Bursts;
+    /// <summary>All parts go at once and without a run-up: a fright, or something that has to be there on time.</summary>
+    public bool IsQuick;
+    /// <summary>It doesn't breathe, because it is folded up or holds its breath.</summary>
+    public bool IsStill;
 
     public readonly Dictionary<string, PartPose> Parts = new();
 

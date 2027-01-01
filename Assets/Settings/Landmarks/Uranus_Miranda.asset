@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1faa1a4533c14c278bfc8500a0b0e59, type: 3}
+  m_Name: Uranus_Miranda
+  m_EditorClassIdentifier: Assembly-CSharp::LandmarkInfo
+  Name: Miranda
+  InvitationDialog: {fileID: 11400000, guid: 0c4a02078550242b1805cfd8a02e0ac8, type: 2}
+  WelcomeDialog: {fileID: 11400000, guid: 714b12f50f445436d977440592f171e0, type: 2}
+  Remarks: []
+  PaintedStop: Uranus_Miranda
+  Climb: 0.8
+  IsDetour: 1
+  TurnsUpAt: {fileID: 0}

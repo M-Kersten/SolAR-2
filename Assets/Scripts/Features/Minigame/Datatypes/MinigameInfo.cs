@@ -25,6 +25,9 @@ public class MinigameInfo : ScriptableObject
     [Range(0, 60), Tooltip("How low the words may be, in degrees. Less than 60 when the player uses something right in front of them: then the words stay above it")]
     public float LowestWords = 60;
 
+    [Range(-60, 60), Tooltip("Where the robot stays during the game, in degrees to the right of the place itself. 0 when it can stay where it is")]
+    public float RobotAngle;
+
     [Range(0, 1), Tooltip("What is left of the music during the game. 0 when the player has to listen to something")]
     public float MusicVolume = 1;
 
@@ -39,8 +42,6 @@ public class MinigameLine
     public string Name;
     [Tooltip("At most twelve words, or it takes too long to read")]
     public DialogItem Dialog;
-    [Tooltip("Only in a story: what the one that the player meets here says first, in sounds. The robot translates it")]
-    public AudioClip GuestSays;
     [Tooltip("Only in a story: the robot shows its own passport, and goes on when there is a stamp in it")]
     public bool AsksForStamp;
     [Tooltip("Only in a story: this belongs to the question of the whole journey, so after it the first page of the passport changes")]

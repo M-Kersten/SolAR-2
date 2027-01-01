@@ -1,0 +1,2458 @@
+# Everything that the player reads or hears, in Dutch. A line of English, and under it, after "> ", the same in Dutch.
+# \n is a new line. The English has to be the same as in the game, or it stays English. Lines with a # are only for us.
+
+# ---- What they say: DarkPhoto ----
+Sputnik? I'll tell you at Neptune. It's a long story.
+> Sputnik? Dat vertel ik je bij Neptunus. Het is een lang verhaal.
+One more. The most beautiful one is behind Uranus.
+> Nog eentje. De mooiste zit achter Uranus.
+But I was flying fast, so every photo would be blurred.
+> Maar ik vloog zo snel dat elke foto bewogen zou zijn.
+That's how you take a picture here. With your whole body.
+> Zo maak je hier een foto. Met je hele lijf.
+I'm holding my breath. I don't even have any!
+> Ik hou mijn adem in. En ik heb niet eens adem!
+Follow that little moon, Cordelia. All the way round.
+> Volg dat maantje, Cordelia. Helemaal rond.
+It's dark out here. A photo takes a long time.
+> Het is hier donker. Een foto duurt lang.
+Pardon? Speak up. One of my ears is broken.
+> Pardon? Praat eens wat harder. Eén van mijn oren is kapot.
+That's Miranda. As if somebody glued it together.
+> Dat is Miranda. Alsof iemand haar aan elkaar heeft gelijmd.
+Yes, my neck got stuck. It turns again. Slowly, please.
+> Ja, mijn nek zat vast. Hij draait weer. Rustig aan, graag.
+It took me three and a half years. You'll be quicker.
+> Ik deed er drieënhalf jaar over. Jij bent sneller.
+Where did the Sun go?
+> Waar is de zon gebleven?
+Nobody was here before me. And nobody has come since.
+> Niemand was hier vóór mij. En na mij kwam er ook niemand.
+Is that a moon? It looks like a noodle.
+> Is dat een maan? Het lijkt wel een sliert spaghetti.
+Then we are number two and number three!
+> Dan zijn wij nummer twee en nummer drie!
+Uranus lies on its side. Perhaps something big knocked it over.
+> Uranus ligt op zijn kant. Misschien is hij ooit omgestoten.
+Once more? Point at the moon!
+> Nog een keer? Wijs naar de maan!
+Point at the moon. I'll turn wherever you point.
+> Wijs naar de maan. Ik draai mee met waar jij wijst.
+And now I have a poster of Uranus. You made it!
+> En nu heb ik een poster van Uranus. Door jou gemaakt!
+This one took me 96 seconds.
+> Deze duurde 96 seconden.
+It's behind Uranus now. Only here the dust lights up.
+> De zon zit nu achter Uranus. Alleen hier licht het stof op.
+A bit blurred. It comes round once more.
+> Een beetje bewogen. Hij komt nog een keer langs.
+Mariner's trick? That's how I got here, planet after planet.
+> De truc van Mariner? Zo kwam ik hier, van planeet naar planeet.
+So I turned along with it. All of me, very slowly.
+> Dus draaide ik met hem mee. Helemaal, en heel langzaam.
+Cassini stayed at Saturn for 13 years. I only flew past.
+> Cassini bleef 13 jaar bij Saturnus. Ik vloog er alleen langs.
+
+# ---- What they say: Birth ----
+Wow! In real life that took millions of years!
+> Wauw! In het echt duurde dat miljoenen jaren!
+Look! It all started with dust.
+> Kijk! Het begon allemaal met stof.
+It spun faster and faster, until it was flat as a pancake!
+> Het draaide steeds sneller, tot het zo plat was als een pannenkoek!
+Dust sticks to dust. That's how planets are born!
+> Stof plakt aan stof. Zo worden planeten geboren!
+Near the Sun they stay small. Far away they become giants!
+> Dicht bij de zon blijven ze klein. Ver weg worden het reuzen!
+
+# ---- What they say: Earth ----
+Look down: that is home!
+> Kijk naar beneden: dat is thuis!
+This dish is 70 metres wide, to hear such faint voices.
+> Deze schotel is 70 meter breed. Zo hoort hij heel zachte stemmen.
+Somebody blinks a light at us! Shall we go there?
+> Daar knippert iemand met een lampje! Zullen we erheen?
+A message from Mars! Robots there call home this way.
+> Een bericht van Mars! Zo bellen robots daar naar huis.
+When Earth turns away, a dish in another country listens.
+> Draait de aarde weg? Dan luistert er een schotel in een ander land.
+Voyager 1! Its message took a whole day to get here.
+> Voyager 1! Dit bericht was een hele dag onderweg.
+This giant ear listens to space. Point at a light!
+> Dit reuzenoor luistert naar de ruimte. Wijs naar een lichtje!
+You found every hidden place on Earth! You are an explorer!
+> Je hebt elke geheime plek op aarde gevonden! Wat een ontdekker!
+The Sun blows tiny particles at us. Our air glows green!
+> De zon blaast piepkleine deeltjes naar ons. Onze lucht gloeit groen!
+Do you see that green light? Shall we go and look?
+> Zie je dat groene licht? Zullen we gaan kijken?
+Earth is a giant magnet. It leads them to the poles.
+> De aarde is een reuzenmagneet. Die stuurt ze naar de polen.
+Brrr, it is cold here! Point at the lights in the sky.
+> Brrr, koud hier! Wijs naar het licht in de lucht.
+Shall we go down there? It is evening, in 1957.
+> Zullen we naar beneden gaan? Het is avond, in 1957.
+It's 1957 down here. Somebody is beeping!
+> Hier beneden is het 1957. Ik hoor iemand piepen!
+Together! There is no air here to slow the feather down.
+> Tegelijk! Hier is geen lucht die de veer afremt.
+There is the Moon! Shall we go and stand on it?
+> Daar is de maan! Zullen we erop gaan staan?
+Point at the silver tent! It listens to the ground.
+> Wijs naar de zilveren tent! Die luistert naar de grond.
+A stone from space! Without air, nothing burns it up.
+> Een steen uit de ruimte! Zonder lucht verbrandt hij niet.
+You hear nothing, but the whole Moon shakes. See the dust?
+> Je hoort niets, maar de hele maan trilt. Zie je het stof?
+Now point at the mirrors. They are for a laser!
+> Wijs nu naar de spiegels. Die zijn voor een laser!
+Somebody on Earth shines a laser at us. Wait for it...
+> Iemand op aarde schijnt met een laser naar ons. Wacht maar...
+There and back in two and a half seconds!
+> Heen en terug in tweeënhalve seconde!
+So we know how far away the Moon is, to the millimetre!
+> Zo weten we op de millimeter hoe ver de maan weg is!
+Look up: the Earth never sets here. It only turns.
+> Kijk omhoog: de aarde gaat hier nooit onder. Ze draait alleen.
+No air, so no wind either. Footprints stay for millions of years!
+> Geen lucht, dus ook geen wind. Voetstappen blijven miljoenen jaren!
+We are on the Moon! Point at the hammer and the feather.
+> We staan op de maan! Wijs naar de hamer en de veer.
+Shall we fly back up?
+> Zullen we weer omhoog vliegen?
+Fish need oxygen too. Who makes it? Point at the grass!
+> Vissen hebben ook zuurstof nodig. Wie maakt die? Wijs naar het gras!
+With sunlight, the grass makes oxygen. See the bubbles?
+> Met zonlicht maakt het gras zuurstof. Zie je de belletjes?
+Tiny sea plants make almost half of all new oxygen!
+> Piepkleine zeeplantjes maken bijna de helft van alle nieuwe zuurstof!
+Take the lamp. Then you see what the sea hides!
+> Pak de lamp. Dan zie je wat de zee verstopt!
+Deep water swallows red light. Shine on the rocks!
+> Diep water slokt rood licht op. Schijn eens op de rotsen!
+There they are: red and orange! The sea only hid them.
+> Daar zijn ze: rood en oranje! De zee had ze alleen verstopt.
+No other planet has a sea like this. Mars lost its water!
+> Geen andere planeet heeft zo'n zee. Mars is zijn water kwijt!
+The sea glitters down there! Shall we dive in?
+> Daar beneden glinstert de zee! Zullen we erin duiken?
+More than two thirds of the Earth is covered with water!
+> Meer dan twee derde van de aarde is bedekt met water!
+We are under the sea! Point at the fish.
+> We zijn onder de zee! Wijs naar de vissen.
+Somebody is hiding there! Point at it.
+> Daar verstopt zich iemand! Wijs ernaar.
+The first satellite ever. It had no eyes, it only said beep!
+> De allereerste satelliet. Hij had geen ogen, hij zei alleen piep!
+
+# ---- What they say: ExplainPlacement ----
+Grab it with both hands to scale, how neat!
+> Pak hem met twee handen om hem groter te maken. Handig, hè!
+
+# ---- What they say: Farewell ----
+If you need me, just ring the bell.
+> Heb je me nodig? Druk dan gewoon op de bel.
+Where to now? This time I really know the way.
+> Waar gaan we nu heen? Deze keer weet ik echt de weg.
+
+# ---- What they say: Help ----
+Psst! Point at the bell and hold still!
+> Psst! Wijs naar de bel en hou je hand stil!
+First Earth, then Mars. Point at Explore, and off we go!
+> Eerst de aarde, dan Mars. Wijs naar Ontdek, en we gaan!
+Follow my arrow, and point at what you find!
+> Volg mijn pijl, en wijs naar wat je vindt!
+Is that a good place?
+> Is dat een goede plek?
+Point at a stone. Curiosity shoots it clean!
+> Wijs naar een steen. Curiosity schiet hem schoon!
+Point at the Sun, hold still, and move your hand!
+> Wijs naar de zon, hou stil, en beweeg dan je hand!
+
+# ---- What they say: Introduction ----
+Hi, I'm Wubbo, your travel guide!
+> Hoi, ik ben Wubbo, je reisgids!
+
+# ---- What they say: Jupiter ----
+Only clouds, no ground!
+> Alleen maar wolken, geen grond!
+Shall we sail into the shadow of a moon?
+> Zullen we de schaduw van een maan in varen?
+The moon Io hides the Sun! Its shadow races along.
+> De maan Io staat voor de zon! Haar schaduw raast voorbij.
+Look, there is Juno! Point at it.
+> Kijk, daar is Juno! Wijs naar haar.
+Juno looks right through the clouds. It spins all the time!
+> Juno kijkt dwars door de wolken heen. Ze draait de hele tijd!
+Give me your hand? Then we look together.
+> Geef je me een hand? Dan kijken we samen.
+I see Juno on the night side! Shall we go there?
+> Ik zie Juno aan de nachtkant! Zullen we erheen gaan?
+I'm a little scared. Are you?
+> Ik ben een beetje bang. Jij ook?
+A night on Jupiter lasts only five hours. Look, lightning!
+> Een nacht op Jupiter duurt maar vijf uur. Kijk, bliksem!
+Wow! You don't get that from a poster.
+> Wauw! Dat zie je niet op een poster.
+Shall we sail back to the red storm?
+> Zullen we terugvaren naar de rode storm?
+On my poster it was this big.
+> Op mijn poster was hij maar zó groot.
+This storm is wider than the whole Earth!
+> Deze storm is breder dan de hele aarde!
+That yellow ball is the moon Io. Shall we land on it?
+> Die gele bol is de maan Io. Zullen we erop landen?
+We are on Io! Take that little moon and squeeze it.
+> We zijn op Io! Pak dat kleine maantje en knijp erin.
+It gets warm! Keep on squeezing!
+> Het wordt warm! Blijf knijpen!
+Jupiter squeezes Io like that, all day. So it melts inside!
+> Zo kneedt Jupiter Io, de hele dag. Daarom smelt ze vanbinnen!
+Io has about 400 volcanoes. No other world spits this much!
+> Io heeft zo'n 400 vulkanen. Geen andere wereld spuugt zo veel!
+See that white moon? That's Europa, covered in ice! Shall we go?
+> Die witte maan is Europa. Ze zit onder het ijs! Zullen we gaan?
+We stand on ice, kilometres thick! Point at the ice.
+> We staan op ijs van kilometers dik! Wijs naar het ijs.
+Jupiter pulls at Europa too, and then its ice cracks.
+> Jupiter trekt ook aan Europa, en dan barst het ijs.
+Below us is almost surely a sea, with more water than Earth!
+> Onder ons ligt bijna zeker een zee, met meer water dan op aarde!
+That crack goes down to the sea. Shall we dive in?
+> Die spleet gaat helemaal naar de zee. Duiken we erin?
+Nobody has ever been here! Point at the snow in the water.
+> Hier is nog nooit iemand geweest! Wijs naar de sneeuw in het water.
+Does anything live here? Nobody knows! Draw an animal in the water.
+> Leeft hier iets? Niemand weet het! Teken een dier in het water.
+Water, energy, building blocks: maybe this sea has what life needs!
+> Water, energie en bouwstenen: misschien is hier alles voor leven!
+Europa Clipper gets here in 2030, to see if life is possible.
+> Europa Clipper is hier in 2030, en zoekt uit of er leven kan zijn.
+How deep does that gap go? Shall we find out?
+> Die kloof gaat dieper en dieper. Zullen we kijken waar hij ophoudt?
+Still no ground! Pull the lever, and throw out our anchor.
+> Nog steeds geen grond! Pak de hendel, en laat het anker vallen.
+A hundred kilometres of chain, and still no ground!
+> Honderd kilometer ketting, en nog steeds geen grond!
+Deeper down the gas gets thicker and hotter, until it's a liquid.
+> Dieper wordt het gas dikker en heter, tot het vloeibaar is.
+In 1995 a probe fell in here. It lasted only one hour!
+> In 1995 viel hier een sonde in. Die hield het maar een uur vol!
+Red light, above the north pole! Shall we sail there?
+> Rood licht, boven de noordpool! Zullen we erheen varen?
+Nine storms close together! Now point at Io, in the sky.
+> Negen stormen dicht bij elkaar! Wijs nu naar Io, in de lucht.
+What Io's volcanoes spit out lands on the pole. Then it glows!
+> Wat de vulkanen van Io uitspugen, valt op de pool. Dan gloeit het!
+Nobody had ever seen these storms, until Juno flew over them.
+> Niemand had deze stormen ooit gezien, tot Juno eroverheen vloog.
+See that blue star? That's the Earth! Point at it.
+> Zie je die blauwe ster? Dat is de aarde! Wijs ernaar.
+Its light needs 45 minutes to get here. You see the past!
+> Het licht is 45 minuten onderweg. Je ziet dus het verleden!
+In 1676 Io seemed late. So we found out: light takes time!
+> In 1676 leek Io te laat. Zo ontdekten ze: licht heeft tijd nodig!
+You found every secret of Jupiter! You are an explorer!
+> Je hebt elk geheim van Jupiter gevonden! Wat een ontdekker!
+
+# ---- What they say: Kiosk ----
+I know the way to every planet. Really!
+> Ik weet de weg naar elke planeet. Echt waar!
+Welcome to Wubbo's Tours, little astronaut!
+> Welkom bij Wubbo's Reizen, kleine astronaut!
+There are eight planets to see. And we get out, too!
+> Er zijn acht planeten te zien. En we stappen ook echt uit!
+At every stop you get a stamp in your passport.
+> Bij elke halte krijg je een stempel in je paspoort.
+Look around! Point at something, and I'll tell you more.
+> Kijk rond! Wijs iets aan, dan vertel ik er meer over.
+There you are again, little astronaut! Shall we go on?
+> Daar ben je weer, kleine astronaut! Gaan we verder?
+Ring it again! I never get tired of that sound.
+> Doe nog eens! Van dat geluid krijg ik nooit genoeg.
+My posters! I look at them every single day.
+> Mijn posters! Daar kijk ik elke dag naar.
+Our whole trip! Eight stops, and home before dinner.
+> Onze hele reis! Acht haltes, en voor het eten thuis.
+I've read them all. The one about Saturn ten times!
+> Allemaal gelezen. Die over Saturnus wel tien keer!
+A holiday on Venus! Nice and warm, it says.
+> Op vakantie naar Venus! Lekker warm, staat erin.
+Real moon rock! It says so on the label.
+> Echte maansteen! Dat staat op het kaartje.
+Mercury is the fastest. And Neptune hardly moves!
+> Mercurius is het snelst. En Neptunus beweegt bijna niet!
+My suitcase! Still as good as new. Funny, isn't it?
+> Mijn koffer! Nog zo goed als nieuw. Gek, hè?
+This is Fern. She looks after the shop while we're away.
+> Dit is Varen. Die past op de winkel als wij weg zijn.
+
+# ---- What they say: Leave ----
+Ready? I am. I think.
+> Klaar? Ik wel. Denk ik.
+
+# ---- What they say: Listen ----
+96 minutes later. Do you hear it?
+> 96 minuten later. Hoor je hem?
+It flies around the whole Earth now...
+> Nu vliegt hij om de hele aarde heen...
+Follow the beep. Louder is closer!
+> Volg het gepiep. Harder is dichterbij!
+There! That is Sputnik, the first satellite.
+> Daar! Dat is Spoetnik, de eerste satelliet.
+It is gone! Where does it come back?
+> Hij is weg! Waar komt hij terug?
+Too late! But wait, it comes around again.
+> Te laat! Maar wacht, hij komt weer langs.
+That dot is its rocket. It makes no sound!
+> Dat stipje is zijn raket. Die maakt geen geluid!
+Let's ask on Mars. Somebody there writes beeps!
+> Laten we het op Mars vragen. Daar schrijft iemand piepjes!
+That was in 1957. It is as big as a beach ball.
+> Dat was in 1957. Hij is zo groot als een strandbal.
+It says: hello, I was the first one up here.
+> Hij zegt: hallo, ik was hier als eerste.
+It asks: "Did anybody come after me?"
+> Hij vraagt: "Is er na mij nog iemand gekomen?"
+After 22 days its batteries were empty. Silence.
+> Na 22 dagen waren zijn batterijen leeg. Stilte.
+Take the antenna. Point at it!
+> Pak de antenne. Wijs ernaar!
+Once around the Earth in 96 minutes!
+> In 96 minuten om de hele aarde!
+
+# ---- What they say: Mars ----
+This is Mars, the red planet!
+> Dit is Mars, de rode planeet!
+Shall we go back to base camp?
+> Zullen we teruggaan naar het basiskamp?
+Back at base camp! Where to next?
+> Terug in het basiskamp! Waar gaan we nu heen?
+Shall we visit the rover Curiosity?
+> Zullen we bij Curiosity gaan kijken, de marsrover?
+Curiosity landed on Mars in 2012. It is as big as a car!
+> Curiosity landde in 2012 op Mars. Ze is zo groot als een auto!
+The river went that way. Shall we follow it?
+> De rivier ging die kant op. Zullen we hem volgen?
+Curiosity drove along! What did the river leave here?
+> Curiosity is meegereden! Wat liet de rivier hier achter?
+A tower of dust is dancing there! Shall we go closer?
+> Daar danst een toren van stof! Zullen we dichterbij gaan?
+A dust devil! Point at it. Maybe it comes to you.
+> Een stofhoos! Wijs ernaar. Misschien komt hij naar je toe.
+From that rock you can see everything. Shall we go up?
+> Vanaf die rots zie je alles. Zullen we naar boven gaan?
+What a view! Point at a stone, and throw it down.
+> Wat een uitzicht! Wijs naar een steen en gooi hem omlaag.
+I see something orange and white! Shall we go and look?
+> Ik zie iets oranje met wits! Zullen we gaan kijken?
+The parachute of Curiosity! Point at it, and wait for the wind.
+> De parachute van Curiosity! Wijs ernaar, en wacht op de wind.
+Here is the end of the river. Curiosity is here too!
+> Hier houdt de rivier op. Curiosity is er ook!
+Shall we go and look at those rocks?
+> Zullen we die rotsen gaan bekijken?
+Sand in the wind slowly carves the rocks on Mars.
+> Zand in de wind slijpt de rotsen op Mars heel langzaam uit.
+Something is blinking over there! What can it be? Shall we look?
+> Daar schittert iets! Wat zou het zijn? Zullen we gaan kijken?
+This rock shines! Point at it, and see where it came from.
+> Deze steen glimt! Wijs ernaar, en zie waar hij vandaan kwam.
+
+# ---- What they say: Menu ----
+Need your map or the menu? Press the menu button on your left controller, or look at your left palm and pinch.
+> Zoek je de kaart of het menu? Druk op de menuknop van je linkercontroller. Of kijk in je linkerhand en knijp.
+
+# ---- What they say: Mercury ----
+A huge Sun in a black sky!
+> Een enorme zon in een zwarte lucht!
+Mariner 10 is above that crater! Shall we go and say hello?
+> Mariner 10 hangt boven die krater! Zullen we hallo zeggen?
+A rock from space made this hole. Don't fall in!
+> Een steen uit de ruimte maakte dit gat. Val er niet in!
+Look, there is Mariner 10! Point at it.
+> Kijk, daar is Mariner 10! Wijs ernaar.
+Mariner 10 came by three times. It steered on sunlight!
+> Mariner 10 kwam drie keer langs. Hij stuurde op zonlicht!
+Shall we walk back?
+> Zullen we teruglopen?
+The Sun comes up twice over there! Shall we watch?
+> Daar komt de zon twee keer op! Zullen we kijken?
+The end of a very long night. Raise your hand!
+> Het einde van een heel lange nacht. Steek je hand op!
+That wall is higher than the Eiffel Tower. Shall we go?
+> Die wand is hoger dan de Eiffeltoren. Zullen we erheen?
+Time for lunch! Point at my lunch box.
+> Tijd voor de lunch! Wijs naar mijn broodtrommel.
+That crater is almost white! Shall we look inside?
+> Die krater is bijna wit! Zullen we erin kijken?
+Everything is full of holes! Point at your shadow.
+> Alles zit vol gaten! Wijs naar je schaduw.
+Black rock! Do you see that dark wall? Shall we go?
+> Zwarte rots! Zie je die donkere muur? Zullen we gaan?
+Black stones, a white stone... Take a black one!
+> Zwarte stenen, een lichte steen... Pak een zwarte!
+A spacecraft made a hole over there. Shall we look?
+> Daar maakte een ruimteschip een gat. Zullen we kijken?
+See that white hole? Point at the ground and make your own!
+> Een wit gat! Wijs naar de grond en maak er ook een!
+
+# ---- What they say: Neptune ----
+The windiest planet of all!
+> Nergens waait het zo hard als hier!
+Dark again. But I'm not scared any more.
+> Weer donker. Maar ik ben niet bang meer.
+Shall we sail back to the white clouds?
+> Zullen we terugvaren naar de witte wolken?
+There is Voyager 2, by a dark storm! Shall we go?
+> Daar is Voyager 2, bij een donkere storm! Zullen we gaan?
+Voyager 2 saw a storm here, as big as the Earth!
+> Voyager 2 zag hier een storm, zo groot als de aarde!
+There is Voyager 2 again! Point at it.
+> Daar is Voyager 2 weer! Wijs ernaar.
+Voyager 2 came here in 1989. It still sends messages!
+> Voyager 2 was hier in 1989. Hij stuurt nog steeds berichten!
+Well... maybe a little bit.
+> Nou ja... een klein beetje dan.
+Stay close to me! I mean... I'll stay close to you.
+> Blijf dicht bij me! Ik bedoel... ik blijf dicht bij jou.
+The last planet has five scary places. Do you dare?
+> De laatste planeet heeft vijf enge plekken. Durf je?
+That's the fastest wind of all. Do you dare to go in?
+> Daar waait de hardste wind van allemaal. Durf je erin?
+I'll just measure the wind. Nothing can go wrong!
+> Ik meet even de wind. Er kan niets misgaan!
+Aaaaah! Pull me in!
+> Aaaaah! Trek me binnen!
+Grab the rope! Pull, hand over hand!
+> Pak het touw! Trek, hand over hand!
+Hold on! Another gust!
+> Hou vast! Nog een windvlaag!
+Almost there! Don't let go!
+> Bijna! Niet loslaten!
+Phew! 2,100 kilometres an hour. I measured it myself!
+> Pfoe! 2100 kilometer per uur. Zelf gemeten!
+That's more than twice as fast as an airplane!
+> Dat is ruim twee keer zo snel als een vliegtuig!
+The Sun is weak here. Why so much wind? Nobody knows!
+> De zon is hier zwak. Waarom dan zoveel wind? Niemand weet het!
+Deep in those clouds it flashes. Do you dare to look?
+> Diep in die wolken flitst het. Durf je te kijken?
+Lightning! Count with me until the thunder comes.
+> Bliksem! Tel mee tot je de donder hoort.
+One... two... three...
+> Eén... twee... drie...
+Three counts. Once more!
+> Drie tellen. Nog een keer!
+One...
+> Eén...
+There's somebody standing there! In the clouds!
+> Daar staat iemand! In de wolken!
+It's coming closer! It's wearing a helmet!
+> Hij komt dichterbij! Hij heeft een helm op!
+Maybe it's friendly. Do you dare to wave?
+> Misschien is hij aardig. Durf je te zwaaien?
+It waves back! Wait... that's YOUR shadow!
+> Hij zwaait terug! Wacht... dat is JOUW schaduw!
+I wave, and it waves back! It's only our shadow!
+> Ik zwaai, en hij zwaait terug! Het is gewoon onze schaduw!
+I'll hold the lamp. Make a funny shadow!
+> Ik hou de lamp vast. Maak een gekke schaduw!
+Did YOU wave just now? Oh... that was me.
+> Zwaaide JIJ daar net? O... dat was ik.
+Voyager 2 heard lightning here. But nobody has ever seen it!
+> Voyager 2 hoorde hier bliksem. Maar niemand heeft het ooit gezien!
+On a misty mountain on Earth you can meet your giant too!
+> Op een berg in de mist kun je jouw reus ook tegenkomen!
+Triton goes around the wrong way! Do you dare to land?
+> Triton draait de verkeerde kant op! Durf je te landen?
+Minus 235 degrees! Put your warm hand on that ice.
+> Min 235 graden! Leg je warme hand eens op dat ijs.
+Uh-oh. Did you hear that?
+> O jee. Hoorde je dat?
+Something is moving. Right under us!
+> Er beweegt iets. Vlak onder ons!
+Wow! Eight kilometres high!
+> Wauw! Acht kilometer hoog!
+Black snow! And I was just clean.
+> Zwarte sneeuw! En ik was net schoon.
+A few degrees warmer, and the ice turns to gas. Boom!
+> Een paar graden warmer, en het ijs wordt gas. Boem!
+Voyager 2 saw at least four of these. Nobody ever landed!
+> Voyager 2 zag er minstens vier. Niemand is hier ooit geland!
+One day this moon will break. Do you dare to watch?
+> Ooit breekt deze maan in stukken. Durf je te kijken?
+Triton creeps closer to Neptune. Grab the planet, and pull!
+> Triton kruipt naar Neptunus toe. Pak de planeet, en trek!
+That was a billion years! Go on!
+> Dat was een miljard jaar! Ga door!
+Do you hear the ground groan? Neptune is pulling at us!
+> Hoor je de grond kreunen? Neptunus trekt aan ons!
+It's breaking! Hold me tight!
+> Hij breekt! Hou me vast!
+Oh... A whole moon became a ring.
+> O... Een hele maan is een ring geworden.
+This really happens, in over three billion years. We think.
+> Dit gebeurt echt, over ruim drie miljard jaar. Denken we.
+Then Neptune has rings like Saturn. Who will see them?
+> Dan heeft Neptunus ringen zoals Saturnus. Wie zal ze zien?
+Behind Neptune it's darker than anywhere. Do you dare?
+> Achter Neptunus is het donkerder dan waar ook. Durf je?
+There goes the Sun. Now we only have our lamps.
+> Daar gaat de zon. Nu hebben we alleen onze lampen nog.
+Will you put out this lantern? I'll stay right beside you.
+> Doe jij deze lantaarn uit? Ik blijf vlak naast je.
+Shhh. Just wait. Your eyes need time.
+> Sst. Wacht maar. Je ogen moeten even wennen.
+There! A ring! You can only see it in the dark.
+> Daar! Een ring! Die zie je alleen in het donker.
+The bright pieces have names. One is called Courage. Find it!
+> De lichte stukjes hebben namen. Eén heet Moed. Zoek het maar!
+That piece is called Brotherhood.
+> Dat stukje heet Broederschap.
+That one is called Equality.
+> En dat heet Gelijkheid.
+This was Freedom. You can hardly see it any more.
+> Dit was Vrijheid. Die zie je haast niet meer.
+Courage should be here. It's gone! Nobody knows exactly why.
+> Hier hoort Moed te zijn. Die is weg! Niemand weet precies waarom.
+I think you have it now.
+> Volgens mij heb jij hem nu.
+I was scared, and I went anyway. That's courage!
+> Ik was bang, en ik ging toch. Dat is moed!
+That ring is real. Look it up at home: Courage!
+> Die ring bestaat echt. Zoek thuis maar op: Courage!
+You dared everything! Now nothing scares me any more. Almost nothing.
+> Jij durfde alles! Nu ben ik nergens meer bang voor. Bijna nergens.
+
+# ---- What they say: Saturn ----
+The rings are lumps of ice!
+> De ringen zijn brokken ijs!
+Look, there is Cassini! Point at it.
+> Kijk, daar is Cassini! Wijs ernaar.
+Cassini flew between Saturn and its rings, shield first!
+> Cassini vloog tussen Saturnus en de ringen door, schild vooruit!
+Cassini is out there! Shall we go and say hello?
+> Daar is Cassini! Zullen we hallo gaan zeggen?
+We are between Saturn and its rings. Cassini dived through here!
+> We zijn tussen Saturnus en zijn ringen. Cassini dook hier doorheen!
+Shall we sail back into the rings?
+> Zullen we de ringen weer in varen?
+See that dark line in the rings? Shall we have a look?
+> Zie je die donkere streep in de ringen? Gaan we kijken?
+A little moon! It pulls waves through the ice. Take the board!
+> Een maantje! Het trekt golven door het ijs. Pak de plank!
+Look, your track is still in the ring!
+> Kijk, jouw spoor zit nog in de ring!
+Here comes the wave! Lean to the side, and we turn.
+> Daar komt de golf! Leun opzij, dan sturen we.
+Hold your hand in the ice!
+> Hou je hand eens in het ijs!
+Woohoo! A tunnel of ice!
+> Joehoe! Een tunnel van ijs!
+That moon is only 8 kilometres, and it pulls this whole wave!
+> Dat maantje is maar 8 kilometer, en het trekt deze hele golf!
+Everything here goes 60,000 kilometres an hour. And so do we!
+> Alles vliegt hier 60.000 kilometer per uur. En wij dus ook!
+The wave follows the moon. The ice only goes up and down!
+> De golf volgt de maan. Het ijs gaat alleen op en neer!
+That white dot is Enceladus, as white as snow. Shall we land?
+> Dat witte stipje is Enceladus, zo wit als sneeuw. Landen we er?
+Fountains, out of the snow! Take a snowball, and throw it up.
+> Fonteinen, uit de sneeuw! Pak een sneeuwbal, en gooi hem omhoog.
+So high! Everything weighs almost nothing here.
+> Wat hoog! Alles weegt hier bijna niets.
+Hey! It came back!
+> Hé! Hij komt terug!
+The fountains are much faster. Some of that ice never comes back!
+> De fonteinen zijn veel sneller. Een deel komt nooit meer terug!
+That ice becomes a ring. One little moon makes a whole ring!
+> Dat ijs wordt een ring. Eén maantje maakt een hele ring!
+That orange ball is Titan. It even has rain! Shall we go?
+> Die oranje bol is Titan. Het regent er zelfs! Zullen we gaan?
+I put on wings! Now flap your arms, and I fly.
+> Ik doe vleugels aan! Fladder met je armen, dan vlieg ik.
+I fly! And my motor is off!
+> Ik vlieg! En mijn motor is uit!
+Thick air, and you weigh little: with wings you could fly here!
+> Dikke lucht, en je weegt weinig: met vleugels kon jij hier vliegen!
+It rains methane. That's the gas that people cook on!
+> Het regent methaan. Dat is het gas waar mensen op koken!
+That's the real Huygens! It has been standing here since 2005.
+> Dat is de echte Huygens! Sinds 2005 staat hij hier.
+That moon is half black, half white. Shall we see why?
+> Die maan is half zwart, half wit. Zullen we kijken waarom?
+Black dust, white ice! Sprinkle some dust on the ice.
+> Zwart stof, wit ijs! Strooi eens wat stof op het ijs.
+Look, your spot grows! Black gets warm in the Sun.
+> Kijk, jouw vlek groeit! Zwart wordt warm in de zon.
+The warm ice flies away, and lands where it is cold.
+> Het warme ijs vervliegt, en landt weer waar het koud is.
+The dust comes from another moon, Phoebe. It still falls here.
+> Het stof komt van een andere maan, Phoebe. Het valt nog steeds.
+Shall we fly over the north pole? You'll see all the rings!
+> Vliegen we over de noordpool? Dan zie je alle ringen!
+The rings look like a harp! Move your hand over them.
+> De ringen lijken wel een harp! Strijk er eens overheen.
+Close to Saturn the ice goes faster. So there it sounds higher!
+> Dicht bij Saturnus gaat het ijs sneller. Dus klinkt het hoger!
+The dark ring is almost empty. That's because of the moon Mimas!
+> De donkere ring is bijna leeg. Dat komt door de maan Mimas!
+You found every secret of Saturn! You are an explorer!
+> Je hebt elk geheim van Saturnus gevonden! Wat een ontdekker!
+
+# ---- What they say: Secret ----
+And then you rang my bell!
+> En toen drukte jij op mijn bel!
+Can I tell you a secret?
+> Mag ik je een geheim vertellen?
+My first stamp! Just like yours.
+> Mijn eerste stempel! Net als die van jou.
+I have never been here. I've never been anywhere.
+> Ik ben hier nog nooit geweest. Ik ben nog nergens geweest.
+I only know the posters in my kiosk.
+> Ik ken alleen de posters in mijn kiosk.
+A guide can only leave with a traveller.
+> Een gids mag alleen weg met een reiziger.
+This one is mine. Will you stamp it?
+> Deze is van mij. Wil jij hem stempelen?
+
+# ---- What they say: Tour ----
+Well done! Our first stop is Earth. Point at it!
+> Goed gedaan! Onze eerste halte is de aarde. Wijs ernaar!
+Follow my arrow to Earth. Point at it!
+> Volg mijn pijl naar de aarde. Wijs ernaar!
+Point at "Back to space". Mars is waiting!
+> Wijs naar "Naar de ruimte". Mars wacht op ons!
+Time to fly home.
+> Tijd om naar huis te vliegen.
+Two stamps! Time to fly home.
+> Twee stempels! Tijd om naar huis te vliegen.
+Next stop: Jupiter! It's the biggest planet of all.
+> Volgende halte: Jupiter! De grootste planeet van allemaal.
+Next stop: Mars! Can you find it?
+> Volgende halte: Mars! Kun jij hem vinden?
+Follow my arrow to Mars. Point at it!
+> Volg mijn pijl naar Mars. Wijs ernaar!
+Point at "Back to space". We fly home!
+> Wijs naar "Naar de ruimte". We vliegen naar huis!
+Next stop: Mercury! Mariner 10 is waiting there.
+> Volgende halte: Mercurius! Daar wacht Mariner 10 op ons.
+Last stop: Neptune! No planet is farther from the Sun.
+> Laatste halte: Neptunus! Geen planeet is verder van de zon.
+Next stop: Saturn! Look for the rings.
+> Volgende halte: Saturnus! Zoek de ringen.
+Shall we start with Earth? I know the way!
+> Zullen we met de aarde beginnen? Ik weet de weg!
+Next stop: Uranus! I don't have a poster of it.
+> Volgende halte: Uranus! Daar heb ik geen poster van.
+Next stop: Venus! On my poster it's a warm jungle.
+> Volgende halte: Venus! Op mijn poster is het een warme jungle.
+
+# ---- What they say: Uranus ----
+Uranus lies on its side!
+> Uranus ligt op zijn kant!
+I see Voyager 2 down there! Shall we fly closer?
+> Ik zie Voyager 2 daar beneden! Zullen we dichterbij vliegen?
+So close! There is no ground here, only clouds.
+> Zo dichtbij! Hier is geen grond, alleen maar wolken.
+I have no poster of this one. You be the guide!
+> Hier heb ik geen poster van. Wees jij de gids maar!
+What do you see? I'll look along.
+> Wat zie je? Ik kijk met je mee.
+Look, there is Voyager 2! Point at it.
+> Kijk, daar is Voyager 2! Wijs ernaar.
+Voyager 2 is the only one that ever came here, in 1986!
+> Alleen Voyager 2 is hier ooit geweest, in 1986!
+Want to see a day that takes 84 years?
+> Wil je een dag zien die 84 jaar duurt?
+This is the North Pole. The Sun came up in 2007!
+> Dit is de noordpool. De zon kwam hier op in 2007!
+That wheel is one year here: 84 of ours. Turn it back!
+> Dat stuurwiel is één jaar hier: 84 bij ons. Draai het terug!
+Did you see that? Voyager! The only visitor, and gone again.
+> Zag je dat? Voyager! De enige bezoeker, en alweer weg.
+1957! There's Sputnik. Here that's only yesterday afternoon.
+> 1957! Daar is Spoetnik. Hier was dat pas gistermiddag.
+This hasn't happened yet! Who comes before it gets dark?
+> Dit moet nog gebeuren! Wie komt er voor het donker wordt?
+Happy birthday, Sputnik! Exactly one year old!
+> Hoera voor Spoetnik! Precies één jaar oud!
+In 2050 the Sun goes down. How old will you be then?
+> In 2050 gaat de zon onder. Hoe oud ben jij dan?
+Everybody we met on our trip flew within this one year!
+> Iedereen die we ontmoetten, vloog in dit ene jaar!
+Count in Uranus years, and you're still zero. Me too!
+> In jaren van Uranus ben jij nog nul. Ik ook!
+Why does it lie on its side? Come, back in time!
+> Waarom ligt hij op zijn kant? Kom, terug in de tijd!
+Four billion years ago, Uranus stood up straight! We think.
+> Vier miljard jaar geleden stond Uranus nog rechtop! Denken we.
+A world comes flying! Point where it has to hit Uranus.
+> Er komt een wereld aanvliegen! Wijs aan waar hij Uranus raakt.
+Duck!
+> Pas op! Bukken!
+It's still standing! Now aim high, or low.
+> Hij staat nog! Mik nu eens hoog, of laag.
+Strike! It's falling over!
+> Raak! Hij valt om!
+It never got up again. Rings and moons went along with it.
+> Hij kwam nooit meer overeind. Zijn ringen en manen gingen mee.
+Nobody was there, of course. We think it went like this.
+> Er was natuurlijk niemand bij. Maar zo is het gegaan, denken we.
+It smells of rotten eggs here! Shall we go deeper?
+> Het ruikt hier naar rotte eieren! Zullen we dieper gaan?
+Maybe it rains diamonds down here! Hold out your hand.
+> Misschien regent het hier diamanten! Hou je hand maar op.
+Got one! Now hold it up to the lantern.
+> Hebbes! Hou hem nu eens bij de lantaarn.
+Everything above us squeezes so hard that diamonds form. Maybe!
+> Alles boven ons drukt zo hard dat er diamant ontstaat. Misschien!
+Nobody could ever look. But with lasers, it worked in a lab!
+> Niemand kon ooit kijken. Maar in een lab lukte het, met lasers!
+That moon has a huge cliff! Shall we look over the edge?
+> Dat maantje heeft een enorm klif! Zullen we over de rand kijken?
+Twenty kilometres deep! Hands up, and our deck lets go.
+> Twintig kilometer diep! Handen omhoog, dan laat ons dek los.
+Aaaaah! Oh. Is this all?
+> Aaaaah! O. Is dit alles?
+Twelve minutes to go before we're down. Tea?
+> Nog twaalf minuten, dan zijn we beneden. Kopje thee?
+Miranda is so small that it hardly pulls. We fall like feathers!
+> Miranda is zo klein dat ze nauwelijks trekt. We vallen als veertjes!
+Voyager took one good look at it. Nobody ever came back.
+> Voyager heeft er één keer goed naar gekeken. Daarna kwam niemand meer.
+There's no good map of this moon's other half. Shall we look?
+> Van de andere helft bestaat geen goede kaart. Gaan we kijken?
+Here our map stops. It was dark when Voyager came by!
+> Hier houdt onze kaart op. Het was donker toen Voyager langskwam!
+What's here? You decide! Draw mountains with your hand.
+> Wat is hier? Jij mag het zeggen! Teken bergen met je hand.
+Now the Sun shines here. A good time to come back!
+> Nu schijnt hier de zon. Een goed moment om terug te komen!
+That's what it looks like, until somebody goes to check.
+> Zo ziet het eruit, tot er iemand gaat kijken.
+Maybe that's you. Then you can see if you were right!
+> Misschien ben jij dat wel. Dan weet je of het klopt!
+You've seen more of Uranus than anybody before you. Explorer!
+> Jij hebt meer van Uranus gezien dan wie dan ook. Ontdekker!
+
+# ---- What they say: Venus ----
+My poster says: a warm, wet jungle!
+> Op mijn poster staat: een warme, natte jungle!
+Our balloon is ready! Shall we fly up into the clouds?
+> Onze ballon staat klaar! Zullen we naar de wolken vliegen?
+54 kilometres high, and only 30 degrees! Point at the little balloon.
+> 54 kilometer hoog, en maar 30 graden! Wijs naar het ballonnetje.
+Venera 13 is hard at work. Shall we visit it?
+> Venera 13 is hard aan het werk. Zullen we langsgaan?
+Are those pancakes? Now I'm hungry. Shall we go and see?
+> Zijn dat pannenkoeken? Nu krijg ik honger. Zullen we gaan kijken?
+Thick lava comes out of this crack. Point at it!
+> Uit deze scheur komt dikke lava. Wijs ernaar!
+That mountain has a silver top! Shall we climb it?
+> Die berg heeft een zilveren top! Zullen we hem beklimmen?
+Snow, at 380 degrees? Point at the ball, and let's build!
+> Sneeuw, bij 380 graden? Wijs naar de bal, dan gaan we bouwen!
+Somebody is standing over there! Shall we say hello?
+> Daar staat iemand! Zullen we hallo zeggen?
+It's Venera 14, the twin! It's asleep. Point at it.
+> Het is Venera 14, de tweelingzus! Ze slaapt. Wijs naar haar.
+Look, there is Venera 13! Point at it.
+> Kijk, daar is Venera 13! Wijs ernaar.
+This is Venera 13. It comes from the Soviet Union.
+> Dit is Venera 13. Die komt uit de Sovjet-Unie.
+That mountain glows! Shall we climb up and look inside?
+> Die berg gloeit! Zullen we omhoog klimmen en erin kijken?
+A whole lake of lava! Point at it, if you dare.
+> Een heel meer van lava! Wijs ernaar, als je durft.
+
+# ---- What they say: Welcome ----
+Grab the sun and put it where you like
+> Pak de zon en zet hem waar je wilt
+
+# ---- What they say: WellDone ----
+Well done! Point at a planet, and we'll fly there together.
+> Goed gedaan! Wijs naar een planeet, dan vliegen we er samen heen.
+
+# ---- What they say: Guide ----
+We have been to every planet! Which one shall we visit again?
+> We zijn bij alle planeten geweest! Waar gaan we nog eens heen?
+People have stood on one other world: the Moon!
+> Mensen hebben op één andere wereld gestaan: de maan!
+Most of the Earth is sea. We live on the dry bits!
+> De aarde is vooral zee. Wij wonen op de droge stukjes!
+Shall we fly on?
+> Zullen we verder vliegen?
+Jupiter has a moon that is bigger than Mercury!
+> Jupiter heeft een maan die groter is dan Mercurius!
+More than a thousand Earths fit inside Jupiter!
+> In Jupiter passen meer dan duizend aardes!
+We saw everything here! Shall we fly on?
+> We hebben hier alles gezien! Zullen we verder vliegen?
+Somebody here needs your help. Look around!
+> Iemand hier heeft je hulp nodig. Kijk eens rond!
+The sand is red because it is full of rust!
+> Het zand is rood omdat het vol roest zit!
+The highest volcano of all planets is on Mars!
+> De hoogste vulkaan van alle planeten staat op Mars!
+At night it is colder here than at the South Pole.
+> 's Nachts is het hier kouder dan op de Zuidpool.
+Mercury is the smallest planet, and the fastest!
+> Mercurius is de kleinste planeet, en de snelste!
+A moon here flies the wrong way around: Triton!
+> Eén maan vliegt hier de verkeerde kant op: Triton!
+Neptune was found with sums, before anybody saw it.
+> Neptunus werd gevonden met sommen, nog voor iemand hem zag.
+Saturn is so light that it would float in a bath!
+> Saturnus is zo licht dat hij in bad zou blijven drijven!
+In most places the rings are only ten metres thick.
+> Op de meeste plekken zijn de ringen maar tien meter dik.
+He was the first Dutch citizen in space, in 1985.
+> Hij was de eerste Nederlander in de ruimte, in 1985.
+Sunlight needs eight minutes to get to the Earth!
+> Zonlicht doet er acht minuten over om bij de aarde te komen!
+I'm named after an astronaut: Wubbo Ockels.
+> Ik ben genoemd naar een astronaut: Wubbo Ockels.
+Somewhere out here flies a rock called Ockels.
+> Ergens hier vliegt een rotsblok dat Ockels heet.
+It has the same name as my astronaut!
+> Dat heet net zo als mijn astronaut!
+All planets fly around the Sun in the same direction.
+> Alle planeten vliegen dezelfde kant op om de zon.
+Somebody found Uranus from his garden, in 1781!
+> Iemand ontdekte Uranus vanuit zijn tuin, in 1781!
+Uranus has rings too. They are as dark as coal.
+> Uranus heeft ook ringen. Ze zijn zo donker als steenkool.
+From home, Venus is the brightest planet in the sky.
+> Vanaf huis gezien is Venus de helderste planeet aan de hemel.
+Here the Sun comes up in the west!
+> Hier komt de zon op in het westen!
+We are here. And that is next!
+> Wij zijn hier. En dat is de volgende!
+
+# ---- What they say: Homecoming ----
+Astronauts of spaceship Earth.
+> Astronauten van ruimteschip aarde.
+We came after you, and we came together.
+> Wij kwamen na jou, en we kwamen samen.
+I came after you, and I'm still driving.
+> Ik kwam na jou, en ik rij nog steeds.
+Eight planets. And only this one has you on it.
+> Acht planeten. En alleen op deze woon jij.
+I came after you, and people still beep.
+> Ik kwam na jou, en mensen piepen nog steeds.
+We asked everybody. Listen.
+> We hebben het iedereen gevraagd. Luister.
+I came after you, and I saw two planets!
+> Ik kwam na jou, en ik zag twee planeten!
+Wubbo Ockels told children: you are astronauts too.
+> Wubbo Ockels zei tegen kinderen: jullie zijn ook astronauten.
+There is still one place up there. Point at it!
+> Daarboven is nog één plekje vrij. Wijs ernaar!
+Privet!
+> Privet!
+We came after you, and we landed on Venus.
+> Wij kwamen na jou, en we zijn op Venus geland.
+I came after you, and I'm still going.
+> Ik kwam na jou, en ik ben nog steeds onderweg.
+That's you! Wave, and they all wave back.
+> Dat ben jij! Zwaai, en ze zwaaien allemaal terug.
+On the next trip, you are the guide!
+> Op de volgende reis ben jij de gids!
+Sputnik left in 1957. It only knows what people thought then.
+> Spoetnik vertrok in 1957. Hij weet alleen wat ze toen dachten.
+Sputnik says: on Mars you can drink tea outside!
+> Spoetnik zegt: op Mars kun je buiten thee drinken!
+You'll have to show it how it really is.
+> Jij moet hem laten zien hoe het echt zit.
+I still have to pack for that trip. It comes soon!
+> Ik moet nog inpakken voor die reis. Hij komt binnenkort!
+
+# ---- What they say: Jump ----
+Cassini let go, but it listened to me all the way down!
+> Cassini liet los, maar bleef de hele weg naar me luisteren!
+Tell Sputnik: we came after you, and we came together.
+> Zeg tegen Spoetnik: wij kwamen na jou, en we kwamen samen.
+Watch out, big ones! Point me at them!
+> Kijk uit, grote brokken! Richt mij erop!
+I carried this little one for seven years.
+> Ik heb deze kleine zeven jaar lang gedragen.
+My fuel was almost gone. So I dived into Saturn.
+> Mijn brandstof was bijna op. Dus dook ik Saturnus in.
+Not one flake on me!
+> Geen vlokje op mij!
+Ice, from the rings! Quick, I'll be your umbrella!
+> IJs, uit de ringen! Snel, ik ben jullie paraplu!
+In 100 million years the rings may be gone.
+> Over 100 miljoen jaar zijn de ringen misschien weg.
+I have a handle for that! Take it!
+> Daar heb ik een handvat voor! Pak maar!
+Brrr! Snow on my head!
+> Brrr! Sneeuw op mijn hoofd!
+Ciao! Come closer. But mind the ice.
+> Ciao! Kom maar dichterbij. Maar pas op voor het ijs.
+The real me is still there. Here I ride along!
+> De echte ik ligt daar nog. Hier reis ik mee!
+Oh no. That one is as big as a house!
+> O nee. Die is zo groot als een huis!
+Rain? In space?
+> Regen? In de ruimte?
+Then we're just in time to see them.
+> Dan zijn we nog net op tijd om ze te zien.
+Got it! What a keeper!
+> Hebbes! Wat een keeper!
+Then my parachute opened. And I landed between round pebbles!
+> Toen ging mijn parachute open. En ik landde tussen ronde kiezels!
+On Christmas Day 2004, I let go.
+> Met Kerstmis 2004 liet ik los.
+I listened until I could not hear you any more.
+> Ik luisterde tot ik je niet meer kon horen.
+Talk loudly! Voyager is a bit deaf.
+> Praat maar hard! Voyager is een beetje doof.
+I had a microphone too, just like Venera!
+> Ik had ook een microfoon, net als Venera!
+Too big for my umbrella. But it will miss us!
+> Te groot voor mijn paraplu. Maar hij mist ons!
+Its moons may have life. I didn't want to bother it.
+> Op zijn manen is misschien leven. Dat wilde ik niet storen.
+More ice is coming! Will you hold me again?
+> Er komt meer ijs! Hou je me nog een keer vast?
+Never mind, I can do it by myself. Watch!
+> Geeft niks, ik kan het ook zelf. Kijk maar!
+Voyager 2 flew past here. Then its neck got stuck.
+> Voyager 2 vloog hier langs. Toen kwam zijn nek vast te zitten.
+What happens to us when the trip is over?
+> Wat gebeurt er met ons als de reis voorbij is?
+A stream on Mars? My pebbles looked like a stream too!
+> Een beek op Mars? Mijn kiezels leken ook wel een beek!
+Perfetto! Point me at the ice, and we stay dry!
+> Perfetto! Richt me op het ijs, dan blijven we droog!
+Brrr! Point the umbrella at the ice, over there!
+> Brrr! Richt de paraplu op het ijs, daar!
+A swimming pool full falls out every half hour!
+> Elk halfuur valt er een zwembad vol naar beneden!
+Uh-oh. It's starting to rain!
+> O jee. Het begint te regenen!
+Oops! Scusi, Wubbo!
+> Oeps! Scusi, Wubbo!
+Hear that? The ice sings on the dish!
+> Hoor je dat? Het ijs zingt op de schotel!
+I slept for almost three weeks, all the way to Titan.
+> Ik sliep bijna drie weken, de hele weg naar Titan.
+I'm turning into a snowman!
+> Ik word een sneeuwpop!
+Brrr. But what an umbrella!
+> Brrr. Maar wat een paraplu!
+Hoi! Tell them about my jump! Tell them!
+> Hoi! Vertel ze over mijn sprong! Vertel het!
+Hm. I have to think about that.
+> Hm. Daar moet ik over nadenken.
+They flew together for seven years. Then Cassini let go.
+> Ze vlogen zeven jaar samen. Toen liet Cassini los.
+Mariner's trick? I used it four times. Twice at Venus!
+> De truc van Mariner? Vier keer gedaan. Twee keer bij Venus!
+Only 3,000? Here the winds go about 9,000 kilometres deep.
+> Maar 3.000? Hier gaan de winden zo'n 9.000 kilometer diep.
+
+# ---- What they say: Launch ----
+Back to the night it left: 4 October 1957!
+> Terug naar de avond dat hij vertrok: 4 oktober 1957!
+All lamps are on. Now the big button!
+> Alle lampjes zijn aan. Nu de grote knop!
+How does a beach ball get into space? Come along!
+> Hoe komt een strandbal in de ruimte? Kom mee!
+One!
+> Eén!
+Two!
+> Twee!
+Three!
+> Drie!
+Four!
+> Vier!
+Five!
+> Vijf!
+Four parts are empty. They fall off!
+> Vier delen zijn leeg. Ze vallen eraf!
+You may launch it! First turn the key.
+> Jij mag hem lanceren! Draai eerst de sleutel om.
+One engine was late, so it leaned. Phew!
+> Eén motor was te laat, dus helde hij over. Pfoe!
+Sputnik sits in the top. Nearly all the rest is fuel!
+> Spoetnik zit in de top. Bijna al de rest is brandstof!
+Once more? Back we go!
+> Nog een keer? Terug dan maar!
+All that fire, for one small ball.
+> Al dat vuur, voor zo'n klein balletje.
+Five minutes later it was in space.
+> Vijf minuten later was hij in de ruimte.
+
+# ---- What they say: PaintFlake ----
+Tell Sputnik: I came after you, and I saw two planets!
+> Zeg tegen Spoetnik: ik kwam na jou, en ik zag twee planeten!
+Can I have my mirror back? My hair is a mess!
+> Mag ik mijn spiegel terug? Mijn haar zit voor geen meter!
+BepiColombo flies here now. I'll show it your photos!
+> Nu vliegt BepiColombo hier. Ik laat hem jouw foto's zien!
+Take a break, or go on? Both are fine.
+> Even pauze, of verder? Het mag allebei.
+The Sun already shines there. Try the dark part!
+> Daar schijnt de zon al. Probeer het donkere stuk!
+Venera is right. All I saw of Venus was clouds!
+> Venera heeft gelijk. Ik zag van Venus alleen maar wolken!
+Curiosity saw Mercury cross the Sun.
+> Curiosity zag Mercurius voor de zon langs gaan.
+So I never saw what's in that dark hole.
+> Dus heb ik nooit gezien wat er in dat donkere gat zit.
+From Mars it's a dot!
+> Vanaf Mars is het een stipje!
+It wasn't a star. It was a flake of my own paint!
+> Het was geen ster. Het was een schilfer van mijn eigen verf!
+One day my star started moving. So I followed it.
+> Op een dag begon mijn ster te bewegen. Dus ging ik erachteraan.
+Phew! In the dark it freezes again.
+> Pfoe! In het donker bevriest het weer.
+My gas for steering ran low. So I sailed on sunlight.
+> Mijn gas om te sturen raakte op. Dus zeilde ik op zonlicht.
+Hi there! Can't stop, I'm only passing by!
+> Hallo daar! Ik kan niet stoppen, ik kom alleen even langs!
+The Sun can't get in there. Shall we help it?
+> De zon kan er niet bij. Zullen we haar helpen?
+It's a long way out. Say hi from me!
+> Het is nog ver. Doe ze de groeten van mij!
+Hey, that's hot! Good thing I brought a parasol!
+> Hé, dat is heet! Gelukkig heb ik een parasol bij me!
+White? That's ice! Here, so close to the Sun!
+> Wit? Dat is ijs! En dat zo dicht bij de zon!
+Juno used my trick with Earth, to get to Jupiter.
+> Juno deed mijn truc met de aarde, om bij Jupiter te komen.
+Take my mirror. I always use it for my hair!
+> Neem mijn spiegel. Die gebruik ik altijd voor mijn haar!
+So a mistake is not the end of a trip.
+> Dus na een foutje is je reis nog niet voorbij.
+That's no star. That's my own flake of paint!
+> Dat is geen ster. Dat is mijn eigen verfschilfer!
+There's no wind here, so that track just stays.
+> Hier waait het niet, dus dat spoor blijft gewoon liggen.
+Mariner followed a flake of paint. It still got here!
+> Mariner volgde een schilfer verf. En toch kwam hij hier!
+It's 430 degrees in the Sun. At night, minus 180!
+> In de zon is het 430 graden. 's Nachts min 180!
+Three photos! Now I know what was in the dark.
+> Drie foto's! Nu weet ik wat er in het donker zat.
+The light pushed on my wings, softly, all the time.
+> Het licht duwde tegen mijn vleugels, zachtjes, de hele tijd.
+Remember that trick!
+> Onthoud die truc!
+Three visits, and every time the same side was lit!
+> Drie keer langs, en steeds was dezelfde kant verlicht!
+You caught some sunlight! Shine it into the dark.
+> Je hebt zonlicht gevangen! Schijn ermee in het donker.
+Out here I find my way by looking at one star.
+> Hier vind ik de weg door naar één ster te kijken.
+It turns to steam! Quick, shine somewhere else!
+> Het verdampt! Snel, schijn ergens anders!
+That way I saw Mercury three times.
+> Zo zag ik Mercurius drie keer.
+A rock rolled down here. Look at its track!
+> Hier rolde een steen naar beneden. Kijk, zijn spoor!
+Venus pulled me along and swung me over here.
+> Venus trok me mee en slingerde me hierheen.
+Something twinkles down there. Shine on it!
+> Daar beneden glinstert iets. Schijn erop!
+The Sun never gets in there. So it's always ice cold.
+> De zon komt daar nooit. Dus is het er altijd ijskoud.
+See that blue dot? That is Earth. And its little Moon!
+> Zie je die blauwe stip? Dat is de aarde. Met de maan!
+It stops! Is it shy?
+> Hij stopt! Is hij verlegen?
+It goes back down! Was that you?
+> Hij gaat weer onder! Deed jij dat?
+Mercury flies so fast now that the Sun seems to go back.
+> Mercurius vliegt nu zo snel dat de zon terug lijkt te gaan.
+The Sun now stays up for three months. Did you bring sunscreen?
+> De zon blijft nu drie maanden op. Heb je zonnebrand bij je?
+An apple! But there is no air here. Watch its skin.
+> Een appel! Maar hier is geen lucht. Let op zijn schil.
+The longest cliff here is almost a thousand kilometres. What a wrinkle!
+> Het langste klif hier is bijna duizend kilometer lang. Wat een rimpel!
+Mercury did that too. It cooled, shrank, and got wrinkles.
+> Dat deed Mercurius ook. Hij koelde af, kromp en kreeg rimpels.
+This cliff is a wrinkle. Scientists think it still shrinks!
+> Dit klif is een rimpel. Geleerden denken: Mercurius krimpt nog steeds!
+Make a funny shadow! Three, two, one...
+> Maak een gekke schaduw! Drie, twee, één...
+Now we wait a hundred thousand years. Very fast!
+> Nu wachten we honderdduizend jaar. Heel snel!
+Step aside! The Sun ate the ground, but not your shadow.
+> Stap opzij! De zon at de grond op, maar niet je schaduw.
+Something in this rock turns into gas, scientists think.
+> Iets in deze steen verandert in gas, denken geleerden.
+So the ground gets holes. We know them only from Mercury!
+> Zo krijgt de grond gaten. Die kennen we alleen van Mercurius!
+It writes! Draw something on the light stone.
+> Hij schrijft! Teken iets op de lichte steen.
+All clean! Room for a new drawing.
+> Helemaal schoon! Plek voor een nieuwe tekening.
+This is probably graphite, just like in your pencil.
+> Dit is waarschijnlijk grafiet, net als in je potlood.
+No wind, no rain. What you draw here stays for ages.
+> Geen wind, geen regen. Wat je hier tekent, blijft heel lang staan.
+Craters here are named after artists. Rembrandt has one too!
+> Kraters heten hier naar kunstenaars. Rembrandt heeft er ook een!
+Wow, a space rock! New holes are white, old ones turn grey.
+> Wauw, een ruimtesteen! Nieuwe gaten zijn wit, oude worden grijs.
+MESSENGER made that hole, when its fuel was gone.
+> MESSENGER maakte dat gat, toen zijn brandstof op was.
+But first it took photos of all of Mercury. For four years!
+> Maar eerst maakte hij foto's van heel Mercurius. Vier jaar lang!
+Five places in one morning! A morning here takes six weeks.
+> Vijf plekken op één ochtend! Een ochtend duurt hier zes weken.
+
+# ---- What they say: River ----
+Beeps? My wheels write beeps in the sand. Dots and dashes!
+> Piepjes? Mijn wielen schrijven piepjes in het zand. Punten en strepen!
+After one year here, I hummed Happy Birthday. To myself.
+> Na één jaar hier neuriede ik Happy Birthday. Voor mezelf.
+Look at the Sun. On Mars, the evening is blue!
+> Kijk naar de zon. Op Mars is de avond blauw!
+It boils, but it is ice cold!
+> Het kookt, maar het is ijskoud!
+Its wheel prints dots and stripes. Are those beeps?
+> Haar wiel drukt punten en strepen af. Zijn dat piepjes?
+Did you feel that? Hardly! The air here is very thin.
+> Voelde je dat? Nauwelijks! De lucht is hier heel dun.
+The ground gets warm, the air goes up, and starts to spin.
+> De grond wordt warm, de lucht stijgt op en begint te draaien.
+Yes! The longer they roll, the rounder they get.
+> Ja! Hoe langer ze rollen, hoe ronder ze worden.
+Sharp corners! These broke off close by.
+> Scherpe randen! Deze braken hier vlakbij af.
+They rolled a bit. Look for even rounder ones!
+> Die rolden een stukje. Zoek nog rondere!
+More river stones! Point at them, and I clean them.
+> Nog meer rivierstenen! Wijs ernaar, dan maak ik ze schoon.
+Which pebbles rolled the farthest?
+> Welke kiezels rolden het verst?
+So this water came from far away, down from the mountains.
+> Dit water kwam dus van ver, uit de bergen.
+As round as eggs!
+> Zo rond als eieren!
+Ouch! Sharp corners.
+> Au! Scherpe randen.
+The corners are a bit round.
+> De randen zijn een beetje rond.
+And there it goes! But where did all that water end up?
+> En daar gaat hij! Maar waar bleef al dat water?
+Point at Curiosity for its story, or go back to space.
+> Wijs naar Curiosity voor haar verhaal, of ga terug de ruimte in.
+You have seen everything here. You are a real explorer!
+> Je hebt hier alles gezien. Je bent een echte ontdekker!
+A girl from Kansas gave me my name. She was twelve.
+> Een meisje uit Kansas bedacht mijn naam. Ze was twaalf.
+The air here is too thin. Water boils, freezes and is gone.
+> De lucht is hier te dun. Water kookt, bevriest en is weg.
+It's a good name. I stop for every stone.
+> Het is een goede naam: nieuwsgierigheid. Ik stop bij elke steen.
+Oh! A visitor! Do you want to see a rock?
+> O! Bezoek! Wil je een steen zien?
+Shall we help Curiosity find the lost river?
+> Zullen we Curiosity helpen de verdwenen rivier te vinden?
+It fell from space, and it is made of iron!
+> Hij viel uit de ruimte, en hij is van ijzer!
+Curiosity found one like this. It was two metres wide!
+> Curiosity vond er ook zo een. Hij was twee meter breed!
+Slanting layers again. That was a dune, made by wind.
+> Weer schuine laagjes. Dat was een duin, gemaakt door de wind.
+Yes! Mud sinks slowly in still water, layer on layer.
+> Ja! Modder zakt langzaam in stil water, laagje op laagje.
+Pebbles are heavy. The river dropped them before the lake.
+> Kiezels zijn zwaar. De rivier liet ze vallen vóór het meer.
+The river stops here. What was this place? Let's clean stones!
+> Hier stopt de rivier. Wat was dit voor plek? Stenen poetsen!
+Which one is mud from a quiet lake?
+> Welke is modder uit een stil meer?
+Wait, I drill a hole. Red outside, but grey inside!
+> Wacht, ik boor een gaatje. Rood vanbuiten, maar grijs vanbinnen!
+Slanting layers. I know that one!
+> Schuine laagjes. Die ken ik!
+So thin and flat! Like the pages of a book.
+> Zo dun en plat! Net de bladzijden van een boek.
+Round pebbles again!
+> Weer ronde kiezels!
+We found it. There was a big lake in this crater!
+> We hebben het gevonden. In deze krater lag een groot meer!
+That is fine. Point at me when you want to go on.
+> Dat is goed. Wijs naar mij als je verder wilt.
+Mars is big! Look all around, and point at what you like.
+> Mars is groot! Kijk goed rond, en wijs naar wat je leuk vindt.
+Look, the river and the lake! We found them together.
+> Kijk, de rivier en het meer! Die hebben we samen gevonden.
+Stones fly twice as far here! Mars pulls less.
+> Stenen vliegen hier twee keer zo ver! Mars trekt minder hard.
+See that long curve down there? What made that? Ask Curiosity!
+> Zie je die lange bocht? Wat zou die gemaakt hebben? Vraag Curiosity!
+I follow a river that got lost. Only its stones are left.
+> Ik volg een rivier die verdwaald is. Alleen zijn stenen liggen er nog.
+It is Morse code for J P L, where they built it.
+> Het is morsecode voor J P L. Daar hebben ze haar gebouwd.
+This mug has cold water in it. Take it and watch!
+> In deze beker zit koud water. Pak hem en let op!
+Before I left, she wrote her own name on me.
+> Voor ik vertrok, schreef ze haar eigen naam op mij.
+The wind still moves it. A satellite saw that from space!
+> De wind beweegt hem nog steeds. Een satelliet zag dat uit de ruimte!
+It is wider than a bus is long. Curiosity was heavy!
+> Hij is breder dan een bus lang is. Curiosity was zwaar!
+One of my tools is Russian. It looks for water underground.
+> Een van mijn instrumenten is Russisch. Het zoekt water onder de grond.
+Tell Sputnik: I came after you, and I'm still driving.
+> Zeg tegen Spoetnik: ik kwam na jou, en ik rij nog steeds.
+You found my river! This is my own stamp.
+> Je hebt mijn rivier gevonden! Dit is mijn eigen stempel.
+Those holes were gas bubbles. This was hot lava!
+> Die gaatjes waren gasbellen. Dit was hete lava!
+Wind blew this sand into a dune. No water needed.
+> De wind blies dit zand tot een duin. Zonder water.
+Yes! Rolling in water makes stones round.
+> Ja! Stenen die in water rollen, worden rond.
+Three dusty stones! Point at one. I blow off the dust.
+> Drie stoffige stenen! Wijs er een aan. Ik blaas het stof eraf.
+Which one did water make?
+> Welke is door water gemaakt?
+They are too heavy for the wind. A river rolled them.
+> Ze zijn te zwaar voor de wind. Een rivier heeft ze gerold.
+Little holes, everywhere. Like a sponge!
+> Gaatjes, overal. Net een spons!
+Slanting layers of sand. Pretty!
+> Schuine laagjes zand. Mooi!
+Pebbles! Round ones, stuck together.
+> Kiezels! Ronde, aan elkaar geplakt.
+Look! More than three billion years ago, a river ran here.
+> Kijk! Meer dan drie miljard jaar geleden stroomde hier een rivier.
+Mars did have rivers, long ago.
+> Er waren wél rivieren op Mars, lang geleden.
+Nobody was here to sing along. So thanks for coming!
+> Er was niemand om mee te zingen. Dus fijn dat je er bent!
+Venera speaks Russian. Ask if there is any water on Venus!
+> Venera spreekt Russisch. Vraag eens of er water is op Venus!
+So no rivers now. But long ago? Let's ask Curiosity!
+> Nu dus geen rivieren. Maar lang geleden? Vraag het aan Curiosity!
+
+# ---- What they say: Shout ----
+Tell Sputnik: I came after you, and I'm still going.
+> Zeg tegen Spoetnik: ik kwam na jou, en ik ben nog steeds onderweg.
+I looked away from Earth. Only a tiny bit.
+> Ik keek weg van de aarde. Maar een heel klein beetje.
+And I turned back. G'day, Earth! I'm still here.
+> En ik draaide terug. G'day, aarde! Ik ben er nog.
+Now you both come along. For a billion years!
+> Nu reizen jullie allebei mee. Een miljard jaar lang!
+On my record a boy of six says hello, from all children.
+> Op mijn plaat zegt een jongen van zes hallo, namens alle kinderen.
+Voyager! Hello!
+> Voyager! Hallo!
+Voyager got a bit colder. That changes the note!
+> Voyager werd een beetje kouder. Dan verandert de toon!
+So a big dish in Australia shouted, as loud as it could.
+> Dus schreeuwde een grote schotel in Australië, zo hard hij kon.
+You take my greeting home. May I take your hand along?
+> Neem jij mijn groet mee naar huis? Mag ik dan jouw hand meenemen?
+Zdravstvuyte! Take it home for me, will you?
+> Zdravstvuyte! Neem je die voor me mee naar huis?
+I carry greetings in 55 languages. This one is for Sputnik.
+> Ik heb groeten bij me in 55 talen. Deze is voor Spoetnik.
+There you are! I told you it was far.
+> Daar ben je! Ik zei toch dat het ver was.
+That was for mosquitoes. Lower!
+> Die was voor muggen. Lager!
+That shout took more than 18 hours to reach me.
+> Die schreeuw was meer dan 18 uur naar mij onderweg.
+You be the dish! I'll look away, and you call me.
+> Jij bent de schotel! Ik kijk weg, en jij roept me.
+It lights up! Hold still!
+> Hij licht op! Hou vast!
+That was for whales. Higher!
+> Die was voor walvissen. Hoger!
+Me too? Really?
+> Ik ook? Echt?
+Go home now. Somebody has been waiting since 1957.
+> Ga nu naar huis. Daar wacht iemand al sinds 1957.
+So far away is not the same as gone.
+> Zo ver weg is dus iets anders dan weg.
+Once more? I'm looking away!
+> Nog een keer? Ik kijk weg!
+Only one dish on Earth can still call me.
+> Er is nog maar één schotel op aarde die mij kan roepen.
+I hear only one note. When I light up, you have it.
+> Ik hoor maar één toon. Als ik oplicht, heb je hem.
+Pardon? Was that the wind?
+> Pardon? Was dat de wind?
+Then it was quiet. For two weeks we missed each other.
+> Toen was het stil. Twee weken lang misten we elkaar.
+Put it on the back. There is still room.
+> Leg hem op de achterkant. Daar is nog plaats.
+Two weeks of silence, and Voyager came back.
+> Twee weken stilte, en Voyager kwam terug.
+Point at the handle and slide it up and down.
+> Wijs naar de hendel en schuif hem omhoog en omlaag.
+Is somebody there? Speak up!
+> Is daar iemand? Praat eens harder!
+One more note, and then all three at once!
+> Nog één toon, en dan alle drie tegelijk!
+Too soft. The dish had radio, but we have the wind!
+> Te zacht. De schotel had radio, maar wij hebben de wind!
+Twice a week they look for my note. Just like you!
+> Twee keer per week zoeken ze mijn toon. Net als jij!
+In 2023 I got a wrong instruction from home.
+> In 2023 kreeg ik van thuis een verkeerde opdracht.
+
+# ---- What they say: SlowHello ----
+Oops, I jumped again. Once more!
+> Oeps, ik sprong weer op. Nog een keer!
+Another photo? Here comes my light!
+> Nog een foto? Daar komt mijn licht!
+Tell Sputnik: I came after you, and people still beep.
+> Zeg tegen Spoetnik: ik kwam na jou, en mensen piepen nog steeds.
+Ha! How many arms do we have?
+> Ha! Hoeveel armen hebben wij?
+They all sent the same beeps, very slowly: H, I.
+> Ze stuurden allemaal dezelfde piepjes, heel langzaam: H, I.
+I'll try it with my eyes closed.
+> Ik probeer het met mijn ogen dicht.
+My first real holiday photo!
+> Mijn eerste echte vakantiefoto!
+Jupiter hid behind clouds. Juno, the goddess, looked right through them.
+> Jupiter verstopte zich achter wolken. De godin Juno keek erdoorheen.
+Is that me? I look like chewing gum!
+> Ben ik dat? Ik lijk wel kauwgom!
+And I picked it up! Nobody had done that before.
+> En ik ving het op! Dat had nog nooit iemand gedaan.
+The radiation here ruined my photos. So they turned up my heater!
+> De straling verpestte mijn foto's. Dus zetten ze mijn kachel hoger!
+Howdy! Don't mind me, I never stop turning.
+> Howdy! Let maar niet op mij, ik draai altijd rondjes.
+It took a while, but I could see again. Just in time!
+> Het duurde even, maar ik kon weer zien. Net op tijd!
+Curiosity and I left from the same launch pad, in 2011.
+> Curiosity en ik vertrokken van hetzelfde platform, in 2011.
+You moved! Every strip is another moment.
+> Je bewoog! Elke strook is een ander moment.
+I've never had a real holiday photo!
+> Ik heb nog nooit een echte vakantiefoto gehad!
+Ask Cassini how deep they go on Saturn.
+> Vraag Cassini hoe diep ze gaan op Saturnus.
+Here I come. Nobody move!
+> Daar kom ik. Niemand bewegen!
+On my way here I flew past Earth one more time.
+> Op weg hierheen vloog ik nog één keer langs de aarde.
+Juno, will you take a photo of us?
+> Juno, wil jij een foto van ons maken?
+I'll radio them home. That takes 45 minutes!
+> Ik stuur ze per radio naar huis. Dat duurt 45 minuten!
+People with radios wanted to say hi to me.
+> Mensen met radio's wilden me gedag zeggen.
+My light comes past you once. Hold still!
+> Mijn licht komt één keer langs. Hou stil!
+Sure! I turn around, and take it strip by strip.
+> Tuurlijk! Ik draai rond, en maak hem strook voor strook.
+That was the thunder. Will you hold my hand?
+> Dat was de donder. Hou je mijn hand vast?
+Mariner's trick? Yes! Earth gave me a swing, in 2013.
+> De truc van Mariner? Ja! De aarde gaf me een zwaai, in 2013.
+Look! That's you, and that's me. At Jupiter!
+> Kijk! Dat ben jij, en dat ben ik. Bij Jupiter!
+One more? Now wave to everybody at home!
+> Nog eentje? Zwaai nu naar iedereen thuis!
+The winds here go about 3,000 kilometres deep.
+> De winden gaan hier zo'n 3.000 kilometer diep.
+Imagine that. The whole world, saying one little word.
+> Stel je voor. De hele wereld zei samen één klein woordje.
+This time you moved! Once more?
+> Deze keer bewoog jij! Nog eens?
+
+# ---- What they say: Suitcase ----
+Thick air holds the heat, like a blanket around the planet.
+> Dikke lucht houdt de warmte vast, als een deken om de planeet.
+Tell Sputnik: we came after you, and we landed on Venus.
+> Zeg tegen Spoetnik: wij kwamen na jou, en we zijn op Venus geland.
+Can you pack my suitcase as well as they did?
+> Kun jij mijn koffer net zo goed inpakken als zij?
+That beep! I know it. We come from the same country.
+> Dat gepiep! Dat ken ik. Wij komen uit hetzelfde land.
+Long ago, people really believed it.
+> Lang geleden dachten mensen dat echt.
+That is 32! Nobody expected more.
+> Dat zijn er 32! Meer verwachtte niemand.
+They built me for 32 minutes. I lasted two hours!
+> Ze bouwden me voor 32 minuten. Ik hield het twee uur vol!
+We each wore a cap over our eye.
+> We droegen allebei een kapje over ons oog.
+Pick three things for me.
+> Kies drie dingen voor mij.
+No air there, only bright Sun. Pick two things for that.
+> Daar is geen lucht, alleen felle zon. Kies er twee dingen voor.
+It flies on ordinary air from home! Venus has much heavier air.
+> Hij vliegt op gewone lucht van thuis! Die van Venus is veel zwaarder.
+See the white one? The first balloon on another planet, in 1985!
+> Zie je die witte? De eerste ballon op een andere planeet, in 1985!
+Oof! The air here pushes 89 times as hard as on Earth.
+> Oef! De lucht duwt hier 89 keer zo hard als op aarde.
+My twin dropped its cap, then reached down to test the ground.
+> Mijn tweelingzus liet haar kapje vallen, en voelde toen aan de grond.
+From now on I look first. Then I talk.
+> Vanaf nu kijk ik eerst. En dan pas praat ik.
+Five places, and nobody melted! You are a real explorer.
+> Vijf plekken, en niemand is gesmolten! Je bent een echte ontdekker.
+Here I go. Watch the clock!
+> Daar ga ik. Let op de klok!
+What helps against hot air on all sides?
+> Wat helpt tegen hete lucht van alle kanten?
+So we know exactly how hard a cap is.
+> Dus we weten precies hoe hard een kapje is.
+This rocket is made of lead. Take it and hold it out.
+> Deze raket is van lood. Pak hem en hou hem voor je.
+There is more to see here. Look all around!
+> Er is hier nog meer te zien. Kijk goed rond!
+Mariner 10 flew over my clouds and never saw the ground.
+> Mariner 10 vloog over mijn wolken en zag nooit de grond.
+Lead melts at 327 °C. Here it is 464, day and night!
+> Lood smelt bij 327 °C. Hier is het 464, dag en nacht!
+Mercury: 430 °C by day, and no air at all.
+> Mercurius: overdag 430 °C, en helemaal geen lucht.
+That soaks up the sunlight. Something has to keep it off.
+> Die zuigt het zonlicht op. Iets moet het juist tegenhouden.
+Mariner 10 took a parasol to Mercury too.
+> Mariner 10 nam ook een parasol mee naar Mercurius.
+There is no air there. A fan has nothing to blow!
+> Daar is geen lucht. Een ventilator heeft niets om te blazen!
+That helps until it melts. The Sun keeps shining.
+> Dat helpt tot het smelt. De zon blijft schijnen.
+Too heavy! There is no air there, so nothing pushes.
+> Te zwaar! Daar is geen lucht, dus er duwt niets.
+Yes! Without hot air around you, shade really helps.
+> Ja! Zonder hete lucht om je heen helpt schaduw echt.
+One more? My friend flies to Mercury, close to the Sun.
+> Nog eentje? Mijn vriend vliegt naar Mercurius, dicht bij de zon.
+Go to Mercury. Say hi from under the clouds.
+> Ga naar Mercurius. Doe de groeten van onder de wolken.
+Curiosity asks for water? Here? It is hotter than an oven!
+> Vraagt Curiosity om water? Hier? Het is heter dan in een oven!
+And what did that arm press on? Its own cap!
+> En waar drukte die arm op? Op haar eigen kapje!
+This lava is as thick as batter, so it becomes round.
+> Deze lava is zo dik als beslag, dus wordt hij rond.
+The real ones are 25 kilometres wide! Who has that much syrup?
+> De echte zijn 25 kilometer breed! Wie heeft er zoveel stroop?
+Privet! That is how we say hi in Russian.
+> Privet! Zo zeggen wij hoi in het Russisch.
+Little Sputnik asks: did anybody come after me?
+> De kleine Spoetnik vraagt: is er na mij nog iemand gekomen?
+This isn't ice. Scientists think it's metal that freezes up here.
+> Dit is geen ijs. Het is waarschijnlijk metaal dat hierboven bevriest.
+A snowman that never melts! It will wait for you.
+> Een sneeuwpop die nooit smelt! Hij wacht op je.
+You are a real packer. My stamp is for you!
+> Jij kunt echt inpakken. Mijn stempel is voor jou!
+Curiosity drilled old mud. My stone was once melted!
+> Curiosity boorde in oude modder. Mijn steen was ooit gesmolten!
+So close! Try something else.
+> Bijna! Probeer iets anders.
+Try something else.
+> Probeer iets anders.
+A strong ball, a thick blanket and a cold start.
+> Een sterke bol, een dikke deken en een koude start.
+What keeps the sunlight off?
+> Wat houdt het zonlicht tegen?
+Venera needs something strong around it.
+> Venera heeft iets sterks om zich heen nodig.
+Three is all I can carry! Give one back first.
+> Drie is alles wat ik kan dragen! Geef er eerst een terug.
+Two is all it can carry! Give one back first.
+> Meer dan twee gaat niet! Geef er eerst een terug.
+I have a twin. Venera 14 landed four days after me.
+> Ik heb een tweelingzus. Venera 14 landde vier dagen na mij.
+It wants to feel how hard Venus is. But that's its cap!
+> Ze wil voelen hoe hard Venus is. Maar dat is haar kapje!
+It landed four days after Venera 13, and worked for 57 minutes.
+> Ze landde vier dagen na Venera 13, en werkte 57 minuten.
+Phew! That fan blows hot air at me, like an oven.
+> Pfoe! Die ventilator blaast hete lucht op me, als een oven.
+Gold foil only works in space. Here the hot air touches it.
+> Goudfolie werkt alleen in de ruimte. Hier komt de hete lucht erbij.
+The heat comes from the air on all sides, not the Sun.
+> De hitte komt van de lucht om me heen, niet van de zon.
+In 1991 a volcano on Venus changed its shape. It was awake!
+> In 1991 veranderde een vulkaan op Venus van vorm. Hij was wakker!
+Somebody only noticed in 2023, in very old pictures. Always look twice!
+> Iemand zag dat pas in 2023, op oude foto's. Kijk altijd twee keer!
+Curiosity asks: is there any water here?
+> Curiosity vraagt: is hier water?
+Why? Let's ask Venera 13.
+> Waarom? Dat vragen we aan Venera 13.
+I had microphones. Do you know what I heard? Wind.
+> Ik had microfoons. Weet je wat ik hoorde? Wind.
+Two hours and seven minutes! Just like in 1982.
+> Twee uur en zeven minuten! Net als in 1982.
+Oh. Hotter than an oven. My poster was wrong.
+> O. Heter dan een oven. Mijn poster had het mis.
+
+# ---- To a planet, and why not yet ----
+Let's go to Earth!
+> Op naar de aarde!
+Let's go to Mars!
+> Op naar Mars!
+Let's go to Venus!
+> Op naar Venus!
+Let's go to Mercury!
+> Op naar Mercurius!
+Let's go to Jupiter!
+> Op naar Jupiter!
+Let's go to Saturn!
+> Op naar Saturnus!
+Let's go to Uranus!
+> Op naar Uranus!
+Let's go to Neptune!
+> Op naar Neptunus!
+Earth comes later. First we fly to Mars!
+> De aarde komt later. Eerst vliegen we naar Mars!
+Earth comes later. First we fly to Venus!
+> De aarde komt later. Eerst vliegen we naar Venus!
+Earth comes later. First we fly to Mercury!
+> De aarde komt later. Eerst vliegen we naar Mercurius!
+Earth comes later. First we fly to Jupiter!
+> De aarde komt later. Eerst vliegen we naar Jupiter!
+Earth comes later. First we fly to Saturn!
+> De aarde komt later. Eerst vliegen we naar Saturnus!
+Earth comes later. First we fly to Uranus!
+> De aarde komt later. Eerst vliegen we naar Uranus!
+Earth comes later. First we fly to Neptune!
+> De aarde komt later. Eerst vliegen we naar Neptunus!
+Mars comes later. First we fly to Earth!
+> Mars komt later. Eerst vliegen we naar de aarde!
+Mars comes later. First we fly to Venus!
+> Mars komt later. Eerst vliegen we naar Venus!
+Mars comes later. First we fly to Mercury!
+> Mars komt later. Eerst vliegen we naar Mercurius!
+Mars comes later. First we fly to Jupiter!
+> Mars komt later. Eerst vliegen we naar Jupiter!
+Mars comes later. First we fly to Saturn!
+> Mars komt later. Eerst vliegen we naar Saturnus!
+Mars comes later. First we fly to Uranus!
+> Mars komt later. Eerst vliegen we naar Uranus!
+Mars comes later. First we fly to Neptune!
+> Mars komt later. Eerst vliegen we naar Neptunus!
+Venus comes later. First we fly to Earth!
+> Venus komt later. Eerst vliegen we naar de aarde!
+Venus comes later. First we fly to Mars!
+> Venus komt later. Eerst vliegen we naar Mars!
+Venus comes later. First we fly to Mercury!
+> Venus komt later. Eerst vliegen we naar Mercurius!
+Venus comes later. First we fly to Jupiter!
+> Venus komt later. Eerst vliegen we naar Jupiter!
+Venus comes later. First we fly to Saturn!
+> Venus komt later. Eerst vliegen we naar Saturnus!
+Venus comes later. First we fly to Uranus!
+> Venus komt later. Eerst vliegen we naar Uranus!
+Venus comes later. First we fly to Neptune!
+> Venus komt later. Eerst vliegen we naar Neptunus!
+Mercury comes later. First we fly to Earth!
+> Mercurius komt later. Eerst vliegen we naar de aarde!
+Mercury comes later. First we fly to Mars!
+> Mercurius komt later. Eerst vliegen we naar Mars!
+Mercury comes later. First we fly to Venus!
+> Mercurius komt later. Eerst vliegen we naar Venus!
+Mercury comes later. First we fly to Jupiter!
+> Mercurius komt later. Eerst vliegen we naar Jupiter!
+Mercury comes later. First we fly to Saturn!
+> Mercurius komt later. Eerst vliegen we naar Saturnus!
+Mercury comes later. First we fly to Uranus!
+> Mercurius komt later. Eerst vliegen we naar Uranus!
+Mercury comes later. First we fly to Neptune!
+> Mercurius komt later. Eerst vliegen we naar Neptunus!
+Jupiter comes later. First we fly to Earth!
+> Jupiter komt later. Eerst vliegen we naar de aarde!
+Jupiter comes later. First we fly to Mars!
+> Jupiter komt later. Eerst vliegen we naar Mars!
+Jupiter comes later. First we fly to Venus!
+> Jupiter komt later. Eerst vliegen we naar Venus!
+Jupiter comes later. First we fly to Mercury!
+> Jupiter komt later. Eerst vliegen we naar Mercurius!
+Jupiter comes later. First we fly to Saturn!
+> Jupiter komt later. Eerst vliegen we naar Saturnus!
+Jupiter comes later. First we fly to Uranus!
+> Jupiter komt later. Eerst vliegen we naar Uranus!
+Jupiter comes later. First we fly to Neptune!
+> Jupiter komt later. Eerst vliegen we naar Neptunus!
+Saturn comes later. First we fly to Earth!
+> Saturnus komt later. Eerst vliegen we naar de aarde!
+Saturn comes later. First we fly to Mars!
+> Saturnus komt later. Eerst vliegen we naar Mars!
+Saturn comes later. First we fly to Venus!
+> Saturnus komt later. Eerst vliegen we naar Venus!
+Saturn comes later. First we fly to Mercury!
+> Saturnus komt later. Eerst vliegen we naar Mercurius!
+Saturn comes later. First we fly to Jupiter!
+> Saturnus komt later. Eerst vliegen we naar Jupiter!
+Saturn comes later. First we fly to Uranus!
+> Saturnus komt later. Eerst vliegen we naar Uranus!
+Saturn comes later. First we fly to Neptune!
+> Saturnus komt later. Eerst vliegen we naar Neptunus!
+Uranus comes later. First we fly to Earth!
+> Uranus komt later. Eerst vliegen we naar de aarde!
+Uranus comes later. First we fly to Mars!
+> Uranus komt later. Eerst vliegen we naar Mars!
+Uranus comes later. First we fly to Venus!
+> Uranus komt later. Eerst vliegen we naar Venus!
+Uranus comes later. First we fly to Mercury!
+> Uranus komt later. Eerst vliegen we naar Mercurius!
+Uranus comes later. First we fly to Jupiter!
+> Uranus komt later. Eerst vliegen we naar Jupiter!
+Uranus comes later. First we fly to Saturn!
+> Uranus komt later. Eerst vliegen we naar Saturnus!
+Uranus comes later. First we fly to Neptune!
+> Uranus komt later. Eerst vliegen we naar Neptunus!
+Neptune comes later. First we fly to Earth!
+> Neptunus komt later. Eerst vliegen we naar de aarde!
+Neptune comes later. First we fly to Mars!
+> Neptunus komt later. Eerst vliegen we naar Mars!
+Neptune comes later. First we fly to Venus!
+> Neptunus komt later. Eerst vliegen we naar Venus!
+Neptune comes later. First we fly to Mercury!
+> Neptunus komt later. Eerst vliegen we naar Mercurius!
+Neptune comes later. First we fly to Jupiter!
+> Neptunus komt later. Eerst vliegen we naar Jupiter!
+Neptune comes later. First we fly to Saturn!
+> Neptunus komt later. Eerst vliegen we naar Saturnus!
+Neptune comes later. First we fly to Uranus!
+> Neptunus komt later. Eerst vliegen we naar Uranus!
+Earth first!
+> Eerst de aarde!
+ON EARTH
+> OP AARDE
+Mars first!
+> Eerst Mars!
+ON MARS
+> OP MARS
+Venus first!
+> Eerst Venus!
+ON VENUS
+> OP VENUS
+Mercury first!
+> Eerst Mercurius!
+ON MERCURY
+> OP MERCURIUS
+Jupiter first!
+> Eerst Jupiter!
+ON JUPITER
+> OP JUPITER
+Saturn first!
+> Eerst Saturnus!
+ON SATURN
+> OP SATURNUS
+Uranus first!
+> Eerst Uranus!
+ON URANUS
+> OP URANUS
+Neptune first!
+> Eerst Neptunus!
+ON NEPTUNE
+> OP NEPTUNUS
+
+# ---- Names ----
+Earth
+> Aarde
+Mars
+> Mars
+Venus
+> Venus
+Mercury
+> Mercurius
+Jupiter
+> Jupiter
+Saturn
+> Saturnus
+Uranus
+> Uranus
+Neptune
+> Neptunus
+Sun
+> Zon
+Moon
+> Maan
+Wubbo
+> Wubbo
+WUBBO
+> WUBBO
+Sputnik 1
+> Spoetnik 1
+Curiosity
+> Curiosity
+Venera 13
+> Venera 13
+Mariner 10
+> Mariner 10
+Juno
+> Juno
+Cassini
+> Cassini
+Huygens
+> Huygens
+Cassini and Huygens
+> Cassini en Huygens
+Voyager 2
+> Voyager 2
+SolAR
+> SolAR
+
+# ---- Keys and signs ----
+Land here
+> Land hier
+Not now
+> Niet nu
+Coming soon
+> Binnenkort
+Back to space
+> Naar de ruimte
+Let's go!
+> Op reis!
+SPACE
+> RUIMTE
+Explore
+> Ontdek
+Settings
+> Instellingen
+Start over
+> Opnieuw
+Erase trip?
+> Reis wissen?
+New
+> Nieuw
+Done
+> Klaar
+Back
+> Terug
+Next
+> Verder
+Off
+> Uit
+On
+> Aan
+Nederlands
+> Nederlands
+English
+> English
+WUBBO'S TOURS
+> WUBBO'S REIZEN
+TO EVERY PLANET, AND BACK
+> NAAR ELKE PLANEET, EN TERUG
+PASSPORT
+> PASPOORT
+SolAR TRAVEL
+> SolAR REIZEN
+RING THE BELL
+> DRUK OP DE BEL
+and your travel guide comes up
+> en je reisgids komt tevoorschijn
+SETTINGS
+> INSTELLINGEN
+Sound
+> Geluid
+Controller
+> Controller
+vibration
+> trilt mee
+Darken edges
+> Donkere rand
+while moving
+> bij bewegen
+MARS
+> MARS
+Continue
+> Verder
+To space
+> Naar de ruimte
+Move Sun
+> Verzet de zon
+To the kiosk
+> Naar de kiosk
+IN SPACE
+> IN DE RUIMTE
+AT HOME
+> THUIS
+{0} of {1}
+> {0} van {1}
+
+# ---- Posters ----
+A day
+> Een dag
+A year
+> Een jaar
+Gravity
+> Zwaartekracht
+24 hours
+> 24 uur
+365 days
+> 365 dagen
+100%
+> 100%
+10 hours
+> 10 uur
+12 Earth years
+> 12 aardejaren
+236% of Earth
+> 236% van thuis
+24 h 40 min
+> 24 u 40 min
+687 days
+> 687 dagen
+38% of Earth
+> 38% van thuis
+176 Earth days
+> 176 aardedagen
+88 days
+> 88 dagen
+16 hours
+> 16 uur
+165 Earth years
+> 165 aardejaren
+112% of Earth
+> 112% van thuis
+11 hours
+> 11 uur
+29 Earth years
+> 29 aardejaren
+92% of Earth
+> 92% van thuis
+17 hours
+> 17 uur
+84 Earth years
+> 84 aardejaren
+89% of Earth
+> 89% van thuis
+117 Earth days
+> 117 aardedagen
+225 days
+> 225 dagen
+91% of Earth
+> 91% van thuis
+
+# ---- Places ----
+Big dish
+> Schotel
+Lights
+> Noorderlicht
+Meadow
+> Weide
+Orbit
+> Uitzicht
+Sea floor
+> Zeebodem
+Io's shadow
+> Io's schaduw
+Night side
+> Nachtkant
+Red storm
+> Rode storm
+Io
+> Io
+Europa
+> Europa
+The ocean
+> De oceaan
+The deep
+> De diepte
+North pole
+> Noordpool
+Base camp
+> Basiskamp
+Downstream
+> Verderop
+Dust devil
+> Stofhoos
+High rock
+> Hoge rots
+Parachute
+> Parachute
+River end
+> Riviereinde
+Old rocks
+> Oude rotsen
+Shiny rock
+> Glimsteen
+Crater edge
+> Kraterrand
+Rocky plain
+> Rotsvlakte
+White clouds
+> Witte wolken
+Dark storm
+> Donkere storm
+The gale
+> De orkaan
+The giant
+> De reus
+Triton
+> Triton
+Triton's last day
+> Tritons laatste dag
+The dark
+> Het donker
+Ring gap
+> Ringspleet
+Rings
+> Ringen
+The waves
+> De golven
+Enceladus
+> Enceladus
+Titan
+> Titan
+Iapetus
+> Japetus
+The harp
+> De harp
+Cloud tops
+> Wolkentoppen
+The long day
+> De lange dag
+The big bump
+> De grote botsing
+The diamond sea
+> De diamantzee
+Miranda
+> Miranda
+The other half
+> De andere helft
+High up
+> Hoog boven
+Clouds
+> Wolken
+Drill site
+> Boorplek
+Pancakes
+> Pannenkoeken
+Silver top
+> Zilveren top
+Twin
+> Tweelingzus
+Volcano
+> Vulkaan
+Sunrise
+> Zonsopkomst
+Great Cliff
+> Reuzenklif
+White Crater
+> Witte krater
+Black Wall
+> Zwarte muur
+Crash Site
+> Crashplek
+
+# ---- Passport ----
+Beep, beep!
+> Piep, piep!
+Hello, Sputnik!
+> Hallo, Spoetnik!
+Hello, Venera!
+> Hallo, Venera!
+Passing by!
+> Even langs!
+A river on Mars
+> Rivier op Mars
+Learn more
+> Meer weten
+New
+> Nieuw
+This photo goes with it. There's a story behind it!
+> Deze foto hoort erbij. Er zit een verhaal achter!
+Press it, and I'll show you more.
+> Druk erop, dan laat ik je meer zien.
+Every planet has one. Press Done when you've seen enough.
+> Elke planeet heeft er een. Genoeg gezien? Druk op Klaar.
+It stays right here, in your passport.
+> Hij blijft hier zitten, in je paspoort.
+Your stamp
+> Hier je
+goes here
+> stempel
+Did anybody come after me?
+> Kwam er na mij\nnog iemand?
+Who is out there?
+> Wie is er\ndaarbuiten?
+I'm still driving!
+> Ik rij nog steeds!
+We landed here!
+> Wij landden hier!
+I saw two planets!
+> Ik zag er twee!
+People still beep!
+> Ze piepen nog!
+We came together!
+> Wij kwamen samen!
+Ask me at Neptune!
+> Pas bij Neptunus!
+I'm still going!
+> Nog onderweg!
+We start here!
+> Hier beginnen we!
+Who lives there?
+> Wie woont daar?
+Tell Sputnik!
+> Zeg het Spoetnik!
+Who is next?
+> Wie volgt er?
+EARTH
+> AARDE
+MOON
+> MAAN
+VENUS
+> VENUS
+MERCURY
+> MERCURIUS
+JUPITER
+> JUPITER
+SATURN
+> SATURNUS
+URANUS
+> URANUS
+NEPTUNE
+> NEPTUNUS
+
+# ---- Map ----
+You
+> Jij
+Hold on!
+> Hou je vast!
+We are sailing
+> We varen naar
+to a new place.
+> een nieuwe plek.
+Look around!
+> Kijk rond!
+Somebody is near.
+> Er is iemand vlakbij.
+Find out who!
+> Ontdek wie!
+Help who you met.
+> Help je vriend.
+Then you can go on.
+> Dan kun je verder.
+{0} is done!
+> {0} is klaar!
+Look around, or
+> Kijk nog rond, of
+Press "To space"
+> Druk "Naar de ruimte"
+press "To space".
+> druk "Naar de ruimte".
+for the next trip.
+> voor de volgende reis.
+Next: {0}
+> Nu: {0}
+Look ahead
+> Kijk recht vooruit
+Look behind you
+> Kijk achter je
+Look to your left
+> Kijk naar links
+Look to your right
+> Kijk naar rechts
+and point at it.
+> en wijs ernaar.
+
+# ---- Labels in the games ----
+Little holes
+> Gaatjes
+Slanting layers
+> Schuine laagjes
+Round pebbles
+> Ronde kiezels
+Very round
+> Heel rond
+Sharp corners
+> Scherpe randen
+A bit round
+> Een beetje rond
+Thin, flat layers
+> Dunne laagjes
+Made by a volcano
+> Door een vulkaan
+Made by the wind
+> Door de wind
+Made by a river
+> Door een rivier
+Made by a lake
+> Door een meer
+Rolled very far
+> Heel ver gerold
+Hardly rolled
+> Nauwelijks gerold
+Rolled a bit
+> Een beetje gerold
+Round pebbles show that a river once flowed on Mars.
+> Ronde kiezels: op Mars stroomde ooit een rivier.
+Strong shell
+> Sterke schil
+Thick blanket
+> Dikke deken
+Ice bag
+> IJszak
+Parasol
+> Parasol
+Fan
+> Ventilator
+Gold foil
+> Goudfolie
+Heat comes from all sides
+> Hitte van alle kanten
+It blows hot air
+> Blaast hete lucht
+Only works without air
+> Werkt alleen zonder lucht
+Air from home
+> Lucht van thuis
+
+# ---- Longer pieces ----
+You are the guide!
+> Jij bent de gids!
+Next time <b>Sputnik</b> comes along. It left in 1957 and only knows what people thought then. <b>1.</b> Sputnik says: on Mars you can drink tea outside! <b>2.</b> You point at something that proves how it really is. <b>3.</b> Sputnik gets it? You stamp! That trip is coming soon. Until then you can visit every planet again!
+> De volgende keer gaat <b>Spoetnik</b> mee. Hij vertrok in 1957 en weet alleen wat ze toen dachten.\n\n<b>1.</b> Spoetnik zegt: op Mars kun je buiten thee drinken!\n<b>2.</b> Jij wijst iets aan dat bewijst hoe het echt zit.\n<b>3.</b> Snapt hij het? Jij stempelt!\n\nDie reis komt binnenkort. Tot dan kun je overal nog eens heen!
+Tea on Mars? The water boils and freezes at the same time!
+> Thee op Mars? Het water kookt en bevriest tegelijk!
+The space station circles Earth 16 times a day.
+> Het ruimtestation\ngaat elke dag 16\nkeer om de aarde.
+12 people have walked here.
+> 12 mensen hebben\nhier gelopen.
+Round pebbles show that a river flowed on Mars.
+> Ronde kiezels: op\nMars stroomde ooit\neen rivier.
+Thick air makes Venus the hottest planet.
+> Door dikke lucht is\nVenus de heetste\nplaneet.
+430 °C by day, −180 °C at night.
+> Overdag 430 °C,\n’s nachts −180 °C.
+Juno photographs strip by strip while it turns.
+> Juno draait en\nmaakt een foto,\nstrook voor strook.
+The rings are ice that slowly rains on the planet.
+> De ringen zijn ijs,\ndat heel langzaam\nomlaag regent.
+It is so dark here that one photo takes a long time.
+> Het is hier zo\ndonker dat een foto\nheel lang duurt.
+The wind is faster than sound on Earth.
+> De wind is sneller\ndan het geluid\nop aarde.
+The first satellite
+> De eerste satelliet
+On 4 October 1957 the <b>Soviet Union</b> launched Sputnik 1. It was a shiny metal ball, 58 cm wide. It weighed 84 kilos, as much as a grown man. Something that travels around a planet is called a <b>satellite</b>. The Moon is one too, but nobody built the Moon. Sputnik was the first satellite that people made. Today more than ten thousand of them are at work.
+> Op 4 oktober 1957 lanceerde de <b>Sovjet-Unie</b> Spoetnik 1. Het was een glimmende metalen bal van 58 cm breed. Hij woog 84 kilo, net zoveel als een volwassen man.\n\nIets wat om een planeet draait, heet een <b>satelliet</b>. De maan is er ook een, maar die heeft niemand gebouwd. Spoetnik was de eerste satelliet die mensen maakten. Nu zijn er meer dan tienduizend aan het werk.
+Sputnik in our game, on its first trip around the Earth. The real one had no eyes.
+> Spoetnik in ons spel, op zijn eerste rondje om de aarde. De echte had geen ogen.
+Falling around the Earth
+> Vallen om de aarde heen
+Why doesn't Sputnik fall down? It does fall, all the time! But it also flies very fast: almost 8 kilometres every second. Throw a ball, and it lands a bit further on. Throw harder, and it lands further away. Now climb above the air, and throw so hard that the ground curves away as fast as the ball falls. Then it never lands. It is in <b>orbit</b>.
+> Waarom valt Spoetnik niet naar beneden? Hij valt wel, de hele tijd! Maar hij vliegt ook heel hard: bijna 8 kilometer per seconde.\n\nGooi een bal, en hij landt een stukje verderop. Gooi harder, en hij komt verder. Klim nu tot boven de lucht, en gooi zo hard dat de grond net zo snel wegbuigt als de bal valt. Dan landt hij nooit. Hij is in een <b>baan om de aarde</b>.
+Harder and harder throws from a very high mountain. The sizes are not real.
+> Steeds harder gooien vanaf een heel hoge berg. De maten kloppen niet.
+Why you heard a beep
+> Waarom hij piepte
+Inside Sputnik was a small <b>radio transmitter</b> with batteries. It used only 1 watt, less than a normal lamp. Still, people all over the world heard it on their own radios. The Earth stops most of these radio waves. So you heard Sputnik when it flew above you, and then it went silent. Once around the Earth took 96 minutes.
+> In Spoetnik zat een kleine <b>radiozender</b> met batterijen. Die gebruikte maar 1 watt, minder dan een gewone lamp. Toch hoorden mensen over de hele wereld hem op hun eigen radio.\n\nDe aarde houdt de meeste van die radiogolven tegen. Dus hoorde je Spoetnik als hij boven je vloog, en daarna werd het stil. Een rondje om de aarde duurde 96 minuten.
+The Earth stops most of the radio waves. The sizes are not real.
+> De aarde houdt de meeste radiogolven tegen. De maten kloppen niet.
+Nearly all of it is fuel
+> Bijna alles is brandstof
+The rocket was 29 metres tall and weighed 267 tonnes. More than nine of every ten kilos were fuel and liquid <b>oxygen</b>. Fire needs oxygen, and in space there is no air. So a rocket takes its own oxygen along. An empty tank is only heavy. That is why four parts fell off after two minutes. And all of this was for one ball of 84 kilos.
+> De raket was 29 meter hoog en woog 267 ton. Van elke tien kilo was meer dan negen kilo brandstof en vloeibare <b>zuurstof</b>. Vuur heeft zuurstof nodig, en in de ruimte is geen lucht. Dus neemt een raket zijn eigen zuurstof mee.\n\nEen lege tank is alleen maar zwaar. Daarom vielen er na twee minuten vier delen af. En dat allemaal voor één bal van 84 kilo.
+The rocket as ten blocks: nine are fuel and oxygen. Sputnik is the tiny dot.
+> De raket als tien blokken: negen zijn brandstof en zuurstof. Spoetnik is de stip.
+Why it came down
+> Waarom hij terugviel
+After 22 days the batteries were empty, and the beeps stopped. But Sputnik flew on, 1,440 times around the Earth in all. Even that high there is a tiny bit of air from our <b>atmosphere</b>. It slowed Sputnik down, so it came lower and lower. On 4 January 1958 it dived into thick air. It got so hot that it burned up, like a shooting star.
+> Na 22 dagen waren de batterijen leeg en stopte het gepiep. Maar Spoetnik vloog door, in totaal 1.440 keer om de aarde.\n\nZelfs zo hoog is er nog een heel klein beetje lucht van onze <b>dampkring</b>. Die remde Spoetnik af, dus kwam hij steeds lager. Op 4 januari 1958 dook hij in dikke lucht. Hij werd zo heet dat hij verbrandde, als een vallende ster.
+Every time around, it flew a little lower. The sizes are not real.
+> Elk rondje vloog hij een beetje lager. De maten kloppen niet.
+Our game is not exactly like 1957. Sputnik crosses our sky in 40 seconds, but the real one took a few minutes. You found it with an antenna in one hand. A good antenna for these waves was about 7 metres long. And nobody could stand as close to the rocket as you did. The heat and the noise are deadly there.
+> Ons spel is niet precies zoals 1957. Bij ons vliegt Spoetnik in 40 seconden over, maar de echte deed daar een paar minuten over. Jij vond hem met een antenne in één hand. Een goede antenne voor deze golven was ongeveer 7 meter lang.\n\nEn niemand kon zo dicht bij de raket staan als jij. De hitte en het lawaai zijn daar dodelijk.
+The antenna in our game and a real one, drawn at the same scale.
+> De antenne in ons spel en een echte, op dezelfde schaal getekend.
+Throw a ball straight ahead, first softly and then harder. Always let go at the same height. Where does it land each time? On a clear evening, look for the <b>space station</b>. It is a bright dot that doesn't blink, and it crosses the sky in a few minutes. Ask a grown-up to search for Spot the Station. There, NASA tells you when it comes.
+> Gooi een bal recht vooruit, eerst zacht en dan harder. Laat hem steeds op dezelfde hoogte los. Waar landt hij elke keer?\n\nZoek op een heldere avond het <b>ruimtestation</b>. Het is een felle stip die niet knippert, en die in een paar minuten overvliegt. Vraag een volwassene om Spot the Station te zoeken. Daar vertelt NASA wanneer het komt.
+The space station flies over, just after sunset.
+> Het ruimtestation vliegt over, vlak na zonsondergang.
+The hottest planet
+> De heetste planeet
+On 1 March 1982 the lander <b>Venera 13</b> came down on Venus. It was sent by the Soviet Union. On average it is 464 degrees there: hotter than an oven, and hot enough to melt lead. That is strange. Mercury is much closer to the Sun, but Venus is hotter. And on Venus, the night is just as hot as the day. So it can't only be the Sun.
+> Op 1 maart 1982 kwam de lander <b>Venera 13</b> neer op Venus. Hij was gestuurd door de Sovjet-Unie. Gemiddeld is het daar 464 graden: heter dan een oven, en heet genoeg om lood te smelten.\n\nDat is vreemd. Mercurius staat veel dichter bij de zon, maar Venus is heter. En op Venus is de nacht net zo heet als de dag. Het kan dus niet alleen de zon zijn.
+Venera 13 in our game. It greets you on the rocks of Venus.
+> Venera 13 in ons spel. Hij groet je op de rotsen van Venus.
+A blanket of air
+> Een deken van lucht
+Sunlight warms the ground of Venus. The ground gives off that warmth again, but it can hardly get away. The air is nearly all <b>carbon dioxide</b>, and that gas holds on to warmth. This is called the <b>greenhouse effect</b>. Earth has it too, and we need it: without it, most of our water would be ice. But Venus has far too much of it.
+> Zonlicht verwarmt de grond van Venus. De grond geeft die warmte weer af, maar ze kan bijna niet weg. De lucht is bijna helemaal <b>koolstofdioxide</b>, en dat gas houdt warmte vast.\n\nDat heet het <b>broeikaseffect</b>. De aarde heeft het ook, en we hebben het nodig: anders was het meeste water hier ijs. Maar Venus heeft er veel te veel van.
+Sunlight gets in, but most of the warmth stays under the thick air.
+> Zonlicht komt erin, maar de meeste warmte blijft onder de dikke lucht.
+Air that crushes
+> Lucht die plet
+Air weighs something. All the air above you presses on you, but you are used to it. That is <b>air pressure</b>. Venus has so much air that it presses about 90 times as hard. To feel that on Earth, you would have to dive almost 900 metres deep into the sea. No diver has ever been that deep. Two Eiffel Towers on top of each other would still be under water.
+> Lucht weegt iets. Alle lucht boven je drukt op je, maar daar ben je aan gewend. Dat heet <b>luchtdruk</b>. Venus heeft zo veel lucht dat die ongeveer 90 keer zo hard drukt.\n\nOm dat op aarde te voelen, moet je bijna 900 meter diep de zee in duiken. Zo diep is nog nooit een duiker geweest. Twee Eiffeltorens op elkaar zouden daar nog onder water staan.
+The Eiffel Tower in the sea, at the right scale. The diver and Venera are too large.
+> De Eiffeltoren in zee, op schaal. De duiker en Venera zijn te groot getekend.
+Packed for an oven
+> Ingepakt voor een oven
+How do you stay cool in an oven? With a strong metal ball against the pressure, and a thick layer of <b>insulation</b> around it. That keeps the heat out, like a thermos flask. And with a cold start. Landers like this one were cooled to 10 degrees below zero before they went down. Venera 13 had to last 32 minutes. It worked for 127!
+> Hoe blijf je koel in een oven? Met een sterke metalen bal tegen de druk, en een dikke laag <b>isolatie</b> eromheen. Die houdt de hitte buiten, net als een thermosfles.\n\nEn met een koude start. Zulke landers werden gekoeld tot 10 graden onder nul voordat ze naar beneden gingen. Venera 13 moest 32 minuten volhouden. Hij werkte er 127!
+A lander, cut open: a strong, cold ball with a thick blanket around it.
+> Een lander, opengesneden: een sterke, koude bal met een dikke deken eromheen.
+Stone that was lava
+> Steen die lava was
+Venera 13 drilled into the ground. The stone turned out to be old <b>lava</b>. That fits, because no planet has more volcanoes than Venus. In 1991 a spacecraft took two pictures of the same volcano, eight months apart. Only in 2023 did somebody see the difference: the opening had grown. So the volcanoes of Venus are probably still awake.
+> Venera 13 boorde in de grond. Het gesteente bleek oude <b>lava</b> te zijn. Dat klopt wel, want geen planeet heeft meer vulkanen dan Venus.\n\nIn 1991 maakte een ruimtesonde twee foto's van dezelfde vulkaan, met acht maanden ertussen. Pas in 2023 zag iemand het verschil: de opening was gegroeid. De vulkanen van Venus zijn dus waarschijnlijk nog wakker.
+The opening from above. It became almost twice as large. The glow is a guess.
+> De opening van boven. Die werd bijna twee keer zo groot. De gloed is een gok.
+The real Venera 13 had its protection on the inside. In our game it wears it like clothes, so that you can choose. And of course nobody can pack a suitcase for a lander that is already there. Its twin, Venera 14, stands 24 metres away in our game. In real life they landed about 950 kilometres apart. The volcano was much further away too.
+> De echte Venera 13 had zijn bescherming aan de binnenkant. In ons spel draagt hij die als kleren, zodat jij kunt kiezen. En natuurlijk kan niemand een koffer pakken voor een lander die er al staat.\n\nZijn tweeling, Venera 14, staat bij ons 24 meter verderop. In het echt landden ze ongeveer 950 kilometer uit elkaar. Ook de vulkaan was veel verder weg.
+How far apart the twins stand. The landers are drawn too large.
+> Hoe ver de tweeling uit elkaar staat. De landers zijn te groot getekend.
+Take two ice cubes of the same size. Put one on a plate. Wrap the other one in a thick woolly sock, and put it next to the first. Which one melts first? Take a guess before you look! And look for Venus. After the Moon, it is the brightest light in the night sky. Sometimes you see it just after sunset, and sometimes just before sunrise.
+> Pak twee ijsblokjes die even groot zijn. Leg er een op een bord. Wikkel het andere in een dikke wollen sok, en leg het ernaast. Welk blokje smelt het eerst? Raad het voordat je kijkt!\n\nEn zoek Venus. Na de maan is dat het helderste licht aan de nachthemel. Soms zie je hem vlak na zonsondergang, en soms vlak voor zonsopkomst.
+Two ice cubes, one in a sock. The bright dot outside is Venus.
+> Twee ijsblokjes, een in een sok. De felle stip buiten is Venus.
+The first visitor
+> De eerste bezoeker
+On 29 March 1974 <b>Mariner 10</b> flew past Mercury. It was the first spacecraft ever to go there. It couldn't stop, but it came back twice, and took photos every time. There was one problem. Every time, the Sun lit the same side. So more than half of the planet stayed dark on its photos. Only in 2008 did another spacecraft, MESSENGER, see more of the rest.
+> Op 29 maart 1974 vloog <b>Mariner 10</b> langs Mercurius. Hij was de eerste ruimtesonde die daar kwam. Stoppen kon hij niet, maar hij kwam twee keer terug en maakte foto's.\n\nEr was één probleem. Elke keer scheen de zon op dezelfde kant. Meer dan de helft van de planeet bleef dus donker. Pas in 2008 zag een andere ruimtesonde, MESSENGER, meer van de rest.
+Mariner 10 in our game, above a crater on Mercury.
+> Mariner 10 in ons spel, boven een krater op Mercurius.
+Hot and ice cold
+> Heet en ijskoud
+By day it gets up to 430 degrees on Mercury. At night it drops to 180 degrees below zero. No other planet has such a big difference. That is because Mercury has almost no <b>atmosphere</b>. Air is like a blanket: it holds on to warmth, and wind carries it around. Without that blanket, the warmth just flies off into space when the Sun goes down.
+> Overdag wordt het op Mercurius wel 430 graden. 's Nachts zakt het tot 180 graden onder nul. Geen enkele andere planeet heeft zo'n groot verschil.\n\nDat komt doordat Mercurius bijna geen <b>atmosfeer</b> heeft. Lucht is als een deken: ze houdt warmte vast, en de wind neemt die mee. Zonder die deken vliegt de warmte zo de ruimte in als de zon ondergaat.
+The same planet at the same moment: day on the left, night on the right.
+> Dezelfde planeet op hetzelfde moment: links is het dag, rechts nacht.
+Two birthdays in a day
+> Twee keer jarig
+A <b>year</b> on Mercury is short: once around the Sun takes 88 Earth days. But the planet turns very slowly. From one sunrise to the next takes 176 days. So one day there lasts two years! Mariner 10 came back every 176 days. By then it was the same time of day on Mercury again. That is why it saw the same side in the light every time.
+> Een <b>jaar</b> op Mercurius is kort: één keer om de zon duurt 88 aardse dagen. Maar de planeet draait heel langzaam. Van zonsopkomst tot zonsopkomst duurt 176 dagen. Eén dag duurt daar dus twee jaar!\n\nMariner 10 kwam elke 176 dagen terug. Dan was het op Mercurius weer even laat. Daarom zag hij elke keer dezelfde kant in het licht.
+After one round it is evening at the flag. After two rounds it is morning again.
+> Na één ronde is het avond bij de vlag. Na twee rondes is het weer ochtend.
+Ice next to the Sun
+> IJs vlak bij de zon
+Ice, so close to the Sun? Yes! Mercury stands almost exactly upright. So at its poles the Sun is always low, and it never shines into the deep craters there. That is called <b>permanent shadow</b>. In that dark it stays colder than 170 degrees below zero. Water that ends up there freezes, and stays. MESSENGER found ice in craters near the north pole!
+> IJs, zo dicht bij de zon? Ja! Mercurius staat bijna precies rechtop. Daarom staat de zon bij de polen altijd laag, en in de diepe kraters schijnt hij nooit. Dat heet <b>eeuwige schaduw</b>.\n\nIn dat donker blijft het kouder dan 170 graden onder nul. Water dat daar terechtkomt, bevriest en blijft liggen. MESSENGER vond ijs in kraters bij de noordpool!
+A crater near the pole. The sunlight only touches the edge.
+> Een krater bij de pool. Het zonlicht raakt alleen de rand.
+Sailing on sunlight
+> Zeilen op zonlicht
+Flying straight to Mercury takes a lot of fuel. So Mariner 10 used a trick. It flew close past Venus, and the gravity of Venus bent its path towards Mercury. That is called a <b>gravity assist</b>. Later, its gas for steering ran low. But sunlight pushes on things, very softly. So it turned its panels like sails, and let the light keep it steady.
+> Recht naar Mercurius vliegen kost veel brandstof. Dus deed Mariner 10 een truc. Hij vloog dicht langs Venus, en de zwaartekracht daar boog zijn baan om. Dat heet een <b>zwaartekrachtslinger</b>.\n\nLater raakte zijn stuurgas bijna op. Maar zonlicht duwt tegen dingen, heel zacht. Dus draaide hij zijn panelen als zeilen, en hield het licht hem recht.
+The way of Mariner 10. The orbits are to scale, the planets are much too large.
+> De weg van Mariner 10. De banen zijn op schaal, de planeten veel te groot.
+Real craters with ice are near the poles, and most are kilometres wide. Ours is 15 metres wide, so that you can see what lies in it. My mirror is much too small to light a real one. And real ice doesn't freeze back that fast. Mariner 10 never hung still above a crater. On its first visit it raced past, 703 kilometres up.
+> Echte kraters met ijs liggen bij de polen, en de meeste zijn kilometers breed. De onze is 15 meter breed, zodat je kunt zien wat erin ligt. Mijn spiegel is veel te klein voor een echte. En echt ijs bevriest niet zo snel weer.\n\nMariner 10 hing nooit stil boven een krater. Bij zijn eerste bezoek raasde hij voorbij, op 703 kilometer hoogte.
+Above: our game. Below: how high it really flew. Mariner is drawn too large.
+> Boven: ons spel. Onder: hoe hoog hij echt vloog. Mariner is te groot getekend.
+Put a deep bowl on the table, and make the room dark. Shine a torch at it from the side, as low as you can. Can you light up the bottom? Now lift the torch slowly. When does it work? And on a sunny day, step from the sunlight into the shade. Is it a bit cooler there, or freezing cold? Think of what Mercury doesn't have!
+> Zet een diepe kom op tafel, en maak de kamer donker. Schijn er van opzij op met een zaklamp, zo laag als je kunt. Kun je de bodem verlichten? Til de lamp nu langzaam op. Wanneer lukt het?\n\nEn stap op een zonnige dag van de zon in de schaduw. Is het daar iets koeler, of ijskoud? Denk aan wat Mercurius niet heeft!
+The torch is too low. The bottom of the bowl stays dark.
+> De lamp is te laag. De bodem van de kom blijft donker.
+A river bed on Mars
+> Een rivier op Mars
+In September 2012 the rover <b>Curiosity</b> drove through <b>Gale crater</b> on Mars. Its camera saw broken slabs of rock with smooth, round pebbles inside. Geologists, the people who study rocks, knew this kind at once. On Earth you find it where a river used to flow. It was the first time anyone saw the gravel of an old stream bed on Mars.
+> In september 2012 reed de marsrover <b>Curiosity</b> door de <b>krater Gale</b> op Mars. Zijn camera zag gebroken platen steen met gladde, ronde kiezels erin.\n\nGeologen, mensen die gesteente bestuderen, herkenden dat meteen. Op aarde vind je het waar vroeger een rivier stroomde. Nog nooit had iemand op Mars het grind van een oude beek gezien.
+The round pebbles in our game, with Curiosity behind them.
+> De ronde kiezels in ons spel, met Curiosity erachter.
+How a stone gets round
+> Van scherp naar rond
+A stone that breaks off a cliff has sharp corners. When a river rolls it along, it bumps into other stones, and every bump knocks off a tiny bit. The longer the trip, the rounder the stone. The stones in Gale crater must have rolled for at least a few kilometres. Later, the sand and the pebbles stuck together and became hard rock. That is called <b>conglomerate</b>.
+> Een steen die van een rots afbreekt, heeft scherpe randen. Rolt een rivier hem mee, dan botst hij tegen andere stenen, en bij elke botsing gaat er een klein stukje af. Hoe langer de reis, hoe ronder de steen.\n\nDe stenen in de krater Gale hebben minstens een paar kilometer gerold. Later plakten het zand en de kiezels aan elkaar tot hard gesteente. Dat heet <b>conglomeraat</b>.
+Every bump in the river knocks off a tiny bit.
+> Bij elke botsing in de rivier gaat er een klein stukje af.
+Water or wind?
+> Water of wind?
+Mars has huge dust storms. Could the wind have moved these stones? No: some are as big as a golf ball, and that is too large for the wind. It had to be water. The size of the stones even tells how the river flowed: about 1 metre per second, like a slow walk. The water was deeper than your ankle, but not as deep as your hip.
+> Op Mars zijn enorme stofstormen. Kan de wind deze stenen hebben verplaatst? Nee: sommige zijn zo groot als een golfbal, en dat is te groot voor de wind. Het moet water zijn geweest.\n\nAan de stenen zie je zelfs hoe de rivier stroomde: ongeveer 1 meter per seconde, zo snel als rustig wandelen. Het water kwam tot boven je enkels, maar niet tot je heupen.
+The river was deeper than your ankle, but not as deep as your hip.
+> De rivier kwam tot boven je enkels, maar niet tot je heupen.
+From river to lake
+> Van rivier naar meer
+The water came from the edge of the crater, through a valley called <b>Peace Vallis</b>. At the bottom it slowed down and dropped its stones in the shape of a fan. Further on, Curiosity found <b>mudstone</b>: thin layers of mud that sank in still water. So there was a lake too. All of this was more than three billion years ago.
+> Het water kwam van de rand van de krater, door een dal dat <b>Peace Vallis</b> heet. Beneden stroomde het langzamer en liet het zijn stenen vallen, in de vorm van een waaier.\n\nVerderop vond Curiosity <b>moddersteen</b>: dunne laagjes modder die in stil water naar de bodem zakten. Er was dus ook een meer. Dat was allemaal meer dan drie miljard jaar geleden.
+A cut through the edge of the crater. The sizes are not real.
+> Een doorsnede van de kraterrand. De maten kloppen niet precies.
+Where did the water go?
+> Waar bleef het water?
+Long ago, Mars had much more air. But tiny particles fly away from the Sun all the time. That is the <b>solar wind</b>, and bit by bit it took most of the air of Mars along into space. Today the air on Mars presses more than a hundred times less than on Earth. A puddle would soon boil away or freeze. Most of the water that is left is ice.
+> Lang geleden had Mars veel meer lucht. Maar van de zon vliegen altijd piepkleine deeltjes weg. Dat is de <b>zonnewind</b>, en die nam beetje bij beetje de meeste lucht van Mars mee de ruimte in.\n\nNu drukt de lucht op Mars meer dan honderd keer zo zwak als op aarde. Een plas zou al snel verkoken of bevriezen. Het meeste water dat over is, is ijs.
+The solar wind takes the air of Mars along. The sizes and distances are not real.
+> De zonnewind neemt de lucht van Mars mee. De maten en afstanden kloppen niet.
+What we changed
+> Wat wij veranderden
+Our game is not exactly like the real Mars. The real round stones are up to about 4 cm. Ours are up to 14 cm, so you can see them well. The river and the lake were not there for one afternoon, but for a very long time, more than three billion years ago. And the beam of Curiosity's real laser is invisible.
+> Ons spel is niet precies zoals de echte Mars. De echte ronde stenen zijn tot ongeveer 4 cm groot. Die van ons zijn tot 14 cm, zodat je ze goed kunt zien.\n\nDe rivier en het meer waren er niet één middag, maar heel lang, meer dan drie miljard jaar geleden. En de straal van Curiosity's echte laser is onzichtbaar.
+The largest round stones, drawn at the same scale.
+> De grootste ronde stenen, op dezelfde schaal getekend.
+Try it at home
+> Probeer het thuis
+Put six sugar cubes and a small handful of gravel in a plastic jar with a tight lid. Shake it for 5 minutes, and take turns, because your arms get tired. Now look at the corners of the sugar. What happened? And when you walk along a river, look for a round stone. How far has it rolled, do you think?
+> Doe zes suikerklontjes en een klein handje grind in een plastic pot met een deksel dat goed dicht zit. Schud 5 minuten, en wissel elkaar af, want je armen worden moe. Kijk nu naar de randen van de suiker. Wat is er gebeurd?\n\nEn loop je langs een rivier, zoek dan een ronde steen. Hoe ver zou die gerold hebben, denk je?
+Six sugar cubes and a handful of gravel, ready to shake.
+> Zes suikerklontjes en een handje grind, klaar om te schudden.
+Hi from Juno!
+> Groetjes, Juno!
+The giant planet
+> De reuzenplaneet
+Jupiter is the biggest planet of all. You need eleven Earths in a row to get across it. All other planets together weigh less than half of what it weighs! In 2016 the spacecraft <b>Juno</b> came to fly around it. It is named after a goddess who could look through the clouds of her husband Jupiter. That is what it does too: it measures what is hidden below.
+> Jupiter is de grootste planeet van allemaal. Er passen elf aardes naast elkaar in. Alle andere planeten samen wegen nog niet half zo veel als hij!\n\nIn 2016 kwam de ruimtesonde <b>Juno</b> om de planeet heen vliegen. Ze is genoemd naar een godin die dwars door de wolken van haar man Jupiter keek. Dat doet zij ook: ze meet wat eronder verborgen zit.
+Juno in our game, above the night side of Jupiter.
+> Juno in ons spel, boven de nachtkant van Jupiter.
+Photos in strips
+> Foto's in stroken
+Juno turns around twice a minute, like a slow spinning top. That keeps it steady, without using fuel. But how do you take a photo when you keep turning? Its camera, <b>JunoCam</b>, looks through a narrow slit. While Juno turns, it catches one strip after another. On Earth they are put together into one photo. Everybody may help: the strips are on the internet!
+> Juno draait twee keer per minuut rond, als een trage tol. Zo blijft ze recht, zonder brandstof. Maar hoe maak je een foto als je steeds draait?\n\nHaar camera, <b>JunoCam</b>, kijkt door een smalle spleet. Terwijl Juno draait, vangt hij strook na strook. Op aarde maken mensen daar één foto van. Iedereen mag meehelpen: de stroken staan op internet!
+Strip after strip, until the photo is complete.
+> Strook na strook, tot de foto af is.
+A planet without ground
+> Geen grond te vinden
+Jupiter is a <b>gas giant</b>. It is made mostly of hydrogen and helium, just like the Sun. If you fell in, the gas would get thicker and hotter, until it was like a liquid. You would never hit the ground. In 1995 the <b>Galileo probe</b> tried it. It fell through the clouds on a parachute, and kept measuring for 58 minutes. Then it got too hot, and its radio fell silent.
+> Jupiter is een <b>gasreus</b>. Hij bestaat vooral uit waterstof en helium, net als de zon. Als je erin valt, wordt het gas steeds dikker en heter, tot het op vloeistof lijkt. Grond kom je nooit tegen.\n\nIn 1995 probeerde de <b>sonde van Galileo</b> het. Hij viel aan een parachute door de wolken en bleef 58 minuten meten. Toen werd het te heet, en zweeg zijn radio.
+The probe on its way down. To the middle of Jupiter is 450 times as far.
+> De sonde op weg naar beneden. Tot het midden is het 450 keer zo ver.
+The kneaded moon
+> De gekneede maan
+Jupiter pulls hard at Io, and two other moons pull along. So Io is squeezed and stretched all the time. Its ground goes up and down as much as 100 metres! Kneading makes things warm. That is called <b>tidal heating</b>. The rock inside Io melts, and comes out of about 400 volcanoes. Linda Morabito saw the first one in 1979, on a photo of Voyager 1.
+> Jupiter trekt hard aan Io, en twee andere manen trekken mee. Zo wordt Io steeds geknepen en uitgerekt. Haar grond gaat wel 100 meter op en neer!\n\nVan kneden word je warm. Dat heet <b>getijdenwerking</b>. Het gesteente in Io smelt ervan, en komt uit zo'n 400 vulkanen. Linda Morabito zag de eerste in 1979, op een foto van Voyager 1.
+Close to Jupiter, Io gets stretched. It is drawn much too strong.
+> Dicht bij Jupiter wordt Io uitgerekt. Dat is veel te sterk getekend.
+The hidden sea
+> De verborgen zee
+Europa is kneaded too, but more softly. It is covered in ice, many kilometres thick. Below it there is almost surely a salty sea, with twice as much water as all seas on Earth! Could anything live there? Life needs water, energy and the right building blocks. <b>Europa Clipper</b> gets there in 2030. It will fly past about 50 times, to find out if life is possible.
+> Europa wordt ook gekneed, maar zachter. Ze is bedekt met ijs, vele kilometers dik. Daaronder ligt bijna zeker een zoute zee, met twee keer zo veel water als alle zeeën op aarde!\n\nZou daar iets kunnen leven? Leven heeft water, energie en bouwstenen nodig. <b>Europa Clipper</b> komt in 2030 aan. Hij vliegt er zo'n 50 keer langs, om uit te zoeken of er leven kan zijn.
+Europa, cut open. The ice and the sea are drawn too thick.
+> Europa, opengesneden. Het ijs en de zee zijn te dik getekend.
+Near Jupiter there is so much <b>radiation</b> that nobody could survive a day on Io or Europa. And in our sky the moons are three times too wide, so that you can find them. Nobody has ever seen the sea below the ice of Europa, so ours is a guess. And our anchor? A real chain of 100 kilometres would break under its own weight.
+> Bij Jupiter is zo veel <b>straling</b> dat niemand een dag op Io of Europa zou overleven. En in onze lucht zijn de manen drie keer te breed, zodat je ze kunt vinden.\n\nNiemand heeft de zee onder het ijs van Europa ooit gezien. Die van ons is dus een gok. En ons anker? Een echte ketting van 100 kilometer breekt door zijn eigen gewicht.
+Io in our sky, and how wide it really looks.
+> Io in onze lucht, en hoe breed ze echt lijkt.
+Take a paper clip, and bend it to and fro ten times, fast. Now feel the bend. That is how Io gets warm! And look for Jupiter in the night sky: a bright dot that doesn't twinkle. With <b>binoculars</b> you can see up to four small dots in a row next to it. Galileo saw them in 1610. Draw them tonight, and again tomorrow. What has changed?
+> Pak een paperclip en buig hem tien keer snel heen en weer. Voel nu aan de knik. Zo wordt Io warm!\n\nEn zoek Jupiter aan de avondhemel: een heldere stip die niet twinkelt. Met een <b>verrekijker</b> zie je er wel vier kleine stipjes naast, op een rij. Galilei zag ze in 1610. Teken ze vanavond, en morgen nog eens. Wat is er veranderd?
+A paper clip, and Jupiter with its four large moons.
+> Een paperclip, en Jupiter met zijn vier grote manen.
+Cassini was here
+> Cassini was hier
+The planet with rings
+> De planeet met ringen
+Saturn is a ball of gas, nine times as wide as the Earth. It is so light that it would float, if you could find a bath that is big enough! The spacecraft <b>Cassini</b> flew around it for thirteen years. In 2017 it was almost out of fuel. Then it dived into Saturn, on purpose. So it can never fall on a moon where something may live.
+> Saturnus is een bol van gas, negen keer zo breed als de aarde. Hij is zo licht dat hij zou drijven, als je een bad kon vinden dat groot genoeg is!\n\nDe ruimtesonde <b>Cassini</b> vloog er dertien jaar omheen. In 2017 was de brandstof bijna op. Toen dook hij expres Saturnus in. Zo kan hij nooit op een maan vallen waar misschien iets leeft.
+Cassini in our game, between Saturn and its rings.
+> Cassini in ons spel, tussen Saturnus en zijn ringen.
+Thinner than paper
+> Dunner dan papier
+The rings are not one disc. They are billions of lumps of ice. Some are like grains of sand, others are as large as a house. And every lump goes around Saturn by itself, in its own <b>orbit</b>. The rings are very wide, but in most places only about 10 metres thick. Make them as thin as paper, and they are still 2.5 kilometres wide!
+> De ringen zijn niet één schijf. Het zijn miljarden brokken ijs. Sommige zijn zo klein als een zandkorrel, andere zo groot als een huis. En elk brok draait in zijn eigen <b>baan</b> om Saturnus.\n\nDe ringen zijn heel breed, maar op de meeste plekken maar zo'n 10 meter dik. Maak je ze zo dun als papier, dan zijn ze nog steeds 2,5 kilometer breed!
+A piece of the ring from the side. A house of three floors would just fit in.
+> Een stukje ring van opzij. Een huis met drie verdiepingen past er net in.
+Moons that draw
+> Manen die tekenen
+The moon Daphnis is only 8 kilometres wide. It flies through a narrow gap in the rings, and its gravity pulls at the ice. That makes the waves that you saw. Mimas does it from far away. At the edge of the dark ring, the ice goes around twice while Mimas goes around once. So it always gets a pull at the same spot. That is called <b>resonance</b>.
+> De maan Daphnis is maar 8 kilometer breed. Hij vliegt door een smalle spleet in de ringen, en zijn zwaartekracht trekt aan het ijs. Zo ontstaan de golven die je zag.\n\nMimas doet het van ver weg. Aan de rand van de donkere ring gaat het ijs twee keer rond terwijl Mimas één keer rondgaat. Zo krijgt het steeds op dezelfde plek een rukje. Dat heet <b>resonantie</b>.
+After two rounds, the ice meets Mimas at the same spot again.
+> Na twee rondjes komt het ijs Mimas op dezelfde plek weer tegen.
+The moon that snows
+> De maan die sneeuwt
+Enceladus is white because it always snows there. Water shoots out of four long cracks and freezes. A part falls back as snow. What goes too fast never comes back, and becomes <b>ring E</b>. Cassini flew right through the fountains, and tasted the ice. It was salty! So there is a sea under the snow. It even has building blocks for life. Could anything live there? Nobody knows yet.
+> Enceladus is wit omdat het er altijd sneeuwt. Uit vier lange scheuren spuit water, en dat bevriest. Een deel valt terug als sneeuw. Wat te hard gaat, komt nooit meer terug en wordt <b>ring E</b>.\n\nCassini vloog dwars door de fonteinen en proefde het ijs. Het was zout! Er zit dus een zee onder de sneeuw, met bouwstenen voor leven erin. Zou er iets wonen? Dat weet nog niemand.
+Enceladus, cut open. The cracks are too wide here, and Cassini is far too large.
+> Enceladus, opengesneden. De scheuren zijn te breed, en Cassini is veel te groot.
+Rain on Titan
+> Regen op Titan
+Titan is the only moon with a thick blanket of air. It rains there, and there are rivers and lakes. But at 179 degrees below zero, water is as hard as stone. The rain is liquid <b>methane</b>. Christiaan Huygens from The Hague discovered Titan in 1655. The lander with his name touched down there 350 years later. And in 2034 a drone will come to fly there: Dragonfly.
+> Titan is de enige maan met een dikke laag lucht. Het regent er, en er zijn rivieren en meren. Maar bij 179 graden onder nul is water zo hard als steen. De regen is vloeibaar <b>methaan</b>.\n\nChristiaan Huygens uit Den Haag ontdekte Titan in 1655. De lander met zijn naam kwam er 350 jaar later neer. En in 2034 komt er een drone rondvliegen: Dragonfly.
+Huygens came in 2005. Dragonfly, on the left, is still being built.
+> Huygens kwam in 2005. Aan Dragonfly, links, wordt nog gebouwd.
+Throw a snowball straight up on Enceladus, and it gets as high as the Eiffel Tower. After more than two minutes it is back! Ours is much faster. You can't surf on the rings either: the lumps float loose, so you would fall right through. A black spot takes many millions of years. And the harp? In space you hear <b>nothing</b>. We made notes out of the speed of the ice.
+> Gooi je op Enceladus een sneeuwbal recht omhoog, dan komt hij zo hoog als de Eiffeltoren. Pas na ruim twee minuten is hij terug! Die van ons is veel sneller.\n\nSurfen op de ringen kan ook niet: de brokken zweven los, dus je valt er zo doorheen. Een zwarte vlek duurt vele miljoenen jaren. En de harp? In de ruimte hoor je <b>niets</b>. Wij maakten tonen van de snelheid van het ijs.
+Both balls to the same scale. Whoever throws is drawn much too large.
+> Beide ballen op dezelfde schaal. De gooiers zijn veel te groot getekend.
+Lay a piece of black paper and a piece of white paper on ice, in the sun or under a lamp. Where does the ice melt first? Now you know how Iapetus got its black half! And look for Saturn at night: a yellowish dot that doesn't twinkle. With a <b>telescope</b> you can see its rings. Galileo thought they were two moons. Christiaan Huygens was the first to understand.
+> Leg een stukje zwart en een stukje wit papier op ijs, in de zon of onder een lamp. Waar smelt het ijs het eerst? Nu weet je hoe Japetus aan zijn zwarte helft komt!\n\nEn zoek Saturnus aan de avondhemel: een gelige stip die niet twinkelt. Met een <b>telescoop</b> zie je zijn ringen. Galilei dacht dat het twee manen waren. Christiaan Huygens begreep het als eerste.
+Black and white paper on ice, and Saturn in a telescope.
+> Zwart en wit papier op ijs, en Saturnus in een telescoop.
+The rings are not one disc. They are billions of lumps of ice. Some are like grains of sand, others are as large as a house. And every lump goes around Saturn by itself, in its own <b>orbit</b>. The rings are very wide, but in most places only about 10 metres thick. Make them as thin as paper, and they are still almost 3 kilometres wide!
+> De ringen zijn niet één schijf. Het zijn miljarden brokken ijs. Sommige zijn zo klein als een zandkorrel, andere zo groot als een huis. En elk brok draait in zijn eigen <b>baan</b> om Saturnus.\n\nDe ringen zijn heel breed, maar op de meeste plekken maar zo'n 10 meter dik. Maak je ze zo dun als papier, dan zijn ze nog steeds bijna 3 kilometer breed!
+Voyager was here
+> Voyager was hier
+One visitor, one day
+> Eén bezoeker, één dag
+Uranus is four times as wide as the Earth. It is so far away that sunlight needs more than two and a half hours to get there. In January 1986 the spacecraft <b>Voyager 2</b> raced past it. It took its best photos in one day! They showed eleven new moons and two new rings. Then it flew on to Neptune. Nobody has ever gone back.
+> Uranus is vier keer zo breed als de aarde. Hij staat zo ver weg dat zonlicht er ruim tweeënhalf uur over doet.\n\nIn januari 1986 schoot de ruimtesonde <b>Voyager 2</b> erlangs. Hij maakte zijn beste foto's op één dag! Daarop stonden elf nieuwe manen en twee nieuwe ringen. Daarna vloog hij door naar Neptunus. Niemand is ooit teruggegaan.
+Voyager 2 in our game, above the clouds of Uranus.
+> Voyager 2 in ons spel, boven de wolken van Uranus.
+Found by accident
+> Bij toeval gevonden
+William Herschel and his sister Caroline were musicians. At home they made telescopes. In 1781 William looked at the stars from the back garden. One of them turned out to be a planet! In 1977 scientists wanted to see Uranus slide in front of a star. But the star blinked before Uranus got there, and again after it. That is how they found the <b>rings</b>.
+> William Herschel en zijn zus Caroline waren muzikanten. Thuis maakten ze telescopen. In 1781 keek William in de achtertuin naar de sterren. Eén daarvan bleek een planeet te zijn!\n\nIn 1977 wilden onderzoekers zien hoe Uranus voor een ster langs schoof. Maar de ster knipperde al voordat Uranus er was, en daarna weer. Zo vonden ze de <b>ringen</b>.
+How bright the star was. Every dip is a ring, and the wide gap is Uranus.
+> Hoe helder de ster was. Elke dip is een ring, en het brede gat is Uranus.
+The planet on its side
+> De omgevallen planeet
+Other planets spin like a top. Uranus rolls around the Sun on its side. We think that another world once crashed into it, at least twice as heavy as the Earth. That is why its poles have a day of 42 years, and then a night of 42 years! Together that is one <b>year</b> on Uranus: 84 of ours. At the north pole, the Sun came up in 2007.
+> Andere planeten draaien als een tol. Uranus rolt op zijn kant om de zon. We denken dat er ooit een andere wereld tegenaan botste, minstens twee keer zo zwaar als de aarde.\n\nDaardoor is het op de polen 42 jaar dag, en dan 42 jaar nacht! Samen is dat één <b>jaar</b> op Uranus: 84 van onze jaren. Op de noordpool kwam de zon op in 2007.
+The red dot is the north pole. It has one long day and one long night.
+> De rode stip is de noordpool. Die heeft één lange dag en één lange nacht.
+Half a map
+> Een halve kaart
+When Voyager 2 came by, one half of every moon was dark. So we only have good maps of the other half. That is where the huge cliff of <b>Miranda</b> is. Years later Ted Stryk looked at the old photos again, and found a few vague shapes. A bit of light from Uranus had fallen on the dark side. Now the Sun shines there. But nobody is there to take photos!
+> Toen Voyager 2 langskwam, was de helft van elke maan donker. Dus hebben we alleen van de andere helft goede kaarten. Daar is ook het enorme klif van <b>Miranda</b>.\n\nJaren later bekeek Ted Stryk de oude foto's nog eens, en vond een paar vage vormen. Er was wat licht van Uranus op de donkere kant gevallen. Nu schijnt daar de zon. Maar er is niemand om foto's te maken!
+Miranda: what Voyager 2 saw, and what is still missing.
+> Miranda: wat Voyager 2 zag, en wat er nog ontbreekt.
+Does it rain diamonds?
+> Regent het diamanten?
+Uranus is called an <b>ice giant</b>. But that ice is a hot, thick soup of water, ammonia and methane. Everything above it presses so hard that diamonds may form there! Nobody can go and look. So scientists shot at a piece of plastic with a strong laser, to press it just as hard. For a moment, there were tiny diamonds in it. And the clouds of Uranus? They smell of rotten eggs.
+> Uranus heet een <b>ijsreus</b>. Maar dat ijs is een hete, dikke soep van water, ammoniak en methaan. Alles erboven drukt zo hard dat er diamanten in kunnen ontstaan!\n\nNiemand kan er gaan kijken. Dus schoten onderzoekers met een sterke laser op een stukje plastic, om het net zo hard te persen. Heel even zaten er piepkleine diamantjes in. En de wolken van Uranus? Die ruiken naar rotte eieren.
+Uranus, cut open. If there are any diamonds, nobody knows for sure.
+> Uranus, opengesneden. Of er echt diamanten zijn, weet niemand zeker.
+Deep in Uranus it is about as hot as on the outside of the Sun. Our deck would be crushed at once. And the big crash took days, not seconds. The fall on Miranda is as slow as the real one. But it takes twelve minutes to get down, and we took you back after half a minute. And the mountains on the other half? We didn't make those up. <b>You did!</b>
+> Diep in Uranus is het ongeveer zo heet als aan de buitenkant van de zon. Ons dek zou meteen geplet worden. En de grote botsing duurde dagen, geen seconden.\n\nDe val op Miranda is net zo langzaam als in het echt. Maar naar beneden duurt twaalf minuten, en wij haalden je na een halve minuut terug. En de bergen op de andere helft? Die hebben wij niet verzonnen. <b>Dat was jij!</b>
+The cliff next to Mount Everest, to the same scale. It may be a bit lower.
+> Het klif naast de Mount Everest, op dezelfde schaal. Misschien is het iets lager.
+An orange on its side, on its way around the lamp.
+> Een sinaasappel op zijn kant, op weg om de lamp.
+Push a skewer through an orange and draw a dot next to it: the pole. Carry it around a lamp, and keep the skewer pointing at the same wall. When is the dot in the light? On a very dark night you can just see Uranus. With <b>binoculars</b> and a star map it is easier. Draw the stars around it, and look again after a month. What has moved?
+> Prik een satéprikker door een sinaasappel en zet er een stip naast: de pool. Loop daarmee om een lamp, en laat de prikker steeds naar dezelfde muur wijzen. Wanneer is de stip in het licht?\n\nIn een heel donkere nacht kun je Uranus net zien. Met een <b>verrekijker</b> en sterrenkaart lukt het beter. Teken de sterren eromheen, en kijk over een maand weer. Wat is er verschoven?
+The last planet
+> De laatste planeet
+Found with a pen
+> Gevonden met een pen
+Uranus did not move the way it should. Something far away was pulling at it! In France, Urbain Le Verrier worked out where that had to be. So did John Couch Adams in England. In 1846 Johann Galle pointed his telescope at that spot. He found a new <b>planet</b> that same night! Since then, Neptune has only gone round the Sun once. That took 165 years.
+> Uranus bewoog niet zoals het hoorde. Iets in de verte trok eraan! In Frankrijk rekende Urbain Le Verrier uit waar dat moest zijn. John Couch Adams deed dat in Engeland ook.\n\nIn 1846 richtte Johann Galle zijn telescoop op die plek. Dezelfde nacht nog vond hij een nieuwe <b>planeet</b>! Sindsdien is Neptunus pas één keer rond de zon geweest. Dat duurde 165 jaar.
+The sums pointed here. Neptune was less than one degree away.
+> De som wees hierheen. Neptunus stond er nog geen graad naast.
+The fastest wind
+> De hardste wind
+On Neptune the wind can blow at more than 2,000 kilometres an hour. That is four times as fast as in the worst tornado on Earth! Where does that wind come from? The Sun is so far away that it gives 900 times less light than on Earth. But Neptune is still <b>warm inside</b>. It gives off more than twice as much heat as it gets. Maybe that drives the wind.
+> Op Neptunus kan het harder waaien dan 2000 kilometer per uur. Dat is vier keer zo snel als in de zwaarste tornado op aarde!\n\nWaar komt die wind vandaan? De zon staat zo ver weg dat ze 900 keer minder licht geeft dan bij ons. Maar Neptunus is <b>vanbinnen warm</b>. Hij geeft ruim twee keer zoveel warmte af als hij krijgt. Misschien jaagt dat de wind aan.
+The fastest winds, in kilometres an hour.
+> De hardste winden, in kilometer per uur.
+A storm that vanished
+> Een storm die verdween
+In 1989 <b>Voyager 2</b> photographed a dark storm as big as the Earth. The red storm on Jupiter has been raging for more than 150 years. How old would this one get? Five years later the Hubble telescope looked again. The storm was gone! Since then, new dark storms have come and gone. Most of them only last a few years. Nobody knows exactly why they vanish.
+> In 1989 fotografeerde <b>Voyager 2</b> een donkere storm, zo groot als de aarde. De rode storm op Jupiter raast al meer dan 150 jaar. Hoe oud zou deze worden?\n\nVijf jaar later keek de Hubble-telescoop nog eens. De storm was weg! Sindsdien kwamen en gingen er nieuwe donkere stormen. De meeste duren maar een paar jaar. Niemand weet precies waarom ze verdwijnen.
+1989: a dark storm, as wide as the Earth. 1994: nothing left.
+> 1989: een donkere storm, zo breed als de aarde. 1994: niets meer.
+A captured moon
+> Een gevangen maan
+Neptune's big moon <b>Triton</b> goes round the wrong way. No other big moon does that! So we think that Triton once flew round the Sun by itself, like Pluto, until Neptune caught it. It is minus 235 degrees there, and still something happens. Voyager 2 saw dark fountains of gas and dust, eight kilometres high. In more than three billion years, Triton comes too close and breaks.
+> De grote maan <b>Triton</b> draait de verkeerde kant op om Neptunus. Geen andere grote maan doet dat! We denken dat Triton ooit zelf om de zon vloog, net als Pluto, tot Neptunus hem ving.\n\nHet is er min 235 graden, en toch gebeurt er iets. Voyager 2 zag donkere fonteinen van gas en stof, acht kilometer hoog. Over ruim drie miljard jaar komt Triton te dichtbij en breekt hij.
+Other big moons go along with their planet. Triton goes against it.
+> Andere grote manen draaien met hun planeet mee. Triton gaat ertegenin.
+The last look
+> De laatste blik
+In August 1989 Voyager 2 flew just above the clouds of Neptune, twelve years after it left home. It was the last planet on its way. Nobody has been back since. After that its cameras were switched off, to save power. But it is still flying, far beyond all the planets. Its messages take about twenty hours to reach us. A few of its instruments are still <b>listening</b>.
+> In augustus 1989 scheerde Voyager 2 over de wolken van Neptunus, twaalf jaar na zijn vertrek. Het was de laatste planeet op zijn weg. Sindsdien is er niemand meer geweest.\n\nDaarna gingen zijn camera's uit, om stroom te sparen. Maar hij vliegt nog steeds, ver voorbij alle planeten. Zijn berichten zijn zo'n twintig uur onderweg. Een paar van zijn instrumenten <b>luisteren</b> nog.
+Voyager 2 in our game. After this planet there were only stars.
+> Voyager 2 in ons spel. Na deze planeet kwamen er alleen nog sterren.
+Our Neptune is bright blue. That is how the old photos looked, but they had been made too blue. Really it is pale, almost like Uranus! Lightning? Voyager 2 heard it with its radio, but nobody has ever seen it. And our giant was much too big. But on a misty mountain on Earth you can really meet one. It is called a <b>Brocken spectre</b>.
+> Onze Neptunus is felblauw. Zo zagen oude foto's eruit, maar die waren te blauw gemaakt. In het echt is hij bleek, bijna net als Uranus!\n\nBliksem? Voyager 2 hoorde die met zijn radio, maar niemand heeft hem ooit gezien. En onze reus was veel te groot. Maar op een berg in de mist kun je er echt een tegenkomen. Zo'n reus heet een <b>Brockenspook</b>.
+Left: Neptune as we paint it. Right: what it really looks like.
+> Links: Neptunus zoals wij hem verven. Rechts: hoe hij echt is.
+Is there a thunderstorm? Stay inside, and count after every flash. Three counts is one kilometre. Is the storm coming closer, or going away? Make your own <b>giant</b>. Stand in a dark room between a torch and the wall, and walk towards the torch. What happens to your shadow? Now you know how ours got so big!
+> Onweert het? Blijf binnen, en tel na elke flits. Drie tellen is één kilometer. Komt het onweer dichterbij, of trekt het weg?\n\nMaak je eigen <b>reus</b>. Ga in een donkere kamer tussen een zaklamp en de muur staan, en loop naar de zaklamp toe. Wat gebeurt er met je schaduw? Nu weet je hoe die van ons zo groot werd!
+The closer you are to the lamp, the bigger your giant.
+> Hoe dichter je bij de lamp staat, hoe groter je reus.

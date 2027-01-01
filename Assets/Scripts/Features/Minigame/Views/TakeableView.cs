@@ -10,6 +10,9 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 public abstract class TakeableView : MonoBehaviour
 {
     private const float FlightDuration = .5f;
+    private const float FlightHeight = .08f;
+    /// <summary>In the clip, before it knocks.</summary>
+    private const float KnockDelay = .02f;
     private const float FollowSpeed = 22;
 
     [SerializeField, Tooltip("Where it lies, so it is also there when the thing itself is not")]
@@ -34,6 +37,9 @@ public abstract class TakeableView : MonoBehaviour
     private bool _isOffered;
     private bool _isTaken;
     private InteractorHandedness _hand;
+    /// <summary>It hangs in the hand by its handle. The length and the damping make it swing once in .7 seconds, and settle in one.</summary>
+    private readonly Swing _swing = new(.12f, 6);
+    private Quaternion _upright = Quaternion.identity;
 
     /// <summary>The player has it in their hand.</summary>
     public event Action OnTaken;
@@ -92,6 +98,7 @@ public abstract class TakeableView : MonoBehaviour
     {
         _hand = _button.PressedBy;
         _isTaken = true;
+        _swing.Rest();
         Offer(false);
         Fly();
         Use();
@@ -102,11 +109,15 @@ public abstract class TakeableView : MonoBehaviour
     {
         _flight = 0;
         _thing.GetPositionAndRotation(out _flightStart, out _flightStartTurn);
-        _takeSound.Play();
+        // It knocks when it leaves its place, and when it is back there
+        if (_isTaken)
+            _takeSound.Play();
+        else
+            _takeSound.PlayDelayed(FlightDuration - KnockDelay);
     }
 
     /// <summary>After the hands have moved.</summary>
-    private void LateUpdate()
+    protected virtual void LateUpdate()
     {
         if (!_isTaken && _flight >= 1)
             return;
@@ -116,7 +127,8 @@ public abstract class TakeableView : MonoBehaviour
         {
             _flight = Mathf.Min(1, _flight + Time.deltaTime / FlightDuration);
             var passed = Mathf.SmoothStep(0, 1, _flight);
-            _thing.SetPositionAndRotation(Vector3.Lerp(_flightStart, place, passed), Quaternion.Slerp(_flightStartTurn, turn, passed));
+            var arc = Vector3.up * (FlightHeight * Mathf.Sin(passed * Mathf.PI));
+            _thing.SetPositionAndRotation(Vector3.Lerp(_flightStart, place, passed) + arc, Quaternion.Slerp(_flightStartTurn, turn, passed));
             return;
         }
 
@@ -124,7 +136,7 @@ public abstract class TakeableView : MonoBehaviour
         _thing.SetPositionAndRotation(Vector3.Lerp(_thing.position, place, step), Quaternion.Slerp(_thing.rotation, turn, step));
     }
 
-    /// <summary>It stays upright, so nobody spills. When the headset loses the hand for a moment, it stays where it is.</summary>
+    /// <summary>It hangs down whatever the hand does, so nobody spills. When the headset loses the hand for a moment, it stays where it is.</summary>
     private (Vector3, Quaternion) PoseInHand()
     {
         var pointer = _playerRig.PointerOf(_hand);
@@ -133,7 +145,9 @@ public abstract class TakeableView : MonoBehaviour
 
         var origin = pointer.BeamOrigin();
         var ahead = Vector3.ProjectOnPlane(origin.forward, Vector3.up);
-        var turn = ahead.sqrMagnitude > .01f ? Quaternion.LookRotation(ahead) : _thing.rotation;
+        // Never from how it hangs now: then every swing would come on top of the last one
+        _upright = ahead.sqrMagnitude > .01f ? Quaternion.LookRotation(ahead) : _upright;
+        var turn = _upright * _swing.Move(origin.position, _upright, Time.deltaTime);
         return (origin.position + turn * PlaceInHand, turn);
     }
 

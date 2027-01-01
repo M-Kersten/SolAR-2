@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 909c52db8924542ba89e033b57a9baf6, type: 3}
+  m_Name: Lesson_Uranus
+  m_EditorClassIdentifier: Assembly-CSharp::LessonInfo
+  Photo: {fileID: 2800000, guid: 9d9f8a04262853099c74a2ab8b1770e1, type: 3}
+  PhotoName: 'Voyager was here'
+  PhotoPart: .8
+  Slides:
+  - Title: 'One visitor, one day'
+    Text: 'Uranus is four times as wide as the Earth. It is so far away that sunlight needs more than two and a half hours to get there.
+
+
+      In January 1986 the spacecraft <b>Voyager 2</b> raced past it. It took its best photos in one day! They showed eleven new moons and two new rings. Then it flew on to Neptune. Nobody has ever gone back.'
+    Voice: {fileID: 8300000, guid: c72393651bdc4efc9ac8a73324d91edd, type: 3}
+    Picture: {fileID: 2800000, guid: 9d9f8a04262853099c74a2ab8b1770e1, type: 3}
+    Caption: 'Voyager 2 in our game, above the clouds of Uranus.'
+  - Title: 'Found by accident'
+    Text: 'William Herschel and his sister Caroline were musicians. At home they made telescopes. In 1781 William looked at the stars from the back garden. One of them turned out to be a planet!
+
+
+      In 1977 scientists wanted to see Uranus slide in front of a star. But the star blinked before Uranus got there, and again after it. That is how they found the <b>rings</b>.'
+    Voice: {fileID: 8300000, guid: 3e843123d3594adaa95b42358a22fe69, type: 3}
+    Picture: {fileID: 2800000, guid: 2c54c534c23f5008aa10b415d64c2309, type: 3}
+    Caption: 'How bright the star was. Every dip is a ring, and the wide gap is Uranus.'
+  - Title: 'The planet on its side'
+    Text: 'Other planets spin like a top. Uranus rolls around the Sun on its side. We think that another world once crashed into it, at least twice as heavy as the Earth.
+
+
+      That is why its poles have a day of 42 years, and then a night of 42 years! Together that is one <b>year</b> on Uranus: 84 of ours. At the north pole, the Sun came up in 2007.'
+    Voice: {fileID: 8300000, guid: 51a0561093a04cbfbd7d65c6bf156683, type: 3}
+    Picture: {fileID: 2800000, guid: b346af5cad8b50f7bf108456b5255ede, type: 3}
+    Caption: 'The red dot is the north pole. It has one long day and one long night.'
+  - Title: 'Half a map'
+    Text: 'When Voyager 2 came by, one half of every moon was dark. So we only have good maps of the other half. That is where the huge cliff of <b>Miranda</b> is.
+
+
+      Years later Ted Stryk looked at the old photos again, and found a few vague shapes. A bit of light from Uranus had fallen on the dark side. Now the Sun shines there. But nobody is there to take photos!'
+    Voice: {fileID: 8300000, guid: fc8cfc6c27184f67a680c010f0c78b64, type: 3}
+    Picture: {fileID: 2800000, guid: 7778250a338352609103d4113a3704a9, type: 3}
+    Caption: 'Miranda: what Voyager 2 saw, and what is still missing.'
+  - Title: 'Does it rain diamonds?'
+    Text: 'Uranus is called an <b>ice giant</b>. But that ice is a hot, thick soup of water, ammonia and methane. Everything above it presses so hard that diamonds may form there!
+
+
+      Nobody can go and look. So scientists shot at a piece of plastic with a strong laser, to press it just as hard. For a moment, there were tiny diamonds in it. And the clouds of Uranus? They smell of rotten eggs.'
+    Voice: {fileID: 8300000, guid: 2780059a4e5a4dd5a141a462843e95b8, type: 3}
+    Picture: {fileID: 2800000, guid: 49e4751fe8b450a1b17ad84722a8a6b5, type: 3}
+    Caption: 'Uranus, cut open. If there are any diamonds, nobody knows for sure.'
+  - Title: 'What we changed'
+    Text: 'Deep in Uranus it is about as hot as on the outside of the Sun. Our deck would be crushed at once. And the big crash took days, not seconds.
+
+
+      The fall on Miranda is as slow as the real one. But it takes twelve minutes to get down, and we took you back after half a minute. And the mountains on the other half? We didn''t make those up. <b>You did!</b>'
+    Voice: {fileID: 8300000, guid: 67a7f819e68244d3893016b54c5b0fa7, type: 3}
+    Picture: {fileID: 2800000, guid: 90a02891c56f533f98e9835450484be9, type: 3}
+    Caption: 'The cliff next to Mount Everest, to the same scale. It may be a bit lower.'
+  - Title: 'Try it at home'
+    Text: 'Push a skewer through an orange and draw a dot next to it: the pole. Carry it around a lamp, and keep the skewer pointing at the same wall. When is the dot in the light?
+
+
+      On a very dark night you can just see Uranus. With <b>binoculars</b> and a star map it is easier. Draw the stars around it, and look again after a month. What has moved?'
+    Voice: {fileID: 8300000, guid: 6508cd72ddb846b2964a7e6887696cd3, type: 3}
+    Picture: {fileID: 2800000, guid: 6ff49c44d8ee59a89cf854e8bbf43c96, type: 3}
+    Caption: 'An orange on its side, on its way around the lamp.'

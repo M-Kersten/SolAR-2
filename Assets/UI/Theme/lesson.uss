@@ -1,0 +1,27 @@
+/* A slide on the screen of the guide. 1 px is 1 mm on the screen, and that hangs at 1.25 m: nothing smaller than 18 px. The
+   roll covers the first 13 px, and the bar the last 14. */
+.slide {
+    width: 1000px;
+    height: 600px;
+    overflow: hidden;
+    background-color: #12454a;
+    color: #f6ddb0;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Medium.ttf");
+    -unity-font-style: normal;
+}
+/* The theme has a rule for every label, so the ones below need .slide too, or they lose from this one */
+.slide Label { margin: 0; padding: 0; color: #f6ddb0; white-space: normal; }
+
+.slide__frame { position: absolute; left: 14px; top: 24px; width: 972px; height: 554px; border-width: 1.5px; border-color: #4d8583; border-radius: 6px; }
+
+.slide__picture { position: absolute; left: 34px; top: 44px; width: 452px; height: 452px; }
+.slide .slide__caption { position: absolute; left: 34px; top: 504px; width: 452px; height: 54px; color: #dcc79c; font-size: 18px; -unity-text-align: upper-left; }
+
+.slide__words { position: absolute; left: 520px; top: 40px; width: 442px; height: 486px; }
+.slide .slide__title {
+    margin-bottom: 12px;
+    font-size: 38px;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Righteous/Righteous-Regular.ttf");
+}
+.slide__text { font-size: 23.5px; }
+.slide .slide__number { position: absolute; left: 520px; top: 534px; width: 442px; height: 26px; color: #dcc79c; font-size: 20px; -unity-text-align: middle-right; }

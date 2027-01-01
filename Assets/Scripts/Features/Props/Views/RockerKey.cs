@@ -13,6 +13,9 @@ public class RockerKey : MonoBehaviour
     // It gives way a little under the pointer
     private const float PointedAtTilt = .86f;
     private const float TipDuration = .08f;
+    // It hits the box, and comes back a little once. In degrees
+    private const float Bounce = 1.3f;
+    private const float BounceDuration = .07f;
     private const float LampDuration = .14f;
     private const float OnLight = .85f;
     private const float PointedAtLight = .6f;
@@ -44,7 +47,7 @@ public class RockerKey : MonoBehaviour
     private Material _lampMaterial;
     private Material _onLampMaterial;
     private Tween _fade;
-    private Tween _movement;
+    private Sequence _movement;
     private float _light;
     private float _onLight;
     private bool _isLampOn;
@@ -78,9 +81,10 @@ public class RockerKey : MonoBehaviour
     /// <summary>How the key is when the player leaves it alone.</summary>
     public void Rest(bool isOn, bool isLampOn)
     {
+        var tips = _isOn != isOn;
         _isOn = isOn;
         _isLampOn = isLampOn;
-        Settle(TipDuration);
+        Settle(TipDuration, tips ? Bounce : 0);
     }
 
     private void PointAt(bool isPointedAt)
@@ -98,12 +102,20 @@ public class RockerKey : MonoBehaviour
         OnPressed?.Invoke();
     }
 
-    private void Settle(float duration)
+    private void Settle(float duration, float bounce = 0)
     {
         // The right half goes away from the player when it is on
         var angle = (_isOn ? -Tilt : Tilt) * (_isPointedAt ? PointedAtTilt : 1);
         _movement.Kill();
-        _movement = _cap.transform.DOLocalRotate(Vector3.up * angle, duration).SetEase(Ease.InQuad).SetLink(gameObject);
+        _movement = DOTween.Sequence()
+            .Append(_cap.transform.DOLocalRotate(Vector3.up * angle, duration).SetEase(Ease.InQuad))
+            .SetLink(gameObject);
+        if (bounce > 0)
+        {
+            var back = Vector3.up * (angle - Mathf.Sign(angle) * bounce);
+            _movement.Append(_cap.transform.DOLocalRotate(back, BounceDuration / 2).SetEase(Ease.OutQuad))
+                .Append(_cap.transform.DOLocalRotate(Vector3.up * angle, BounceDuration / 2).SetEase(Ease.InQuad));
+        }
 
         var (light, onLight) = (_light, _onLight);
         var newLight = _isPointedAt ? PointedAtLight : 0;

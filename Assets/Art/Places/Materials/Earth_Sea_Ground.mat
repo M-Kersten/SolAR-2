@@ -13,6 +13,8 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _LIGHTNING
+  - _SEALIGHT
+  - _SWAY
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -24,6 +26,10 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _Lit:
+        m_Texture: {fileID: 2800000, guid: f51536445f5b544288bb105b65cc6b02, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Painting:
         m_Texture: {fileID: 2800000, guid: 9d1633d27de5b4fe89ecc3998edb9fa5, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -34,10 +40,20 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Glitters: 0
     - _HasBalls: 0
+    - _HasLanterns: 0
     - _HasLightning: 1
+    - _HasMirrorLight: 0
+    - _HasOpposition: 0
+    - _HasSeaLight: 1
+    - _LanternGain: 1
+    - _SwayWave: 3.2
+    - _Sways: 1
     m_Colors:
+    - _LitPart: {r: 0, g: 0, b: 1, a: 1}
     - _Shade: {r: 0.72, g: 0.8, b: 0.82, a: 1}
     - _StrikeColor: {r: 0.24, g: 0.3, b: 0.23, a: 0}
+    - _Sway: {r: 0.095, g: 0, b: 0.055, a: 0.17}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

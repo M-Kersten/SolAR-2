@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
   m_Name: Dialog_Help_Place
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
-  Text: Is that a good place? Then press "Place it here"!
+  Text: Is that a good place?
   Animation: 10
-  Sound: {fileID: 8300000, guid: 07c62279d4de4aa0a265511d7e6bd7ed, type: 3}
+  Sound: {fileID: 8300000, guid: 044f56cf6dd64786bafdb855bcbfd304, type: 3}
   CustomDuration: 0
   EndlessDuration: 0

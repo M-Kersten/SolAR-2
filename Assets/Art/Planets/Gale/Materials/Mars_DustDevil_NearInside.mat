@@ -30,8 +30,9 @@ Material:
     m_Ints: []
     m_Floats:
     - _Glow: 0
+    - _IsFoot: 0
     - _Seed: 0.2
-    - _Speed: 0.42
+    - _Speed: 0.34
     - _Thick: 0.95
     m_Colors:
     - _Color: {r: 0.66518503, g: 0.47312057, b: 0.3406434, a: 1}

@@ -31,14 +31,38 @@ Material:
         m_Texture: {fileID: 2800000, guid: 27ae8c1e091484e8faf7041f502fd214, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _Strikes:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Sunlight:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Depth: 1
-    - _DriftRound: 20
+    - _DriftRound: 16
+    - _HasDeck: 0
+    - _HasLightning: 0
+    - _HasShade: 0
+    - _HasSunlight: 0
     - _IsEdge: 0
+    - _IsPlanet: 0
+    - _IsStill: 0
+    - _LanternStrength: 5
     - _Source: 1
     - _Target: 0
+    - _Turn: 1
     m_Colors:
-    - _Drift: {r: 0.7, g: 0, b: 0, a: 0}
+    - _Axis: {r: 1, g: 0, b: 0, a: 0}
+    - _Drift: {r: 1, g: 0, b: 0, a: 0}
+    - _InFront: {r: 0, g: 1, b: 1, a: 0}
+    - _Middle: {r: 0, g: -1000, b: 0, a: 0}
+    - _Shade: {r: 0.5, g: 9, b: 0.4, a: 0}
+    - _ShadeColor: {r: 0.5, g: 0.47, b: 0.5, a: 0}
+    - _ShadeSun: {r: 0, g: 1, b: 0, a: 0}
+    - _StrikeColor: {r: 2, g: 2, b: 2.9, a: 0}
+    - _Swing: {r: 0, g: 0, b: 0, a: 50}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

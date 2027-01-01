@@ -15,6 +15,7 @@ MonoBehaviour:
   Name: 1
   Picture: 1
   Poster: {fileID: 2800000, guid: 10d43d759b3124940a1afd5ceaf74be0, type: 3}
+  PosterBefore: {fileID: 0}
   LightInk: {r: 0.8784314, g: 0.8235294, b: 0.72156864, a: 1}
   DarkInk: {r: 0.2901961, g: 0.2509804, b: 0.21960784, a: 1}
   Facts:
@@ -34,5 +35,10 @@ MonoBehaviour:
   Stops:
   - {fileID: 11400000, guid: 026fa4a1de6094d228d27f1eba11e61f, type: 2}
   - {fileID: 11400000, guid: 9c65a730385894383ab51464d7fe1ca6, type: 2}
+  - {fileID: 11400000, guid: a58925a9dca0b4f238238c5717d466d9, type: 2}
+  - {fileID: 11400000, guid: a9ce47ef9d8b946739754b177318e9cd, type: 2}
+  - {fileID: 11400000, guid: 2487b7e6afeaa4f29bfdbe6e3bca51b7, type: 2}
+  - {fileID: 11400000, guid: 1edfe067812cf4f6f82c4db242af0e3e, type: 2}
+  - {fileID: 11400000, guid: 4ff990841276c4c2bac831a1ecedea28, type: 2}
   Minigame: {fileID: 11400000, guid: 25b659ad7c2ae4be1bc75548430faeb5, type: 2}
   Music: {fileID: 8300000, guid: 14ea4edff3b1f4dc093c275e23a7aae0, type: 3}

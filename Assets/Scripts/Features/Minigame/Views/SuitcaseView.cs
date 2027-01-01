@@ -47,7 +47,6 @@ public class SuitcaseView : MonoBehaviour
     private const string Grumpy = "Grumpy";
     private const string Listening = "Listen";
 
-    private const float Pause = .6f;
     /// <summary>The key goes down and comes back up in this time.</summary>
     private const float KeyPressTime = .3f;
     // First the fright, then the grumbling
@@ -55,6 +54,13 @@ public class SuitcaseView : MonoBehaviour
     // The clock runs slowly at first, so every minute counts
     private const float SecondsBeforeClock = .5f;
     private const float SecondsPerMinute = .11f;
+
+    private const int Hops = 2;
+    private const float HopHeight = .06f;
+    private const float HopDuration = .24f;
+    private const int DustOfHop = 14;
+    private const float CatchVibration = .35f;
+    private const float CatchVibrationDuration = .05f;
     private const float SecondsToBell = 3.6f;
     private const float SecondsAfterBell = 4.2f;
     private const float SqueezeDuration = 1.1f;
@@ -105,6 +111,9 @@ public class SuitcaseView : MonoBehaviour
     [SerializeField]
     private AudioSource _bellSound;
 
+    [SerializeField, Tooltip("Around the feet of Venera when it hops")]
+    private ParticleSystem _dust;
+
     [SerializeField, Tooltip("The question of Sputnik, in beeps")]
     private AudioSource _sputnikSound;
 
@@ -117,6 +126,7 @@ public class SuitcaseView : MonoBehaviour
     private MinigameController _minigameController;
     private PassportModel _passportModel;
     private PlanetModel _planetModel;
+    private PlayerRig _playerRig;
     private int _places;
     private int _toldStories;
     private bool _hasMet;
@@ -135,6 +145,7 @@ public class SuitcaseView : MonoBehaviour
         _minigameController = App.Get<MinigameController>();
         _passportModel = App.Get<PassportModel>();
         _planetModel = App.Get<PlanetModel>();
+        _playerRig = App.Get<PlayerRig>();
 
         _landmarkModel.OnMet += Meet;
         _landmarkModel.OnTravelled += Leave;
@@ -143,7 +154,10 @@ public class SuitcaseView : MonoBehaviour
         _spoon.OnTaken += TakeSpoon;
         _goKey.OnPressed += Go;
         foreach (var thing in _things)
+        {
             thing.OnChosen += Choose;
+            thing.OnCaught += Catch;
+        }
     }
 
     private void Start()
@@ -175,18 +189,23 @@ public class SuitcaseView : MonoBehaviour
     /// <summary>The robot has just read its poster when the player looks around.</summary>
     private IEnumerator ReadPoster()
     {
-        yield return new WaitForSeconds(_planetModel.CurrentPlanetInfo.PlanetWelcomeDialog.Duration + Pause);
+        yield return new WaitForSeconds(_planetModel.CurrentPlanetInfo.PlanetWelcomeDialog.Duration);
         yield return WaitForAnswer();
-        yield return new WaitForSeconds(Say(WrongPosterLine) + Pause);
+        yield return new WaitForSeconds(Say(WrongPosterLine));
         yield return WaitForAnswer();
-        yield return new WaitForSeconds(Say(BelievedLine) + Pause);
+        yield return new WaitForSeconds(Say(BelievedLine));
         yield return WaitForAnswer();
         Say(LeadLine);
         _guideController.GiveTime();
     }
 
-    /// <summary>The robot can't ask to travel and tell something else at the same time.</summary>
-    private WaitWhile WaitForAnswer() => new(() => _landmarkModel.Invited != null);
+    /// <summary>
+    /// The robot can't ask to travel and tell something else at the same time. And while the player reads a lesson, that is
+    /// what it tells.
+    /// </summary>
+    private WaitWhile WaitForAnswer() => new(() => _landmarkModel.Invited != null || _menuModel.IsOpen);
+
+    private WaitWhile WaitForMenu() => new(() => _menuModel.IsOpen);
 
     /// <summary>The player goes to see something else. Everything stays as it is until they come back.</summary>
     private void Leave(Vector3 ground)
@@ -216,7 +235,7 @@ public class SuitcaseView : MonoBehaviour
     {
         _minigameController.Begin(_game);
         yield return new WaitForSeconds(_spoon.TimeToMelt);
-        yield return new WaitForSeconds(Say(MeltedLine) + Pause);
+        yield return new WaitForSeconds(Say(MeltedLine));
         yield return new WaitForSeconds(Say(WhyLine));
         _minigameController.End();
         _spoon.PutBack();
@@ -241,7 +260,7 @@ public class SuitcaseView : MonoBehaviour
         _minigameController.Begin(_game);
         _spoon.PackAway(_botModel.Backpack.position);
         _venera.Feel(Greeting);
-        yield return new WaitForSeconds(_landmark.Info.WelcomeDialog.Duration + Pause);
+        yield return new WaitForSeconds(_landmark.Info.WelcomeDialog.Duration);
         yield return _case.Open();
 
         LetPlayerPack(SuitcaseRules.PlacesToVenus);
@@ -271,9 +290,9 @@ public class SuitcaseView : MonoBehaviour
             LetPlayerPack(SuitcaseRules.PlacesToVenus);
         }
 
-        yield return new WaitForSeconds(Say(AirLine) + Pause);
-        yield return new WaitForSeconds(VeneraSays(StampLine, Greeting) + Pause);
-        yield return new WaitForSeconds(Say(PromiseLine) + Pause);
+        yield return new WaitForSeconds(Say(AirLine));
+        yield return new WaitForSeconds(VeneraSays(StampLine, Greeting));
+        yield return new WaitForSeconds(Say(PromiseLine));
         yield return AskForSputnik();
 
         // Not earlier: a story of Venera would stop this one, before the player can choose to go on
@@ -286,15 +305,15 @@ public class SuitcaseView : MonoBehaviour
     /// <summary>The question that the player came with, and where to ask it next.</summary>
     private IEnumerator AskForSputnik()
     {
-        yield return new WaitForSeconds(Say(QuestionLine) + Pause);
+        yield return new WaitForSeconds(Say(QuestionLine));
         _venera.Feel(Listening);
         _sputnikSound.Play();
-        yield return new WaitForSeconds(_sputnikSound.clip.length + Pause);
-        yield return new WaitForSeconds(VeneraSays(BeepLine, Listening) + Pause);
-        yield return new WaitForSeconds(VeneraSays(AnswerLine, Happy) + Pause);
+        yield return new WaitForSeconds(_sputnikSound.clip.length + DialogItem.Silence);
+        yield return new WaitForSeconds(VeneraSays(BeepLine, Listening));
+        yield return new WaitForSeconds(VeneraSays(AnswerLine, Happy));
         yield return _minigameController.WriteAnswer();
-        yield return new WaitForSeconds(VeneraSays(MarinerLine, Grumpy) + Pause);
-        yield return new WaitForSeconds(VeneraSays(NextLine, Greeting) + Pause);
+        yield return new WaitForSeconds(VeneraSays(MarinerLine, Grumpy));
+        yield return new WaitForSeconds(VeneraSays(NextLine, Greeting));
     }
 
     /// <summary>
@@ -361,8 +380,12 @@ public class SuitcaseView : MonoBehaviour
     private IEnumerator Celebrate(PackedTrip trip)
     {
         _rightSound.Play();
-        yield return new WaitForSeconds(VeneraSays(trip.Answer, Happy) + Pause);
-        yield return new WaitForSeconds(Say(trip.Tip) + Pause);
+        // As fast as things fall on Venus. It weighs a lot, so it doesn't get far
+        var venera = _venera.transform;
+        venera.DOLocalJump(venera.localPosition, HopHeight, Hops, Hops * HopDuration).SetEase(Ease.Linear).SetLink(gameObject);
+        StartCoroutine(LandInDust());
+        yield return new WaitForSeconds(VeneraSays(trip.Answer, Happy));
+        yield return new WaitForSeconds(Say(trip.Tip));
     }
 
     /// <summary>What doesn't help comes back, so there is room to try something else.</summary>
@@ -389,7 +412,11 @@ public class SuitcaseView : MonoBehaviour
     {
         _isTellingStory = true;
         foreach (var line in story.Lines)
-            yield return new WaitForSeconds(VeneraSays(line.Line, line.Mood) + Pause);
+        {
+            yield return WaitForMenu();
+            yield return new WaitForSeconds(VeneraSays(line.Line, line.Mood));
+        }
+
         _isTellingStory = false;
         _venera.Relax();
     }
@@ -436,6 +463,23 @@ public class SuitcaseView : MonoBehaviour
             _venera.Hold(thing.Grip);
         MakeRoom();
         thing.PutOn();
+    }
+
+    /// <summary>After every hop. The air is so thick that the dust hardly gets away.</summary>
+    private IEnumerator LandInDust()
+    {
+        _dust.transform.position = _venera.transform.position;
+        for (var i = 0; i < Hops; i++)
+        {
+            yield return new WaitForSeconds(HopDuration);
+            _dust.Emit(DustOfHop);
+        }
+    }
+
+    private void Catch(TravelThingView thing)
+    {
+        _venera.Nudge(_venera.transform.position - thing.transform.position);
+        _playerRig.Vibrate(CatchVibration, CatchVibrationDuration);
     }
 
     private void TakeOff(TravelThingView thing)
@@ -497,10 +541,11 @@ public class SuitcaseView : MonoBehaviour
     {
         foreach (var line in lines)
         {
+            yield return WaitForMenu();
             if (_hasStarted)
                 yield break;
 
-            for (var end = Time.time + line() + Pause; Time.time < end && !_hasStarted;)
+            for (var end = Time.time + line(); Time.time < end && !_hasStarted;)
                 yield return null;
         }
     }

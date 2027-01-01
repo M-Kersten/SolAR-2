@@ -28,7 +28,6 @@ public class HelpFinder
     private readonly PlanetModel _planetModel = App.Get<PlanetModel>();
     private readonly PlayerRig _playerRig = App.Get<PlayerRig>();
     private readonly PlayerStateModel _playerStateModel = App.Get<PlayerStateModel>();
-    private readonly SolarPlacementController _placementController = App.Get<SolarPlacementController>();
     private readonly TourModel _tourModel = App.Get<TourModel>();
 
     public HelpMoment Find()
@@ -37,9 +36,13 @@ public class HelpFinder
         if (state == PlayerState.Intro)
             return Use(_kioskModel.IsGuideThere ? HelpStep.Explore : HelpStep.RingBell);
 
-        // The guide first puts a new stamp in the passport
+        // Somebody who reads is not waiting for help
+        if (_menuModel.CurrentScreen is MenuScreen.Lesson or MenuScreen.NextTrip)
+            return default;
+
+        // The guide first puts a new stamp in the passport, or shows a lesson
         if (_menuModel.IsOpen)
-            return _passportModel.Waiting == null ? Use(HelpStep.ClosePassport) : default;
+            return _passportModel.Waiting == null && !_passportModel.IsFirstLesson ? Use(HelpStep.ClosePassport) : default;
 
         return state switch
         {
@@ -51,10 +54,15 @@ public class HelpFinder
 
     private HelpMoment FindWhilePlacing()
     {
-        if (_placementController.IsSunHeld)
+        // The planets come by themselves
+        if (_placementModel.IsBirth)
             return default;
 
-        return Use(_placementModel.HasBeenGrabbed ? HelpStep.PlaceSun : HelpStep.GrabSun);
+        if (_botModel.IsAsking)
+            return Use(HelpStep.PlaceSun);
+
+        // Right after the player let go of the sun, the robot is still going to ask something
+        return _placementModel.HasBeenGrabbed ? default : Use(HelpStep.GrabSun);
     }
 
     private HelpMoment FindInSpace()
@@ -74,6 +82,9 @@ public class HelpFinder
         if (_landmarkModel.IsSailing)
             return default;
 
+        if (_botModel.CurrentBotState == BotState.OfferThing)
+            return Use(HelpStep.TakeThing);
+
         if (_landmarkModel.Invited != null || _botModel.IsFlightOffered)
             return Use(HelpStep.SayYes, _landmarkModel.Invited);
 
@@ -85,7 +96,7 @@ public class HelpFinder
             return _minigameModel.IsStampAsked ? Use(HelpStep.StampGuidePassport) : default;
 
         // The game itself tells what to do, also when the player plays it again
-        if (_minigameModel.HidesLandmarks)
+        if (_minigameModel.HidesLandmarks || _playerRig.HasBusyHands)
             return default;
 
         foreach (var step in _minigameModel.IsComplete ? StepsAfterStory : StepsInStory)

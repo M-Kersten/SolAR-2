@@ -28,6 +28,9 @@ public class PlanetSoundView : MonoBehaviour
     private PlanetModel _planetModel;
     private int _next;
 
+    /// <summary>How fast the recorded note has to play for this planet.</summary>
+    public static float PitchOf(PlanetName planet) => Mathf.Pow(2, Notes[planet] / StepsPerOctave);
+
     private void Awake()
     {
         _planetModel = App.Get<PlanetModel>();
@@ -42,13 +45,13 @@ public class PlanetSoundView : MonoBehaviour
     private void Play()
     {
         var planet = _planetModel.PointedAt;
-        if (planet == null || !Notes.TryGetValue(planet.PlanetName, out var note))
+        if (planet == null || !Notes.ContainsKey(planet.PlanetName))
             return;
 
         var source = _strings[_next];
         _next = (_next + 1) % _strings.Length;
         source.transform.position = planet.transform.position;
-        source.pitch = Mathf.Pow(2, note / StepsPerOctave);
+        source.pitch = PitchOf(planet.PlanetName);
         source.Play();
     }
 }

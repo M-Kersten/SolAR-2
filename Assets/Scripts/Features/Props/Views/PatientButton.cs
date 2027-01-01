@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 /// <summary>
 /// Something that the player chooses by pointing at it for a moment, or faster with a press.
@@ -21,6 +22,12 @@ public class PatientButton : MonoBehaviour
     private float _pointed;
 
     public event Action OnChosen;
+
+    /// <summary>The player can choose it now.</summary>
+    public bool IsOffered => _isOffered;
+
+    /// <summary>The hand that points at it, or did that last.</summary>
+    public InteractorHandedness UsedBy => _button.UsedBy;
 
     /// <summary>From 0 to 1: how long the player points at it already.</summary>
     public float Progress => _pointed / PointingTime;
@@ -93,9 +100,12 @@ public class PatientButton : MonoBehaviour
             Choose();
     }
 
-    private void Choose()
+    /// <summary>
+    /// The player can also choose it in another way, for example with a gesture. When they can't choose it now, nothing happens.
+    /// </summary>
+    public void Choose()
     {
-        if (!_isOffered)
+        if (!_isOffered || _menuModel.IsOpen)
             return;
 
         Withdraw();

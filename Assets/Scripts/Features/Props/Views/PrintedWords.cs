@@ -6,10 +6,10 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 /// <summary>
-/// Prints all words of the props on one sheet when the game starts: the layout is in PrintedWords.uxml and, once for
-/// every planet and landmark, in PrintedPlanet.uxml and PrintedLandmark.uxml. Every element with the class "print" is one
-/// piece of text, and a prop finds its piece by the name of that element. After that the words are a picture like any
-/// other, so they cost nothing.
+/// Prints all words of the props on one sheet, when the game starts and in every new language: the layout is in
+/// PrintedWords.uxml and, once for every planet and landmark, in PrintedPlanet.uxml and PrintedLandmark.uxml. Every element
+/// with the class "print" is one piece of text, and a prop finds its piece by the name of that element. After that the words
+/// are a picture like any other, so they cost nothing.
 /// </summary>
 [RequireComponent(typeof(UIDocument))]
 public class PrintedWords : MonoBehaviour
@@ -17,7 +17,6 @@ public class PrintedWords : MonoBehaviour
     private const string PrintClass = "print";
     // The first frame makes the layout, the second one draws it. One more, because a panel can be late.
     private const int FramesToDraw = 3;
-    private const float TagMargin = 4;
 
     // In characters. A longer one is a whole sentence
     private const int LongestLabel = 24;
@@ -34,13 +33,43 @@ public class PrintedWords : MonoBehaviour
 
     /// <summary>From now on the props can show their words.</summary>
     public event Action OnPrinted;
+    public bool IsPrinted => _places.Count > 0;
 
     private readonly Dictionary<(string Print, ScriptableObject About), Vector4> _places = new();
+    private UIDocument _document;
+    private SettingsModel _settingsModel;
+    private Coroutine _printing;
 
-    private IEnumerator Start()
+    private void Awake()
     {
-        var document = GetComponent<UIDocument>();
-        var sheet = document.rootVisualElement.Q("sheet");
+        _document = GetComponent<UIDocument>();
+        _settingsModel = App.Get<SettingsModel>();
+        _settingsModel.OnLanguageChanged += Print;
+    }
+
+    private void Start() => Print();
+
+    private void OnDestroy()
+    {
+        _settingsModel.OnLanguageChanged -= Print;
+    }
+
+    private void Print()
+    {
+        if (_printing != null)
+            StopCoroutine(_printing);
+
+        _printing = StartCoroutine(PrintSheet());
+    }
+
+    private IEnumerator PrintSheet()
+    {
+        // Makes a new, empty panel
+        _document.enabled = false;
+        _document.enabled = true;
+        var sheet = _document.rootVisualElement.Q("sheet");
+        sheet.Translate();
+        sheet.Q("everywhere").Add(PrintAnswerTags());
         var printed = new Dictionary<VisualElement, ScriptableObject>();
         var planets = App.Get<PlanetModel>().PlanetInfos;
         foreach (var planet in planets)
@@ -69,7 +98,7 @@ public class PrintedWords : MonoBehaviour
 
         // The fonts are only known after a frame
         yield return null;
-        ShrinkWideNames(sheet, "print-tag", "print-tag--longest");
+        sheet.ShrinkToFit();
 
         for (var frame = 0; frame < FramesToDraw; frame++)
             yield return null;
@@ -80,7 +109,8 @@ public class PrintedWords : MonoBehaviour
 
         _sheet.GenerateMips();
         // The picture stays, the panel is not needed any more
-        document.enabled = false;
+        _document.enabled = false;
+        _printing = null;
         OnPrinted?.Invoke();
     }
 
@@ -89,28 +119,34 @@ public class PrintedWords : MonoBehaviour
 
     private static void Fill(VisualElement prints, PlanetInfo planet)
     {
-        var planetName = planet.Name.ToString();
+        prints.Translate();
+        var english = planet.Name.ToString();
+        var planetName = Translation.Of(english);
         prints.Q<Label>("tag").text = planetName;
         prints.Q<Label>("ticket").text = planetName.ToUpperInvariant();
         prints.Q<Label>("plate").text = planetName.ToUpperInvariant();
         prints.Q<Label>("poster-title").text = planetName.ToUpperInvariant();
-        prints.Q<Label>("first").text = $"{planetName} first!";
-        prints.Q<Label>("passport-on-planet").text = planet.CanLand ? $"ON {planetName.ToUpperInvariant()}" : "";
+        prints.Q<Label>("first").text = Translation.Of($"{english} first!");
+        prints.Q<Label>("passport-on-planet").text = planet.CanLand ? Translation.Of($"ON {english.ToUpperInvariant()}") : "";
 
         var facts = prints.Q("poster-facts");
         foreach (var fact in planet.Facts)
         {
             var element = new VisualElement();
             element.AddToClassList("print-fact");
-            element.Add(FactLine(fact.Label, "print-fact__label"));
-            element.Add(FactLine(fact.Value, "print-fact__value"));
+            element.Add(FactLine(Translation.Of(fact.Label), "print-fact__label"));
+            element.Add(FactLine(Translation.Of(fact.Value), "print-fact__value"));
             facts.Add(element);
         }
     }
 
-    private static void Fill(VisualElement prints, LandmarkInfo landmark) => prints.Q<Label>("tag").text = landmark.Name;
+    private static void Fill(VisualElement prints, LandmarkInfo landmark)
+    {
+        prints.Translate();
+        prints.Q<Label>("tag").text = Translation.Of(landmark.Name);
+    }
 
-    /// <summary>What is written on the things in a game. A label is its own name.</summary>
+    /// <summary>What is written on the things in a game. A label is its own name, in English.</summary>
     private static VisualElement PrintLabels(MinigameInfo game)
     {
         var prints = PrintRow();
@@ -122,9 +158,28 @@ public class PrintedWords : MonoBehaviour
         return prints;
     }
 
-    private static Label PrintLabel(string text, string className, int longest)
+    /// <summary>On the tags of the passports at the kiosk: how many have answered. "answers-0" is a new passport.</summary>
+    private static VisualElement PrintAnswerTags()
     {
-        var print = new Label(text) { name = text };
+        var tags = PrintRow();
+        var all = App.Get<PassportModel>().Info.Friends.Length;
+        for (var count = 0; count <= all; count++)
+        {
+            var text = count == 0 ? Translation.Of("New") : Translation.Of("{0} of {1}", count, all);
+            var tag = new Label(text) { name = $"answers-{count}" };
+            tag.AddToClassList(PrintClass);
+            tag.AddToClassList("print-tag");
+            tag.AddToClassList("print-tag--short");
+            tags.Add(tag);
+        }
+
+        return tags;
+    }
+
+    private static Label PrintLabel(string english, string className, int longest)
+    {
+        var text = Translation.Of(english);
+        var print = new Label(text) { name = english };
         print.AddToClassList(PrintClass);
         print.AddToClassList(className);
         print.EnableInClassList($"{className}--long", text.Length > longest);
@@ -137,18 +192,6 @@ public class PrintedWords : MonoBehaviour
         row.AddToClassList("print-row");
         row.AddToClassList("print-row--wrap");
         return row;
-    }
-
-    /// <summary>A name stays on one line, so a long one runs off the sides.</summary>
-    private static void ShrinkWideNames(VisualElement sheet, string className, string smallerClassName)
-    {
-        // A list, because some get another class
-        foreach (var name in sheet.Query<Label>(className: className).ToList())
-        {
-            var size = name.MeasureTextSize(name.text, 0, VisualElement.MeasureMode.Undefined, 0,
-                VisualElement.MeasureMode.Undefined);
-            name.EnableInClassList(smallerClassName, size.x > name.contentRect.width - TagMargin);
-        }
     }
 
     private static Label FactLine(string text, string className)

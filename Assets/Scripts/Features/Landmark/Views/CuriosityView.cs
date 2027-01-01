@@ -12,11 +12,9 @@ public class CuriosityView : CharacterView
     private LandmarkView _landmark;
     private bool _isNoticed;
     private bool _isVisited;
-    private Vector3? _sight;
 
     /// <summary>Where the laser comes from.</summary>
     public Vector3 Eye => EyePosition;
-    protected override Vector3 Sight => _sight ?? base.Sight;
 
     protected override void Awake()
     {
@@ -35,8 +33,9 @@ public class CuriosityView : CharacterView
         Tell(Repeat("Alone"));
     }
 
-    private void OnDestroy()
+    protected override void OnDestroy()
     {
+        base.OnDestroy();
         _landmarkModel.OnPointedAtChanged -= UpdateNoticed;
         _landmarkModel.OnInvitedChanged -= UpdateNoticed;
         _landmarkModel.OnArrived -= UpdateVisited;
@@ -49,14 +48,15 @@ public class CuriosityView : CharacterView
         transform.SetPositionAndRotation(stop.RoverSpot.position, stop.RoverSpot.rotation);
     }
 
-    /// <summary>At something else than the player. Null is the player again.</summary>
-    public void LookAt(Vector3? place) => _sight = place;
-
     /// <summary>What it does when nobody asks anything.</summary>
     public void Stay() => Tell(Repeat("Stay"));
 
     private void UpdateNoticed()
     {
+        // At the end of the journey it is not on Mars
+        if (_landmark == null)
+            return;
+
         var isNoticed = _landmarkModel.PointedAt == _landmark || _landmarkModel.Invited == _landmark;
         if (isNoticed == _isNoticed || _isVisited)
             return;
@@ -68,6 +68,9 @@ public class CuriosityView : CharacterView
 
     private void UpdateVisited()
     {
+        if (_landmark == null)
+            return;
+
         var wasVisited = _isVisited;
         _isVisited = _landmarkModel.Current == _landmark;
         _isNoticed = false;

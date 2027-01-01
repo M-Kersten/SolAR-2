@@ -55,10 +55,9 @@ Shader "SolAR/Gale Rock"
             #pragma fragment Fragment
             #pragma multi_compile_instancing
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
-            #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #pragma shader_feature_local _DUST
             #include "Gale.hlsl"
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Sunlight.hlsl"
 
             // In metres
             #define THICKNESS .014
@@ -80,10 +79,11 @@ Shader "SolAR/Gale Rock"
             {
                 float4 positionCS : SV_POSITION;
                 float2 uv : TEXCOORD0;
-                float3 positionWS : TEXCOORD1;
+                float4 shadowPlace : TEXCOORD1;
                 float3 normalWS : TEXCOORD2;
                 float4 tangentWS : TEXCOORD3;
                 float4 onStone : TEXCOORD4; // the place on the stone, and how bright it is
+                half4 air : TEXCOORD5;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -105,13 +105,15 @@ Shader "SolAR/Gale Rock"
                 half noise = SAMPLE_TEXTURE2D_LOD(_Noise, sampler_Noise, (place.xy + place.z * .8) / .9, 0).r;
                 place += input.normalOS * (THICKNESS * DustLeft(place, noise));
                 #else
-                output.onStone.w = input.more.x;
+                output.onStone.w = input.more.x * HighDust(TransformObjectToWorld(place));
                 #endif
 
-                output.positionWS = TransformObjectToWorld(place);
-                output.positionCS = TransformWorldToHClip(output.positionWS);
+                float3 positionWS = TransformObjectToWorld(place);
+                output.positionCS = TransformWorldToHClip(positionWS);
+                output.air = AirBetween(positionWS);
                 output.uv = input.uv;
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
+                output.shadowPlace = ShadowPlaceOn(positionWS, output.normalWS);
                 output.tangentWS = float4(TransformObjectToWorldDir(input.tangentOS.xyz), input.tangentOS.w * GetOddNegativeScale());
                 return output;
             }
@@ -142,11 +144,11 @@ Shader "SolAR/Gale Rock"
                 float3 bitangent = cross(input.normalWS, input.tangentWS.xyz) * input.tangentWS.w;
                 float3 normal = normalize(relief.x * input.tangentWS.xyz + relief.y * bitangent + relief.z * input.normalWS);
 
-                Light sun = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
+                Light sun = SunOn(input.shadowPlace);
                 half3 light = sun.color * (_Sun * saturate(dot(normal, sun.direction)) * sun.shadowAttenuation);
                 light += Dusk(lerp(_FromGround.rgb, _FromSky.rgb, normal.y * .5 + .5));
                 half3 color = SoftWhite(albedo * (light + _Glow));
-                return half4(lerp(color, GaleAir(), AirTo(input.positionWS)), 1);
+                return half4(color * input.air.a + input.air.rgb, 1);
             }
             ENDHLSL
         }

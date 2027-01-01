@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
   m_Name: Dialog_Listen_Take
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
-  Text: Take the antenna. Point at it and press!
+  Text: Take the antenna. Point at it!
   Animation: 6
-  Sound: {fileID: 8300000, guid: 7211781ffa0548f395f0c003e8d33e17, type: 3}
+  Sound: {fileID: 8300000, guid: 107b45ac1c664294941601d34689cce8, type: 3}
   CustomDuration: 0
   EndlessDuration: 0

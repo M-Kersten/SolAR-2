@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Uranus_Miranda_Crumbs
+  m_Shader: {fileID: 4800000, guid: 1135cfe1746d84279a654c61a2d8fb39, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Behind: 0
+    - _Since: -1
+    m_Colors:
+    - _Around: {r: 0.23999995, g: 0.27999997, b: 0.30999997, a: 1}
+    - _Color: {r: 0.8, g: 0.8, b: 0.78, a: 1}
+    - _FromCliff: {r: 0.33999997, g: 0.36999997, b: 0.37999994, a: 1}
+    - _IceColor: {r: 0.35999998, g: 0.56, b: 0.6399999, a: 1}
+    - _Sun: {r: 0.79297864, g: 0.3255682, b: 0.5149663, a: 0}
+    - _SunColor: {r: 0.95, g: 0.9, b: 0.8399999, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -26,16 +26,25 @@
 
 /* The keys of the machine, and the arrow of the signpost */
 .print-key { flex-direction: row; width: 196px; height: 56px; }
-.print-key__icon { width: 30px; height: 30px; margin-right: 9px; }
+.print-key__icon { flex-shrink: 0; width: 30px; height: 30px; margin-right: 9px; }
 .print-key__icon--land { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Land.png"); }
 .print-key__icon--back { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Back.png"); }
 .print-key__icon--explore { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Explore.png"); }
 .print-key__icon--settings { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Settings.png"); }
-.print-key__icon--tutorial { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Tutorial.png"); }
+.print-key__icon--start-over { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Tutorial.png"); }
 .print-key__icon--done { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Done.png"); }
 .print-key__icon--sun { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Sun.png"); }
 .print-key__icon--kiosk { background-image: url("project://database/Assets/Art/Props/Textures/Icon_Kiosk.png"); }
+.print-key__icon--slide { width: 32px; height: 26px; background-image: url("project://database/Assets/Art/Props/Textures/Page_Arrow.png"); }
+.print-key__icon--slide-back { scale: -1 1; }
+.print-key__icon--slide-next { margin-left: 11px; margin-right: 0; }
 .print-key__text { margin: 0; padding: 0; color: #ffffff; font-size: 25px; }
+.print-key--long .print-key__icon { width: 27px; height: 27px; margin-right: 6px; }
+.print-key--long .print-key__text { font-size: 21px; }
+/* A key for something that is not there yet: what it does, and below it when */
+.print-key--soon { flex-direction: column; }
+.print-key--soon .print-key__text { height: 27px; }
+.print-key--soon .print-key__text--soon { height: 23px; font-size: 19px; }
 .print-key--sound { width: 60px; height: 50px; font-size: 25px; }
 .print-rocker { flex-direction: row; width: 168px; height: 50px; }
 .print-rocker__side { width: 84px; margin: 0; padding: 0; color: #ffffff; font-size: 25px; -unity-text-align: middle-center; }
@@ -57,7 +66,7 @@
 }
 .print-fact { width: 146px; align-items: center; }
 .print-fact__label,
-.print-fact__value { height: 21px; margin: 0; padding: 0; color: #ffffff; font-size: 18px; -unity-text-align: middle-center; }
+.print-fact__value { max-width: 100%; height: 21px; margin: 0; padding: 0; color: #ffffff; font-size: 18px; -unity-text-align: middle-center; }
 .print-fact__label { -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Medium.ttf"); }
 
 /* On a thing in a game: one or two large lines, or a small sentence */
@@ -72,9 +81,9 @@
     font-size: 36px;
     -unity-font-definition: url("project://database/Assets/Art/Fonts/Righteous/Righteous-Regular.ttf");
 }
-.print-tag { width: 120px; height: 40px; font-size: 24px; }
+.print-tag { width: 120px; height: 40px; padding: 0 2px; font-size: 24px; }
 .print-tag--long { font-size: 20px; }
-.print-tag--longest { font-size: 17px; }
+.print-tag--short { font-size: 30px; }
 .print-ticket {
     width: 96px;
     height: 30px;
@@ -101,8 +110,8 @@
 }
 
 .print-board { width: 540px; height: 110px; }
-.print-board__name { height: 66px; font-size: 70px; }
-.print-board__business { height: 28px; margin: 0; padding: 0; color: #ffffff; font-size: 19px; letter-spacing: 24px; -unity-text-align: middle-center; }
+.print-board__name { height: 68px; font-size: 62px; }
+.print-board__business { height: 28px; margin: 0; padding: 0; color: #ffffff; font-size: 21px; letter-spacing: 7px; -unity-text-align: middle-center; }
 
 /* The two lines of the card have their own ink: the material changes the ink below the first line */
 .print-card { flex-direction: row; justify-content: space-between; width: 510px; height: 120px; padding: 0 44px; }
@@ -124,10 +133,17 @@
 }
 .print-passport__name { position: absolute; left: 0; top: 104px; width: 112px; height: 24px; font-size: 16.5px; }
 .print-passport__business { position: absolute; left: 0; top: 125px; width: 113px; height: 14px; margin: 0; padding: 0; color: #ffffff; font-size: 8px; letter-spacing: 7px; -unity-text-align: middle-center; }
+/* On the counter of the kiosk. A tag hangs over the lower half */
+.print-passport--numbered { background-image: none; border-width: 1.5px; border-color: #ffffff; }
+.print-passport__line { position: absolute; left: 3px; top: 3px; right: 3px; bottom: 3px; border-width: .8px; border-color: #ffffff; }
+.print-passport__number { position: absolute; left: 0; top: -5px; width: 109px; height: 96px; margin: 0; padding: 0; font-size: 70px; }
 .print-key--passport { width: 253px; height: 64.4px; padding-left: 15px; justify-content: flex-start; }
 .print-key--passport .print-key__icon { width: 37px; height: 37px; margin-right: 12px; }
 .print-key--passport .print-key__text { font-size: 27.6px; }
 .print-passport-plate { width: 253px; height: 41.4px; font-size: 29px; }
+/* On the photo that opens a lesson: the sign below it, and the flag as long as nobody has looked */
+.print-learn-more { width: 150px; height: 40px; font-size: 24px; white-space: nowrap; }
+.print-photo-new { width: 78px; height: 30px; font-size: 21px; white-space: nowrap; }
 
 /* Everything that is painted on the board of the settings box. The keys have their own words. */
 .print-settings { width: 395px; height: 284px; }

@@ -10,7 +10,7 @@ public static class PassportPlace
     private const float ShortestDistance = .3f;
     private const float Drop = .165f;
     private const float LeanBack = 19;
-    private const float FreeRadius = .16f;
+    private const float FreeRadius = .21f;
 
     // Where it comes from when there is no hand to come from
     private const float PocketDistance = .3f;

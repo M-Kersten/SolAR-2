@@ -22,6 +22,11 @@ public class LandmarkModel : MonoBehaviour
     public event Action<LandmarkView> OnSetSail;
     /// <summary>The deck comes out of the clouds at that place.</summary>
     public event Action OnDocked;
+    /// <summary>
+    /// The clouds close around the deck, and open again. Also when it only sails to another side of the place where it is.
+    /// </summary>
+    public event Action OnCloudsClosing;
+    public event Action OnCloudsOpening;
 
     /// <summary>Everything that the player can travel to on this planet now, also the place where they are.</summary>
     public LandmarkView[] All => _places.Where(IsOpen).ToArray();
@@ -32,6 +37,10 @@ public class LandmarkModel : MonoBehaviour
     /// <summary>Where the player is.</summary>
     public LandmarkView Current { get; private set; }
     public bool IsSailing { get; private set; }
+    /// <summary>On this way there is something to see in the clouds, so the deck hardly moves.</summary>
+    public bool IsDrifting { get; private set; }
+    /// <summary>From 0 to 1: how far the rail around the player is in the floor of the deck, because they leave it for a while.</summary>
+    public float OpenDeck { get; private set; }
     /// <summary>The player has not been here before, since they landed.</summary>
     public bool IsFirstVisit { get; private set; }
     /// <summary>The player is where they landed, or came back there.</summary>
@@ -107,8 +116,19 @@ public class LandmarkModel : MonoBehaviour
         PointAt(null);
         Invited = null;
         IsSailing = true;
+        IsDrifting = false;
         OnSetSail?.Invoke(landmark);
+        CloseClouds();
     }
+
+    /// <summary>Until it sets sail again.</summary>
+    internal void Drift() => IsDrifting = true;
+
+    internal void Open(float amount) => OpenDeck = amount;
+
+    internal void CloseClouds() => OnCloudsClosing?.Invoke();
+
+    internal void OpenClouds() => OnCloudsOpening?.Invoke();
 
     internal void ComeNear(LandmarkView sight, LandmarkView[] all)
     {
@@ -121,11 +141,13 @@ public class LandmarkModel : MonoBehaviour
         IsSailing = false;
         RememberVisit();
         OnDocked?.Invoke();
+        OpenClouds();
     }
 
     internal void Forget()
     {
         IsSailing = false;
+        OpenDeck = 0;
         PointAt(null);
         Invite(null);
         Current = null;

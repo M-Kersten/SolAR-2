@@ -3,9 +3,9 @@ using System.Linq;
 using UnityEngine;
 
 /// <summary>
-/// Somebody on a planet who has a story to tell, when there is no game to play with them. The first time that the player
-/// points at them they tell what belongs to the journey, and the robot joins in. After that they tell something short, every
-/// time that the player points at them.
+/// Somebody on a planet who has a story to tell. The first time that the player points at them they tell what belongs to the
+/// journey, and the robot joins in. There can be a game in the middle of it. After that they tell something short, every time
+/// that the player points at them.
 /// </summary>
 public class StorytellerView : MonoBehaviour
 {
@@ -50,11 +50,8 @@ public class StorytellerView : MonoBehaviour
     /// <summary>The player left in the middle of a short story, and now they are back.</summary>
     private void OnEnable()
     {
-        if (!_isTelling)
-            return;
-
-        _isTelling = false;
-        _guest.Relax();
+        if (_isTelling)
+            StopTelling();
     }
 
     /// <summary>They say hello themselves, so the robot doesn't have to tell who they are.</summary>
@@ -78,7 +75,15 @@ public class StorytellerView : MonoBehaviour
         _minigameController.Begin(_game);
         // The robot still says to point at them
         _minigameController.FallSilent();
-        yield return Tell(_visit.Where(IsForPlayer).ToArray());
+        _isTelling = true;
+        foreach (var part in _visit.Where(IsForPlayer))
+        {
+            yield return _story.Tell(_guest, part.Lines);
+            if (part.Game != null)
+                yield return part.Game.Play(_guest);
+        }
+
+        StopTelling();
         _minigameController.End();
     }
 
@@ -86,15 +91,18 @@ public class StorytellerView : MonoBehaviour
     private IEnumerator TellShortStory()
     {
         var stories = _shortStories.Where(IsForPlayer).ToArray();
-        yield return Tell(stories[_toldShortStories++ % stories.Length]);
+        var story = stories[_toldShortStories++ % stories.Length];
+        _isTelling = true;
+        yield return _story.Tell(_guest, story.Lines);
+        if (story.Game != null)
+            yield return story.Game.PlayAgain(_guest);
+        StopTelling();
     }
 
     private bool IsForPlayer(StoryPart part) => part.OnlyAfter.All(_passportModel.HasVisited);
 
-    private IEnumerator Tell(params StoryPart[] parts)
+    private void StopTelling()
     {
-        _isTelling = true;
-        yield return _story.Tell(_guest, parts.SelectMany(part => part.Lines));
         _guest.Relax();
         _isTelling = false;
     }

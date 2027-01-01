@@ -4,9 +4,11 @@ using UnityEngine;
 [RequireComponent(typeof(Renderer))]
 public class PropGlow : MonoBehaviour
 {
-    private const float SoftGlow = .28f;
-    private const float GlowBreath = .22f;
-    private const float BreathSpeed = 2.6f;
+    // It comes up shortly and rests long, like something that breathes in its sleep
+    private const float SoftGlow = .2f;
+    private const float GlowBreath = .32f;
+    private const float BreathSpeed = 2.1f;
+    private const float BreathShape = 3;
     private const float PointedAtGlow = .9f;
     private const float GlowSpeed = 14;
 
@@ -30,7 +32,7 @@ public class PropGlow : MonoBehaviour
 
     private void Update()
     {
-        var breath = SoftGlow + GlowBreath * Mathf.Sin(Time.time * BreathSpeed);
+        var breath = SoftGlow + GlowBreath * Mathf.Pow(.5f + .5f * Mathf.Sin(Time.time * BreathSpeed), BreathShape);
         var goal = IsPointedAt ? PointedAtGlow : IsWaiting ? breath : 0;
         _strength = Mathf.Lerp(_strength, goal, Smoothing.Step(GlowSpeed));
         _renderer.enabled = _strength > .005f;

@@ -44,7 +44,7 @@ Shader "SolAR/Key Lamp"
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
-                float2 place : TEXCOORD0; // in metres from the middle
+                float2 place : TEXCOORD0; // in metres from the middle, on a key of its normal size
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -54,7 +54,8 @@ Shader "SolAR/Key Lamp"
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
                 output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
-                output.place = (input.uv - .5) * float2(length(UNITY_MATRIX_M._m00_m10_m20), length(UNITY_MATRIX_M._m01_m11_m21));
+                // The lamp itself is never scaled along Z, so what is left there is the scale of the whole box with keys
+                output.place = (input.uv - .5) * float2(length(UNITY_MATRIX_M._m00_m10_m20), length(UNITY_MATRIX_M._m01_m11_m21)) / length(UNITY_MATRIX_M._m02_m12_m22);
                 return output;
             }
 

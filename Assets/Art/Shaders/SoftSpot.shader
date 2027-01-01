@@ -7,6 +7,7 @@ Shader "SolAR/Soft Spot"
         [MainColor] _Color("Light", Color) = (1, .7, .35, 1)
         _Shade("Shadow", Range(0, 1)) = 0
         _Strength("Strength", Range(0, 1)) = 1
+        _Square("Square, for the shadow of a box", Range(0, 1)) = 0
     }
 
     SubShader
@@ -30,6 +31,7 @@ Shader "SolAR/Soft Spot"
                 half4 _Color;
                 half _Shade;
                 half _Strength;
+                half _Square;
             CBUFFER_END
 
             struct Attributes
@@ -59,7 +61,8 @@ Shader "SolAR/Soft Spot"
             half4 Fragment(Varyings input) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
-                half spot = saturate(1 - dot(input.fromMiddle, input.fromMiddle));
+                float2 away = input.fromMiddle * input.fromMiddle;
+                half spot = saturate(1 - dot(lerp(away, away * away, _Square), 1));
                 spot *= spot * _Strength;
                 return half4(_Color.rgb, _Shade) * spot;
             }

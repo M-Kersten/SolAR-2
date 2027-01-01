@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 909c52db8924542ba89e033b57a9baf6, type: 3}
+  m_Name: Lesson_Saturn
+  m_EditorClassIdentifier: Assembly-CSharp::LessonInfo
+  Photo: {fileID: 2800000, guid: bff152cb55bd5d15b9a4a92014adcf81, type: 3}
+  PhotoName: 'Cassini was here'
+  PhotoPart: .8
+  Slides:
+  - Title: 'The planet with rings'
+    Text: 'Saturn is a ball of gas, nine times as wide as the Earth. It is so light that it would float, if you could find a bath that is big enough!
+
+
+      The spacecraft <b>Cassini</b> flew around it for thirteen years. In 2017 it was almost out of fuel. Then it dived into Saturn, on purpose. So it can never fall on a moon where something may live.'
+    Voice: {fileID: 8300000, guid: ca3bab1f545041b388af16baaa7b2111, type: 3}
+    Picture: {fileID: 2800000, guid: bff152cb55bd5d15b9a4a92014adcf81, type: 3}
+    Caption: 'Cassini in our game, between Saturn and its rings.'
+  - Title: 'Thinner than paper'
+    Text: 'The rings are not one disc. They are billions of lumps of ice. Some are like grains of sand, others are as large as a house. And every lump goes around Saturn by itself, in its own <b>orbit</b>.
+
+
+      The rings are very wide, but in most places only about 10 metres thick. Make them as thin as paper, and they are still almost 3 kilometres wide!'
+    Voice: {fileID: 8300000, guid: 00f9bcd1e0be4cfc93559cd8adabc2e0, type: 3}
+    Picture: {fileID: 2800000, guid: 350a086dcbed503ca75c351be688301a, type: 3}
+    Caption: 'A piece of the ring from the side. A house of three floors would just fit in.'
+  - Title: 'Moons that draw'
+    Text: 'The moon Daphnis is only 8 kilometres wide. It flies through a narrow gap in the rings, and its gravity pulls at the ice. That makes the waves that you saw.
+
+
+      Mimas does it from far away. At the edge of the dark ring, the ice goes around twice while Mimas goes around once. So it always gets a pull at the same spot. That is called <b>resonance</b>.'
+    Voice: {fileID: 8300000, guid: 01bf98c7e1f445a4835faab344b4173f, type: 3}
+    Picture: {fileID: 2800000, guid: af65d3def32e5b5a810d821095966b92, type: 3}
+    Caption: 'After two rounds, the ice meets Mimas at the same spot again.'
+  - Title: 'The moon that snows'
+    Text: 'Enceladus is white because it always snows there. Water shoots out of four long cracks and freezes. A part falls back as snow. What goes too fast never comes back, and becomes <b>ring E</b>.
+
+
+      Cassini flew right through the fountains, and tasted the ice. It was salty! So there is a sea under the snow. It even has building blocks for life. Could anything live there? Nobody knows yet.'
+    Voice: {fileID: 8300000, guid: 966208029fc94a14af75c39fb6615ed9, type: 3}
+    Picture: {fileID: 2800000, guid: 91811da4609756c99f587d369d86e5cd, type: 3}
+    Caption: 'Enceladus, cut open. The cracks are too wide here, and Cassini is far too large.'
+  - Title: 'Rain on Titan'
+    Text: 'Titan is the only moon with a thick blanket of air. It rains there, and there are rivers and lakes. But at 179 degrees below zero, water is as hard as stone. The rain is liquid <b>methane</b>.
+
+
+      Christiaan Huygens from The Hague discovered Titan in 1655. The lander with his name touched down there 350 years later. And in 2034 a drone will come to fly there: Dragonfly.'
+    Voice: {fileID: 8300000, guid: 0984d8e98bd6499db7fd67268eabf8d6, type: 3}
+    Picture: {fileID: 2800000, guid: 994a7760f5c6523298e76ceddaa47f7e, type: 3}
+    Caption: 'Huygens came in 2005. Dragonfly, on the left, is still being built.'
+  - Title: 'What we changed'
+    Text: 'Throw a snowball straight up on Enceladus, and it gets as high as the Eiffel Tower. After more than two minutes it is back! Ours is much faster.
+
+
+      You can''t surf on the rings either: the lumps float loose, so you would fall right through. A black spot takes many millions of years. And the harp? In space you hear <b>nothing</b>. We made notes out of the speed of the ice.'
+    Voice: {fileID: 8300000, guid: 3c84aabf757d4f749c603a8587d8d4c5, type: 3}
+    Picture: {fileID: 2800000, guid: 6037609e815d5f7cb4a5fc8af3663c3d, type: 3}
+    Caption: 'Both balls to the same scale. Whoever throws is drawn much too large.'
+  - Title: 'Try it at home'
+    Text: 'Lay a piece of black paper and a piece of white paper on ice, in the sun or under a lamp. Where does the ice melt first? Now you know how Iapetus got its black half!
+
+
+      And look for Saturn at night: a yellowish dot that doesn''t twinkle. With a <b>telescope</b> you can see its rings. Galileo thought they were two moons. Christiaan Huygens was the first to understand.'
+    Voice: {fileID: 8300000, guid: 43166ca813724f2ebb1e03f759166bc4, type: 3}
+    Picture: {fileID: 2800000, guid: 43d37926eebd513e85f626bab03d1c2e, type: 3}
+    Caption: 'Black and white paper on ice, and Saturn in a telescope.'

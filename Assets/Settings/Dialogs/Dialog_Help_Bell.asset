@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
   Text: 'Psst! Point at the bell
 
-    and squeeze the trigger!'
+    and hold still!'
   Animation: 6
   Sound: {fileID: 8300000, guid: 4462a756ca9c4f82b659737a0bff13bc, type: 3}
   CustomDuration: 0

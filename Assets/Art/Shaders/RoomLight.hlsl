@@ -3,7 +3,7 @@
 
 // The light in the player's own room. The game never gets the picture of the room: the headset puts it behind everything.
 // So all it can do is hide a part of the room, which is alpha, and add light to it, which is color. All of this is set by
-// PassthroughView.
+// PassthroughView, except for the sky far behind the room.
 
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
@@ -14,9 +14,9 @@ float3 _RoomSun;
 /// even more is hidden (Z), until its light gets there
 half3 _RoomDark;
 
-/// The light that goes through the room when the sun rises: how far it is in radians (X), and how much brighter
-/// than the light around the sun (Y)
-half2 _RoomWave;
+/// The light that goes through the room when the sun rises: how far it is in radians (X), how much brighter than the
+/// light around the sun (Y), and how much of the dark it takes away, so that the player sees their room for a moment (Z)
+half3 _RoomWave;
 
 /// Sunlight on the walls around the sun
 half3 _RoomGlow;
@@ -33,11 +33,28 @@ half4 RoomLight(float3 direction, float2 pixel)
     hidden = lerp(hidden, 1, _RoomDark.z * smoothstep(-RoomWaveWidth, RoomWaveWidth, fromWave));
 
     half crest = fromWave / RoomWaveWidth;
-    half3 light = _RoomGlow * (exp(-aside * 14) + _RoomWave.y * exp(-crest * crest));
+    crest = exp(-crest * crest);
+    hidden *= 1 - _RoomWave.z * crest;
+    half3 light = _RoomGlow * (exp(-aside * 14) + _RoomWave.y * crest);
 
     // Alpha has few steps, and a dark wall shows each of them as a line
     half noise = (InterleavedGradientNoise(pixel, 0) - .5h) / 255;
     return half4(light, hidden + noise * step(.004h, hidden));
+}
+
+// --- What is far behind the room ---
+
+/// The stars and the gas far away: how many of them are there, from 0 to 1 (X), and how far their sky is turned to the right,
+/// as a sine (Y) and a cosine (Z). Set by FarSkyView
+float3 _FarSky;
+
+/// How well the far sky shows in a direction. It comes out where the room is dark: more to the sides than around the sun, and
+/// most of all when the player leaves for a planet. There is less of it in the floor, because that has to feel solid
+half FarLight(float3 direction)
+{
+    half aside = saturate(1 - dot(direction, _RoomSun));
+    half hidden = lerp(_RoomDark.x, _RoomDark.y, aside * (2 - aside));
+    return lerp(.35h, 1, smoothstep(.15h, .95h, hidden)) * lerp(1, .3h, smoothstep(.12h, .75h, -direction.y));
 }
 
 #endif

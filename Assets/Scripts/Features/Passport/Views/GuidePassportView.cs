@@ -13,22 +13,24 @@ public class GuidePassportView : MonoBehaviour
     private const float Drop = .165f;
     private const float LeanBack = 19;
     private const float FlightDuration = .85f;
-    private const float StowDuration = .3f;
+    private const float PackDuration = .4f;
 
     private const float StampHeight = .062f;
     private const float PointedAtHeight = .036f;
     private const float HoverSpeed = 9;
-    private const float PressDuration = .095f;
-    private const float RestDuration = .17f;
-    private const float LiftDuration = .3f;
+    // The passport gives way under the stamp, and swings back. In metres, degrees and seconds
+    private const float GiveSpeed = 20;
+    private const float GiveDamping = .35f;
+    private const float PushAway = .3f;
+    private const float Length = .1f;
+    private const float Damping = 7;
+    private const float PushSwing = -45;
     /// <summary>To look at the stamp together.</summary>
     private const float ProudDuration = 3.4f;
     private const float BuzzStrength = .9f;
     private const float BuzzDuration = .08f;
     /// <summary>In seconds, after the question.</summary>
     private const float Patience = 15;
-
-    public Transform Robot;
 
     [SerializeField]
     private PassportPrints _prints;
@@ -61,6 +63,7 @@ public class GuidePassportView : MonoBehaviour
     private AudioClip _stampSound;
 
     private AudioSource _audioSource;
+    private BotModel _botModel;
     private LandmarkModel _landmarkModel;
     private MenuModel _menuModel;
     private MinigameController _minigameController;
@@ -68,7 +71,10 @@ public class GuidePassportView : MonoBehaviour
     private PlayerRig _playerRig;
     private PlayerStateModel _playerStateModel;
     private Sequence _movement;
-    private float _height;
+    private readonly Spring _give = new(GiveSpeed, GiveDamping);
+    private readonly Swing _swing = new(Length, Damping);
+    private StampStroke _stroke;
+    private bool _isStampHere;
     private float _waited;
     private bool _isHere;
     private bool _isPointedAt;
@@ -77,6 +83,7 @@ public class GuidePassportView : MonoBehaviour
     private void Awake()
     {
         _audioSource = GetComponent<AudioSource>();
+        _botModel = App.Get<BotModel>();
         _landmarkModel = App.Get<LandmarkModel>();
         _menuModel = App.Get<MenuModel>();
         _minigameController = App.Get<MinigameController>();
@@ -84,6 +91,7 @@ public class GuidePassportView : MonoBehaviour
         _playerRig = App.Get<PlayerRig>();
         _playerStateModel = App.Get<PlayerStateModel>();
 
+        _stroke = new StampStroke(_page);
         _minigameModel.OnStampAsked += Bring;
         _landmarkModel.OnTravelled += StayBehind;
         _playerStateModel.OnStateChanged += StayBehind;
@@ -109,13 +117,15 @@ public class GuidePassportView : MonoBehaviour
         _movement.Kill();
         SetHere(true);
         _page.Show(_prints.Sheet, _prints.PlaceOfGuide);
-        _height = StampHeight;
+        _stroke.Height = StampHeight;
+        _isStampHere = true;
+        _give.Jump(Vector3.zero);
+        _swing.Rest();
+        transform.PutIn(_botModel.Backpack, place.rotation);
         PutStamp();
-        transform.SetPositionAndRotation(Robot.position, place.rotation);
-        transform.localScale = Vector3.zero;
         _movement = DOTween.Sequence()
-            .Append(transform.DOFly(place, FlightDuration))
-            .Join(transform.DOScale(1, FlightDuration * .6f).SetEase(Ease.OutQuad))
+            .Append(transform.DOFly(place, _playerRig.Camera.transform.position, FlightDuration))
+            .Join(transform.DOUnpack(FlightDuration))
             .AppendCallback(() => SetWaiting(true))
             .SetLink(gameObject);
     }
@@ -157,8 +167,7 @@ public class GuidePassportView : MonoBehaviour
             return;
 
         // The stamp comes down a bit, to show what a press does
-        _height = Mathf.Lerp(_height, _isPointedAt ? PointedAtHeight : StampHeight, Smoothing.Step(HoverSpeed));
-        PutStamp();
+        _stroke.Height = Mathf.Lerp(_stroke.Height, _isPointedAt ? PointedAtHeight : StampHeight, Smoothing.Step(HoverSpeed));
 
         if (!_menuModel.IsOpen)
             _waited += Time.deltaTime;
@@ -166,40 +175,52 @@ public class GuidePassportView : MonoBehaviour
             Press();
     }
 
+    private void LateUpdate()
+    {
+        if (!_visuals.activeSelf)
+            return;
+
+        var visuals = _visuals.transform;
+        _give.Move(Vector3.zero, Time.deltaTime);
+        visuals.localPosition = Vector3.forward * _give.Value.z;
+        visuals.localRotation = _swing.Move(transform.position, transform.rotation, Time.deltaTime);
+        if (_isStampHere)
+            PutStamp();
+    }
+
     private void PutStamp()
     {
-        _stamp.SetLocalPositionAndRotation(_spot.localPosition + Vector3.back * _height, Quaternion.Euler(0, 0, _angle));
+        var pose = _stroke.PoseOn(_spot.position, _spot.rotation * Quaternion.Euler(0, 0, _angle), transform.localScale.x);
+        _stamp.SetPositionAndRotation(pose.position, pose.rotation);
+        _page.ShadeStamp(pose.position);
     }
 
     private void Press()
     {
         SetWaiting(false);
         _movement = DOTween.Sequence()
-            .Append(MoveStamp(0, PressDuration).SetEase(Ease.InCubic))
-            .AppendCallback(Stamp)
-            .AppendInterval(RestDuration)
-            .Append(MoveStamp(StampHeight, LiftDuration).SetEase(Ease.OutCubic))
-            .Append(_stamp.DOScale(0, StowDuration).SetEase(Ease.InQuad))
+            .Append(_stroke.Press(StampHeight, Stamp))
+            .AppendCallback(TakeStamp)
+            .Append(_stamp.DOPack(_botModel.Backpack, PackDuration))
+            .AppendCallback(() => _stamp.gameObject.SetActive(false))
             .AppendInterval(ProudDuration)
-            .Append(transform.DOMove(Robot.position, FlightDuration).SetEase(Ease.InOutCubic))
-            .Join(transform.DOScale(0, FlightDuration).SetEase(Ease.InCubic))
+            .Append(transform.DOPack(_botModel.Backpack, PackDuration))
             .OnComplete(PutAway)
             .SetLink(gameObject);
     }
 
-    private Tween MoveStamp(float height, float duration)
+    private void TakeStamp()
     {
-        return DOTween.To(() => _height, value =>
-        {
-            _height = value;
-            PutStamp();
-        }, height, duration);
+        _isStampHere = false;
+        _page.HideStampShade();
     }
 
     private void Stamp()
     {
         _audioSource.PlayOneShot(_stampSound);
         _playerRig.Vibrate(BuzzStrength, BuzzDuration);
+        _give.Push(Vector3.forward * PushAway);
+        _swing.Push(PushSwing);
         _page.Stamp(_picture, _angle, false);
         _minigameController.StampGuidePassport();
     }
@@ -213,7 +234,11 @@ public class GuidePassportView : MonoBehaviour
         _movement.Kill();
         SetWaiting(false);
         PointAt(false);
+        if (_isStampHere)
+            _stroke.Stop();
+        _isStampHere = false;
         _stamp.localScale = Vector3.one;
+        _stamp.gameObject.SetActive(true);
         SetHere(false);
     }
 }

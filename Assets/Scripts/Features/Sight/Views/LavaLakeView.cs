@@ -15,25 +15,31 @@ public class LavaLakeView : SightView
     private const float SmokePerSecond = 2.6f;
     /// <summary>The lake comes up a little, in metres.</summary>
     private const float Rise = 2.2f;
-    private const float RestingHeat = 1;
-    private const float FountainHeat = 1.2f;
+    /// <summary>While the fountain gets ready, the lake is already this much brighter. A part of what it is during the fountain.</summary>
+    private const float Waking = .35f;
 
     // The light on the walls is never still. The first is its strength, the others are parts of that light, and how fast it changes
-    private const float LakeLight = .55f;
+    private const float LakeLight = 1;
     private const float BrighterLake = .6f;
-    private const float Flicker = .10f;
-    private const float FlickerSpeed = 1.1f;
+    private const float Flicker = .42f;
+    private const float FlickerSpeed = .55f;
     private const float FountainFlicker = .22f;
     private const float FountainFlickerSpeed = 6;
+    /// <summary>The hot seams in the ground around the player, and the chimney. They breathe.</summary>
+    private const float SeamLight = 1.3f;
+    private const float SeamFlicker = .55f;
+    private const float SeamFlickerSpeed = .8f;
 
     private const float BuzzStrength = .3f;
     private const float BuzzInterval = .1f;
 
-    private static readonly int Heat = Shader.PropertyToID("_Heat");
-    /// <summary>For the paintings: the light of the lake, and the light of the fountain.</summary>
+    /// <summary>For the paintings: the light of the left half of the lake, of the fountain, of the right half, and of the seams.</summary>
     private static readonly int StrikeLight = Shader.PropertyToID("_StrikeLight");
     /// <summary>The same light on the signs and on the robot.</summary>
     private static readonly int PassingLight = Shader.PropertyToID("_PassingLight");
+    private static readonly int PassingFromBelow = Shader.PropertyToID("_PassingFromBelow");
+    /// <summary>For the lake itself: how strong the fountain is.</summary>
+    private static readonly int LakePower = Shader.PropertyToID("_LakePower");
 
     [SerializeField]
     private Transform _lake;
@@ -79,6 +85,8 @@ public class LavaLakeView : SightView
     {
         Shader.SetGlobalVector(StrikeLight, Vector4.zero);
         Shader.SetGlobalVector(PassingLight, Vector4.zero);
+        Shader.SetGlobalFloat(PassingFromBelow, 0);
+        Shader.SetGlobalFloat(LakePower, 0);
     }
 
     public override IEnumerator Show()
@@ -88,7 +96,7 @@ public class LavaLakeView : SightView
         {
             Buzz(time / RumbleDuration);
             // The lake already gets brighter
-            Shine(.35f * Mathf.SmoothStep(0, 1, time / RumbleDuration));
+            Shine(Waking * Mathf.SmoothStep(0, 1, time / RumbleDuration));
             yield return null;
         }
 
@@ -125,7 +133,6 @@ public class LavaLakeView : SightView
     private void Shine(float power)
     {
         _power = power;
-        SkinOf(0).SetFloat(Heat, Mathf.Lerp(RestingHeat, FountainHeat, power));
         _lake.localPosition = _lakePlace + Vector3.up * (Rise * power);
     }
 
@@ -159,9 +166,17 @@ public class LavaLakeView : SightView
     protected override void Update()
     {
         base.Update();
-        var lake = 1 - Flicker * Mathf.PerlinNoise(Time.time * FlickerSpeed, 0);
+        // The left and the right half change apart from each other, so the light wanders over the walls
+        var left = LightOfLake(0);
+        var right = LightOfLake(50);
         var fountain = _power * (1 - FountainFlicker * Mathf.PerlinNoise(Time.time * FountainFlickerSpeed, 7));
-        Shader.SetGlobalVector(StrikeLight, new Vector4(LakeLight * (lake + BrighterLake * _power), fountain));
-        Shader.SetGlobalVector(PassingLight, _lakeLight * lake + _fountainLight * fountain);
+        var seams = SeamLight * (1 - SeamFlicker * Mathf.PerlinNoise(Time.time * SeamFlickerSpeed, 90));
+        Shader.SetGlobalVector(StrikeLight, new Vector4(left, fountain, right, seams));
+        Shader.SetGlobalVector(PassingLight, _lakeLight * ((left + right) / 2) + _fountainLight * fountain);
+        Shader.SetGlobalFloat(PassingFromBelow, 1);
+        Shader.SetGlobalFloat(LakePower, _power);
     }
+
+    private float LightOfLake(float seed) =>
+        LakeLight * (1 - Flicker * Mathf.PerlinNoise(Time.time * FlickerSpeed, seed) + BrighterLake * _power);
 }

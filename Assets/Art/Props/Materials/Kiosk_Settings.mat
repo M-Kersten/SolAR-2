@@ -13,7 +13,8 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _WORDS
-  m_InvalidKeywords: []
+  m_InvalidKeywords:
+  - _DECKLANTERNS_NONE
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -43,11 +44,14 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cutoff: 0.5
+    - _DeckLanterns: 0
     - _Faded: 0
     - _GlowFrom: -100
     - _HasWords: 1
     - _Metal: 1
     - _WordsDepth: 0
+    - _WordsFoil: 0
+    - _WordsOnBack: 0
     - _WordsSplit: 0
     - _WordsWear: 0.12
     m_Colors:
@@ -56,7 +60,7 @@ Material:
     - _GroundColor: {r: 0.15, g: 0.12, b: 0.1, a: 1}
     - _KeyColor: {r: 0.98, g: 0.92, b: 0.83, a: 1}
     - _SkyColor: {r: 0.3, g: 0.33, b: 0.4, a: 1}
-    - _SunColor: {r: 0.3, g: 0.15, b: 0.05, a: 1}
+    - _SunColor: {r: 1, g: 0.8, b: 0.52, a: 1}
     - _WordsColor: {r: 0.9843137, g: 0.9137255, b: 0.7647059, a: 1}
     - _WordsColorBelow: {r: 0.11399997, g: 0.16499996, b: 0.16099995, a: 1}
     - _WordsOnProp: {r: -0.0375, g: -0.22, b: 0.395, a: 0.284}

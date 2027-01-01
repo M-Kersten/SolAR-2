@@ -8,6 +8,8 @@ using UnityEngine;
 public class MeteoriteView : SightView
 {
     private const float FallDuration = 1.5f;
+    /// <summary>The clip is loudest after 2.2 seconds, and that has to be when it hits the ground.</summary>
+    private const float RushStart = 1.13f;
     private const float FlashDuration = .5f;
     private const float FlashSize = 5;
     private const float BallSize = 1.7f;
@@ -15,7 +17,9 @@ public class MeteoriteView : SightView
     private const float SmallestBall = .35f;
     private const float TailLength = .2f;
     private const float CoolingDuration = 6;
-    private const int DustCount = 46;
+    private const int DustCount = 24;
+    private const int RingCount = 26;
+    private const int ClodCount = 18;
     private const float BuzzStrength = .8f;
     private const float BuzzDuration = .3f;
 
@@ -46,6 +50,12 @@ public class MeteoriteView : SightView
     [SerializeField]
     private ParticleSystem _dust;
 
+    [SerializeField, Tooltip("Flat over the ground, away from where it hits")]
+    private ParticleSystem _ring;
+
+    [SerializeField, Tooltip("Pieces of the ground that fly up and come down again")]
+    private ParticleSystem _clods;
+
     [SerializeField]
     private AudioSource _fallSound;
 
@@ -64,7 +74,9 @@ public class MeteoriteView : SightView
     {
         _isShowing = true;
         _light.gameObject.SetActive(false);
-        _fallSound.Play();
+        // It isn't there yet
+        RendererOf(0).enabled = false;
+        _fallSound.PlayFrom(RushStart);
         _fire.gameObject.SetActive(true);
         _tail.enabled = true;
         for (var time = 0f; time < FallDuration; time += Time.deltaTime)
@@ -79,8 +91,12 @@ public class MeteoriteView : SightView
         }
 
         HideFire();
+        RendererOf(0).enabled = true;
+        _fallSound.Stop();
         _hitSound.Play();
         _dust.Emit(DustCount);
+        _ring.Emit(RingCount);
+        _clods.Emit(ClodCount);
         PlayerRig.Vibrate(BuzzStrength, BuzzDuration);
         _light.gameObject.SetActive(true);
         for (var time = 0f; time < CoolingDuration; time += Time.deltaTime)
@@ -99,6 +115,7 @@ public class MeteoriteView : SightView
         base.Restore();
         _isShowing = false;
         HideFire();
+        RendererOf(0).enabled = true;
         _light.gameObject.SetActive(true);
         SkinOf(0).SetFloat(Heat, 0);
     }

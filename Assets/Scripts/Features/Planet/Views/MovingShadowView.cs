@@ -46,6 +46,9 @@ public class MovingShadowView : MonoBehaviour
     private MaterialPropertyBlock _properties;
     private float _darkness;
 
+    /// <summary>The player looks at something that can only be seen in the dark, so the light has to wait.</summary>
+    public bool IsHeld { get; set; }
+
     private void Awake()
     {
         _stop = GetComponent<PaintedStopView>();
@@ -76,7 +79,7 @@ public class MovingShadowView : MonoBehaviour
 
     private IEnumerator Move(float from, float to, float duration)
     {
-        for (var time = 0f; time < duration; time += Time.deltaTime)
+        for (var time = 0f; time < duration; time += IsHeld && to > from ? 0 : Time.deltaTime)
         {
             Show(Mathf.SmoothStep(from, to, time / duration));
             yield return null;

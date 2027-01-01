@@ -1,4 +1,4 @@
-/// <summary>What the map tells the player to do now: three short lines, beside a dial.</summary>
+/// <summary>What the map tells the player to do now: a few words, and a sentence in two parts, beside a dial.</summary>
 public class MapAdvice
 {
     public string Title;

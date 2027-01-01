@@ -174,7 +174,8 @@ public class SnowmanView : SightView
         part.DOPunchScale(LandSquash, .5f, 2, .4f).SetLink(gameObject);
         _glitter.transform.position = part.position;
         _glitter.Emit(GlitterCount);
-        _landSound.Play();
+        // The thud is .44 seconds into its clip
+        _landSound.PlayFrom(.44f);
         PlayerRig.Vibrate(LandBuzz, .1f);
         yield return new WaitForSeconds(.3f);
     }

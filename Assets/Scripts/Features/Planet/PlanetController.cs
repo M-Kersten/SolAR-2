@@ -1,10 +1,12 @@
-using DG.Tweening;
+using System.Collections;
 using UnityEngine;
 
 public class PlanetController : MonoBehaviour
 {
-    /// <summary>Time for the ticket to come out of the machine before the trip starts.</summary>
-    private const float DepartureDelay = .8f;
+    /// <summary>In seconds. The ticket comes out of the machine in that time.</summary>
+    private const float TicketTime = .5f;
+    /// <summary>In seconds. When the planet is still not there after this, the player waits for the rest in the dark.</summary>
+    private const float LongestWait = 4;
 
     private DialogController _dialogController;
     private FaderModel _faderModel;
@@ -81,23 +83,36 @@ public class PlanetController : MonoBehaviour
             return;
 
         _planetModel.Depart();
-        DOVirtual.DelayedCall(SayGoodbye(_planetModel.CurrentPlanetInfo.DepartureDialog), TakeOff).SetLink(gameObject);
+        StartCoroutine(TakeOff(_planetModel.Visited, SayGoodbye(_planetModel.CurrentPlanetInfo.DepartureDialog)));
     }
 
-    /// <summary>Returns the time until the trip starts. The robot may finish its sentence while the view turns black.</summary>
+    /// <summary>Returns the time until the robot leaves. It may finish its sentence while the view turns black.</summary>
     private float SayGoodbye(DialogItem dialog)
     {
         if (dialog == null)
-            return DepartureDelay;
+            return TicketTime;
 
         _dialogController.Talk(dialog);
-        return Mathf.Max(DepartureDelay, dialog.Duration - _faderModel.FadeDuration);
+        return Mathf.Max(TicketTime, dialog.Duration - _faderModel.ToBlack - PlanetModel.LeavingTime);
     }
 
-    private void TakeOff()
+    private IEnumerator TakeOff(PlanetView planet, float delay)
     {
-        // The player may have chosen something else in the menu in the meantime
-        if (_planetModel.IsDeparting)
+        yield return new WaitForSeconds(delay);
+        if (!IsDepartingFor(planet))
+            yield break;
+
+        _planetModel.Leave();
+        yield return new WaitForSeconds(PlanetModel.LeavingTime);
+
+        // A place that has to be made in one go stops the picture for a moment. On the way there is something to see
+        for (var waited = 0f; waited < LongestWait && _planetModel.Loading is { isDone: false }; waited += Time.deltaTime)
+            yield return null;
+
+        if (IsDepartingFor(planet))
             _playerStateController.Land();
     }
+
+    /// <summary>The player may have chosen something else in the menu in the meantime.</summary>
+    private bool IsDepartingFor(PlanetView planet) => _planetModel.IsDeparting && _planetModel.Visited == planet;
 }

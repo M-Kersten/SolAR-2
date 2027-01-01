@@ -52,8 +52,9 @@ Material:
     - _LightInk: {r: 0.95, g: 0.85, b: 0.65999997, a: 1}
     - _PaperColor: {r: 0.933, g: 0.851, b: 0.69, a: 1}
     - _Picture: {r: 0, g: 0, b: 0, a: 0}
+    - _Ripple: {r: 0, g: 0, b: 0, a: 0}
     - _SkyColor: {r: 0.3, g: 0.33, b: 0.4, a: 1}
-    - _SunColor: {r: 0.3, g: 0.15, b: 0.05, a: 1}
+    - _SunColor: {r: 1, g: 0.8, b: 0.52, a: 1}
     - _WordsColor: {r: 0.984, g: 0.914, b: 0.765, a: 1}
     - _WordsOnPoster: {r: 0.03846154, g: 0.2576923, b: 0, a: 0}
     - _WordsOnSheet: {r: 0, g: 0, b: 1, a: 1}

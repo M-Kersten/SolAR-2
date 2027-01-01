@@ -27,7 +27,7 @@ public class TourController : MonoBehaviour
     private TourModel _tourModel;
     private BotModel _botModel;
     private DateTime? _takenOff;
-    /// <summary>What the guide has already told since the game started.</summary>
+    /// <summary>What the guide has already told since the player took this passport.</summary>
     private readonly HashSet<DialogItem> _told = new();
 
     private void Awake()
@@ -46,11 +46,13 @@ public class TourController : MonoBehaviour
         _tourModel = App.Get<TourModel>();
 
         _playerStateModel.OnStateChanged += FollowPlayer;
+        _passportModel.OnTaken += MeetNewPlayer;
     }
 
     private void OnDestroy()
     {
         _playerStateModel.OnStateChanged -= FollowPlayer;
+        _passportModel.OnTaken -= MeetNewPlayer;
     }
 
     private void OnApplicationPause(bool isPaused)
@@ -108,6 +110,8 @@ public class TourController : MonoBehaviour
             yield break;
         }
 
+        // The guide may still say something about the planets that were just born
+        yield return new WaitWhile(() => _dialogController.IsTalking);
         // When the player doesn't find it, the help goes on from here
         _dialogController.Talk(_tourModel.NextStop.CallDialog);
     }
@@ -132,8 +136,11 @@ public class TourController : MonoBehaviour
     private IEnumerator WaitForSilence()
     {
         do
+        {
             yield return WaitForAttention();
-        while (_passportModel.Waiting != null || _dialogController.IsTalking);
+            yield return new WaitWhile(() => _passportModel.Waiting != null || _dialogController.IsTalking);
+        }
+        while (IsBusy);
     }
 
     private bool TellOnce(DialogItem dialog)
@@ -159,6 +166,12 @@ public class TourController : MonoBehaviour
         }
 
         _passportModel.Clear();
+    }
+
+    /// <summary>Maybe it is somebody else, who has not heard any of it.</summary>
+    private void MeetNewPlayer()
+    {
+        _told.Clear();
         _dialogController.MeetNewPlayer();
     }
 }

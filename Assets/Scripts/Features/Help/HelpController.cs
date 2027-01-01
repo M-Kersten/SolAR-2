@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Inputs;
 
 /// <summary>
 /// Helps a player who doesn't know what to do. First an arrow points at what they need, and then the guide says it too. A
@@ -109,7 +108,6 @@ public class HelpController : MonoBehaviour
                 return stop.LeaveDialog;
         }
 
-        var usesHands = XRInputModalityManager.currentInputMode.Value == XRInputModalityManager.InputMode.TrackedHand;
-        return usesHands && line.DialogForHands != null ? line.DialogForHands : line.Dialog;
+        return line.Dialog;
     }
 }

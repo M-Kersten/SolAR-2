@@ -15,12 +15,27 @@ public class TravelThingView : MonoBehaviour
     private const float FlightHeight = .34f;
     // In the suitcase it is small. Halfway to Venera it looks as large as what Venera will wear
     private const float SizeAtVenera = 3.2f;
-    private const float TurnsOnTheWay = 230;
+    private const float TurnsOnTheWay = 360;
     private const float FitDuration = .26f;
-    private const float LooseFit = .35f;
+    /// <summary>From the middle of Venera to the outside of its coat, in the size of the model.</summary>
+    private const float Waist = .36f;
+    /// <summary>What goes higher than this sits on top of it.</summary>
+    private const float TopFrom = .2f;
+    /// <summary>What stays whole gets this much wider when it is caught, and twice as much flatter.</summary>
+    private const float Squash = .1f;
+    // Back in the suitcase it hops once
+    private const float HopHeight = .02f;
+    private const float HopDuration = .15f;
+    // The thud is .45 seconds into its clip. Two halves are closed after .1 seconds
+    private const float FitSoundStart = .44f;
+    private const float FitSoundStartOfHalves = .35f;
     private const float PointedAtGlow = .35f;
     private const float ChosenGlow = 1;
     private const float GlowSpeed = 12;
+
+    // What was folded opens. A coat is first a band around Venera, and unrolls up and down. What sits on top opens to the sides
+    private static readonly Vector3 RolledUp = new(1.12f, .28f, 1.12f);
+    private static readonly Vector3 Closed = new(.3f, 1, .3f);
 
     private static readonly int GlowColor = Shader.PropertyToID("_GlowColor");
     private static readonly int Ink = Shader.PropertyToID("_WordsColor");
@@ -85,10 +100,16 @@ public class TravelThingView : MonoBehaviour
     private Vector3 _placeInCase;
     private Quaternion _turnInCase;
     private Vector3 _sizeInCase;
+    /// <summary>The same model, as Venera wears it. Null for what is folded in the suitcase, and unfolds when it is there</summary>
+    private Transform _sameModel;
+    /// <summary>It goes around Venera, so it flies to its front. Otherwise it would disappear in it before it opens</summary>
+    private bool _isCoat;
     private bool _isOffered;
     private float _glow;
 
     public event Action<TravelThingView> OnChosen;
+    /// <summary>Venera has caught it.</summary>
+    public event Action<TravelThingView> OnCaught;
 
     /// <summary>Also when it is still on its way to Venera.</summary>
     public bool IsWorn { get; private set; }
@@ -100,6 +121,9 @@ public class TravelThingView : MonoBehaviour
         _placeInCase = _packed.localPosition;
         _turnInCase = _packed.localRotation;
         _sizeInCase = _packed.localScale;
+        var model = _packed.GetComponent<MeshFilter>().sharedMesh;
+        _sameModel = _worn.GetComponentsInChildren<MeshFilter>(true).FirstOrDefault(part => part.sharedMesh == model)?.transform;
+        _isCoat = _sameModel == null && _halves.Length == 0 && _worn.parent.InverseTransformPoint(_goal.position).y < TopFrom;
         _worn.gameObject.SetActive(false);
         _button.OnChosen += () => OnChosen?.Invoke(this);
     }
@@ -116,6 +140,14 @@ public class TravelThingView : MonoBehaviour
     {
         _isOffered = false;
         _button.Withdraw();
+    }
+
+    /// <summary>In a closed suitcase it doesn't have to be drawn.</summary>
+    public void ShowInCase(bool isSeen)
+    {
+        foreach (var part in _packed.GetComponentsInChildren<Renderer>(true))
+            part.enabled = isSeen;
+        _label.GetComponent<Renderer>().enabled = isSeen;
     }
 
     public void ShowName(MinigameInfo game) => Write(_name, _ink, game);
@@ -153,7 +185,8 @@ public class TravelThingView : MonoBehaviour
         yield return Fly(0, 1);
         _packed.gameObject.SetActive(false);
         _worn.gameObject.SetActive(true);
-        _fitSound.Play();
+        _fitSound.PlayFrom(_halves.Length > 0 ? FitSoundStartOfHalves : FitSoundStart);
+        OnCaught?.Invoke(this);
         yield return DOVirtual.Float(0, 1, FitDuration, Fit).SetEase(Ease.OutBack).SetLink(gameObject).WaitForCompletion();
         EndFlight();
     }
@@ -165,6 +198,7 @@ public class TravelThingView : MonoBehaviour
         _worn.gameObject.SetActive(false);
         _packed.gameObject.SetActive(true);
         yield return Fly(1, 0);
+        yield return DOVirtual.Float(0, 1, HopDuration, Hop).SetEase(Ease.Linear).SetLink(gameObject).WaitForCompletion();
         EndFlight();
     }
 
@@ -184,7 +218,8 @@ public class TravelThingView : MonoBehaviour
 
     private YieldInstruction Fly(float from, float to)
     {
-        return DOVirtual.Float(from, to, FlightDuration, Place).SetEase(Ease.InOutQuad).SetLink(gameObject).WaitForCompletion();
+        // Thrown, so it is fast when it gets there
+        return DOVirtual.Float(from, to, FlightDuration, Place).SetEase(Ease.InSine).SetLink(gameObject).WaitForCompletion();
     }
 
     /// <param name="passed">0 is in the suitcase, and 1 is at Venera</param>
@@ -192,17 +227,30 @@ public class TravelThingView : MonoBehaviour
     {
         var suitcase = _packed.parent;
         var goal = suitcase.InverseTransformPoint(_goal.position);
-        _packed.localPosition = Vector3.Lerp(_placeInCase, goal, passed) + Vector3.up * (FlightHeight * Mathf.Sin(Mathf.PI * passed));
-        _packed.localRotation = Quaternion.AngleAxis(TurnsOnTheWay * passed, Vector3.up) * _turnInCase;
-        _packed.localScale = _sizeInCase * Mathf.Lerp(1, SizeAtVenera, passed);
+        if (_isCoat)
+        {
+            var toFront = Vector3.ProjectOnPlane(suitcase.position - _goal.position, Vector3.up).normalized;
+            goal = suitcase.InverseTransformPoint(_goal.position + toFront * (Waist * _worn.parent.lossyScale.x));
+        }
+
+        var turn = _sameModel != null ? Quaternion.Inverse(suitcase.rotation) * _sameModel.rotation : _turnInCase;
+        var size = _sameModel != null ? Vector3.one * (_worn.parent.lossyScale.x / suitcase.lossyScale.x) : _sizeInCase * SizeAtVenera;
+        _packed.localPosition = Vector3.Lerp(_placeInCase, goal, passed) + Vector3.up * (FlightHeight * 4 * passed * (1 - passed));
+        _packed.localRotation = Quaternion.AngleAxis(TurnsOnTheWay * passed, Vector3.up) * Quaternion.Slerp(_turnInCase, turn, passed);
+        _packed.localScale = Vector3.Lerp(_sizeInCase, size, passed);
     }
+
+    private void Hop(float passed) => _packed.localPosition = _placeInCase + Vector3.up * (HopHeight * 4 * passed * (1 - passed));
 
     /// <param name="fit">0 is still loose</param>
     private void Fit(float fit)
     {
         if (_halves.Length == 0)
         {
-            _worn.localScale = Vector3.one * Mathf.LerpUnclamped(LooseFit, 1, fit);
+            var loose = 1 - fit;
+            _worn.localScale = _sameModel != null
+                ? new Vector3(1 + Squash * loose, 1 - 2 * Squash * loose, 1 + Squash * loose)
+                : Vector3.LerpUnclamped(_isCoat ? RolledUp : Closed, Vector3.one, fit);
             return;
         }
 

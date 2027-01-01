@@ -8,8 +8,13 @@ public class KioskBellView : MonoBehaviour
 {
     private const float PressedDepth = .0065f;
     private const float SinkDuration = .06f;
-    private const float ReturnDuration = .16f;
+    // The spring in the bell
+    private const float ReturnDuration = .3f;
+    private const float SpringFade = 20;
+    private const float SpringSpeed = 38;
     private const float RockAngle = 2;
+    /// <summary>When something lands on the counter, compared to a ring.</summary>
+    private const float SmallRock = .3f;
     private const float RockSpeed = 40;
     private const float RockDuration = .7f;
 
@@ -27,6 +32,7 @@ public class KioskBellView : MonoBehaviour
 
     private AudioSource _audioSource;
     private Sequence _press;
+    private Tween _rocking;
     private float _buttonHeight;
 
     public event Action OnRung;
@@ -50,15 +56,28 @@ public class KioskBellView : MonoBehaviour
         _press.Kill();
         _press = DOTween.Sequence()
             .Append(_button.DOLocalMoveY(_buttonHeight - PressedDepth, SinkDuration).SetEase(Ease.InQuad))
-            .Append(_button.DOLocalMoveY(_buttonHeight, ReturnDuration).SetEase(Ease.OutQuad))
-            .Insert(0, DOVirtual.Float(0, 1, RockDuration, Rock).SetEase(Ease.Linear))
+            .Append(DOVirtual.Float(0, ReturnDuration, ReturnDuration, Spring).SetEase(Ease.Linear))
             .SetLink(gameObject);
+        Rock(1);
         OnRung?.Invoke();
     }
 
-    private void Rock(float time)
+    private void Spring(float time)
     {
-        var angle = RockAngle * Mathf.Sin(time * RockSpeed) * (1 - time) * (1 - time);
-        transform.localRotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        var depth = PressedDepth * Mathf.Exp(-SpringFade * time) * Mathf.Cos(SpringSpeed * time);
+        _button.localPosition = new Vector3(_button.localPosition.x, _buttonHeight - depth, _button.localPosition.z);
+    }
+
+    /// <summary>Something heavy landed next to it.</summary>
+    public void Shake() => Rock(SmallRock);
+
+    private void Rock(float strength)
+    {
+        _rocking.Kill();
+        _rocking = DOVirtual.Float(0, 1, RockDuration, time =>
+        {
+            var angle = strength * RockAngle * Mathf.Sin(time * RockSpeed) * (1 - time) * (1 - time);
+            transform.localRotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        }).SetEase(Ease.Linear).SetLink(gameObject);
     }
 }

@@ -23,7 +23,7 @@ MonoBehaviour:
   Friends:
   - Planet: {fileID: 11400000, guid: e66a8b3940f8840889ed122a276bd3b3, type: 2}
     Name: Sputnik 1
-    Answer: Privet!
+    Answer: Beep, beep!
     Portrait: {fileID: 2800000, guid: f00e6827fcc47407b82e13fd667e9b72, type: 3}
     Outline: {fileID: 2800000, guid: 388bfd58feaed738ae93c9c06aa559ba, type: 3}
     Ink: {fileID: 2800000, guid: 1784cc8cf1699b02b854a35beda10b0f, type: 3}
@@ -88,6 +88,7 @@ MonoBehaviour:
       circles Earth
 
       16 times a day.'
+    Lesson: {fileID: 11400000, guid: 29206608a23c406d85d64134eb811155, type: 2}
   - Title: MOON
     Planets: []
     Stamp: {fileID: 2800000, guid: 9773bb359427945799052308de789508, type: 3}
@@ -95,16 +96,18 @@ MonoBehaviour:
     Learned: '12 people have
 
       walked here.'
+    Lesson: {fileID: 0}
   - Title: MARS
     Planets:
     - {fileID: 11400000, guid: 9ed2c9341b1824fa4bedaea02f7d95c6, type: 2}
     Stamp: {fileID: 2800000, guid: b2a9e04510b1e49efae4962834f5b192, type: 3}
     StampAngle: 4
-    Learned: 'A 10 kg suitcase
+    Learned: 'Round pebbles
 
-      feels like 3.8 kg
+      show that a river
 
-      on Earth.'
+      flowed on Mars.'
+    Lesson: {fileID: 11400000, guid: 03237c7934e084c7488c0f51a64c35ac, type: 2}
   - Title: VENUS
     Planets:
     - {fileID: 11400000, guid: 41160a7c28e5f4f609fa89ab9fa49e2c, type: 2}
@@ -115,34 +118,55 @@ MonoBehaviour:
       Venus the hottest
 
       planet.'
+    Lesson: {fileID: 11400000, guid: 40cd2734f04d4c449e3325ee6164f319, type: 2}
   - Title: MERCURY
     Planets:
     - {fileID: 11400000, guid: 5e701a7185a694142ab43cbef0ead11e, type: 2}
     Stamp: {fileID: 2800000, guid: 6d9492b06c8de461c909555e1ea19857, type: 3}
     StampAngle: 6
     Learned: "430 \xB0C by day,\n\u2212180 \xB0C at night."
+    Lesson: {fileID: 11400000, guid: dbe799b08abf468d872bc1c80a291790, type: 2}
   - Title: JUPITER
     Planets:
     - {fileID: 11400000, guid: ce338a7fdd06847719d166ec83018f6d, type: 2}
     Stamp: {fileID: 2800000, guid: e5a0bfcef814742aabc733818b49dd72, type: 3}
     StampAngle: -3
-    Learned: '11 Earths fit
+    Learned: 'Juno photographs
 
-      side by side.'
+      strip by strip
+
+      while it turns.'
+    Lesson: {fileID: 11400000, guid: 774c983135a955789099f4e8d9c4c1dc, type: 2}
   - Title: SATURN
     Planets:
     - {fileID: 11400000, guid: da57680b700194021b13f674fa70791a, type: 2}
     Stamp: {fileID: 2800000, guid: 9dd3510ba323144f2bf8c74773e90c11, type: 3}
     StampAngle: 7
-    Learned: 'A probe landed on
+    Learned: 'The rings are ice
 
-      its moon Titan.'
-  - Title: URANUS & NEPTUNE
+      that slowly rains
+
+      on the planet.'
+    Lesson: {fileID: 11400000, guid: 065d07e4f8145d158e51f4d3e37db797, type: 2}
+  - Title: URANUS
     Planets:
     - {fileID: 11400000, guid: f1556d4eaaf694a76bc90690799088ab, type: 2}
-    - {fileID: 11400000, guid: dbfc3b495960044b09a61b475fb83735, type: 2}
-    Stamp: {fileID: 2800000, guid: 66cdf20d0ba5a4041b77f940a2a0eafb, type: 3}
+    Stamp: {fileID: 2800000, guid: dd39792d1d2f5047aa5a3e1ece69378b, type: 3}
     StampAngle: -6
-    Learned: 'Only one spacecraft
+    Learned: 'It is so dark here
 
-      has been here.'
+      that one photo
+
+      takes a long time.'
+    Lesson: {fileID: 11400000, guid: bf1377f345845a2aa7a12c13b0e7405f, type: 2}
+  - Title: NEPTUNE
+    Planets:
+    - {fileID: 11400000, guid: dbfc3b495960044b09a61b475fb83735, type: 2}
+    Stamp: {fileID: 2800000, guid: fed8cb3b15ba5ec7808de0283ea81d94, type: 3}
+    StampAngle: 5
+    Learned: 'The wind is faster
+
+      than sound
+
+      on Earth.'
+    Lesson: {fileID: 11400000, guid: 9ff1d9aef10c55aeb2a455c61a99bdfa, type: 2}

@@ -23,6 +23,10 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _Lit:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Painting:
         m_Texture: {fileID: 2800000, guid: f1f3e685df4914890916a1896f914b70, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -33,8 +37,16 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Cull: 0
+    - _HasLanterns: 0
     - _HasLightning: 0
+    - _HasMirrorLight: 0
+    - _LanternGain: 1
+    - _SwayWave: 5
+    - _Sways: 0
     m_Colors:
+    - _LitPart: {r: 0, g: 0, b: 1, a: 1}
     - _StrikeColor: {r: 2, g: 2, b: 2.9, a: 0}
+    - _Sway: {r: 0.05, g: 0, b: 0.02, a: 0.3}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

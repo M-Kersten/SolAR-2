@@ -6,6 +6,7 @@ using UnityEngine;
 /// The game "Listen", with Sputnik 1. In October 1957 people all over the world heard it beep on their radio, and went
 /// outside to see it. The player turns an antenna until the beep is loudest, loses it behind the horizon, and hears it
 /// again on the same side: so it flies around the whole Earth. There is no way to lose. When they miss it, it comes back.
+/// Then it comes down to them, and takes them along to its launch: see <see cref="SputnikStoryView"/>.
 /// At the end of the journey the radio is for the answers, and then there is no game: see <see cref="HomecomingView"/>.
 /// </summary>
 public class ListenView : MonoBehaviour
@@ -20,12 +21,19 @@ public class ListenView : MonoBehaviour
     private const string AgainLine = "Again";
     private const string LateLine = "Late";
     private const string WonLine = "Won";
+    private const string BackLine = "Back";
+    private const string OnceLine = "Once";
 
     /// <summary>Around the Earth once.</summary>
     private const float OrbitMinutes = 96;
     private const float OrbitDuration = 6.5f;
     // Meanwhile the Earth turns to the right under it, so it comes up further to the left. In real life much further
     private const float ShiftPerOrbit = -7;
+
+    // Back to the night of the launch. The clock may whirl, but nobody wants the sky to do that
+    private const float BackMinutes = -600;
+    private const float BackMinutesOfStars = -110;
+    private const float BackDuration = 4.5f;
 
     // To the left and right of the satellite, in degrees. It gets easier every time that the player misses it
     private const float Tolerance = 9;
@@ -39,19 +47,19 @@ public class ListenView : MonoBehaviour
     private const float FoundBrightness = 2.6f;
     // The player has seen it, so it may hurry
     private const float FoundSpeed = 2.4f;
+    /// <summary>When the player finds it. While they still listen it twinkles with every beep, and less when it is hard to hear.</summary>
+    private const float FoundTwinkle = 1.6f;
+    private const float FaintTwinkle = .35f;
 
     private const float RocketAngle = 7;
     private const float TimeToTryRocket = 1;
 
     // The deck has to land first
     private const float PopUpDelay = 2.9f;
-    private const float PopUpDuration = .55f;
-    private const float PutAwayDuration = .3f;
     // The robot first says where the player is
     private const float ExplainDelay = 8;
-    private const float ReadingTime = 3.6f;
     // Sputnik is shy, and needs some time before it says something
-    private const float LastReadingTime = 5;
+    private const float ShyTime = 3;
 
     [SerializeField]
     private MinigameInfo _game;
@@ -86,23 +94,32 @@ public class ListenView : MonoBehaviour
     [SerializeField, Tooltip("Who the visitor is, for the passport and the map")]
     private LandmarkInfo _guest;
 
+    [SerializeField]
+    private SputnikStoryView _sputnikStory;
+
     private LandmarkModel _landmarkModel;
+    private BotModel _botModel;
     private MenuModel _menuModel;
     private MinigameController _minigameController;
     private PassportController _passportController;
     private TourModel _tourModel;
     private Coroutine _story;
     private float _minutes;
+    private Vector3 _place;
+    private float _loudestWhirl;
     private int _orbits;
     private int _misses;
     private bool _knowsRocket;
     /// <summary>Sputnik is on its way, or already here to tell its story. For that the player needs no antenna.</summary>
     private bool _isWon;
     private bool _isEndOfJourney;
+    /// <summary>The player is at the launch.</summary>
+    private bool _isAway;
 
     private void Awake()
     {
         _landmarkModel = App.Get<LandmarkModel>();
+        _botModel = App.Get<BotModel>();
         _menuModel = App.Get<MenuModel>();
         _minigameController = App.Get<MinigameController>();
         _passportController = App.Get<PassportController>();
@@ -114,13 +131,17 @@ public class ListenView : MonoBehaviour
         _antenna.OnTaken += Begin;
         _antenna.OnPutBack += End;
         _radio.OnBeep += _antenna.Buzz;
+        _radio.OnBeep += signal => _sputnik.Twinkle(Mathf.Lerp(FaintTwinkle, 1, signal));
+        _place = transform.localPosition;
+        _loudestWhirl = _whirl.volume;
+        _sputnikStory.OnAskedAgain += LaunchAgain;
         ShowTime(0);
     }
 
     private void Start()
     {
         // The deck still sails through the clouds, and the player sees its floor
-        transform.localScale = Vector3.zero;
+        transform.Hide();
         _antenna.SetEnabled(false);
     }
 
@@ -133,7 +154,7 @@ public class ListenView : MonoBehaviour
 
     private void PopUp()
     {
-        transform.DOScale(1, PopUpDuration).SetDelay(PopUpDelay).SetEase(Ease.OutBack).SetLink(gameObject);
+        ShowTable();
         _isEndOfJourney = _tourModel.IsGoingHome;
         UpdateButton();
         if (!_isEndOfJourney)
@@ -145,14 +166,24 @@ public class ListenView : MonoBehaviour
         _isWon = false;
         _antenna.PutBack();
         _antenna.SetEnabled(false);
+        _sputnikStory.Withdraw();
         StopStory();
-        transform.DOKill();
-        transform.DOScale(0, PutAwayDuration).SetEase(Ease.InQuad).SetLink(gameObject);
+        HideTable();
     }
+
+    private void ShowTable()
+    {
+        transform.DOBring(_place, _botModel).SetDelay(PopUpDelay - BringTweenExtensions.FlightDuration);
+    }
+
+    private void HideTable() => transform.DOTakeAway(_botModel);
 
     private void OnMenuChanged(MenuScreen screen) => UpdateButton();
 
-    private void UpdateButton() => _antenna.SetEnabled(!_landmarkModel.IsSailing && !_menuModel.IsOpen && !_isEndOfJourney);
+    private void UpdateButton()
+    {
+        _antenna.SetEnabled(!_landmarkModel.IsSailing && !_menuModel.IsOpen && !_isEndOfJourney && !_isAway);
+    }
 
     private void Update()
     {
@@ -182,7 +213,7 @@ public class ListenView : MonoBehaviour
 
     private IEnumerator Explain()
     {
-        yield return _minigameController.WaitForVoice(ExplainDelay);
+        yield return _minigameController.WaitForLine(ExplainDelay);
         // Not in the middle of a question
         yield return new WaitWhile(() => _landmarkModel.Invited != null);
         Say(TakeLine);
@@ -191,8 +222,10 @@ public class ListenView : MonoBehaviour
     private void Begin()
     {
         _minigameController.Begin(_game);
+        _minigameController.SetTellingStory(false);
         _radio.SwitchOn();
         _visitor.Leave();
+        _sputnikStory.Withdraw();
         _misses = 0;
         _knowsRocket = false;
         _isWon = false;
@@ -202,6 +235,7 @@ public class ListenView : MonoBehaviour
     /// <summary>The player can stop whenever they like, and start again later.</summary>
     private void End()
     {
+        _clock.Rattle(0);
         _whirl.Stop();
         _radio.SwitchOff();
         _sputnik.Remove();
@@ -217,25 +251,59 @@ public class ListenView : MonoBehaviour
     {
         Say(FollowLine);
         yield return FindSputnik();
-        yield return _minigameController.WaitForVoice();
+        yield return _minigameController.WaitForLine();
         Say(FoundLine);
         yield return new WaitUntil(() => _sputnik.HasSet);
-        yield return _minigameController.WaitForVoice();
+        yield return _minigameController.WaitForLine();
         Say(GoneLine);
-        yield return _minigameController.WaitForVoice(ReadingTime);
+        yield return _minigameController.WaitForLine();
         Say(AroundLine);
         yield return FlyAroundEarth();
         Say(AgainLine);
         yield return FindSputnik();
-        yield return _minigameController.WaitForVoice();
+        yield return _minigameController.WaitForLine();
         Say(WonLine);
         _isWon = true;
         yield return _visitor.Arrive(_sputnik.Direction, _sputnik.Remove);
         _passportController.Remember(_guest);
-        yield return _minigameController.WaitForVoice(LastReadingTime);
+        yield return _minigameController.WaitForLine(ShyTime);
         _antenna.PutBack();
-        yield return _minigameController.TellStory(_game, _visitor.Voice);
+        yield return _sputnikStory.Begin();
+        yield return WatchLaunch(false);
+    }
+
+    /// <param name="isAgain">The player already knows the story around it</param>
+    private IEnumerator WatchLaunch(bool isAgain)
+    {
+        yield return GoToLaunch(isAgain);
+        yield return _sputnikStory.End(isAgain);
         _minigameController.End();
+        _sputnikStory.Offer();
+    }
+
+    /// <summary>The hands of the clock run back, and then the clouds bring the player to that night.</summary>
+    private IEnumerator GoToLaunch(bool isAgain)
+    {
+        var minutes = _minutes;
+        _isAway = true;
+        UpdateButton();
+        Say(isAgain ? OnceLine : BackLine);
+        yield return PassTime(BackMinutes, BackMinutesOfStars, BackDuration);
+        yield return _minigameController.WaitForLine();
+        HideTable();
+        yield return _sputnikStory.Watch(() =>
+        {
+            ShowTime(minutes);
+            ShowTable();
+        }, isAgain);
+        _isAway = false;
+        UpdateButton();
+    }
+
+    private void LaunchAgain()
+    {
+        _minigameController.Begin(_game);
+        Tell(WatchLaunch(true));
     }
 
     private IEnumerator FindSputnik()
@@ -250,7 +318,7 @@ public class ListenView : MonoBehaviour
             {
                 _misses++;
                 Say(LateLine);
-                yield return _minigameController.WaitForVoice(ReadingTime);
+                yield return _minigameController.WaitForLine();
                 yield return FlyAroundEarth();
                 Rise();
                 found = 0;
@@ -272,6 +340,8 @@ public class ListenView : MonoBehaviour
         }
 
         _foundSound.Play();
+        _antenna.Buzz(1);
+        _sputnik.Twinkle(FoundTwinkle);
         _sputnik.Brightness = FoundBrightness;
         _sputnik.Speed = FoundSpeed;
     }
@@ -291,16 +361,29 @@ public class ListenView : MonoBehaviour
     /// <summary>Behind the horizon there is nothing to see. The clock and the stars show how long it takes.</summary>
     private IEnumerator FlyAroundEarth()
     {
-        var start = _minutes;
         _orbits++;
+        yield return PassTime(OrbitMinutes, OrbitMinutes, OrbitDuration);
+        ShowTime(_minutes + OrbitMinutes);
+    }
+
+    /// <param name="minutes">For the clock</param>
+    /// <param name="minutesOfStars">When the sky would turn too fast</param>
+    private IEnumerator PassTime(float minutes, float minutesOfStars, float duration)
+    {
         _whirl.Play();
-        for (var time = 0f; time < OrbitDuration; time += Time.deltaTime)
+        for (var time = 0f; time < duration; time += Time.deltaTime)
         {
-            ShowTime(start + OrbitMinutes * Mathf.SmoothStep(0, 1, time / OrbitDuration));
+            var passed = Mathf.SmoothStep(0, 1, time / duration);
+            _clock.Show(_minutes + minutes * passed);
+            _stars.Show(_minutes + minutesOfStars * passed);
+            // As fast as the hands go now
+            var haste = 4 * time / duration * (1 - time / duration);
+            _clock.Rattle(haste);
+            _whirl.volume = _loudestWhirl * Mathf.Clamp01(haste * 2.5f);
             yield return null;
         }
 
-        ShowTime(start + OrbitMinutes);
+        _clock.Rattle(0);
         _whirl.Stop();
     }
 

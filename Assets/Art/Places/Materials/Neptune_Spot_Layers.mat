@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Neptune_Spot_Layers
+  m_Shader: {fileID: 4800000, guid: 41c2690bd8a941be8e2928c218175b2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Painting:
+        m_Texture: {fileID: 2800000, guid: 94aa5dde2714d4da68ce96e65a26d554, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Upper:
+        m_Texture: {fileID: 2800000, guid: 28a0d06f45564e2aac183a8c3e8519d2, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _DriftRound: 36
+    - _StormDepth: 20.8
+    - _StormTurn: 5
+    - _UpperMiddle: 1202.496
+    m_Colors:
+    - _Axis: {r: 0.9135454, g: -0.1391121, b: -0.38220745, a: 0}
+    - _Down: {r: 0, g: -0.9396927, b: 0.3420201, a: 0}
+    - _Lower: {r: 1969.76, g: 34.399998, b: 0, a: 0}
+    - _Storm: {r: 16.470655, g: -1.7671163, b: 102.76419, a: 54.399998}
+    - _Turn: {r: 0.25, g: -0.12, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

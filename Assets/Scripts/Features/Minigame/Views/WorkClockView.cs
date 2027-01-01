@@ -21,8 +21,17 @@ public class WorkClockView : MonoBehaviour
     private AudioSource _tickSound;
 
     private float _minutes;
+    /// <summary>What the hand shows. It jumps with every tick, and shakes for a moment.</summary>
+    private float _shownMinutes;
+    private readonly Spring _jump = new(60, .35f);
 
     private void Awake() => Show(0);
+
+    private void Update()
+    {
+        var minutes = _jump.Move(Vector3.right * _shownMinutes, Mathf.Min(Time.deltaTime, .05f)).x;
+        _hand.localRotation = Quaternion.Euler(0, 0, FirstAngle + minutes * DegreesPerMinute);
+    }
 
     public IEnumerator RunTo(float minutes, float duration)
     {
@@ -37,6 +46,7 @@ public class WorkClockView : MonoBehaviour
         }
 
         Show(minutes);
+        _shownMinutes = minutes;
     }
 
     public void Rewind() => DOVirtual.Float(_minutes, 0, RewindDuration, Show).SetEase(Ease.InOutQuad).SetLink(gameObject);
@@ -44,6 +54,6 @@ public class WorkClockView : MonoBehaviour
     private void Show(float minutes)
     {
         _minutes = minutes;
-        _hand.localRotation = Quaternion.Euler(0, 0, FirstAngle + minutes * DegreesPerMinute);
+        _shownMinutes = (int)minutes / MinutesPerTick * MinutesPerTick;
     }
 }

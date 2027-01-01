@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 909c52db8924542ba89e033b57a9baf6, type: 3}
+  m_Name: NextTrip
+  m_EditorClassIdentifier: Assembly-CSharp::LessonInfo
+  Photo: {fileID: 0}
+  PhotoName: 
+  PhotoPart: 0.5
+  Slides:
+  - Title: You are the guide!
+    Text: 'Next time <b>Sputnik</b> comes along. It left in 1957 and only knows what people thought then.
+
+
+      <b>1.</b> Sputnik says: on Mars you can drink tea outside!
+
+      <b>2.</b> You point at something that proves how it really is.
+
+      <b>3.</b> Sputnik gets it? You stamp!
+
+
+      That trip is coming soon. Until then you can visit every planet again!'
+    Voice: {fileID: 0}
+    Picture: {fileID: 2800000, guid: cbd63341205c48c398b3e12cae49bd35, type: 3}
+    Caption: Tea on Mars? The water boils and freezes at the same time!

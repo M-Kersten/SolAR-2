@@ -18,6 +18,9 @@ public class PropButton : MonoBehaviour
     private const float PressStrength = .7f;
     private const float PressDuration = .035f;
 
+    [SerializeField, Tooltip("Pointing at it and holding still is not enough, because the player would lose something")]
+    private bool _needsPress;
+
     private BoxCollider _target;
     private XRSimpleInteractable _interactable;
 
@@ -26,6 +29,16 @@ public class PropButton : MonoBehaviour
 
     /// <summary>The hand of the last press.</summary>
     public InteractorHandedness PressedBy { get; private set; }
+
+    /// <summary>The hand that pointed at it or pressed it last.</summary>
+    public InteractorHandedness UsedBy { get; private set; }
+
+    /// <summary>Pointing at it and holding still doesn't count as a press.</summary>
+    public bool NeedsPress { get => _needsPress; set => _needsPress = value; }
+    /// <summary>It shows itself how long the player holds still, so no circle is drawn around it.</summary>
+    public bool ShowsHolding { get; set; }
+    /// <summary>From 0 to 1: how long the player already points at it and holds still.</summary>
+    public float Held { get; set; }
 
     private void Awake()
     {
@@ -53,13 +66,14 @@ public class PropButton : MonoBehaviour
     private void PointAt(HoverEnterEventArgs args)
     {
         args.interactorObject.Vibrate(TickStrength, TickDuration);
+        UsedBy = args.interactorObject.handedness;
         OnPointedAtChanged?.Invoke(true);
     }
 
     private void Press(SelectEnterEventArgs args)
     {
         args.interactorObject.Vibrate(PressStrength, PressDuration);
-        PressedBy = args.interactorObject.handedness;
+        PressedBy = UsedBy = args.interactorObject.handedness;
         OnPressed?.Invoke();
     }
 }

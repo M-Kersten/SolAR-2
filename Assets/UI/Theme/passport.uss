@@ -1,5 +1,7 @@
 /* The pages of the passport. 1 px is 1 mm on the paper. Colours are here and not in the material, because a page has more
-   than one ink. The stamp is not here: the guide puts it on the paper (see PassportPage.shader). */
+   than one ink. The stamp is not here: the guide puts it on the paper (see PassportPage.shader). No letter is smaller than 8.4,
+   because the player can't read it then. The page of the player is two halves wide, and no word crosses the fold in the middle
+   except the title of the story and the number of the page. */
 .page {
     flex-shrink: 0;
     width: 116px;
@@ -10,6 +12,7 @@
     -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Medium.ttf");
     -unity-font-style: normal;
 }
+.page--wide { width: 256px; height: 156px; }
 
 .page Label { margin: 0; padding: 0; }
 
@@ -21,6 +24,10 @@
     -unity-background-image-tint-color: #a2472b;
     opacity: .34;
 }
+/* One in every half */
+.page__waves--wide { left: 0; width: 128px; height: 156px; }
+.page__waves--right { left: 128px; }
+.page__waves--trip { opacity: .2; }
 .page--even .page__waves { -unity-background-image-tint-color: #2d6a6a; }
 
 .page__frame {
@@ -41,63 +48,87 @@
     height: 20px;
     color: #9c2418;
     font-size: 16px;
+    white-space: nowrap;
     -unity-text-align: middle-center;
     -unity-font-definition: url("project://database/Assets/Art/Fonts/Righteous/Righteous-Regular.ttf");
 }
-.page__title--long { font-size: 11.4px; }
 
+/* The page of a trip. The left half has the stamp and what the player learned, the right half is free for the photo: that is a
+   real one, see PassportPhoto. */
+.page__title--trip { left: 8px; top: 13.5px; width: 112px; font-size: 16.4px; }
 .page__empty {
     position: absolute;
-    left: 30px;
-    top: 37px;
-    width: 56px;
-    height: 56px;
+    left: 40px;
+    top: 41px;
+    width: 48px;
+    height: 48px;
     justify-content: center;
     background-image: url("project://database/Assets/Art/Props/Textures/Page_Circle.png");
     -unity-background-image-tint-color: #7d6a4c;
 }
-.page__invitation { height: 10.5px; color: #6b5836; font-size: 9px; -unity-text-align: middle-center; }
+.page__invitation { height: 10px; color: #6b5836; font-size: 8.6px; -unity-text-align: middle-center; }
 
-/* Up to three lines, in the middle of their place */
-.page__learned { position: absolute; left: 0; top: 95.6px; width: 116px; height: 34.8px; justify-content: center; }
-.page__line { height: 11.6px; font-size: 10.6px; -unity-text-align: middle-center; }
+/* Up to three lines */
+.page__learned { position: absolute; left: 6px; top: 100px; width: 116px; height: 36px; }
+.page__line { height: 11.8px; font-size: 9.6px; white-space: nowrap; -unity-text-align: middle-center; }
 
 .page__arrow {
     position: absolute;
-    top: 137px;
-    width: 16px;
-    height: 13px;
+    top: 143.5px;
+    width: 12px;
+    height: 9.8px;
     background-image: url("project://database/Assets/Art/Props/Textures/Page_Arrow.png");
     -unity-background-image-tint-color: #1d2a29;
 }
-.page__arrow--back { left: 9px; scale: -1 1; }
-.page__arrow--next { left: 91px; }
+.page__arrow--back { left: 8px; scale: -1 1; }
+.page__arrow--next { left: 236px; }
 
-.page__number { position: absolute; left: 0; top: 138.6px; width: 116px; height: 10px; font-size: 9px; -unity-text-align: middle-center; }
+.page__number { position: absolute; left: 0; top: 139px; width: 256px; height: 10px; font-size: 8.4px; -unity-text-align: middle-center; }
 
-/* The page with the story. The places of the lines come from StoryPage, the colours are here: ink for who has answered, red
-   for what comes next, brown for later. Words are around the middle of their line. That is not done with a margin, because
-   the page takes that away from all of its labels. */
+/* The photos of the trips. They are printed beside the pages, and hang on them with a paper clip. */
+.photos { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; width: 330px; }
+.photo {
+    flex-shrink: 0;
+    width: 82px;
+    height: 76px;
+    padding: 4px;
+    background-color: #fdf3da;
+    color: #1d2a29;
+}
+.photo__picture { flex-shrink: 0; width: 74px; height: 54px; }
+.photo__picture--portrait { background-color: #d9b98a; -unity-background-image-tint-color: #1d2a29; -unity-background-scale-mode: scale-to-fit; }
+.photo__name {
+    height: 13px;
+    margin: 1.6px 0 0 0;
+    padding: 0;
+    font-size: 8.4px;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf");
+}
+
+/* The page with the story. The places of the stops come from StoryPage, the colours are here: ink for who has answered, red
+   for what comes next, brown for later. */
 .story__waves { -unity-background-image-tint-color: #2d6a6a; opacity: .13; }
-.story__asker { position: absolute; left: 6px; top: 14.3px; width: 23px; height: 23px; -unity-background-image-tint-color: #1d2a29; }
+.story__asker { position: absolute; left: 32px; top: 7px; width: 19px; height: 19px; -unity-background-image-tint-color: #1d2a29; }
+.story__asker--open { border-width: .55px; border-radius: 50%; border-color: #1d2a29; background-color: #f8e9c7; }
 .story__question {
     position: absolute;
-    left: 31.5px;
-    top: 16.2px;
-    width: 84px;
-    height: 13.2px;
+    left: 56px;
+    top: 9px;
+    width: 192px;
+    height: 16px;
     color: #9c2418;
-    font-size: 10.6px;
+    font-size: 12.4px;
     white-space: nowrap;
     -unity-text-align: middle-left;
     -unity-font-definition: url("project://database/Assets/Art/Fonts/Righteous/Righteous-Regular.ttf");
 }
-.story__question--second { top: 26.4px; }
 
 .story__dot { background-color: #8b7552; }
 .story__dot--travelled { background-color: #9c2418; }
 .story__portrait {
-    border-width: .45px;
+    border-width: .55px;
     border-color: #1d2a29;
     background-color: #f8e9c7;
     -unity-background-image-tint-color: #1d2a29;
@@ -105,40 +136,63 @@
 .story__planet { -unity-background-image-tint-color: #8b7552; }
 .story__planet--next { -unity-background-image-tint-color: #1d2a29; }
 .story__ink { -unity-background-image-tint-color: #9c2418; }
+/* Around the picture of a stop */
 .story__pencil {
     position: absolute;
-    left: 6.5px;
-    width: 20px;
-    height: 18px;
-    margin-top: -8.6px;
+    width: 32px;
+    height: 29px;
+    margin-left: -16px;
+    margin-top: -14.5px;
     background-image: url("project://database/Assets/Art/Props/Textures/Story_Pencil.png");
     -unity-background-image-tint-color: #9c2418;
 }
 
-.story__words { position: absolute; left: 30px; width: 86px; height: 10px; white-space: nowrap; -unity-text-align: middle-left; }
+/* A small photo with a dot, until the player has looked at the lesson */
+.story__photo {
+    position: absolute;
+    width: 10.4px;
+    height: 11.8px;
+    margin-left: -5.2px;
+    margin-top: -5.9px;
+    padding: 1px;
+    rotate: 9deg;
+    border-width: .3px;
+    border-color: #a58d62;
+    background-color: #fdf3da;
+}
+.story__photo-picture { width: 100%; height: 7.6px; }
+.story__photo-dot {
+    position: absolute;
+    right: -2.2px;
+    top: -2.2px;
+    width: 4.6px;
+    height: 4.6px;
+    border-width: .5px;
+    border-radius: 50%;
+    border-color: #9c2418;
+    background-color: #f08a5d;
+}
+
+/* Below the picture of a stop, around its middle */
+.story__words { position: absolute; width: 58px; height: 9.4px; white-space: nowrap; -unity-text-align: middle-center; }
+.page .story__words { margin-left: -29px; }
 .story__name,
-.story__name--latest,
-.story__name--next,
-.story__open { -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf"); }
-.story__name { translate: 0 -5.5px; font-size: 8.8px; }
-.story__name--later { translate: 0 -5.3px; color: #625035; font-size: 8.8px; }
-.story__name--latest,
-.story__name--next { translate: 0 -9.3px; font-size: 9.6px; }
+.story__name--later,
+.story__name--next { height: 10.6px; font-size: 9px; -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf"); }
 .story__answer,
-.story__task { translate: 0 .1px; font-size: 8.6px; }
-.story__open { translate: 0 -5.6px; font-size: 9.6px; }
+.story__task { font-size: 8.4px; }
+.story__name--later { color: #625035; }
 .story__name--next,
-.story__open,
 .story__task { color: #9c2418; }
 
 /* The map of a planet. The places of everything on it come from PlaceMap, the colours are here: brown for later, ink for
    where the player has been, red for what is next. */
 .map {
     position: absolute;
-    left: 5px;
-    top: 19px;
-    width: 106px;
-    height: 85px;
+    left: 14px;
+    top: 14px;
+    width: 228px;
+    height: 92px;
     overflow: hidden;
     border-width: .5px;
     border-color: #7d5a37;
@@ -150,8 +204,8 @@
     position: absolute;
     left: 0;
     top: 0;
-    right: 0;
-    bottom: 0;
+    width: 227px;
+    height: 172px;
     background-image: url("project://database/Assets/Art/Props/Textures/Map_Hills.png");
     opacity: .4;
 }
@@ -164,7 +218,7 @@
 
 .map__name {
     position: absolute;
-    font-size: 9px;
+    font-size: 8.6px;
     white-space: nowrap;
     -unity-text-align: middle-center;
     background-color: #efd9ab;
@@ -177,39 +231,37 @@
 /* What to do now */
 .map__help {
     position: absolute;
-    left: 5px;
-    top: 103.5px;
-    width: 106px;
-    height: 29.5px;
-    padding-left: 26px;
-    padding-top: 1px;
+    left: 14px;
+    top: 105.5px;
+    width: 228px;
+    height: 27px;
+    padding: 2.4px 4px 0 27px;
     border-width: .5px;
     border-color: #7d5a37;
 }
 .map__dial {
     position: absolute;
-    left: 3px;
-    top: 4px;
-    width: 20px;
-    height: 20px;
+    left: 5px;
+    top: 4.6px;
+    width: 16px;
+    height: 16px;
     align-items: center;
     justify-content: center;
     border-width: .7px;
-    border-radius: 10px;
+    border-radius: 8px;
     border-color: #1d2a29;
 }
-.map__symbol { width: 14px; height: 14px; -unity-background-image-tint-color: #9c2418; }
+.map__symbol { width: 11px; height: 11px; -unity-background-image-tint-color: #9c2418; }
 .map__symbol--arrow { background-image: url("project://database/Assets/Art/Props/Textures/Map_Arrow.png"); }
 .map__symbol--cloud { background-image: url("project://database/Assets/Art/Props/Textures/Map_Cloud.png"); }
 .map__symbol--check { background-image: url("project://database/Assets/Art/Props/Textures/Map_Check.png"); }
-.map__symbol--sun { width: 18px; height: 18px; background-image: url("project://database/Assets/Art/Props/Textures/Map_Sun.png"); }
+.map__symbol--sun { width: 14px; height: 14px; background-image: url("project://database/Assets/Art/Props/Textures/Map_Sun.png"); }
 .map__advice {
-    height: 9.6px;
+    height: 10.4px;
     color: #9c2418;
-    font-size: 9.6px;
+    font-size: 9.2px;
     white-space: nowrap;
     -unity-text-align: middle-left;
     -unity-font-definition: url("project://database/Assets/Art/Fonts/Poppins/Poppins-Bold.ttf");
 }
-.map__advice--long { font-size: 8.6px; }
-.map__line { height: 8.8px; font-size: 8.6px; white-space: nowrap; -unity-text-align: middle-left; }
+.map__line { height: 10px; font-size: 8.4px; white-space: nowrap; -unity-text-align: middle-left; }

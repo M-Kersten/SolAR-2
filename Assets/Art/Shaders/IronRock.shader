@@ -52,9 +52,8 @@ Shader "SolAR/Iron Rock"
             #pragma fragment Fragment
             #pragma multi_compile_instancing
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
-            #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #include "Gale.hlsl"
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Sunlight.hlsl"
 
             TEXTURE2D(_NormalMap);
             SAMPLER(sampler_NormalMap);
@@ -76,6 +75,7 @@ Shader "SolAR/Iron Rock"
                 float3 normalWS : TEXCOORD2;
                 float4 tangentWS : TEXCOORD3;
                 float3 onRock : TEXCOORD4;
+                half4 air : TEXCOORD5;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -87,6 +87,7 @@ Shader "SolAR/Iron Rock"
                 output.onRock = input.positionOS.xyz;
                 output.positionWS = TransformObjectToWorld(input.positionOS.xyz);
                 output.positionCS = TransformWorldToHClip(output.positionWS);
+                output.air = AirBetween(output.positionWS);
                 output.uv = input.uv;
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.tangentWS = float4(TransformObjectToWorldDir(input.tangentOS.xyz), input.tangentOS.w * GetOddNegativeScale());
@@ -103,7 +104,7 @@ Shader "SolAR/Iron Rock"
                 float3 normal = normalize(relief.x * input.tangentWS.xyz + relief.y * bitangent + relief.z * input.normalWS);
                 float3 toEyes = GetWorldSpaceNormalizeViewDir(input.positionWS);
 
-                Light sun = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
+                Light sun = SunOn(input.positionWS, input.normalWS);
                 half3 sunlight = sun.color * (_Sun * sun.shadowAttenuation);
                 half3 light = sunlight * saturate(dot(normal, sun.direction));
                 light += Dusk(lerp(_FromGround.rgb, _FromSky.rgb, normal.y * .5 + .5));
@@ -127,7 +128,7 @@ Shader "SolAR/Iron Rock"
                 color = color * (1 - .75h * heat) + embers * (.35h + .65h * saturate(dot(normal, toEyes)));
 
                 color = SoftWhite(color);
-                return half4(lerp(color, GaleAir(), AirTo(input.positionWS)), 1);
+                return half4(color * input.air.a + input.air.rgb, 1);
             }
             ENDHLSL
         }

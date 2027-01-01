@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
@@ -5,6 +6,8 @@ public class DialogController : MonoBehaviour
 {
     private const float VisitDelay = .7f;
     private const float MenuDelay = 9;
+    /// <summary>The last chord of the music sounds first, when the planets are born.</summary>
+    private const float ChordDuration = 1.5f;
 
     private DialogModel _dialogModel;
     private MenuModel _menuModel;
@@ -12,16 +15,21 @@ public class DialogController : MonoBehaviour
     private PlanetModel _planetModel;
     private PlayerStateModel _playerStateModel;
     private TourModel _tourModel;
+    /// <summary>What the robot says after this, before anybody else says something.</summary>
+    private readonly Queue<DialogItem> _next = new();
     private Tween _menuHint;
     private bool _knowsMenu;
     private float _silentFrom;
     private float _voiceEndsAt;
 
-    /// <summary>The guide says something, or the player still reads it.</summary>
-    public bool IsTalking => Time.time < _silentFrom;
+    /// <summary>Somebody says something, or it was only just silent. The next line comes when this is over.</summary>
+    public bool IsTalking => Time.time < _silentFrom || _next.Count > 0;
 
-    /// <summary>Somebody's voice can still be heard. Shorter than <see cref="IsTalking"/>, and never for a line without a voice.</summary>
+    /// <summary>Somebody's voice can be heard now. Never for a line without a voice.</summary>
     public bool IsVoiceHeard => Time.time < _voiceEndsAt;
+
+    /// <summary>How long that voice still goes on, in seconds.</summary>
+    public float VoiceLeft => Mathf.Max(0, _voiceEndsAt - Time.time);
 
     private void Awake()
     {
@@ -33,23 +41,40 @@ public class DialogController : MonoBehaviour
         _tourModel = App.Get<TourModel>();
 
         _menuModel.OnScreenChanged += RememberMenu;
+        _playerStateModel.OnStateChanged += ForgetNext;
     }
 
     private void OnDestroy()
     {
         _menuModel.OnScreenChanged -= RememberMenu;
+        _playerStateModel.OnStateChanged -= ForgetNext;
     }
 
     public void Greet() => Talk(_dialogModel.GreetDialog);
 
     public void ExplainPlacement() => Talk(_dialogModel.ExplainPlacementDialog);
 
-    public void WellDone()
+    /// <summary>The player has put the sun in its place, and the planets are there.</summary>
+    /// <param name="first">What the robot says before that. Null when it has nothing to say</param>
+    public void WellDone(DialogItem first)
     {
+        _next.Clear();
+        if (first != null)
+        {
+            _silentFrom = Time.time + ChordDuration;
+            _next.Enqueue(first);
+        }
+
         // In the demo the guide says to which planet they go
         if (!_tourModel.IsDemo)
-            Talk(_dialogModel.WellDoneDialog);
+            _next.Enqueue(_dialogModel.WellDoneDialog);
         WaitToExplainMenu();
+    }
+
+    private void Update()
+    {
+        if (_next.Count > 0 && Time.time >= _silentFrom)
+            Say(_next.Dequeue(), null);
     }
 
     /// <summary>Somebody else plays from now on, and needs every explanation again.</summary>
@@ -57,6 +82,13 @@ public class DialogController : MonoBehaviour
     {
         _menuHint.Kill();
         _knowsMenu = false;
+    }
+
+    /// <summary>The player already left space, so what the robot still wanted to say there is over.</summary>
+    private void ForgetNext(PlayerState state)
+    {
+        if (state != PlayerState.Space)
+            _next.Clear();
     }
 
     private void WaitToExplainMenu()
@@ -106,6 +138,22 @@ public class DialogController : MonoBehaviour
     /// <param name="speaker">Who says it, when it is not the robot that flies along.</param>
     public void Talk(DialogItem dialog, Mouth speaker = null)
     {
+        _next.Clear();
+        Say(dialog, speaker);
+    }
+
+    /// <summary>The guide tells something longer. The player reads it somewhere else, so there are no words in the view.</summary>
+    public void Tell(AudioClip voice)
+    {
+        var dialog = ScriptableObject.CreateInstance<DialogItem>();
+        dialog.Text = "";
+        dialog.Sound = voice;
+        dialog.Animation = BotAnimation.Do_Talking_Head;
+        Talk(dialog);
+    }
+
+    private void Say(DialogItem dialog, Mouth speaker)
+    {
         _silentFrom = Time.time + dialog.Duration;
         _voiceEndsAt = Time.time + dialog.VoiceDuration;
         _dialogModel.StartTalking(dialog, speaker);
@@ -114,6 +162,7 @@ public class DialogController : MonoBehaviour
     /// <summary>Whoever talks stops in the middle of the line, because the player already goes on.</summary>
     public void FallSilent()
     {
+        _next.Clear();
         _silentFrom = _voiceEndsAt = Time.time;
         _dialogModel.FallSilent();
     }

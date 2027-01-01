@@ -24,10 +24,29 @@ public class CraterView : MonoBehaviour
     private const float RiverInLake = 9;
     private const float DuskStart = .15f;
 
-    private const float WaterVolume = .5f;
+    // How much air there is in between, per metre: everywhere, and extra in the thin haze that lies on the ground. On a clear day it is less,
+    // but then a rock on a kilometre looks as close as one on a hundred metres
+    private const float AirEverywhere = 1 / 5000f;
+    private const float HazeOnGround = 1 / 420f;
+    // How high that haze lies, and the ground that it lies on, in metres. From a high place you look down on more of it
+    private const float HazeHeight = 6;
+    private const float HazeHeightFromAbove = 8.5f;
+    private const float HazeFloor = -2;
+    private const float HighPlace = 10;
+
+    private const float WaterVolume = .2f;
     private const float WaterFade = 1.2f;
 
     private static readonly int Evening = Shader.PropertyToID("_Evening");
+    private static readonly int Air = Shader.PropertyToID("_Air");
+    private static readonly int AirColor = Shader.PropertyToID("_AirColor");
+    private static readonly int AirToSun = Shader.PropertyToID("_AirToSun");
+    // Measured in the two pictures of the sky, right above the horizon
+    private static readonly Vector4 DayAir = new(.495f, .257f, .134f);
+    private static readonly Vector4 DayAirToSun = new(.535f, .567f, .613f);
+    private static readonly Vector4 EveningAir = new(.221f, .118f, .081f);
+    private static readonly Vector4 EveningAirToSun = new(.470f, .645f, .785f);
+
     private static readonly int RiverFront = Shader.PropertyToID("_RiverFront");
     private static readonly int LakeLevel = Shader.PropertyToID("_LakeLevel");
     private static readonly int StonesInWater = Shader.PropertyToID("_StonesInWater");
@@ -63,6 +82,7 @@ public class CraterView : MonoBehaviour
     private PlanetModel _planetModel;
     private PlanetSurfaceView _surface;
     private PlayerRig _playerRig;
+    private PlaceLightView _around;
     private CraterStop[] _stops;
     private CraterStop _here;
     private Coroutine _water;
@@ -88,6 +108,7 @@ public class CraterView : MonoBehaviour
         _dayTurn = _sun.transform.rotation;
         _eveningSun.enabled = false;
         RenderSettings.skybox = _sky;
+        _around = GetComponentInChildren<PlaceLightView>();
         ShowEvening(0);
 
         // Before OnLanded, because then the signs look for a place
@@ -101,6 +122,7 @@ public class CraterView : MonoBehaviour
         _planetModel.OnSpawnedOnPlanet -= FaceStop;
         _playerRig.OnRecentered -= _surface.Land;
         Shader.SetGlobalFloat(Evening, 0);
+        Shader.SetGlobalVector(Air, Vector4.zero);
     }
 
     /// <summary>The land gets sharp around this stop. Only while the player can't see it.</summary>
@@ -109,6 +131,9 @@ public class CraterView : MonoBehaviour
         _here = stop;
         foreach (var other in _stops)
             other.ShowDetails(other == stop);
+
+        var isHigh = stop.transform.position.y > HighPlace;
+        Shader.SetGlobalVector(Air, new Vector4(AirEverywhere, HazeOnGround, isHigh ? HazeHeightFromAbove : HazeHeight, HazeFloor));
 
         // After a recenter the player lands here again, and not where they came from
         _surface.SpawnPosition.position = stop.transform.position;
@@ -190,9 +215,12 @@ public class CraterView : MonoBehaviour
     private void ShowEvening(float passed)
     {
         Shader.SetGlobalFloat(Evening, passed);
+        Shader.SetGlobalVector(AirColor, Vector4.Lerp(DayAir, EveningAir, passed));
+        Shader.SetGlobalVector(AirToSun, Vector4.Lerp(DayAirToSun, EveningAirToSun, passed));
         _sun.color = Color.Lerp(_dayColor, _eveningSun.color, passed);
         _sun.intensity = Mathf.Lerp(_dayIntensity, _eveningSun.intensity, passed);
         _sun.transform.rotation = Quaternion.Slerp(_dayTurn, _eveningSun.transform.rotation, passed);
+        _around.ShowEvening(passed);
     }
 
     private void Update()

@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 909c52db8924542ba89e033b57a9baf6, type: 3}
+  m_Name: Lesson_Venus
+  m_EditorClassIdentifier: Assembly-CSharp::LessonInfo
+  Photo: {fileID: 2800000, guid: 38d7275b155a4ddfa4e28b3902869c14, type: 3}
+  PhotoName: 'Hello, Venera!'
+  PhotoPart: 0.65
+  Slides:
+  - Title: 'The hottest planet'
+    Text: 'On 1 March 1982 the lander <b>Venera 13</b> came down on Venus. It was sent by the Soviet Union. On average it is 464 degrees there: hotter than an oven, and hot enough to melt lead.
+
+
+      That is strange. Mercury is much closer to the Sun, but Venus is hotter. And on Venus, the night is just as hot as the day. So it can''t only be the Sun.'
+    Voice: {fileID: 8300000, guid: 736a4b0dfaa94c94ba8e5dad6fc1761e, type: 3}
+    Picture: {fileID: 2800000, guid: 38d7275b155a4ddfa4e28b3902869c14, type: 3}
+    Caption: 'Venera 13 in our game. It greets you on the rocks of Venus.'
+  - Title: 'A blanket of air'
+    Text: 'Sunlight warms the ground of Venus. The ground gives off that warmth again, but it can hardly get away. The air is nearly all <b>carbon dioxide</b>, and that gas holds on to warmth.
+
+
+      This is called the <b>greenhouse effect</b>. Earth has it too, and we need it: without it, most of our water would be ice. But Venus has far too much of it.'
+    Voice: {fileID: 8300000, guid: 923581d8c88941f2b0a6e279459ba53a, type: 3}
+    Picture: {fileID: 2800000, guid: 94ae35d66ba848379f2115b2937a809b, type: 3}
+    Caption: 'Sunlight gets in, but most of the warmth stays under the thick air.'
+  - Title: 'Air that crushes'
+    Text: 'Air weighs something. All the air above you presses on you, but you are used to it. That is <b>air pressure</b>. Venus has so much air that it presses about 90 times as hard.
+
+
+      To feel that on Earth, you would have to dive almost 900 metres deep into the sea. No diver has ever been that deep. Two Eiffel Towers on top of each other would still be under water.'
+    Voice: {fileID: 8300000, guid: c5a485ce96984fe0bcf49d5e49d475a6, type: 3}
+    Picture: {fileID: 2800000, guid: 215f3c55dbb346c6b624e8e621b57e83, type: 3}
+    Caption: 'The Eiffel Tower in the sea, at the right scale. The diver and Venera are too large.'
+  - Title: 'Packed for an oven'
+    Text: 'How do you stay cool in an oven? With a strong metal ball against the pressure, and a thick layer of <b>insulation</b> around it. That keeps the heat out, like a thermos flask.
+
+
+      And with a cold start. Landers like this one were cooled to 10 degrees below zero before they went down. Venera 13 had to last 32 minutes. It worked for 127!'
+    Voice: {fileID: 8300000, guid: bb24843426884fab8820e2bb43b2a0cf, type: 3}
+    Picture: {fileID: 2800000, guid: f1fd3a879ea6412a960f2e9bce9a7258, type: 3}
+    Caption: 'A lander, cut open: a strong, cold ball with a thick blanket around it.'
+  - Title: 'Stone that was lava'
+    Text: 'Venera 13 drilled into the ground. The stone turned out to be old <b>lava</b>. That fits, because no planet has more volcanoes than Venus.
+
+
+      In 1991 a spacecraft took two pictures of the same volcano, eight months apart. Only in 2023 did somebody see the difference: the opening had grown. So the volcanoes of Venus are probably still awake.'
+    Voice: {fileID: 8300000, guid: 7f403b54aebd4f259107f68e94ca6135, type: 3}
+    Picture: {fileID: 2800000, guid: 8c4a819856784dcab946bd16cdf3aac5, type: 3}
+    Caption: 'The opening from above. It became almost twice as large. The glow is a guess.'
+  - Title: 'What we changed'
+    Text: 'The real Venera 13 had its protection on the inside. In our game it wears it like clothes, so that you can choose. And of course nobody can pack a suitcase for a lander that is already there.
+
+
+      Its twin, Venera 14, stands 24 metres away in our game. In real life they landed about 950 kilometres apart. The volcano was much further away too.'
+    Voice: {fileID: 8300000, guid: adc2937eb6df45f58c1b78480a8c5fd6, type: 3}
+    Picture: {fileID: 2800000, guid: 65122037836240939150612ede277747, type: 3}
+    Caption: 'How far apart the twins stand. The landers are drawn too large.'
+  - Title: 'Try it at home'
+    Text: 'Take two ice cubes of the same size. Put one on a plate. Wrap the other one in a thick woolly sock, and put it next to the first. Which one melts first? Take a guess before you look!
+
+
+      And look for Venus. After the Moon, it is the brightest light in the night sky. Sometimes you see it just after sunset, and sometimes just before sunrise.'
+    Voice: {fileID: 8300000, guid: cbc9edade6354793bee522ab9845e797, type: 3}
+    Picture: {fileID: 2800000, guid: 2c40a9070c5041c3b0b8ff1e774a7bc7, type: 3}
+    Caption: 'Two ice cubes, one in a sock. The bright dot outside is Venus.'

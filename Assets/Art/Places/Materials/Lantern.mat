@@ -11,7 +11,8 @@ Material:
   m_Shader: {fileID: 4800000, guid: 75beef6cb8d7f47d08285e30d1013d8b, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _DECKLANTERNS_LANTERN
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -42,10 +43,15 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cutoff: 0.5
+    - _DeckLanterns: 2
     - _Faded: 0
+    - _GlowFrom: -100
     - _HasWords: 0
     - _Metal: 1
     - _WordsDepth: 0
+    - _WordsFoil: 0
+    - _WordsOnBack: 0
+    - _WordsSplit: 0
     - _WordsWear: 0.22
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
@@ -55,6 +61,7 @@ Material:
     - _SkyColor: {r: 0.205, g: 0.195, b: 0.19, a: 1}
     - _SunColor: {r: 0, g: 0, b: 0, a: 1}
     - _WordsColor: {r: 0.11399997, g: 0.16499996, b: 0.16099995, a: 1}
+    - _WordsColorBelow: {r: 0.11399997, g: 0.16499996, b: 0.16099995, a: 1}
     - _WordsOnProp: {r: 0, g: 0, b: 0.1, a: 0.1}
     - _WordsOnSheet: {r: 0, g: 0, b: 1, a: 1}
   m_BuildTextureStacks: []

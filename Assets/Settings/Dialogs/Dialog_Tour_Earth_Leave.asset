@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
   m_Name: Dialog_Tour_Earth_Leave
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
-  Text: Point at "Back to space" and press. Mars is waiting!
+  Text: Point at "Back to space". Mars is waiting!
   Animation: 7
   Sound: {fileID: 8300000, guid: e671f114317a42129da00949fbdb099d, type: 3}
   CustomDuration: 0

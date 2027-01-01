@@ -2,11 +2,12 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// A school of fish that swims around lazily in front of the player. When the player points at it, the fish come one after
-/// the other, swim once around the deck, and join the school again. The shader moves each fish, so all of them together are
-/// as light as one thing.
+/// A school of fish that swims around lazily in front of the player. When it goes on a round, the fish come one after the
+/// other, swim once around the deck, and join the school again. The shader moves each fish, so all of them together are as
+/// light as one thing.
 /// </summary>
-public class FishSchoolView : SightView
+[RequireComponent(typeof(Renderer))]
+public class FishSchoolView : MonoBehaviour
 {
     private const float FullRound = 2 * Mathf.PI;
     /// <summary>How far the last fish is behind the first, in radians. The same as in the shader.</summary>
@@ -28,17 +29,46 @@ public class FishSchoolView : SightView
     [SerializeField]
     private AudioSource _swimSound;
 
+    /// <summary>The same one that lights up when the player points at the fish.</summary>
+    private Material _skin;
+    private Coroutine _round;
+    private bool _goesAgain;
     private float _loudest;
     private float _moved;
 
-    protected override void Awake()
+    /// <summary>They are on their way around the deck.</summary>
+    public bool IsAway => _round != null;
+
+    private void Awake()
     {
-        base.Awake();
+        var fish = GetComponent<Renderer>();
+        fish.localBounds = Water;
+        _skin = fish.material;
         _loudest = _swimSound.volume;
-        GetComponent<Renderer>().localBounds = Water;
     }
 
-    public override IEnumerator Show()
+    /// <summary>Once, until the last one is back. When they are away already, they go again right after that.</summary>
+    public void SwimAround()
+    {
+        if (IsAway)
+            _goesAgain = true;
+        else
+            _round = StartCoroutine(Circle());
+    }
+
+    /// <summary>After a full round, each fish is where it was before it left. So nobody sees this.</summary>
+    public void Regroup()
+    {
+        if (IsAway)
+            StopCoroutine(_round);
+
+        _round = null;
+        _goesAgain = false;
+        Swim(0, 0);
+        _swimSound.Stop();
+    }
+
+    private IEnumerator Circle()
     {
         const float end = FullRound + QueueLength;
         _swimSound.Play();
@@ -52,32 +82,22 @@ public class FishSchoolView : SightView
             yield return null;
         }
 
+        var goesAgain = _goesAgain;
+        _round = null;
         Regroup();
-    }
-
-    public override void Restore()
-    {
-        base.Restore();
-        Regroup();
-    }
-
-    /// <summary>After a full round, each fish is where it was before it left. So nobody sees this.</summary>
-    private void Regroup()
-    {
-        Swim(0, 0);
-        _swimSound.Stop();
+        if (goesAgain)
+            SwimAround();
     }
 
     private void Swim(float turn, float speed)
     {
-        SkinOf(0).SetFloat(Turn, turn);
-        SkinOf(0).SetFloat(TurnSpeed, speed);
+        _skin.SetFloat(Turn, turn);
+        _skin.SetFloat(TurnSpeed, speed);
     }
 
-    protected override void Update()
+    private void Update()
     {
-        base.Update();
         _moved += Time.deltaTime;
-        SkinOf(0).SetFloat(Moved, _moved);
+        _skin.SetFloat(Moved, _moved);
     }
 }

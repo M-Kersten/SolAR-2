@@ -40,9 +40,21 @@ public class WhirlwindView : SightView
     private const float BuzzStrength = .35f;
     private const float BuzzInterval = .12f;
 
+    /// <summary>When the player is in the middle of it.</summary>
+    private const float LoudestWind = .6f;
+
     /// <summary>The pointer ends a bit further.</summary>
     private const float Reach = 7.5f;
     private const float MiddleHeight = 3.2f;
+    /// <summary>Of its shape, in metres.</summary>
+    private const float Height = 17;
+
+    // Its shadow on the ground. Further away than this nobody sees it, and then the ground does not have to look for it
+    private const float Shade = .5f;
+    private const float ShadeFrom = 55;
+    private const float ShadeTo = 40;
+
+    private static readonly int DevilShade = Shader.PropertyToID("_DevilShade");
 
     // Lighter than the ground, or the player doesn't see them
     private static readonly Color GrainColor = new(1, .84f, .64f);
@@ -77,6 +89,8 @@ public class WhirlwindView : SightView
         _quiet = _wind.volume;
         Wander();
     }
+
+    private void OnDisable() => Shader.SetGlobalVector(DevilShade, Vector4.zero);
 
     public override IEnumerator Show()
     {
@@ -121,7 +135,7 @@ public class WhirlwindView : SightView
     /// <summary>What the player notices of it: dust, wind, and a soft buzz in their hands.</summary>
     private void Blow(float nearby)
     {
-        _wind.volume = Mathf.Lerp(_quiet, 1, nearby);
+        _wind.volume = Mathf.Lerp(_quiet, LoudestWind, nearby);
         if (nearby <= 0)
             return;
 
@@ -167,6 +181,10 @@ public class WhirlwindView : SightView
         _devil.position = place;
         _devil.localScale = _size * grown;
         _landmark.position = place + Vector3.up * MiddleHeight;
+
+        var away = Vector3.Distance(place, PlayerRig.Camera.transform.position);
+        var shade = Shade * grown * Mathf.InverseLerp(ShadeFrom, ShadeTo, away);
+        Shader.SetGlobalVector(DevilShade, new Vector4(place.x, place.z, _size.y * Height, shade));
     }
 
     protected override void Update()

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Neptune_Dark_Sky
+  m_Shader: {fileID: 4800000, guid: 4a6ade4fc122c4577a8ab362be285ef0, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Noise:
+        m_Texture: {fileID: 2800000, guid: 5434c7f429595445bb3831103ae8a33b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Painting:
+        m_Texture: {fileID: 2800000, guid: 137c14417150a41cc9fae0609450cfbe, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Size: 13.4
+    m_Colors:
+    - _Air: {r: 0.15999997, g: 0.41999996, b: 1, a: 1}
+    - _Along: {r: 0.97814757, g: -0.18843202, b: 0.08786729, a: 0}
+    - _Brightness: {r: 1, g: 0.82, b: 0.16, a: 0}
+    - _Dust: {r: 0.8, g: 0.88, b: 1, a: 1}
+    - _Lengths: {r: 4.4, g: 2.6, b: 1.9, a: 0.6}
+    - _Middle: {r: -0.11866497, g: -0.75650984, b: -0.6431263, a: 0}
+    - _Pieces: {r: 6, g: -3.5, b: -13, a: -22.5}
+    - _Planet: {r: 0, g: 0.42261827, b: 0.90630776, a: 0}
+    - _Pole: {r: 0.24878627, g: 0.6043894, b: -0.75684786, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

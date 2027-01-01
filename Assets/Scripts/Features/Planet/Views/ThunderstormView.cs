@@ -22,6 +22,15 @@ public class ThunderstormView : MonoBehaviour
     [SerializeField, Tooltip("The first ones after the player gets here, or they could miss the best one")]
     private int[] _firstStrikes;
 
+    /// <summary>No lightning until somebody asks for it. For a photo it has to come at the right moment.</summary>
+    public bool WaitsForSign { get; set; }
+
+    /// <summary>In seconds: how long after the lightning the thunder comes.</summary>
+    public float DelayOf(int number) => _strikes[number].ThunderDelay;
+
+    /// <summary>Only while the storm waits for a sign, or there can be too many flashes after each other.</summary>
+    public void StrikeNow(int number) => StartCoroutine(Flicker(number));
+
     private IEnumerator Start()
     {
         foreach (var strike in _firstStrikes)
@@ -40,8 +49,15 @@ public class ThunderstormView : MonoBehaviour
 
     private IEnumerator Flash(int number)
     {
-        yield return LightningFlash.Pause(LongestPause);
+        do
+            yield return LightningFlash.Pause(LongestPause);
+        while (WaitsForSign);
 
+        yield return Flicker(number);
+    }
+
+    private IEnumerator Flicker(int number)
+    {
         var strike = _strikes[number];
         strike.Thunder.pitch = Random.Range(.85f, 1.1f);
         strike.Thunder.PlayDelayed(strike.ThunderDelay);

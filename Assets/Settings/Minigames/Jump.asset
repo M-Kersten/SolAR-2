@@ -15,112 +15,258 @@ MonoBehaviour:
   Lines:
   - Name: AllTheWay
     Dialog: {fileID: 11400000, guid: 32c731b2f67b46daa74b6f50b5996e66, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Answer
     Dialog: {fileID: 11400000, guid: e65ced3b21e24b33b85e0126ddebd8db, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Carried
     Dialog: {fileID: 11400000, guid: 14fbe94fd407494ab4948dff7c3db962, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Dive
     Dialog: {fileID: 11400000, guid: a517dc1b7b0d44f29ca9bb468468237e, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Hello
     Dialog: {fileID: 11400000, guid: eab733cff7684f9aa3bf0d9a3df43c92, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Here
     Dialog: {fileID: 11400000, guid: 2e57f753e6564dceab19aafde86d28a5, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Landed
     Dialog: {fileID: 11400000, guid: 5f1a89141b884bb48b0a77e668ac7842, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: LetGo
     Dialog: {fileID: 11400000, guid: dbaf5c6cd2f64745899282ed524073f7, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Listened
     Dialog: {fileID: 11400000, guid: f81f6583a56f4e1f9024ddba290e79ba, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Loud
     Dialog: {fileID: 11400000, guid: 8e8d73bba9ef4c08b3ceb739418b8ec6, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Microphone
     Dialog: {fileID: 11400000, guid: 002f397db25a4d7ca305a6bcccf1d7b8, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Moons
     Dialog: {fileID: 11400000, guid: c774f3a0db0d4c12a98e5b56d44eccd4, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Next
     Dialog: {fileID: 11400000, guid: 3ccc5fd0c16b48a0b60cd7251063e16f, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Over
     Dialog: {fileID: 11400000, guid: d16bc2c450dd4b79837e68056000d984, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Pebbles
     Dialog: {fileID: 11400000, guid: 71da045207af45929a0f08f1cad594f9, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Slept
     Dialog: {fileID: 11400000, guid: 60758372cd9e4db58af680dad8da1e6c, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: TellThem
     Dialog: {fileID: 11400000, guid: 1c86ce10c9b6473eab618f66ccd4a838, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Think
     Dialog: {fileID: 11400000, guid: c6807deed5694ca6b454c642b0d0c113, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Together
     Dialog: {fileID: 11400000, guid: 659cddf0c5704bee8d0ac4e9188df319, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Trick
     Dialog: {fileID: 11400000, guid: e55b59253e4d43f39b32f5ecd36782bb, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Winds
     Dialog: {fileID: 11400000, guid: de6a9f852bf2403d8b8e9ae66a56e3b5, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Question
     Dialog: {fileID: 11400000, guid: c3d2c6ec0a59f4f7b82303b21beeb8de, type: 2}
-    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Rain
+    Dialog: {fileID: 11400000, guid: 839437ae080794de9a73cdf0c0702d20, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: InSpace
+    Dialog: {fileID: 11400000, guid: f2801bda31ed14a458442381d9d8755d, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: FromRings
+    Dialog: {fileID: 11400000, guid: 84708d0453fbf4286bed930d4436b93e, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Handle
+    Dialog: {fileID: 11400000, guid: 1e03217c9d02e41969d6f2eaab33eb62, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Myself
+    Dialog: {fileID: 11400000, guid: f3157051fae4c4103b13d09f8fdd73d3, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Perfect
+    Dialog: {fileID: 11400000, guid: f8b1b699bb8ac4e61a87c6c786cf85e5, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Point
+    Dialog: {fileID: 11400000, guid: 4822199ae12b645eab846f4789d63ec6, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Sings
+    Dialog: {fileID: 11400000, guid: d149828abb70f4ac7a3fd4c9b19df7fd, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Big
+    Dialog: {fileID: 11400000, guid: 9c2f712c6d757489a98b00d59763034c, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Keeper
+    Dialog: {fileID: 11400000, guid: 295b49c34defc4603864e11cd914e3cf, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Head
+    Dialog: {fileID: 11400000, guid: 6e0bd17e5df29449fab445b19d75fe9c, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Snowman
+    Dialog: {fileID: 11400000, guid: 48820ef91645d447290b6051ee0ef859, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: House
+    Dialog: {fileID: 11400000, guid: 7c831183c9373410292cfabed2642bbf, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Misses
+    Dialog: {fileID: 11400000, guid: 2e534e29214f7491ba295708c955215b, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Dry
+    Dialog: {fileID: 11400000, guid: 49134026706684cdea7c66babe5aba50, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Snowy
+    Dialog: {fileID: 11400000, guid: 6cabba3bece504c20a4afbcead163dfa, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Scusi
+    Dialog: {fileID: 11400000, guid: f3035a66c6bac435ab8e8f5d54fd3a5e, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Pool
+    Dialog: {fileID: 11400000, guid: 457775c1bcd1b45f9acedfe7b56bf0ba, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Gone
+    Dialog: {fileID: 11400000, guid: 55007770f50494a789e990179e1f2156, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: InTime
+    Dialog: {fileID: 11400000, guid: 0d6848d30177c463db4f0be0e8452182, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: MoreRain
+    Dialog: {fileID: 11400000, guid: af772aaf1d8d04ecc882cbad4599e654, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Waves_Again
+    Dialog: {fileID: 11400000, guid: 2db18ef51d9e24a34aa20bb2b1efc390, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Waves_Fact
+    Dialog: {fileID: 11400000, guid: fd44c2a4b1fd74dfda31d8cb433e5d4e, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Waves_More
+    Dialog: {fileID: 11400000, guid: c36eab717809249fdb093c29e83c71d4, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Enceladus_High
+    Dialog: {fileID: 11400000, guid: fbcf239155fed435292072674fe7dfe3, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Enceladus_Back
+    Dialog: {fileID: 11400000, guid: 4475ce00d21e4407cbf89302f64ecf0b, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Enceladus_Fact
+    Dialog: {fileID: 11400000, guid: 2e40d460d8e754b419743fc8f699d038, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Enceladus_More
+    Dialog: {fileID: 11400000, guid: 84c673b4a0ab3478d9b3d74ab70f55dc, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Titan_Fly
+    Dialog: {fileID: 11400000, guid: 07760d915102f4acc9e5bcaca2f1b900, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Titan_Fact
+    Dialog: {fileID: 11400000, guid: 181cb37885ea746deb3aaa88ffa04b17, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Titan_Rain
+    Dialog: {fileID: 11400000, guid: 28a4325a952e94d428d85840c88ac3bb, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Titan_More
+    Dialog: {fileID: 11400000, guid: 05de3b3aa936246b795a6a4830dfe3b9, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Iapetus_Warm
+    Dialog: {fileID: 11400000, guid: 0dfcbc26dc6fd453eb7e16961502c7d7, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Iapetus_Fact
+    Dialog: {fileID: 11400000, guid: b2745ed703b3b4164b3c44ff5d010fa1, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Iapetus_More
+    Dialog: {fileID: 11400000, guid: 83cbbea572bb148c89efb2a1e6afc208, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Harp_Fact
+    Dialog: {fileID: 11400000, guid: 3142d3da5e1914a95aef33eb80305f41, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Harp_More
+    Dialog: {fileID: 11400000, guid: a2279fb6742b343739bb4eb298b682d3, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Explorer
+    Dialog: {fileID: 11400000, guid: e92045b8285a148368d249d765cfa8b7, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Waves_Wave
+    Dialog: {fileID: 11400000, guid: 30f64d9ee9df742e8b6f5d3650f3a151, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Waves_Hand
+    Dialog: {fileID: 11400000, guid: 03bdf479364d949f7bf488c23c217580, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Waves_Tunnel
+    Dialog: {fileID: 11400000, guid: 190ba124f878a4f74ab6314e58e68779, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Waves_Moon
+    Dialog: {fileID: 11400000, guid: 239cdb60797044b03906e6757e7934af, type: 2}
     AsksForStamp: 0
     IsAnswer: 0
   Story: []
@@ -128,4 +274,5 @@ MonoBehaviour:
   Strips: []
   HidesLandmarks: 1
   LowestWords: 60
+  RobotAngle: 0
   MusicVolume: 0.5

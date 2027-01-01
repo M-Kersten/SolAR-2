@@ -29,8 +29,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Glow: 0
+    - _IsFoot: 0
     - _Seed: 0.4
-    - _Speed: 0.16
+    - _Speed: 0.06
+    - _Thick: 0.7
     m_Colors:
     - _Color: {r: 0.7353569, g: 0.5563933, b: 0.42358282, a: 1}
   m_BuildTextureStacks: []

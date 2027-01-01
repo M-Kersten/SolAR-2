@@ -58,27 +58,38 @@ MonoBehaviour:
     LeaveDialog: {fileID: 0}
   HomeDialog: {fileID: 11400000, guid: cb7fe4dbfc21c4c2a9174e89a0518388, type: 2}
   Help:
+  - Step: 3
+    ArrowDelay: 6
+    Dialog: {fileID: 11400000, guid: 3cb4add04d27249ac9dd073b9cc6e1f4, type: 2}
+    DialogDelay: 13
+    RepeatDelay: 30
+  - Step: 4
+    ArrowDelay: 8
+    Dialog: {fileID: 11400000, guid: a81d7a623b3724d628ba78ffd1cdbbb4, type: 2}
+    DialogDelay: 18
+    RepeatDelay: 30
   - Step: 5
     ArrowDelay: 9
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
     DialogDelay: 15
     RepeatDelay: 25
   - Step: 6
     ArrowDelay: 9
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
     DialogDelay: 15
     RepeatDelay: 25
   - Step: 7
     ArrowDelay: 5
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
     DialogDelay: 15
     RepeatDelay: 25
   - Step: 10
     ArrowDelay: 8
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
+    DialogDelay: 15
+    RepeatDelay: 25
+  - Step: 18
+    ArrowDelay: 7
+    Dialog: {fileID: 0}
     DialogDelay: 15
     RepeatDelay: 25

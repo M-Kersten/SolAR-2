@@ -34,6 +34,13 @@ public class SettingsController : MonoBehaviour
 
     public void SetComfortVignette(bool on) => Change(_settingsModel.Volume, _settingsModel.Vibration, on);
 
+    /// <summary>Everything is printed again, so nothing happens for the language that is there already.</summary>
+    public void SetLanguage(Language language)
+    {
+        if (language != _settingsModel.Language)
+            _settingsModel.ChangeLanguage(language);
+    }
+
     /// <summary>So the player feels at once what they switched on.</summary>
     private IEnumerator Buzz()
     {

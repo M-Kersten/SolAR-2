@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
   m_Name: Dialog_Tour_Mars_Find
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
-  Text: Follow my arrow to Mars. Point at it and press!
+  Text: Follow my arrow to Mars. Point at it!
   Animation: 6
-  Sound: {fileID: 8300000, guid: ced478fbef6340dc951f81d660dd5129, type: 3}
+  Sound: {fileID: 8300000, guid: 0c28fe67713f4b759d1b0858987a1e86, type: 3}
   CustomDuration: 0
   EndlessDuration: 0

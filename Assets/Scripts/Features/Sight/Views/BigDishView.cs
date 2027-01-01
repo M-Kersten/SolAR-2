@@ -11,6 +11,10 @@ public class BigDishView : SightView
 {
     // The real one needs minutes for this
     private const float TurnDuration = 6.5f;
+    // Something this heavy goes at one speed, and needs time to start and to stop. In seconds
+    private const float RampDuration = .9f;
+    /// <summary>The bowl starts later than the frame, and is ready at the same time.</summary>
+    private const float TipDelay = .4f;
     private const float ListenPause = .4f;
     /// <summary>The robot first lets the player listen.</summary>
     private const float RemarkDelay = 1.8f;
@@ -82,8 +86,8 @@ public class BigDishView : SightView
         for (var time = 0f; time < TurnDuration; time += Time.deltaTime)
         {
             var passed = time / TurnDuration;
-            _frame.localRotation = Quaternion.Slerp(startAround, goalAround, Mathf.SmoothStep(0, 1, passed));
-            _bowl.localRotation = Quaternion.Slerp(startTip, goalTip, Mathf.SmoothStep(0, 1, passed));
+            _frame.localRotation = Quaternion.Slerp(startAround, goalAround, Steady(time, TurnDuration));
+            _bowl.localRotation = Quaternion.Slerp(startTip, goalTip, Steady(time - TipDelay, TurnDuration - TipDelay));
             _motorSound.volume = _loudestMotor * Mathf.Clamp01(Mathf.Sin(passed * Mathf.PI) * 3);
             yield return null;
         }
@@ -91,6 +95,17 @@ public class BigDishView : SightView
         _frame.localRotation = goalAround;
         _bowl.localRotation = goalTip;
         _motorSound.Stop();
+    }
+
+    /// <summary>How far something is that speeds up, goes on at one speed and brakes.</summary>
+    private static float Steady(float time, float duration)
+    {
+        time = Mathf.Clamp(time, 0, duration);
+        var left = duration - time;
+        var way = duration - RampDuration;
+        if (time < RampDuration)
+            return time * time / (2 * RampDuration * way);
+        return left < RampDuration ? 1 - left * left / (2 * RampDuration * way) : (time - RampDuration / 2) / way;
     }
 
     /// <summary>The dish stays as it is: nobody can see where it pointed last time.</summary>

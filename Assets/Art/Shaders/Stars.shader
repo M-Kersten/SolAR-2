@@ -8,6 +8,7 @@ Shader "SolAR/Stars"
         _Brightness("Brightness", Range(0, 3)) = 1
         _Glow("Pointed At", Range(0, 1)) = 0
         _Twinkle("Twinkling (only stars do that)", Range(0, 1)) = .35
+        _Out("How Many Have Come Out (the brightest first)", Range(0, 1)) = 1
         _Cool("Blue Star", Color) = (.72, .84, 1, 1)
         _Warm("Orange Star", Color) = (1, .80, .58, 1)
     }
@@ -41,14 +42,15 @@ Shader "SolAR/Stars"
                 half _Brightness;
                 half _Twinkle;
                 half _Glow;
+                half _Out;
             CBUFFER_END
 
             struct Attributes
             {
                 float4 positionOS : POSITION;
                 float2 square : TEXCOORD0;
-                /// Half the brightness, and how warm the color is
-                float2 light : TEXCOORD1;
+                /// Half the brightness, how warm the color is, and when it comes out: 0 is first, 1 is last
+                float3 light : TEXCOORD1;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -84,7 +86,8 @@ Shader "SolAR/Stars"
                 // The four corners of a star have the same light, so this is the same for all of them
                 float star = input.light.x * 971 + input.light.y * 613;
                 half twinkle = 1 + _Twinkle * sin(_Time.y * (5 + 4 * frac(star)) + star * 6.28) * (1 - saturate(direction.y));
-                output.color = lerp(_Cool.rgb, _Warm.rgb, input.light.y) * (input.light.x * 2 * _Brightness * (1 + 2.5 * _Glow) * twinkle * OpenSkyAt(direction));
+                half isOut = smoothstep(0, .22, _Out * 1.22 - input.light.z);
+                output.color = lerp(_Cool.rgb, _Warm.rgb, input.light.y) * (input.light.x * 2 * _Brightness * (1 + 2.5 * _Glow) * twinkle * isOut * OpenSkyAt(direction));
                 return output;
             }
 

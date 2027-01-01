@@ -15,6 +15,10 @@ MonoBehaviour:
   Name: Io's shadow
   InvitationDialog: {fileID: 11400000, guid: d8a2a859ced9d4dc280b98b8072271d9, type: 2}
   WelcomeDialog: {fileID: 11400000, guid: b3a44721c116b49bdb4966d26894caeb, type: 2}
+  Remarks:
+  - Dialog: {fileID: 11400000, guid: 81516943002ad4aa999e0dda5796c6f5, type: 2}
+    AsksForHand: 0
+    QuietAfter: 1
   PaintedStop: Jupiter_Shadow
   Climb: 0
   IsDetour: 1

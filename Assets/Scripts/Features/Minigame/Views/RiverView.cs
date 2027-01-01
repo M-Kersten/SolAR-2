@@ -46,9 +46,7 @@ public class RiverView : MonoBehaviour
     // Seconds after the player took the mug
     private const float BoilsDelay = 1.5f;
     private const float GoneDelay = 8.1f;
-    private const float ReadingTime = 4.4f;
-    private const float LongReadingTime = 5.2f;
-    private const float Pause = .6f;
+    private const float FrightTime = .6f;
     private const float AimTime = .65f;
     private const float LookAtHoleTime = 2.6f;
 
@@ -208,7 +206,7 @@ public class RiverView : MonoBehaviour
 
     private IEnumerator Explain()
     {
-        yield return _minigameController.WaitForVoice(ExplainDelay);
+        yield return _minigameController.WaitForLine(ExplainDelay);
         yield return WaitForAnswer();
         Say(MugLine);
         _guideController.GiveTime();
@@ -227,13 +225,13 @@ public class RiverView : MonoBehaviour
         Say(BoilsLine);
         yield return new WaitForSeconds(GoneDelay);
         Say(GoneLine);
-        yield return _minigameController.WaitForVoice(LongReadingTime);
+        yield return _minigameController.WaitForLine();
         _mug.PutBack();
         if (_isWon)
             yield break;
 
         Say(WhyLine);
-        yield return _minigameController.WaitForVoice(ReadingTime);
+        yield return _minigameController.WaitForLine();
         _landmarkController.Invite(RoverStop.Landmark);
     }
 
@@ -243,7 +241,7 @@ public class RiverView : MonoBehaviour
         if (!_hasMet)
             yield return Meet();
         else
-            yield return _minigameController.WaitForVoice(BackDelay);
+            yield return _minigameController.WaitForLine(BackDelay);
 
         if (!stop.IsClean)
             yield return CleanStones(stop);
@@ -268,19 +266,19 @@ public class RiverView : MonoBehaviour
         if (_chosen == null)
         {
             _rover.Feel(Greeting);
-            yield return WaitOrChoose(RoverSays(HelloLine) + Pause);
+            yield return WaitOrChoose(RoverSays(HelloLine));
         }
 
         if (_chosen == null)
         {
             _rover.Feel(Curious);
-            yield return WaitOrChoose(RoverSays(LostLine) + Pause);
+            yield return WaitOrChoose(RoverSays(LostLine));
         }
 
         if (_chosen == null)
         {
             Say(HelpLine);
-            yield return WaitOrChoose(ReadingTime);
+            yield return WaitOrChoose(_game.DialogOf(HelpLine).Duration);
         }
 
         _hasMet = true;
@@ -346,11 +344,11 @@ public class RiverView : MonoBehaviour
             var ready = RoverSays(answer.AnswerLine);
             if (answer.IsRight)
             {
-                yield return new WaitForSeconds(ready + Pause);
+                yield return new WaitForSeconds(ready);
                 yield break;
             }
 
-            yield return new WaitForSeconds(Pause);
+            yield return new WaitForSeconds(FrightTime);
             _rover.Feel(Curious);
             isAskedAgain = false;
             askAgainAt = Time.time + ready;
@@ -363,16 +361,16 @@ public class RiverView : MonoBehaviour
         if (_lastOpenStop < next)
         {
             Say(LineOf(stop, "Fact"));
-            yield return _minigameController.WaitForVoice(ReadingTime);
+            yield return _minigameController.WaitForLine();
             Say(LineOf(stop, "Vision"));
             foreach (var stone in stop.Stones)
                 stone.RemoveTag();
             yield return _crater.BringRiver();
-            yield return _minigameController.WaitForVoice(Pause);
+            yield return _minigameController.WaitForLine();
             if (next == 2)
             {
                 Say(SurpriseLine);
-                yield return _minigameController.WaitForVoice(ReadingTime);
+                yield return _minigameController.WaitForLine();
             }
 
             _lastOpenStop = next;
@@ -396,7 +394,7 @@ public class RiverView : MonoBehaviour
             _rover.LookAt(mud.HolePlace);
             RoverSays(LineOf(stop, "Fact"));
             yield return _laser.Drill(mud);
-            yield return _minigameController.WaitForVoice(LookAtHoleTime);
+            yield return _minigameController.WaitForLine(LookAtHoleTime);
             _rover.LookAt(null);
 
             _rover.Feel(Happy);
@@ -404,9 +402,9 @@ public class RiverView : MonoBehaviour
             foreach (var stone in stop.Stones)
                 stone.RemoveTag();
             yield return _crater.FillLake();
-            yield return _minigameController.WaitForVoice();
+            yield return _minigameController.WaitForLine();
             Say(BlueLine);
-            yield return _minigameController.WaitForVoice(LongReadingTime);
+            yield return _minigameController.WaitForLine();
         }
 
         var ahead = stop.transform.forward;
@@ -415,28 +413,28 @@ public class RiverView : MonoBehaviour
         yield return _stamp.ShowPage(ahead);
         yield return new WaitForSeconds(1.7f);
         yield return _stamp.Roll();
-        yield return _minigameController.WaitForVoice();
+        yield return _minigameController.WaitForLine();
         Say(CodeLine);
-        yield return _minigameController.WaitForVoice(ReadingTime);
+        yield return _minigameController.WaitForLine();
         _morseSound.Play();
-        yield return new WaitForSeconds(_morseSound.clip.length + Pause);
+        yield return new WaitForSeconds(_morseSound.clip.length + DialogItem.Silence);
         _rover.Feel(Working);
-        yield return new WaitForSeconds(RoverSays(BeepsLine) + Pause);
+        yield return new WaitForSeconds(RoverSays(BeepsLine));
         Say(MorseLine);
-        yield return _minigameController.WaitForVoice(LongReadingTime);
+        yield return _minigameController.WaitForLine();
 
         // Something personal, because now they are friends. After that the robot has something to tell too
-        _stamp.PutAside(ahead);
+        _stamp.PutAway();
         _rover.Feel(Lonely);
-        yield return new WaitForSeconds(RoverSays(BirthdayLine) + Pause);
+        yield return new WaitForSeconds(RoverSays(BirthdayLine));
         _rover.Feel(Happy);
-        yield return new WaitForSeconds(RoverSays(ThanksLine) + Pause);
+        yield return new WaitForSeconds(RoverSays(ThanksLine));
         _rover.Stay();
         yield return _minigameController.TellStory(_game);
 
         // The question that the player came with
         Say(QuestionLine);
-        yield return new WaitForSeconds(_game.DialogOf(QuestionLine).Duration + Pause);
+        yield return new WaitForSeconds(_game.DialogOf(QuestionLine).Duration);
         yield return RoverTells(AnswerLine);
         yield return _minigameController.WriteAnswer();
         // In the demo they go home after this
@@ -455,7 +453,7 @@ public class RiverView : MonoBehaviour
         foreach (var story in _stories.Where(story => lines.Contains(story.Line)))
         {
             _rover.Feel(story.Mood);
-            yield return new WaitForSeconds(RoverSays(story.Line) + Pause);
+            yield return new WaitForSeconds(RoverSays(story.Line));
         }
     }
 
@@ -492,7 +490,7 @@ public class RiverView : MonoBehaviour
 
     private IEnumerator WaitOrChoose(float duration)
     {
-        for (var end = Time.time + duration; (Time.time < end || _minigameController.IsVoiceHeard) && _chosen == null;)
+        for (var end = Time.time + duration; (Time.time < end || _minigameController.IsTalking) && _chosen == null;)
             yield return null;
     }
 

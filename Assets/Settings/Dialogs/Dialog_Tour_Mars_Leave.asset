@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
   m_Name: Dialog_Tour_Mars_Leave
   m_EditorClassIdentifier: Assembly-CSharp::DialogItem
-  Text: Point at "Back to space" and press. We fly home!
+  Text: Point at "Back to space". We fly home!
   Animation: 7
   Sound: {fileID: 8300000, guid: 60be3b07a4994eab953f2bd9545b9cd7, type: 3}
   CustomDuration: 0

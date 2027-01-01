@@ -14,6 +14,8 @@ public class PassportTrip
     public float StampAngle;
     [TextArea, Tooltip("At most three short lines")]
     public string Learned;
+    [Tooltip("What the guide tells when the player presses the photo on the page. Empty when there is nothing more to tell")]
+    public LessonInfo Lesson;
 
     public bool CanBeMade => Planets.Any(planet => planet.CanLand);
 }

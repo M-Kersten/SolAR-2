@@ -27,9 +27,13 @@ public class PlayerStateController : MonoBehaviour
     /// <summary>The solar system comes into the player's room. They keep seeing that room, so nothing turns black.</summary>
     public void RiseSun() => _playerStateModel.UpdateState(PlayerState.Placing);
 
+    /// <summary>The planets have come into that same room, so nothing turns black here either.</summary>
+    public void OpenSpace() => _playerStateModel.UpdateState(PlayerState.Space);
+
     /// <summary>Shows the player's room to put the solar system in, for the first time or again.</summary>
     public void MoveSolarSystem() => FadeTo(PlayerState.Placing);
 
+    /// <summary>From a planet.</summary>
     public void BackToSpace()
     {
         _dialogController.FallSilent();

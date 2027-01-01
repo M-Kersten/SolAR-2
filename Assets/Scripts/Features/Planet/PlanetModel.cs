@@ -5,6 +5,11 @@ using UnityEngine;
 
 public class PlanetModel : MonoBehaviour
 {
+    /// <summary>In seconds, from <see cref="OnLeaving"/> until everything turns black.</summary>
+    public const float LeavingTime = 1.8f;
+    /// <summary>In seconds after <see cref="OnLeaving"/>. The robot has rolled up the poster and lets go of it.</summary>
+    public const float FlyAheadTime = .3f;
+
     [Tooltip("Around the player when they are not on a planet. That is their own room, so it only holds the light in it")]
     public Material SpaceSkybox;
     public PlanetInfo[] PlanetInfos;
@@ -19,6 +24,8 @@ public class PlanetModel : MonoBehaviour
     public event Action<Transform> OnPosterHung;
     /// <summary>The player has a ticket and leaves for the visited planet in a moment.</summary>
     public event Action OnDeparting;
+    /// <summary>The robot has said what it wanted to say. Now it gets dark, and the robot flies ahead.</summary>
+    public event Action OnLeaving;
 
     /// <summary>The planet that the player visited last. Null until the first visit.</summary>
     public PlanetInfo CurrentPlanetInfo { get; private set; }
@@ -27,6 +34,8 @@ public class PlanetModel : MonoBehaviour
     /// <summary>The planet whose poster the robot shows. Null when the robot is with the player.</summary>
     public PlanetView Visited { get; private set; }
     public bool IsDeparting { get; private set; }
+    /// <summary>A painted place is large, so it can still be on its way to the memory. Null when nothing is.</summary>
+    internal AsyncOperation Loading { get; set; }
 
     private readonly List<PlanetView> _planets = new();
 
@@ -70,5 +79,10 @@ public class PlanetModel : MonoBehaviour
     {
         IsDeparting = true;
         OnDeparting?.Invoke();
+    }
+
+    internal void Leave()
+    {
+        OnLeaving?.Invoke();
     }
 }

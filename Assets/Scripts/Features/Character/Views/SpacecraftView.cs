@@ -17,6 +17,8 @@ public class SpacecraftView : CharacterView
     private const float SafeMargin = .2f;
     // With more clouds around the deck than this, the player would miss how it says hello
     private const float ThinClouds = .1f;
+    /// <summary>After this many seconds it is glad that the player looks at it again.</summary>
+    private const float LongAgo = 7;
 
     [SerializeField, Tooltip("It hides when the player comes closer than this, in metres. 0 when it is not shy. Needs the story Hide")]
     private float _shyDistance;
@@ -29,6 +31,9 @@ public class SpacecraftView : CharacterView
     /// <summary>Where the lookout deck has to sail to. Null on a planet where that is not so.</summary>
     private PaintedStopView _stop;
     private int _nextAct;
+    private int _nextStay;
+    /// <summary>How long the player has not looked at it, in seconds.</summary>
+    private float _unseen;
     private bool _hasStarted;
     private bool _isMeeting;
     private bool _isHiding;
@@ -59,8 +64,9 @@ public class SpacecraftView : CharacterView
             Tell(_isFarAway ? WaitFarAway() : Stay());
     }
 
-    private void OnDestroy()
+    protected override void OnDestroy()
     {
+        base.OnDestroy();
         _landmarkModel.OnMet -= Meet;
     }
 
@@ -69,6 +75,22 @@ public class SpacecraftView : CharacterView
         base.Update();
         if (!_isHiding && !_isInGame && IsCloserThan(_shyDistance))
             Tell(Hide());
+        if (!_isFarAway)
+            WatchPlayer();
+    }
+
+    /// <summary>In the corner of their eye the player already sees that it is glad.</summary>
+    private void WatchPlayer()
+    {
+        if (!IsSeen())
+        {
+            _unseen += Time.deltaTime;
+            return;
+        }
+
+        if (_unseen > LongAgo)
+            Notice();
+        _unseen = 0;
     }
 
     public override void Feel(string mood)
@@ -144,7 +166,8 @@ public class SpacecraftView : CharacterView
     {
         while (true)
         {
-            yield return Play(Script.StoriesOf("Stay")[0]);
+            var stays = Script.StoriesOf("Stay");
+            yield return Play(stays[_nextStay++ % stays.Count]);
             yield return Play(NextAct());
         }
     }

@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 909c52db8924542ba89e033b57a9baf6, type: 3}
+  m_Name: Lesson_Mars
+  m_EditorClassIdentifier: Assembly-CSharp::LessonInfo
+  Photo: {fileID: 2800000, guid: 574516a7d353348309a4ef888bbd5dba, type: 3}
+  PhotoName: A river on Mars
+  PhotoPart: 0.72
+  Slides:
+  - Title: A river bed on Mars
+    Text: 'In September 2012 the rover <b>Curiosity</b> drove through <b>Gale crater</b> on Mars. Its camera saw broken slabs of rock with smooth, round pebbles inside.
+
+
+      Geologists, the people who study rocks, knew this kind at once. On Earth you find it where a river used to flow. It was the first time anyone saw the gravel of an old stream bed on Mars.'
+    Voice: {fileID: 8300000, guid: ecc1ff747fd54a429c73c2e4f625af5d, type: 3}
+    Picture: {fileID: 2800000, guid: 574516a7d353348309a4ef888bbd5dba, type: 3}
+    Caption: The round pebbles in our game, with Curiosity behind them.
+  - Title: How a stone gets round
+    Text: 'A stone that breaks off a cliff has sharp corners. When a river rolls it along, it bumps into other stones, and every bump knocks off a tiny bit. The longer the trip, the rounder the stone.
+
+
+      The stones in Gale crater must have rolled for at least a few kilometres. Later, the sand and the pebbles stuck together and became hard rock. That is called <b>conglomerate</b>.'
+    Voice: {fileID: 8300000, guid: cd56070afbdd4c0481d5ebe0e01f719a, type: 3}
+    Picture: {fileID: 2800000, guid: 1c9469ce14574324b8b4013395bbdfee, type: 3}
+    Caption: Every bump in the river knocks off a tiny bit.
+  - Title: Water or wind?
+    Text: 'Mars has huge dust storms. Could the wind have moved these stones? No: some are as big as a golf ball, and that is too large for the wind. It had to be water.
+
+
+      The size of the stones even tells how the river flowed: about 1 metre per second, like a slow walk. The water was deeper than your ankle, but not as deep as your hip.'
+    Voice: {fileID: 8300000, guid: 4c4d911c60554f24bbc3923257a33801, type: 3}
+    Picture: {fileID: 2800000, guid: e6202a0e927c43e7bf8aedb60b016f3c, type: 3}
+    Caption: The river was deeper than your ankle, but not as deep as your hip.
+  - Title: From river to lake
+    Text: 'The water came from the edge of the crater, through a valley called <b>Peace Vallis</b>. At the bottom it slowed down and dropped its stones in the shape of a fan.
+
+
+      Further on, Curiosity found <b>mudstone</b>: thin layers of mud that sank in still water. So there was a lake too. All of this was more than three billion years ago.'
+    Voice: {fileID: 8300000, guid: a301c4bc69464cd093b96d33b2b06ffb, type: 3}
+    Picture: {fileID: 2800000, guid: 4b7b797a68d24cb1868c065cda1ba979, type: 3}
+    Caption: A cut through the edge of the crater. The sizes are not real.
+  - Title: Where did the water go?
+    Text: 'Long ago, Mars had much more air. But tiny particles fly away from the Sun all the time. That is the <b>solar wind</b>, and bit by bit it took most of the air of Mars along into space.
+
+
+      Today the air on Mars presses more than a hundred times less than on Earth. A puddle would soon boil away or freeze. Most of the water that is left is ice.'
+    Voice: {fileID: 8300000, guid: 134d3ba263fb47d5a4767311226e3a9c, type: 3}
+    Picture: {fileID: 2800000, guid: cf001d8cf8dc46fc82fee5baaad90b2f, type: 3}
+    Caption: The solar wind takes the air of Mars along. The sizes and distances are not real.
+  - Title: What we changed
+    Text: 'Our game is not exactly like the real Mars. The real round stones are up to about 4 cm. Ours are up to 14 cm, so you can see them well.
+
+
+      The river and the lake were not there for one afternoon, but for a very long time, more than three billion years ago.
+
+
+      And the beam of Curiosity''s real laser is invisible.'
+    Voice: {fileID: 8300000, guid: 14e200b690a64918b00d4d3efee633d0, type: 3}
+    Picture: {fileID: 2800000, guid: 0d0cf3d31e8e47c5aecef0924982834e, type: 3}
+    Caption: The largest round stones, drawn at the same scale.
+  - Title: Try it at home
+    Text: 'Put six sugar cubes and a small handful of gravel in a plastic jar with a tight lid. Shake it for 5 minutes, and take turns, because your arms get tired. Now look at the corners of the sugar. What happened?
+
+
+      And when you walk along a river, look for a round stone. How far has it rolled, do you think?'
+    Voice: {fileID: 8300000, guid: 5171b92d1ab645f18205386d67e5bf0e, type: 3}
+    Picture: {fileID: 2800000, guid: 6498b9f037924d67abcaf5c7c8114d33, type: 3}
+    Caption: Six sugar cubes and a handful of gravel, ready to shake.

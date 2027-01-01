@@ -2,11 +2,13 @@ using UnityEngine;
 
 /// <summary>
 /// An arm of the robot that does something else than the animation: it holds something, points at something, or is held out
-/// to the player. It goes there smoothly, and back again.
+/// to the player. It swings there, a bit too far, and back again.
 /// </summary>
 public class RobotArm
 {
-    private const float Duration = .35f;
+    private const float LongestStep = .05f;
+    /// <summary>Closer to the animation than this, nobody sees the difference.</summary>
+    private const float Nothing = .002f;
     /// <summary>From one goal to the next.</summary>
     private const float TurnSpeed = 9;
     // The middle of the hand on the bone of the left arm. The right one is mirrored
@@ -14,6 +16,8 @@ public class RobotArm
 
     private readonly Transform _bone;
     private readonly Vector3 _mirror;
+    /// <summary>From 0 to 1 in X: how much it does this, and not what the animation does.</summary>
+    private readonly Spring _reach = new(12, .66f);
     private ArmGoal _goal = new(Vector3.up);
 
     public RobotArm(Transform bone, BotHand side)
@@ -27,8 +31,8 @@ public class RobotArm
     public Vector3 Shoulder => _bone.position;
     public Vector3 Hand => _bone.TransformPoint(Mirror(HandOnArm));
 
-    /// <summary>From 0 to 1: how much it does this, and not what the animation does.</summary>
-    public float Reach { get; set; }
+    /// <summary>It is there at once, or it starts from what the animation does.</summary>
+    public void Jump(bool isThere) => _reach.Jump(isThere ? Vector3.right : Vector3.zero);
 
     /// <summary>For a direction that is made for the left arm.</summary>
     public Vector3 Mirror(Vector3 direction) => Vector3.Scale(direction, _mirror);
@@ -38,16 +42,15 @@ public class RobotArm
     public void Move(ArmGoal? goal)
     {
         if (goal is { } next)
-            _goal = Reach == 0 ? next : ArmGoal.Lerp(_goal, next, Smoothing.Step(TurnSpeed));
-        Reach = Mathf.MoveTowards(Reach, goal != null ? 1 : 0, Time.deltaTime / Duration);
+            _goal = _reach.Value.x < Nothing ? next : ArmGoal.Lerp(_goal, next, Smoothing.Step(TurnSpeed));
 
-        var much = Mathf.SmoothStep(0, 1, Reach);
-        _bone.localScale = Vector3.one * Mathf.Lerp(1, _goal.Size, much);
-        if (much == 0)
+        var much = _reach.Move(goal != null ? Vector3.right : Vector3.zero, Mathf.Min(Time.deltaTime, LongestStep)).x;
+        _bone.localScale = Vector3.one * Mathf.LerpUnclamped(1, _goal.Size, much);
+        if (goal == null && Mathf.Abs(much) < Nothing)
             return;
 
         var turn = Quaternion.AngleAxis(_goal.Roll * _mirror.x, _goal.Direction) * Quaternion.FromToRotation(_bone.up, _goal.Direction);
-        _bone.rotation = Quaternion.Slerp(Quaternion.identity, turn, much) * _bone.rotation;
+        _bone.rotation = Quaternion.SlerpUnclamped(Quaternion.identity, turn, much) * _bone.rotation;
     }
 }
 

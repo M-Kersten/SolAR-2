@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Lava_Drops
-  m_Shader: {fileID: 4800000, guid: ab863ff075ca14e14916b2ef4f798238, type: 3}
+  m_Shader: {fileID: 4800000, guid: 2657a18ccf7d4f2684190397cf944020, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -30,9 +30,14 @@ Material:
     m_Ints: []
     m_Floats:
     - _Glow: 0.3
+    - _Gravity: 8.87
     - _IsBeam: 0
     - _Ragged: 0.1
+    - _Reach: 118
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Drop: {r: 0.16, g: 0.55, b: 0, a: 0}
+    - _Middle: {r: 0, g: -31.65, b: 161.76, a: 0}
+    - _Speed: {r: 7, g: 13, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

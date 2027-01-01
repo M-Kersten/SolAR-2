@@ -127,7 +127,8 @@ Shader "SolAR/Gale Water"
                 half alpha = max(mirror, smoothstep(0, .42, deep) * .84h + .12h) * smoothstep(0, .02, deep);
                 foam = saturate(foam) * .8h;
                 color = lerp(color, Dusk(half3(.86, .84, .80)), foam);
-                color = lerp(color, GaleAir(), AirTo(input.positionWS));
+                half4 air = AirBetween(input.positionWS);
+                color = color * air.a + air.rgb;
                 return half4(color, saturate(max(alpha, foam) + glint));
             }
             ENDHLSL

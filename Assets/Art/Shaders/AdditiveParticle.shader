@@ -6,6 +6,7 @@ Shader "SolAR/Additive Particle"
     {
         [MainTexture] _BaseMap("Base Map", 2D) = "white" {}
         [MainColor] _BaseColor("Base Color", Color) = (1,1,1,1)
+        _Cover("How much it hides what is behind it", Range(0, 1)) = 0
         [HideInInspector] _EmissionColor("Emission", Color) = (0,0,0)
         [HideInInspector] _BaseColorAddSubDiff("Color Mode", Vector) = (0,0,0,0)
         [HideInInspector] _SoftParticleFadeParams("Soft Particles", Vector) = (0,0,0,0)
@@ -30,7 +31,8 @@ Shader "SolAR/Additive Particle"
         {
             Name "ForwardLit"
 
-            Blend SrcAlpha One
+            // With a cover of 0 it only adds light. In front of a bright cloud nobody would see that
+            Blend One OneMinusSrcAlpha
             ColorMask RGB
             ZWrite Off
             Cull Back
@@ -38,7 +40,7 @@ Shader "SolAR/Additive Particle"
             HLSLPROGRAM
             #pragma target 2.0
             #pragma vertex vertParticleUnlit
-            #pragma fragment fragParticleUnlit
+            #pragma fragment Flame
 
             #define _SURFACE_TYPE_TRANSPARENT 1
             #pragma shader_feature_local_fragment _ _COLOROVERLAY_ON
@@ -48,6 +50,16 @@ Shader "SolAR/Additive Particle"
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Fog.hlsl"
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/Shaders/Particles/ParticlesUnlitInput.hlsl"
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/Shaders/Particles/ParticlesUnlitForwardPass.hlsl"
+
+            half _Cover;
+
+            half4 Flame(VaryingsParticle input) : SV_Target
+            {
+                half4 color = fragParticleUnlit(input);
+                // The pictures of light have black corners and no alpha, so where it is dark there is nothing to hide something
+                half shape = saturate(max(color.r, max(color.g, color.b)) * 1.2h);
+                return half4(color.rgb * color.a, color.a * shape * _Cover);
+            }
             ENDHLSL
         }
     }

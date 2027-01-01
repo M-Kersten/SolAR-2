@@ -11,6 +11,8 @@ public class PlanetInfo : ScriptableObject
     [Header("Poster")]
     public PosterPicture Picture;
     public Texture Poster;
+    [Tooltip("Only when the picture is made on the planet itself: the poster for a player who hasn't been there yet")]
+    public Texture PosterBefore;
     [Tooltip("For the shared pictures, which are printed in two inks")]
     public Color LightInk = Color.white;
     public Color DarkInk = Color.black;
@@ -29,6 +31,8 @@ public class PlanetInfo : ScriptableObject
     public DialogItem PlanetWelcomeDialog;
     [Tooltip("What the robot says while the ticket comes out of the machine. Can be empty")]
     public DialogItem DepartureDialog;
+    [Tooltip("What the robot says once, when the story is over and before it asks to fly on: that there is more to see here. Empty when it only says that to who wants to stay")]
+    public DialogItem MoreDialog;
     [Tooltip("Who the player meets in the painted place. The robot's words about them are printed before that place is loaded")]
     public LandmarkInfo Neighbor;
     [Tooltip("The places that the lookout deck sails to, also the one where the player lands. For the same reason they are here")]

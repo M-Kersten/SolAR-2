@@ -11,6 +11,13 @@ public class SatelliteView : MonoBehaviour
     private const float Horizon = 3;
     // Slow, because the rocket starts in the middle of the sky
     private const float LightingSpeed = .8f;
+    /// <summary>It never goes faster or slower at once.</summary>
+    private const float SpeedingUp = 1.2f;
+
+    // When it twinkles
+    private const float TwinkleDuration = .35f;
+    private const float TwinkleLight = .5f;
+    private const float TwinkleSize = .4f;
 
     private static readonly int BrightnessProperty = Shader.PropertyToID("_Brightness");
 
@@ -35,6 +42,9 @@ public class SatelliteView : MonoBehaviour
     private float _progress = 1;
     private float _shift;
     private float _shownBrightness;
+    private float _shownSpeed = 1;
+    /// <summary>Goes from its strength to 0.</summary>
+    private float _twinkle;
 
     /// <summary>1 is as fast as it should be to listen to.</summary>
     public float Speed { get; set; } = 1;
@@ -64,10 +74,13 @@ public class SatelliteView : MonoBehaviour
         _shift = shift;
         _progress = _headStart;
         _shownBrightness = 0;
-        Speed = 1;
+        Speed = _shownSpeed = 1;
         Brightness = _brightness;
         Move();
     }
+
+    /// <summary>It is brighter for a moment.</summary>
+    public void Twinkle(float strength) => _twinkle = Mathf.Max(_twinkle, strength);
 
     /// <summary>Out of sight at once.</summary>
     public void Remove()
@@ -81,7 +94,9 @@ public class SatelliteView : MonoBehaviour
         if (_progress >= 1)
             return;
 
-        _progress += Time.deltaTime * Speed / _passDuration;
+        _shownSpeed = Mathf.MoveTowards(_shownSpeed, Speed, Time.deltaTime * SpeedingUp);
+        _twinkle = Mathf.MoveTowards(_twinkle, 0, Time.deltaTime / TwinkleDuration);
+        _progress += Time.deltaTime * _shownSpeed / _passDuration;
         Move();
     }
 
@@ -90,9 +105,10 @@ public class SatelliteView : MonoBehaviour
         transform.localRotation = Quaternion.Euler(-Height, Mathf.Lerp(_risesAt, -_risesAt, _progress) + _shift, 0);
         _shownBrightness = Mathf.MoveTowards(_shownBrightness, IsUp ? Brightness : 0, Time.deltaTime * LightingSpeed);
         _renderer.enabled = _progress < 1 && _shownBrightness > 0;
-        _material.SetFloat(BrightnessProperty, _shownBrightness);
+        var twinkle = _twinkle * _twinkle;
+        _material.SetFloat(BrightnessProperty, _shownBrightness * (1 + TwinkleLight * twinkle));
         // What is brighter also looks larger. Only its width and height count, because it is drawn endlessly far away
-        var glare = Mathf.Max(1, _shownBrightness);
+        var glare = Mathf.Max(1, _shownBrightness) * (1 + TwinkleSize * twinkle);
         transform.localScale = Vector3.Scale(_size, new Vector3(glare, glare, 1));
     }
 }

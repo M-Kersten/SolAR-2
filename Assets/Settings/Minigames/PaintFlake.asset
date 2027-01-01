@@ -15,90 +15,252 @@ MonoBehaviour:
   Lines:
   - Name: Hello
     Dialog: {fileID: 11400000, guid: 7be88afdf91624f1cbba394cdd92c39c, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Star
     Dialog: {fileID: 11400000, guid: 3fd8be548893c4749adbf0bebd4bf3e5, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Followed
     Dialog: {fileID: 11400000, guid: 1c7c3f2b881c84cf7a767f35f6c02bb8, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Flake
     Dialog: {fileID: 11400000, guid: 702b63c26246c49649b36cae527f08ed, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Gas
     Dialog: {fileID: 11400000, guid: d4477f77965b342b6ab3f2c5771d6b30, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Push
     Dialog: {fileID: 11400000, guid: 1334081b7020248aa917854a71a79669, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Three
     Dialog: {fileID: 11400000, guid: 6960fe842df3547d68f038a3849c7722, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Clouds
     Dialog: {fileID: 11400000, guid: f06e867e8422046418285797a4c901b1, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Crossing
     Dialog: {fileID: 11400000, guid: a61ae5ad46be5461ea141b997ea43ad7, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Dot
     Dialog: {fileID: 11400000, guid: da2fd1f74288240ceab8735f4dcd31e2, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Trick
     Dialog: {fileID: 11400000, guid: 267457366f44f4227b2cbb1172e343bf, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Remember
     Dialog: {fileID: 11400000, guid: 1f9e6eb0e112840ffba2d7c05b8b88f9, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Question
     Dialog: {fileID: 11400000, guid: c3d2c6ec0a59f4f7b82303b21beeb8de, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Answer
     Dialog: {fileID: 11400000, guid: 5eda47bcdcf4e4a869be2cdf8970aff0, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Juno
     Dialog: {fileID: 11400000, guid: 4a1028cc59cd644419832aebef9f00c9, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Hi
     Dialog: {fileID: 11400000, guid: 7247692571f494da6b32fa77ca91a6ab, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Paint
     Dialog: {fileID: 11400000, guid: 512e3032b01124004b216b8878afd050, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Mistake
     Dialog: {fileID: 11400000, guid: a4dea0f6055044337928c5bbb895e43d, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Break
     Dialog: {fileID: 11400000, guid: 256fb24f8cbd14ebc99d06ab74f0fff2, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: SameSide
     Dialog: {fileID: 11400000, guid: a90ca2abc5d774f6ea35c5823f8d816d, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
   - Name: Parasol
     Dialog: {fileID: 11400000, guid: 86d3c244e2a274d8a9a47770096bff04, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Dark
+    Dialog: {fileID: 11400000, guid: 5a0b1c0ed109e42b3b8c2f18e31628bd, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Help
+    Dialog: {fileID: 11400000, guid: d6a9d7bacb8ec4aceb364b7cda37dfb8, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Mirror
+    Dialog: {fileID: 11400000, guid: 316304b28e0b2456fbbf2224be00e71e, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Shine
+    Dialog: {fileID: 11400000, guid: 2d26cccbaf1c444d094d0a72064bd12e, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Twinkle
+    Dialog: {fileID: 11400000, guid: fe918a10366b64f449095a24d65c47f2, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Bright
+    Dialog: {fileID: 11400000, guid: ba778099099a74e54b8e04ebeb4ffb50, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Hot
+    Dialog: {fileID: 11400000, guid: 282e3fdc28ac843bf9c6175511fc42fa, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: MyPaint
+    Dialog: {fileID: 11400000, guid: 85c4a572186604d4eb4d5d5d9232c8e4, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Track
+    Dialog: {fileID: 11400000, guid: 44ea125bbcea34d9f8780562d245fd78, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: NoWind
+    Dialog: {fileID: 11400000, guid: bf23461028fba4619b517ba4f9c1870d, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Ice
+    Dialog: {fileID: 11400000, guid: 27d19672109c7406db8f2bd4642b5b54, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Steam
+    Dialog: {fileID: 11400000, guid: e85085435f0c046d6af086332f13e708, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Frozen
+    Dialog: {fileID: 11400000, guid: 54072b5f130c242c491d61633a3ac5b7, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Why
+    Dialog: {fileID: 11400000, guid: e4ae60a89c2bb465fa9908518c258194, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Photos
+    Dialog: {fileID: 11400000, guid: ac5672ae188f84ce8a6cc916fa7b2421, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Bepi
+    Dialog: {fileID: 11400000, guid: 5f0b7a37e702240b4a0e40ac753b7e5c, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Back
+    Dialog: {fileID: 11400000, guid: 5f561484757604f13a743464b924a76f, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Sunrise_Dot
+    Dialog: {fileID: 11400000, guid: d31fbe571e6c14c1aaa0dff11558b289, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Sunrise_Stop
+    Dialog: {fileID: 11400000, guid: 703823abd5d1c45a0a2ddfe75c32d847, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Sunrise_Back
+    Dialog: {fileID: 11400000, guid: 2edb0bb988d164d61b5f2fe3ef45fab6, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Sunrise_Fact
+    Dialog: {fileID: 11400000, guid: b334281c4241545929f07195c6d7b42f, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Sunrise_More
+    Dialog: {fileID: 11400000, guid: 60acbf3abd70942c3a8520118b03761a, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Cliff_Apple
+    Dialog: {fileID: 11400000, guid: 266d5cc93a9144af897d805a1191f492, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Cliff_Long
+    Dialog: {fileID: 11400000, guid: 9c7fb5d6653ad42babe8d708540d3058, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Cliff_Fact
+    Dialog: {fileID: 11400000, guid: ff12612b8feea49789c509c49bcb761f, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Cliff_More
+    Dialog: {fileID: 11400000, guid: ec4c4e137bd8d432990426dd91ccc485, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Hollows_Pose
+    Dialog: {fileID: 11400000, guid: d45fb3846e9994e0eb70694e23852b8b, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Hollows_Wait
+    Dialog: {fileID: 11400000, guid: c861df4eff9204314afd12e6f397d896, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Hollows_Aside
+    Dialog: {fileID: 11400000, guid: e627ad3b78c2246e684795ab21b504dd, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Hollows_Fact
+    Dialog: {fileID: 11400000, guid: ca62b415a29b44c968640311e950a265, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Hollows_More
+    Dialog: {fileID: 11400000, guid: 7ab04bc21447a4d2e847f39811b2fa6a, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Pencil_Draw
+    Dialog: {fileID: 11400000, guid: 7cbbc18cd8c4c4b869aca38459e6c5af, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Pencil_Wipe
+    Dialog: {fileID: 11400000, guid: 77d5340c6028a42f1a1710c947543fd7, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Pencil_Fact
+    Dialog: {fileID: 11400000, guid: 229f8da978fd64ff3bc515aba4d6cba4, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Pencil_More
+    Dialog: {fileID: 11400000, guid: 88dcb41cd294a4064bbbdd685d90d126, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Pencil_Artist
+    Dialog: {fileID: 11400000, guid: 41e7de27216734a2ba5e46c303be16cb, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Messenger_Flash
+    Dialog: {fileID: 11400000, guid: 6a9c39d63cf4d4218b7d807b87901567, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Messenger_Fact
+    Dialog: {fileID: 11400000, guid: 244bcfe8bb0ef462b8a2a529af23f663, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Messenger_More
+    Dialog: {fileID: 11400000, guid: c84a19c7b22ee4f1dbc6215bf777e14f, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Explorer
+    Dialog: {fileID: 11400000, guid: 2e7bd164ae29d481ab43630487b88539, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
   Story: []
   Labels: []
   Strips: []
   HidesLandmarks: 1
+  LowestWords: 60
+  RobotAngle: 20
   MusicVolume: 0.5

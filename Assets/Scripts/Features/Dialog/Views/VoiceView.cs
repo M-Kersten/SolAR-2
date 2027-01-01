@@ -40,7 +40,7 @@ public class VoiceView : MonoBehaviour
 
     private void Speak(DialogItem dialog)
     {
-        if (dialog.Sound == null)
+        if (dialog.Voice == null)
             return;
 
         _speaker = _dialogModel.Speaker != null ? _dialogModel.Speaker : _robot;
@@ -48,7 +48,7 @@ public class VoiceView : MonoBehaviour
         _highPass.enabled = _lowPass.enabled = _speaker.IsRadio;
         _audioSource.DOKill();
         _audioSource.volume = _volume;
-        _audioSource.clip = dialog.Sound;
+        _audioSource.clip = dialog.Voice;
         _audioSource.Play();
     }
 

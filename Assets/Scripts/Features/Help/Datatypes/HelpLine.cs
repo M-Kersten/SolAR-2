@@ -13,9 +13,6 @@ public class HelpLine
     [Tooltip("What the guide says. Empty when the arrow is enough")]
     public DialogItem Dialog;
 
-    [Tooltip("For a player without controllers. Empty when it is the same")]
-    public DialogItem DialogForHands;
-
     [Tooltip("Until the guide says it")]
     public float DialogDelay = 15;
 

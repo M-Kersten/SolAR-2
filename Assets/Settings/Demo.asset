@@ -26,102 +26,85 @@ MonoBehaviour:
   - Step: 1
     ArrowDelay: 5
     Dialog: {fileID: 11400000, guid: bdbbd50e31f554aa4abdeab0f7d76ea9, type: 2}
-    DialogForHands: {fileID: 11400000, guid: be0c97d91927d4c378b7c7bf86ed028a, type: 2}
     DialogDelay: 9
     RepeatDelay: 20
   - Step: 2
-    ArrowDelay: 6
+    ArrowDelay: 9
     Dialog: {fileID: 11400000, guid: ef5aa3b74d14446e185f54867ff927e1, type: 2}
-    DialogForHands: {fileID: 0}
-    DialogDelay: 0.2
+    DialogDelay: 12
     RepeatDelay: 20
   - Step: 3
     ArrowDelay: 5
     Dialog: {fileID: 11400000, guid: 3cb4add04d27249ac9dd073b9cc6e1f4, type: 2}
-    DialogForHands: {fileID: 11400000, guid: e23ac3326146a4850b414110fc311ff5, type: 2}
     DialogDelay: 11
     RepeatDelay: 20
   - Step: 4
     ArrowDelay: 6
     Dialog: {fileID: 11400000, guid: a81d7a623b3724d628ba78ffd1cdbbb4, type: 2}
-    DialogForHands: {fileID: 0}
-    DialogDelay: 4
+    DialogDelay: 14
     RepeatDelay: 20
   - Step: 5
     ArrowDelay: 5
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
     DialogDelay: 13
     RepeatDelay: 25
   - Step: 6
     ArrowDelay: 7
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
     DialogDelay: 15
     RepeatDelay: 25
   - Step: 7
     ArrowDelay: 5
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
     DialogDelay: 15
     RepeatDelay: 25
   - Step: 8
     ArrowDelay: 4
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
     DialogDelay: 15
     RepeatDelay: 25
   - Step: 9
     ArrowDelay: 12
     Dialog: {fileID: 11400000, guid: 1a05909e44e3d409d9eb0c904b32f2c9, type: 2}
-    DialogForHands: {fileID: 0}
     DialogDelay: 22
     RepeatDelay: 30
   - Step: 10
     ArrowDelay: 8
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
     DialogDelay: 15
     RepeatDelay: 25
   - Step: 11
     ArrowDelay: 11
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
     DialogDelay: 15
     RepeatDelay: 25
   - Step: 12
     ArrowDelay: 6
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
     DialogDelay: 15
     RepeatDelay: 25
   - Step: 13
     ArrowDelay: 7
     Dialog: {fileID: 11400000, guid: 19d7e09902dd1410dbf92556c4c63943, type: 2}
-    DialogForHands: {fileID: 0}
     DialogDelay: 13
     RepeatDelay: 30
   - Step: 14
     ArrowDelay: 12
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
     DialogDelay: 15
     RepeatDelay: 25
   - Step: 15
     ArrowDelay: 5
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
     DialogDelay: 15
     RepeatDelay: 25
   - Step: 16
     ArrowDelay: 10
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
     DialogDelay: 12
     RepeatDelay: 30
   - Step: 17
     ArrowDelay: 7
     Dialog: {fileID: 0}
-    DialogForHands: {fileID: 0}
     DialogDelay: 15
     RepeatDelay: 25

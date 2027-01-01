@@ -22,6 +22,7 @@ public class LookoutView : SightView
     private const float LookAfterwards = 1.6f;
     private const float ReturnDuration = .4f;
     private const int PuffCount = 26;
+    private const int DropCount = 30;
 
     [SerializeField, Tooltip("From left to right")]
     private Transform[] _stones;
@@ -32,12 +33,16 @@ public class LookoutView : SightView
     [SerializeField, Tooltip("When there is water in it")]
     private ParticleSystem _splash;
 
+    [SerializeField, Tooltip("Drops, when there is water in it")]
+    private ParticleSystem _drops;
+
     [SerializeField]
     private AudioSource _throwSound;
 
     [SerializeField]
     private AudioSource _landSound;
 
+    private BotModel _botModel;
     private CraterView _crater;
     private Pose[] _places;
     private bool[] _isThrown;
@@ -45,6 +50,7 @@ public class LookoutView : SightView
     protected override void Awake()
     {
         base.Awake();
+        _botModel = App.Get<BotModel>();
         _crater = GetComponentInParent<CraterView>();
         _places = _stones.Select(stone => new Pose(stone.position, stone.rotation)).ToArray();
         _isThrown = new bool[_stones.Length];
@@ -60,6 +66,10 @@ public class LookoutView : SightView
         var chosen = Chosen;
         var stone = _stones[chosen];
         _isThrown[chosen] = true;
+        // It can still be on its way back to its place
+        stone.DOKill();
+        stone.SetPositionAndRotation(_places[chosen].position, _places[chosen].rotation);
+        stone.localScale = Vector3.one;
         _throwSound.transform.position = stone.position;
         _throwSound.Play();
         yield return Fly(stone, AngleToRiver + (chosen - (_stones.Length - 1) / 2f) * AngleBetween);
@@ -67,6 +77,13 @@ public class LookoutView : SightView
         var puff = _crater.IsEvening ? _splash : _dust;
         puff.transform.position = stone.position;
         puff.Emit(PuffCount);
+        if (_crater.IsEvening)
+        {
+            // A column of water that comes down again
+            _drops.transform.position = stone.position;
+            _drops.Emit(DropCount);
+        }
+
         _landSound.transform.position = stone.position;
         _landSound.Play();
         stone.gameObject.SetActive(false);
@@ -114,8 +131,11 @@ public class LookoutView : SightView
             _stones[i].gameObject.SetActive(true);
             _stones[i].SetPositionAndRotation(_places[i].position, _places[i].rotation);
             _stones[i].localScale = Vector3.one;
-            if (duration > 0)
-                _stones[i].DOScale(0, duration).From().SetEase(Ease.OutBack).SetLink(gameObject);
+            if (duration <= 0)
+                continue;
+
+            _stones[i].localScale = Vector3.zero;
+            _stones[i].DOBring(_stones[i].localPosition, _botModel).SetDelay(i * duration / 2);
         }
     }
 }

@@ -5,25 +5,44 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Dialog", menuName = "Dialog", order = 0)]
 public class DialogItem: ScriptableObject
 {
+    /// <summary>
+    /// After a voice, in seconds, before somebody says the next line. The recordings themselves are silent for another .4
+    /// seconds at the end, so the player hears a silence of 1.2 seconds.
+    /// </summary>
+    public const float Silence = .8f;
+
     private const float SecondsToRead = 1.5f;
     private const float SecondsPerCharacter = .08f;
-    private const float PauseAfterVoice = .7f;
 
-    [TextArea]
+    [TextArea, Tooltip("In English")]
     public string Text;
     public BotAnimation Animation;
-    [Tooltip("The voice. Empty when this line has not been recorded")]
+    [Tooltip("The voice, in English. Empty when this line has not been recorded")]
     public AudioClip Sound;
     public float CustomDuration;
     public bool EndlessDuration;
     [Tooltip("Only for a line with [Planet] in it: a voice for each planet. Filled by Docs/Characters/Voices/to_unity.py")]
     public PlanetVoice[] PlanetVoices = { };
 
-    /// <summary>Time to read it, and to hear it when there is a voice.</summary>
-    public float Duration => Mathf.Max(SecondsToRead + Text.Length * SecondsPerCharacter, VoiceDuration);
+    /// <summary>In the language of the player.</summary>
+    public string Words => Translation.Of(Text);
 
-    /// <summary>Only the time to hear it. 0 without a voice.</summary>
-    public float VoiceDuration => Sound != null ? Sound.length + PauseAfterVoice : 0;
+    /// <summary>In the language of the player. Null when this line has not been recorded in it.</summary>
+    public AudioClip Voice => Translation.Of(Sound);
+
+    /// <summary>Until somebody can say the next line: when it is heard, or read when it has no voice, and a silence after it.</summary>
+    public float Duration => (Voice != null ? VoiceDuration : TimeToRead) + Silence;
+
+    /// <summary>
+    /// How long the words stay when nobody says something new. That is longer than a voice needs for them, for a player who
+    /// reads along.
+    /// </summary>
+    public float ShowDuration => Mathf.Max(TimeToRead, Duration);
+
+    /// <summary>0 without a voice.</summary>
+    public float VoiceDuration => Voice != null ? Voice.length : 0;
+
+    private float TimeToRead => SecondsToRead + Words.Length * SecondsPerCharacter;
 
     /// <summary>The same line with the names of planets in it, and the voice that belongs to those.</summary>
     /// <param name="next">The planet that comes first. The same planet when the line doesn't have [Next] in it</param>

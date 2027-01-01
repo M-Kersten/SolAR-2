@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bf099eb6bec48ebb1b39bcf8050c423, type: 3}
+  m_Name: Dialog_Jump_Snowman
+  m_EditorClassIdentifier: Assembly-CSharp::DialogItem
+  Text: I'm turning into a snowman!
+  Animation: 3
+  Sound: {fileID: 8300000, guid: 70d0eba1ed6e432eb64963766a3f1482, type: 3}
+  CustomDuration: 0
+  EndlessDuration: 0
+  PlanetVoices: []

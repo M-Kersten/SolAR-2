@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -13,10 +14,17 @@ public class MinigameModel : MonoBehaviour
     public event Action<MinigameInfo, string> OnToldLine;
     /// <summary>The robot wants a stamp in its own passport.</summary>
     public event Action OnStampAsked;
+    /// <summary>The robot goes to another place, and it doesn't wait until it has something to say.</summary>
+    public event Action OnRobotMoved;
+    /// <summary>There is other music from now on.</summary>
+    public event Action OnMusicChanged;
 
     /// <summary>Null when the player doesn't play.</summary>
     public MinigameInfo Current { get; private set; }
-    /// <summary>What the robot said last about this game. Null when it said nothing yet.</summary>
+    /// <summary>
+    /// What the robot says when the player asks what to do. That is what it said last about this game, and null when it said
+    /// nothing yet.
+    /// </summary>
     public string LastLine { get; private set; }
     public bool IsStampAsked { get; private set; }
     /// <summary>The robot is in the middle of the story that belongs to the game.</summary>
@@ -26,12 +34,27 @@ public class MinigameModel : MonoBehaviour
     /// be done any more.
     /// </summary>
     public bool IsComplete { get; private set; }
+    /// <summary>
+    /// Where the robot stays during the game, in degrees to the right of the place itself. 0 when it can stay where it is.
+    /// </summary>
+    public float RobotAngle { get; private set; }
+    /// <summary>What the player hears instead of the music of the planet, until they leave it. Most of the time null.</summary>
+    public AudioClip Music { get; private set; }
+    /// <summary>From 0 to 1: what is left of the music during the game.</summary>
+    public float MusicVolume { get; private set; } = 1;
+    /// <summary>It gets scary where the player is, so there is no music.</summary>
+    public bool IsMusicHushed => _musicHushers.Count > 0;
     /// <summary>Also during a story, because the robot can't tell one and ask to travel at the same time.</summary>
     public bool HidesLandmarks => Current != null && (Current.HidesLandmarks || IsTellingStory);
+
+    /// <summary>Who wants the music to hold its breath now.</summary>
+    private readonly HashSet<object> _musicHushers = new();
 
     internal void Begin(MinigameInfo game)
     {
         Current = game;
+        RobotAngle = game.RobotAngle;
+        MusicVolume = game.MusicVolume;
         LastLine = null;
         OnStarted?.Invoke();
     }
@@ -43,8 +66,34 @@ public class MinigameModel : MonoBehaviour
         OnToldLine?.Invoke(game, line);
     }
 
+    /// <summary>What the robot said last is not what the player has to do now.</summary>
+    internal void RememberLine(string line) => LastLine = line;
+
     /// <summary>Somebody else is busy or talking, and what the robot said before that isn't true anymore.</summary>
     internal void ForgetLine() => LastLine = null;
+
+    internal void PlaceRobot(float angle) => RobotAngle = angle;
+
+    internal void MoveRobot(float angle)
+    {
+        RobotAngle = angle;
+        OnRobotMoved?.Invoke();
+    }
+
+    internal void PlayMusic(AudioClip music, float volume)
+    {
+        Music = music;
+        MusicVolume = volume;
+        OnMusicChanged?.Invoke();
+    }
+
+    internal void HushMusic(object by, bool isHushed)
+    {
+        if (isHushed)
+            _musicHushers.Add(by);
+        else
+            _musicHushers.Remove(by);
+    }
 
     internal void StartStory() => IsTellingStory = true;
 
@@ -71,6 +120,7 @@ public class MinigameModel : MonoBehaviour
             return;
 
         Current = null;
+        MusicVolume = 1;
         LeaveStory();
         OnEnded?.Invoke();
     }
@@ -80,5 +130,7 @@ public class MinigameModel : MonoBehaviour
     {
         End();
         IsComplete = false;
+        Music = null;
+        _musicHushers.Clear();
     }
 }

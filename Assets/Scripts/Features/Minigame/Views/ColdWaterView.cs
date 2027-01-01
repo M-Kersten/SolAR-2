@@ -35,7 +35,13 @@ public class ColdWaterView : TakeableView
     [SerializeField]
     private AudioSource _iceSound;
 
+    // The water goes on when the mug stops. The edge is 17 millimetres above it, and with 10 degrees it comes 6 higher
+    private const float MostSlosh = 10;
+    private readonly Swing _slosh = new(.058f, 2);
+
     private MaterialPropertyBlock _properties;
+    private Quaternion _waterTurn;
+    private float _frozen;
     private float _loudest;
 
     // A mug hangs a bit below the hand
@@ -46,6 +52,7 @@ public class ColdWaterView : TakeableView
         base.Awake();
         _properties = new MaterialPropertyBlock();
         _loudest = _boilSound.volume;
+        _waterTurn = _water.transform.localRotation;
         Fill();
     }
 
@@ -81,11 +88,22 @@ public class ColdWaterView : TakeableView
         _boilSound.Stop();
     }
 
+    /// <summary>After the mug has moved.</summary>
+    protected override void LateUpdate()
+    {
+        base.LateUpdate();
+        var level = Quaternion.Euler(0, Thing.eulerAngles.y, 0);
+        level *= _slosh.Move(Thing.position, level, Time.deltaTime);
+        // Ice goes along with the mug
+        _water.transform.rotation = Quaternion.RotateTowards(Thing.rotation, level, MostSlosh * (1 - _frozen)) * _waterTurn;
+    }
+
     /// <param name="passed">0 is cold water, .5 boils hard, .7 is ice, and 1 is an empty mug</param>
     private void Show(float passed)
     {
         var ice = Mathf.InverseLerp(IceStart, IceEnd, passed);
         var left = 1 - Mathf.InverseLerp(GoneStart, GoneEnd, passed);
+        _frozen = ice;
         var boiling = Mathf.Clamp01(passed / FullBoil) * (1 - ice);
         var level = Mathf.Lerp(FullLevel, BoiledLevel, passed / IceEnd);
 

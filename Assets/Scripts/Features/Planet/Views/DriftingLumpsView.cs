@@ -8,7 +8,10 @@ public class DriftingLumpsView : MonoBehaviour
 {
     private const float BobHeight = .05f;
     private const float BobSpeed = .2f;
-    private const float TurnSpeed = 14;
+    /// <summary>With this much of a bank of clouds around the player they start to shrink, and with this much they are gone. They can be
+    /// closer than the bank.</summary>
+    private const float ShrinkFrom = .15f;
+    private const float GoneAt = .5f;
 
     [SerializeField]
     private Mesh[] _shapes;
@@ -28,11 +31,21 @@ public class DriftingLumpsView : MonoBehaviour
     [SerializeField, Tooltip("Slowest and fastest, in metres per second")]
     private Vector2 _speed = new(.05f, .15f);
 
+    [SerializeField, Tooltip("Fastest, in degrees per second. The larger they are, the slower they should turn")]
+    private float _turnSpeed = 14;
+
+    [SerializeField, Tooltip("At the left and right end they grow and shrink over this many metres, or they would jump into view")]
+    private float _growDistance = 1.5f;
+
     private Lump[][] _lumps;
     private Matrix4x4[] _places;
+    /// <summary>Null on a place without a deck.</summary>
+    private PaintedStopView _stop;
+    private float _shown = 1;
 
     private void Awake()
     {
+        _stop = GetComponentInParent<PaintedStopView>(true);
         _places = new Matrix4x4[_count];
         _lumps = new Lump[_shapes.Length][];
         for (var shape = 0; shape < _shapes.Length; shape++)
@@ -45,6 +58,10 @@ public class DriftingLumpsView : MonoBehaviour
 
     private void Update()
     {
+        _shown = _stop == null ? 1 : Mathf.InverseLerp(GoneAt, ShrinkFrom, _stop.Clouds);
+        if (_shown <= 0)
+            return;
+
         var parameters = new RenderParams(_material) { worldBounds = new Bounds(transform.position, _area.size * 2) };
         for (var shape = 0; shape < _shapes.Length; shape++)
         {
@@ -67,7 +84,7 @@ public class DriftingLumpsView : MonoBehaviour
             Size = Vector3.Scale(new Vector3(size, size, size), new Vector3(1, Random.Range(.7f, 1), Random.Range(.8f, 1.15f))),
             Rotation = Random.rotation,
             Axis = Random.onUnitSphere,
-            Spin = Random.Range(-1f, 1f) * TurnSpeed
+            Spin = Random.Range(-1f, 1f) * _turnSpeed
         };
     }
 
@@ -76,7 +93,9 @@ public class DriftingLumpsView : MonoBehaviour
         var place = lump.Start;
         place.x = _area.min.x + Mathf.Repeat(place.x - _area.min.x + lump.Speed * Time.time, _area.size.x);
         place.y += BobHeight * Mathf.Sin(Time.time * BobSpeed + lump.Start.x);
-        return Matrix4x4.TRS(place, Quaternion.AngleAxis(lump.Spin * Time.time, lump.Axis) * lump.Rotation, lump.Size);
+        var toEnd = Mathf.Min(place.x - _area.min.x, _area.max.x - place.x);
+        var size = lump.Size * Mathf.SmoothStep(0, 1, toEnd / _growDistance) * _shown;
+        return Matrix4x4.TRS(place, Quaternion.AngleAxis(lump.Spin * Time.time, lump.Axis) * lump.Rotation, size);
     }
 
     private struct Lump

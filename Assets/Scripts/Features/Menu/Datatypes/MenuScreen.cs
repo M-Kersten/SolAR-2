@@ -3,5 +3,7 @@ public enum MenuScreen
     None,
     Main,
     Pause,
-    Settings
+    Settings,
+    Lesson,
+    NextTrip
 }

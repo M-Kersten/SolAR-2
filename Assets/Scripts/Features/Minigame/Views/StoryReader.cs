@@ -8,9 +8,6 @@ using UnityEngine;
 /// </summary>
 public class StoryReader
 {
-    /// <summary>After every line, in seconds.</summary>
-    private const float Pause = .6f;
-
     private readonly MenuModel _menuModel = App.Get<MenuModel>();
     private readonly MinigameController _minigameController = App.Get<MinigameController>();
     private readonly MinigameInfo _game;
@@ -34,10 +31,10 @@ public class StoryReader
             if (line.SoundBefore != null)
             {
                 _farSound.PlayOneShot(line.SoundBefore);
-                yield return new WaitForSeconds(line.SoundBefore.length + Pause);
+                yield return new WaitForSeconds(line.SoundBefore.length + DialogItem.Silence);
             }
 
-            yield return new WaitForSeconds((line.IsFromRobot ? RobotSays(line.Line) : GuestSays(guest, line)) + Pause);
+            yield return new WaitForSeconds(line.IsFromRobot ? RobotSays(line.Line) : GuestSays(guest, line));
             if (line.IsAnswer)
                 yield return _minigameController.WriteAnswer();
         }

@@ -24,7 +24,12 @@ public class PaintedPlaceView : MonoBehaviour
     [SerializeField, Tooltip("Light that the planet below throws on the signs. Only needed when the sun is behind them")]
     private Vector3 _planetShine;
 
+    [SerializeField, Tooltip("From all sides, measured in the painting. For everybody who is here")]
+    private PlaceLight _light;
+
     private float _groundBelowFloor;
+    // From below, and not in the painting
+    private Vector3 _lanterns;
     private PlanetModel _planetModel;
     private PlayerRig _playerRig;
 
@@ -34,6 +39,7 @@ public class PaintedPlaceView : MonoBehaviour
         _playerRig = App.Get<PlayerRig>();
         RenderSettings.skybox = _sky;
         Shader.SetGlobalVector(PlanetShine, _planetShine);
+        _light.Shine(transform.rotation);
 
         // Before OnLanded, because then the signs look for a place where they are not in front of anything
         _planetModel.OnSpawnedOnPlanet += FacePlayer;
@@ -45,6 +51,7 @@ public class PaintedPlaceView : MonoBehaviour
         _planetModel.OnSpawnedOnPlanet -= FacePlayer;
         _playerRig.OnRecentered -= LandAgain;
         Shader.SetGlobalVector(PlanetShine, Vector4.zero);
+        PlaceLight.TurnOff();
     }
 
     private void FacePlayer(Vector3 ground) => FacePlayer();
@@ -55,6 +62,7 @@ public class PaintedPlaceView : MonoBehaviour
         transform.RotateAround(eyes, Vector3.up, Vector3.SignedAngle(transform.forward, _playerRig.FlatForward, Vector3.up));
         HangPainting(eyes);
         Shader.SetGlobalFloat(PaintingTurn, transform.eulerAngles.y * Mathf.Deg2Rad);
+        _light.Shine(transform.rotation, _lanterns);
     }
 
     private void HangPainting(Vector3 eyes)
@@ -79,7 +87,22 @@ public class PaintedPlaceView : MonoBehaviour
         _sky = stop.Sky;
         RenderSettings.skybox = _sky;
         Shader.SetGlobalVector(PlanetShine, stop.Shine);
+        _lanterns = stop.IsDark ? stop.Shine : Vector3.zero;
+        Shine(stop.LightAround);
+        FirstDraws.Make(_playerRig.Camera);
     }
+
+    /// <summary>The light from all sides changes, because it becomes night or morning.</summary>
+    public void Shine(PlaceLight light)
+    {
+        _light = light;
+        _light.Shine(transform.rotation, _lanterns);
+    }
+
+    /// <summary>The deck sails through clouds, and those have a light of their own.</summary>
+    /// <param name="light">Of the clouds, from all sides</param>
+    /// <param name="cover">How thick they are: 0 = nothing, 1 = nothing else to see</param>
+    public void Cover(Color light, float cover) => _light.Shine(transform.rotation, _lanterns, light, cover);
 
     /// <summary>Hangs up the painting of another place, while the player sees nothing, and turns that place to them.</summary>
     public void Show(PaintedSpot spot)
@@ -87,6 +110,7 @@ public class PaintedPlaceView : MonoBehaviour
         _painting = spot.Painting;
         _painterHeight = spot.PainterHeight;
         _sky = spot.Sky;
+        _light = spot.LightAround;
         RenderSettings.skybox = _sky;
         FacePlayer();
     }

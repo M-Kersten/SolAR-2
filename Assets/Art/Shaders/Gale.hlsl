@@ -5,6 +5,7 @@
 // of the trip evening falls, and on Mars that is blue.
 
 #include "Painting.hlsl"
+#include "Air.hlsl"
 
 /// 0 is the light when the player lands, 1 is the blue evening. Set by CraterView
 half _Evening;
@@ -18,16 +19,16 @@ half3 Dusk(half3 color)
     return color * lerp(1, half3(.34, .47, .66), _Evening);
 }
 
-/// The color of the air close to the horizon
-half3 GaleAir()
-{
-    return lerp(half3(.457, .282, .199), half3(.238, .206, .219), _Evening);
-}
+/// Where the wind goes, just like the ripples in the painted sand. X and Z
+static const float2 WindWay = float2(.552, .834);
 
-/// How much air there is in between: at a kilometre about a tenth
-half AirTo(float3 position)
+/// High in the air drift thin clouds of dust. Under them the light is a bit less, and that place moves slowly over the land. For the vertex shader
+half HighDust(float3 positionWS)
 {
-    return 1 - exp(-distance(position, GetCameraPositionWS()) / 9000);
+    // Two sizes, or it looks like a pattern
+    float2 place = positionWS.xz - WindWay * (_Time.y * 1.5);
+    half dust = SAMPLE_TEXTURE2D_LOD(_Noise, sampler_Noise, place / 170, 2).r * .65h + SAMPLE_TEXTURE2D_LOD(_Noise, sampler_Noise, place.yx / 67 + .3, 2).r * .35h;
+    return 1 + .30h * smoothstep(.34, .64, dust) - .19h;
 }
 
 /// Bright parts bend softly to white, just like in the painted pictures

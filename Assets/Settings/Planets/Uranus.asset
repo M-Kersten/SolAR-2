@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Uranus
   m_EditorClassIdentifier: 
   Name: 9
-  Picture: 2
-  Poster: {fileID: 2800000, guid: 10d43d759b3124940a1afd5ceaf74be0, type: 3}
+  Picture: 0
+  Poster: {fileID: 2800000, guid: 7763bd67cc4044957977af29a2cdae06, type: 3}
+  PosterBefore: {fileID: 2800000, guid: bc3ccc33bc5724ffd83cea7894bd7290, type: 3}
   LightInk: {r: 0.8117647, g: 0.9137255, b: 0.8784314, a: 1}
   DarkInk: {r: 0.12156863, g: 0.41568628, b: 0.42352942, a: 1}
   Facts:
@@ -34,5 +35,10 @@ MonoBehaviour:
   Stops:
   - {fileID: 11400000, guid: c90fcb205fc4f43f3b856e22b6898ea3, type: 2}
   - {fileID: 11400000, guid: b742aa613f5954c90b345cf161c8206d, type: 2}
+  - {fileID: 11400000, guid: f704a9e17ede944e0998c98bf282ee67, type: 2}
+  - {fileID: 11400000, guid: 5d5b87b4f14cf4fdaa329ac1355d9407, type: 2}
+  - {fileID: 11400000, guid: bb406c6f3541e48139d5734509173905, type: 2}
+  - {fileID: 11400000, guid: 2a657ede34edb4dd3919d007d6786b6d, type: 2}
+  - {fileID: 11400000, guid: c84dac3fdd955490e982a4b4c40b11c6, type: 2}
   Minigame: {fileID: 0}
   Music: {fileID: 8300000, guid: 2fe28457c07894996a99996c09d9ce0b, type: 3}

@@ -34,6 +34,8 @@ Shader "SolAR/Fish School"
             #pragma vertex Vertex
             #pragma fragment Fragment
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "SeaRocks.hlsl"
+            #include "SeaLight.hlsl"
 
             TEXTURE2D(_BaseMap);
             SAMPLER(sampler_BaseMap);
@@ -104,6 +106,7 @@ Shader "SolAR/Fish School"
                 float around = atan2(place.x, place.z);
                 float away = lerp(length(place.xz), lerp(CircleRadius.x, CircleRadius.y, chance.w), joined);
                 float height = lerp(place.y, lerp(CircleHeight.x, CircleHeight.y, chance.y), joined);
+                height = lerp(height, LiftOverRocks(height, around + passed), joined);
                 float sine, cosine;
                 sincos(around + passed, sine, cosine);
                 return float3(sine * away, height, cosine * away);
@@ -124,10 +127,11 @@ Shader "SolAR/Fish School"
                 float3 side = normalize(cross(float3(0, 1, 0), ahead));
                 float3 up = cross(ahead, side);
 
-                // The tail moves the most, and faster when the fish is in a hurry
+                // The tail moves the most, and further when the fish is in a hurry. Always as often: time times a speed that changes
+                // would make it race
                 float along = input.positionOS.z;
                 float speed = length(heading) / Ahead;
-                float beat = _Moved * 7 + fish * 611 + saturate(speed * .4) * _Moved * 4;
+                float beat = _Moved * 8 + fish * 611;
                 float3 shape = input.positionOS.xyz;
                 shape.x += sin(beat + along * 5) * .10 * saturate(.35 - along) * (.6 + .4 * saturate(speed));
                 shape *= lerp(.20, .34, input.fish.y);
@@ -142,6 +146,7 @@ Shader "SolAR/Fish School"
                 // A silver side now and then mirrors the light from above
                 half mirror = pow(saturate(1 - abs(normalWS.y - .35)), 6) * .5;
                 output.light = lerp(_FromBelow.rgb, _FromAbove.rgb, normalWS.y * .5 + .5) + mirror + _Glow * .8;
+                output.light += LampInSea(positionWS) * .9;
                 output.haze = 1 - exp(-distance(positionWS, _WorldSpaceCameraPos) / _Sight);
                 return output;
             }

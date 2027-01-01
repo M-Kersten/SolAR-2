@@ -17,13 +17,22 @@ public class SpokenWordsView : MonoBehaviour
     private const float InFrontOfSpeaker = .13f;
     private const float FreeRadius = .08f;
 
+    /// <summary>
+    /// Half of the longest words, to the side and up, for every metre that they are away. When what the player holds up comes
+    /// in here, it would be in front of the letters.
+    /// </summary>
+    private static readonly Vector2 HeldReach = new(.29f, .1f);
+    private const float InFrontOfHeld = .05f;
+    /// <summary>It looks at so many places along what the player holds up.</summary>
+    private const int HeldSteps = 16;
+
     // All angles are in degrees, and go down
     private const float BelowGaze = 16.5f;
     private const float Highest = -50;
     private const float Lowest = 60;
     // Above what the player uses or looks at: the guide on the counter, the pages of the passport and the poster of a planet
     private const float LowestAtKiosk = -3;
-    private const float LowestAboveMenu = 5;
+    private const float LowestAboveMenu = 1.5f;
     private const float LowestAbovePoster = -16.5f;
 
     // The words stay where they are until the player clearly looks somewhere else. Then they come along
@@ -35,6 +44,10 @@ public class SpokenWordsView : MonoBehaviour
     // From the middle of the words to the mouth of who talks: closer than this they would be in front of their face
     private const float BesideFace = 13;
     private const float BelowFace = 7.5f;
+    /// <summary>From the middle of the longest words to what the player uses: beside it, and below it.</summary>
+    private static readonly Vector2 ClearOfEdge = new(17, 6.5f);
+    /// <summary>They are on its right side, until the player looks this far past its middle on the left.</summary>
+    private const float LooksLeft = 8;
 
     // In characters
     private const int LongestSingleLine = 33;
@@ -102,30 +115,40 @@ public class SpokenWordsView : MonoBehaviour
         _dialogModel.OnFellSilent -= Hide;
     }
 
+    /// <summary>How far the player has to turn to see who talks, in degrees. Below 0 is to the left.</summary>
+    private float SideOfSpeaker =>
+        Vector3.SignedAngle(_playerRig.FlatForward, _playerRig.FlatDirectionTo(_speaker.transform.position), Vector3.up);
+
     private (PlayerState, MenuScreen, PlanetView) Situation =>
         (_playerStateModel.CurrentPlayerState, _menuModel.CurrentScreen, _planetModel.Visited);
 
     private void Show(DialogItem dialog)
     {
+        if (dialog.Text.Length == 0)
+        {
+            Hide();
+            return;
+        }
+
         _speaker = _dialogModel.Speaker != null ? _dialogModel.Speaker : _robot;
         if (_speaker != _robot)
             _guest = _speaker;
-        _name.text = _speaker.Name;
+        _name.text = Translation.Of(_speaker.Name);
         _name.style.color = _speaker.Ink;
         _leftArrow.style.unityBackgroundImageTintColor = _speaker.Ink;
         _rightArrow.style.unityBackgroundImageTintColor = _speaker.Ink;
-        _text.text = InTwoLines(dialog.Text);
+        _text.text = InTwoLines(dialog.Words);
         _situation = Situation;
-        _until = Time.time + dialog.Duration;
+        _until = Time.time + dialog.ShowDuration;
     }
 
     private void Hide() => _until = 0;
 
     /// <summary>
     /// Two lines that are about as long, and rather a break where the speaker breathes too. Breaks in the text itself don't
-    /// count.
+    /// count. A line that is too wide would get another break by itself, often with one word alone on the third line.
     /// </summary>
-    private static string InTwoLines(string text)
+    private string InTwoLines(string text)
     {
         text = text.Replace('\n', ' ');
         if (text.Length <= LongestSingleLine)
@@ -138,6 +161,9 @@ public class SpokenWordsView : MonoBehaviour
             var cost = Mathf.Abs(i - text.Length / 2f);
             if (Pauses.Contains(text[i - 1]))
                 cost -= text.Length * BreakAfterPause;
+            // More than any other break costs, so only when nothing fits
+            if (cost < smallestCost && !(Fits(text[..i]) && Fits(text[(i + 1)..])))
+                cost += text.Length;
             if (cost >= smallestCost)
                 continue;
 
@@ -146,6 +172,12 @@ public class SpokenWordsView : MonoBehaviour
         }
 
         return best == 0 ? text : $"{text[..best]}\n{text[(best + 1)..]}";
+    }
+
+    private bool Fits(string line)
+    {
+        var width = _text.MeasureTextSize(line, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x;
+        return width <= _text.parent.resolvedStyle.maxWidth.value;
     }
 
     /// <summary>After the player and the robot have moved.</summary>
@@ -167,20 +199,22 @@ public class SpokenWordsView : MonoBehaviour
         var eyes = _playerRig.Camera.transform;
         var gaze = eyes.eulerAngles;
         var goal = new Vector2(gaze.y, Mathf.Clamp(Mathf.DeltaAngle(0, gaze.x) + BelowGaze, Highest, LowestHere()));
+        goal = ClearOfUsed(goal, eyes.position);
         if (_minigameModel.Current != null)
         {
             goal.y = ClearOfFace(_robot, goal, eyes.position);
             goal.y = ClearOfFace(_guest, goal, eyes.position);
         }
 
-        var offset = new Vector2(Mathf.DeltaAngle(_angles.x, goal.x), goal.y - _angles.y);
+        var offset = Between(_angles, goal);
+        var isInTheWay = Between(_angles, ClearOfUsed(_angles, eyes.position)).magnitude > ArrivedAngle;
         if (isNew)
         {
             _angles = goal;
             _speed = Vector2.zero;
             _isFollowing = false;
         }
-        else if (Mathf.Abs(offset.x) > Calm.x || Mathf.Abs(offset.y) > Calm.y)
+        else if (isInTheWay || Mathf.Abs(offset.x) > Calm.x || Mathf.Abs(offset.y) > Calm.y)
             _isFollowing = true;
 
         if (_isFollowing)
@@ -200,17 +234,44 @@ public class SpokenWordsView : MonoBehaviour
     /// <summary>What the player uses right now can be low in their view too. Then the words stay above it.</summary>
     private float LowestHere()
     {
+        // Beside the kiosk there is nobody to hang in front of, and what they talk about can be low
         if (_playerStateModel.CurrentPlayerState == PlayerState.Intro)
-            return LowestAtKiosk;
+            return Mathf.Abs(SideOfSpeaker) < SeenAngle ? LowestAtKiosk : Lowest;
         if (_planetModel.Visited != null)
             return LowestAbovePoster;
         if (_menuModel.IsOpen || _passportModel.IsWriting)
             return LowestAboveMenu;
         // The player looks at the hand that the robot holds out, and not at what is in front of them
-        if (_minigameModel.Current == null || _landmarkModel.Invited != null || _botModel.IsFlightOffered || _botModel.IsHandAsked)
+        if (_minigameModel.Current == null || _landmarkModel.Invited != null || _botModel.IsFlightOffered
+            || _botModel.IsHandAsked && !_botModel.IsHoldingHands || _botModel.Thing != null)
             return Lowest;
 
         return _minigameModel.Current.LowestWords;
+    }
+
+    private static Vector2 Between(Vector2 from, Vector2 to) => new(Mathf.DeltaAngle(from.x, to.x), to.y - from.y);
+
+    /// <summary>The player has to see what they use, so the words hang beside something tall, and below everything else.</summary>
+    private Vector2 ClearOfUsed(Vector2 angles, Vector3 eyes)
+    {
+        if (_playerRig.InUse is not { } used)
+            return angles;
+
+        var toUsed = used.Middle - eyes;
+        var turn = Quaternion.LookRotation(toUsed).eulerAngles;
+        var middle = new Vector2(turn.y, Mathf.DeltaAngle(0, turn.x));
+        var half = new Vector2(Mathf.Atan2(used.Size.x / 2, toUsed.magnitude), Mathf.Atan2(used.Size.y / 2, toUsed.magnitude));
+        var free = half * Mathf.Rad2Deg + ClearOfEdge;
+        var side = Between(middle, angles);
+        if (Mathf.Abs(side.x) > free.x)
+            return angles;
+
+        if (used.Size.y <= used.Size.x)
+            return Mathf.Abs(side.y) > free.y ? angles : new Vector2(angles.x, middle.y + free.y);
+
+        // Once they are on the left, they stay there until the player looks at the other half
+        var isOnLeft = Between(middle, _angles).x < 0;
+        return new Vector2(middle.x + (side.x < (isOnLeft ? 0 : -LooksLeft) ? -free.x : free.x), angles.y);
     }
 
     /// <summary>
@@ -233,6 +294,7 @@ public class SpokenWordsView : MonoBehaviour
     {
         var eyes = _playerRig.Camera.transform.position;
         var free = _playerRig.FreeDistance(direction, Distance, FreeRadius, _playerRig.transform);
+        free = Mathf.Min(free, DistanceToHeld(eyes, direction) - InFrontOfHeld);
         free = Mathf.Min(free, Vector3.Distance(eyes, _speaker.transform.position) - InFrontOfSpeaker);
         // At the kiosk there is another one, and this one is not there
         if (_playerStateModel.CurrentPlayerState != PlayerState.Intro)
@@ -240,9 +302,27 @@ public class SpokenWordsView : MonoBehaviour
         return Mathf.Max(ShortestDistance, free);
     }
 
+    /// <summary>To the nearest place where what the player holds up goes through the words.</summary>
+    private float DistanceToHeld(Vector3 eyes, Vector3 direction)
+    {
+        var nearest = float.MaxValue;
+        if (_playerRig.HeldUp is not { } held)
+            return nearest;
+
+        var toWords = Quaternion.Inverse(Quaternion.LookRotation(direction));
+        for (var i = 0; i <= HeldSteps; i++)
+        {
+            var place = toWords * (Vector3.Lerp(held.From, held.To, (float)i / HeldSteps) - eyes);
+            if (place.z > 0 && Mathf.Abs(place.x) < place.z * HeldReach.x && Mathf.Abs(place.y) < place.z * HeldReach.y)
+                nearest = Mathf.Min(nearest, place.z);
+        }
+
+        return nearest;
+    }
+
     private void PointAtSpeaker()
     {
-        var side = Vector3.SignedAngle(_playerRig.FlatForward, _playerRig.FlatDirectionTo(_speaker.transform.position), Vector3.up);
+        var side = SideOfSpeaker;
         _leftArrow.EnableInClassList(ShownArrowClass, side < -SeenAngle);
         _rightArrow.EnableInClassList(ShownArrowClass, side > SeenAngle);
     }

@@ -29,6 +29,9 @@ public class LandmarkView : MonoBehaviour
     [SerializeField, Tooltip("Next to where the player stands, so there is no need to travel")]
     private bool _isNearby;
 
+    [SerializeField, Tooltip("A loose thing, like a balloon: the circle goes around all of it. On land it marks a spot, because around a whole mountain it would be huge")]
+    private bool _isLoose;
+
     [SerializeField, Tooltip("How far from the middle the player arrives, on the side where they come from")]
     private float _arrivalDistance = 4;
 
@@ -37,9 +40,6 @@ public class LandmarkView : MonoBehaviour
 
     [SerializeField, Tooltip("What the player looks at when they arrive. Empty when that is the landmark itself")]
     private Transform _sight;
-
-    [SerializeField, Range(-180, 180), Tooltip("Where the signpost stands then, in degrees to the right. Next to the landmark, or the player doesn't see what they came for")]
-    private float _signpostAngle = 42;
 
     private LandmarkModel _landmarkModel;
     private MenuModel _menuModel;
@@ -51,12 +51,15 @@ public class LandmarkView : MonoBehaviour
     private bool _isAbovePaintedGround;
 
     public bool IsNearby => _isNearby;
+    /// <summary>The player sees all of it at once, and not a part of the land.</summary>
+    public bool IsLoose => _isLoose;
+    /// <summary>From the middle to the edge of what the player sees, in metres.</summary>
+    public float Radius => _radius;
     /// <summary>What the player points at.</summary>
     public Collider Target => _target;
     /// <summary>The middle of the real landmark. A painted place turns when the player lands, and takes it along.</summary>
     public Vector3 Middle => transform.TransformPoint(_middle);
     public Vector3 Sight => _sight != null ? _sight.position : Middle;
-    public float SignpostAngle => _signpostAngle;
     /// <summary>The player knows who it is, and it has something to say itself. So the robot is quiet when they point at it.</summary>
     public bool SpeaksForItself { get; set; }
     /// <summary>
@@ -85,7 +88,7 @@ public class LandmarkView : MonoBehaviour
     private void Update()
     {
         _target.enabled = _landmarkModel.IsOpen(this) && _landmarkModel.Current != this && !_landmarkModel.IsSailing
-            && !_menuModel.IsOpen && !_minigameModel.HidesLandmarks;
+            && !_menuModel.IsOpen && !_minigameModel.HidesLandmarks && !_playerRig.HasBusyHands;
 
         var eyes = _playerRig.Camera.transform.position;
         var distance = Vector3.Distance(eyes, Middle);

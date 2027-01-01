@@ -56,8 +56,7 @@ Shader "SolAR/Lava"
             #pragma vertex Vertex
             #pragma fragment Fragment
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
-            #pragma multi_compile_fragment _ _SHADOWS_SOFT
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Sunlight.hlsl"
 
             TEXTURE2D(_Lava);
             SAMPLER(sampler_Lava);
@@ -109,7 +108,7 @@ Shader "SolAR/Lava"
                 half heat = _Heat * (.30h + 1.1h * skin.r + .55h * (soft - .5h)) + (_Heat - 1) * .9h;
                 half3 glow = half3(smoothstep(.36h, .88h, heat), smoothstep(.58h, 1.42h, heat) * .74h, smoothstep(1.2h, 2.3h, heat) * .45h);
 
-                Light sun = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
+                Light sun = SunOn(input.positionWS, input.normalWS);
                 half3 normal = normalize(input.normalWS);
                 half3 light = sun.color * (saturate(dot(normal, sun.direction)) * sun.shadowAttenuation) * .6h
                     + lerp(_FromBelow.rgb, _FromAbove.rgb, normal.y * .5h + .5h);

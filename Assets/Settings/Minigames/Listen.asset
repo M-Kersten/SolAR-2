@@ -15,132 +15,168 @@ MonoBehaviour:
   Lines:
   - Name: Take
     Dialog: {fileID: 11400000, guid: 6c6ae8856a1584ad2b1ee59905dcdda5, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Follow
     Dialog: {fileID: 11400000, guid: a6b53420d7dc94691a91e051183deb57, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Rocket
     Dialog: {fileID: 11400000, guid: 29dd988d7834d426d890c651db6d8d65, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Found
     Dialog: {fileID: 11400000, guid: 2f386017b8dd84df39af2cc297a5c156, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Gone
     Dialog: {fileID: 11400000, guid: 7e13e4325c87e426db49cc546c1ec044, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Around
     Dialog: {fileID: 11400000, guid: fdb111e83497d476091ab8088a98df4c, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Again
     Dialog: {fileID: 11400000, guid: 0494bb4e4351d434db1a99bad39c7a1d, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Late
     Dialog: {fileID: 11400000, guid: 3209b77428a8f4b63b6ecbbc85d06770, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Won
     Dialog: {fileID: 11400000, guid: 4121051bdfbb84639a55635543a09091, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Lights_Fact
     Dialog: {fileID: 11400000, guid: 10cc8f6541a1a40e299d8830dac327da, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Lights_More
     Dialog: {fileID: 11400000, guid: c9da6d605b44943df8f56606c0709df2, type: 2}
-    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Sea_Fish
+    Dialog: {fileID: 11400000, guid: 553edee2a5874aac9c28210bb0103af3, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Sea_Grass
+    Dialog: {fileID: 11400000, guid: aa99a81fe13b4a8baafd0dacaab9e419, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Sea_Oxygen
+    Dialog: {fileID: 11400000, guid: b5fe2e1cef6646409a57483cfa8b222e, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Sea_Take
+    Dialog: {fileID: 11400000, guid: 0cf91bdb388b4cdb8910a49b2825ab93, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Sea_Lamp
+    Dialog: {fileID: 11400000, guid: efce5d0cff1040d5bbea574e6edf19e7, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Sea_Colors
+    Dialog: {fileID: 11400000, guid: 89b59c3957324c3ba672eeca4e7dc70f, type: 2}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Sea_Fact
-    Dialog: {fileID: 11400000, guid: e9c4e42641b4c43edaef0d821ef5b355, type: 2}
-    GuestSays: {fileID: 0}
+    Dialog: {fileID: 11400000, guid: 90adea53af236463eba70bdb453c3413, type: 2}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Sea_More
-    Dialog: {fileID: 11400000, guid: 90adea53af236463eba70bdb453c3413, type: 2}
-    GuestSays: {fileID: 0}
+    Dialog: {fileID: 11400000, guid: 87c8eb156a5843e2be3e5a2282424571, type: 2}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Dish_Mars
     Dialog: {fileID: 11400000, guid: 4f1a7642c91d74009921ae4c219ac4c0, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Dish_Voyager
     Dialog: {fileID: 11400000, guid: ed603b54478df459092f4df20021c7e7, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Dish_Fact
     Dialog: {fileID: 11400000, guid: c853b0dc5ae544b629957f04e4fd62fb, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Dish_More
     Dialog: {fileID: 11400000, guid: 3902247672b194ab7a73766fbf2688f3, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Moon_Fact
     Dialog: {fileID: 11400000, guid: 51934392559584fea8162b1f4905a2d6, type: 2}
-    GuestSays: {fileID: 0}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Moon_Ear
+    Dialog: {fileID: 11400000, guid: f7c4523af2ce44fe59eeb6b903fec1c2, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Moon_Stone
+    Dialog: {fileID: 11400000, guid: a93d2ab721bac4933a6e945277276d51, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Moon_Quake
+    Dialog: {fileID: 11400000, guid: 08931816e4c1442f885ab6eea372f357, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Moon_Mirrors
+    Dialog: {fileID: 11400000, guid: 8f8c5a107f123456d89322c91fc0447f, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Moon_Laser
+    Dialog: {fileID: 11400000, guid: 4df14896bff0d49de9a04a59f4839a0f, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Moon_Back
+    Dialog: {fileID: 11400000, guid: 152224bf3bcce4a5b953ae755a131066, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Moon_Distance
+    Dialog: {fileID: 11400000, guid: 16cc402c950fd4b678ad4770eaec98b8, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Moon_Rise
+    Dialog: {fileID: 11400000, guid: 37ce2ab3e14ac40aaa3404f341ac65a2, type: 2}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Moon_More
     Dialog: {fileID: 11400000, guid: 8a77cad0506a949bb99ef3194323405e, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: Explorer
     Dialog: {fileID: 11400000, guid: 4f132cd2992714503b803ad6556dad16, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
-  Story:
+  - Name: Come
+    Dialog: {fileID: 11400000, guid: e8089115b39e4438f843388bbb867b47, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Back
+    Dialog: {fileID: 11400000, guid: ecacfedff0fb04d129f2cf24f91cddf5, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
+  - Name: Once
+    Dialog: {fileID: 11400000, guid: 086c0f2022c0447559f8bd8233146548, type: 2}
+    AsksForStamp: 0
+    IsAnswer: 0
   - Name: Hello
     Dialog: {fileID: 11400000, guid: d11da56390b914f9b98f5a2e7afd2c9f, type: 2}
-    GuestSays: {fileID: 8300000, guid: b168c2c73194640e69f6cdea5286110f, type: 3}
     AsksForStamp: 0
     IsAnswer: 0
   - Name: BeachBall
     Dialog: {fileID: 11400000, guid: fcae3b3dcb9574c25bcc8f2c240c1768, type: 2}
-    GuestSays: {fileID: 8300000, guid: 2e7e859b66bf24c2ba8632bc63e5d088, type: 3}
     AsksForStamp: 0
     IsAnswer: 0
-  - Name: Silence
-    Dialog: {fileID: 11400000, guid: adafcc9eeb7d645b5a51c967c9ffe753, type: 2}
-    GuestSays: {fileID: 8300000, guid: daf012b20fa1747ac8138fe562752114, type: 3}
-    AsksForStamp: 0
-    IsAnswer: 0
-  - Name: Question
-    Dialog: {fileID: 11400000, guid: 93b899476807d4c5da6505e253c6828d, type: 2}
-    GuestSays: {fileID: 8300000, guid: b3ef46e53bfb14de7a57b25c35249fca, type: 3}
-    AsksForStamp: 0
-    IsAnswer: 1
   - Name: AskOnMars
     Dialog: {fileID: 11400000, guid: c7c24b84dd0f64f01afe9de70f7fe4e0, type: 2}
-    GuestSays: {fileID: 0}
     AsksForStamp: 0
     IsAnswer: 0
+  Story: []
   Labels: []
   Strips: []
   HidesLandmarks: 1
   LowestWords: 60
+  RobotAngle: 0
   MusicVolume: 0
