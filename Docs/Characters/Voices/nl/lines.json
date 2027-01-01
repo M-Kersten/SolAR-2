@@ -61,6 +61,21 @@
   }
  },
  "written": {
+  "Dat is zevenentwintigduizend kilometer per uur. Amsterdam-Parijs: één minuut!": "Dat is 27.000 kilometer per uur. Amsterdam-Parijs: één minuut!",
+  "Isaac Newton tekende dit al ruim tweehonderd jaar eerder. Met een kanon!": "Isaac Newton tekende dit al ruim 200 jaar eerder. Met een kanon!",
+  "Hier is dat ruim honderd keer lichter. Water kookt bij twee graden!": "Hier is dat ruim 100 keer lichter. Water kookt bij 2 graden!",
+  "Een vijfde is eraf. Dus rolden ze ongeveer vijftig kilometer!": "Een vijfde is eraf. Dus rolden ze ongeveer 50 kilometer!",
+  "Deze lucht is voor zesennegentig procent koolstofdioxide. Dat gas vangt warmte!": "Deze lucht is voor 96 procent koolstofdioxide. Dat gas vangt warmte!",
+  "Zonder dat gas: ruim veertig onder nul. Nu is het vierhonderdvierenzestig graden!": "Zonder dat gas: ruim 40 onder nul. Nu is het 464 graden!",
+  "De aarde doet dat ook, maar zacht: drieëndertig graden. Anders bevriezen we!": "De aarde doet dat ook, maar zacht: 33 graden. Anders bevriezen we!",
+  "In negentienzesenvijftig voelde een radiotelescoop die hitte, dwars door de wolken.": "In 1956 voelde een radiotelescoop die hitte, dwars door de wolken.",
+  "De aarde staat drieëntwintig graden scheef. Mercurius nog geen één: kaarsrecht!": "De aarde staat 23 graden scheef. Mercurius nog geen 1: kaarsrecht!",
+  "In negentieneenennegentig scheen radar op die donkere gaten. Ze kaatsten fel terug!": "In 1991 scheen radar op die donkere gaten. Ze kaatsten fel terug!",
+  "Toen vloog Messenger erover en vond waterstof: de H in H twee O!": "Toen vloog MESSENGER erover en vond waterstof: de H in H2O!",
+  "Met alleen die regen: driehonderd miljoen jaar. Maar ik heb meer gemeten!": "Met alleen die regen: 300 miljoen jaar. Maar ik heb meer gemeten!",
+  "De zon staat hier negentien keer zo ver: overdag net zonsondergang!": "De zon staat hier 19 keer zo ver: overdag net zonsondergang!",
+  "Mijn camera staat vijftien seconden open, als een emmer in de regen.": "Mijn camera staat 15 seconden open, als een emmer in de regen.",
+  "In negentienachtenzeventig ging mijn ontvanger stuk. De reserve is een beetje doof.": "In 1978 ging mijn ontvanger stuk. De reserve is een beetje doof.",
   "Spoetnik vertrok in negentienzevenenvijftig. Hij weet alleen wat ze toen dachten.": "Spoetnik vertrok in 1957. Hij weet alleen wat ze toen dachten.",
   "Pfoe! eenentwintighonderd kilometer per uur. Zelf gemeten!": "Pfoe! 2100 kilometer per uur. Zelf gemeten!",
   "Voyager twee hoorde hier bliksem. Maar niemand heeft het ooit gezien!": "Voyager 2 hoorde hier bliksem. Maar niemand heeft het ooit gezien!",
@@ -264,6 +279,74 @@
     ["Wubbo", "Die ring bestaat echt. Zoek thuis maar op: Courage!", "[warm, eager]"],
     ["Wubbo", "Jij durfde alles! Nu ben ik nergens meer bang voor. Bijna nergens.", "[cheering, then sheepish]"]
   ],
+  "explain-orbit": [
+    ["Wubbo", "Dat is zevenentwintigduizend kilometer per uur. Amsterdam-Parijs: één minuut!", "[amazed, lively]"],
+    ["Wubbo", "Elke seconde valt hij ruim vier meter. Echt waar!", "[excited, curious]"],
+    ["Wubbo", "Maar de aarde is rond. Die buigt net zo ver weg.", "[playful, curious]"],
+    ["Wubbo", "Dus hij blijft vallen, maar komt nooit dichterbij. Dat heet een baan!", "[amazed, delighted]"],
+    ["Wubbo", "Isaac Newton tekende dit al ruim tweehonderd jaar eerder. Met een kanon!", "[amused, lively]"]
+  ],
+  "explain-boiling": [
+    ["Wubbo", "Thuis duwt de lucht op het water, als een zwaar deksel.", "[curious, lively]"],
+    ["Wubbo", "Hier is dat ruim honderd keer lichter. Water kookt bij twee graden!", "[amazed]"],
+    ["Wubbo", "De snelste moleculen vliegen eerst weg. Die nemen warmte mee.", "[excited, playful]"],
+    ["Wubbo", "De rest wordt kouder, tot het ijs is. Zo koelt zweet ook!", "[amazed, lively]"],
+    ["Wubbo", "In een lab lukt het ook: pomp de lucht weg en kijk.", "[cheerful, energetic]"]
+  ],
+  "explain-pebbles": [
+    ["Curiosity", "De wind kan dit niet. Sommige zijn zo groot als een golfbal!", "[amazed, playful]"],
+    ["Curiosity", "Het water kwam tot je enkels of heupen, en stroomde in wandeltempo.", "[curious, excited]"],
+    ["Curiosity", "Hoeken slijten het eerst. Dus de vorm verraadt hoeveel eraf is.", "[curious, a little mysterious, lively]"],
+    ["Curiosity", "Een vijfde is eraf. Dus rolden ze ongeveer vijftig kilometer!", "[excited]"],
+    ["Curiosity", "Dat is op aarde getest: in een trommel en in een rivier.", "[cheerful, playful]"]
+  ],
+  "explain-blanket": [
+    ["Wubbo", "Deze lucht is voor zesennegentig procent koolstofdioxide. Dat gas vangt warmte!", "[amazed, lively]"],
+    ["Wubbo", "Zonlicht komt erin. Maar de warmte van de grond kan niet weg.", "[mysterious, curious]"],
+    ["Wubbo", "Zonder dat gas: ruim veertig onder nul. Nu is het vierhonderdvierenzestig graden!", "[amazed, dramatic]"],
+    ["Wubbo", "De aarde doet dat ook, maar zacht: drieëndertig graden. Anders bevriezen we!", "[lively, amused]"],
+    ["Wubbo", "In negentienzesenvijftig voelde een radiotelescoop die hitte, dwars door de wolken.", "[excited, curious]"]
+  ],
+  "explain-upright": [
+    ["Mariner", "De aarde staat drieëntwintig graden scheef. Mercurius nog geen één: kaarsrecht!", "[amazed, fast]"],
+    ["Mariner", "Dus bij de polen piept de zon maar net over de rand.", "[cheerful, curious]"],
+    ["Mariner", "In negentieneenennegentig scheen radar op die donkere gaten. Ze kaatsten fel terug!", "[excited, fast, expressive, full of emotion]", 22],
+    ["Mariner", "Steen doet dat niet, ijs wel. Maar bewijs was het nog niet.", "[curious, amused]"],
+    ["Mariner", "Toen vloog Messenger erover en vond waterstof: de H in H twee O!", "[overjoyed, fast]"]
+  ],
+  "explain-strips": [
+    ["Juno", "Ik draai twee keer per minuut. Een gewone foto wordt een veeg.", "[laughing, warm]"],
+    ["Juno", "Dus maak ik smalle stroken, één voor één, terwijl ik draai.", "[warm, proud]"],
+    ["Juno", "Elke strook ziet maar één kleur: rood, groen of blauw.", "[warm, curious]"],
+    ["Juno", "Thuis schuift een computer de kleuren precies over elkaar.", "[warm, impressed]"],
+    ["Juno", "Mijn losse stroken staan online. Iedereen mag de foto maken. Jij ook!", "[warm, delighted, inviting]"]
+  ],
+  "explain-raining-rings": [
+    ["Cassini", "Zo ver weg als de dinosaurussen, maar dan de andere kant op!", "[elegant, warm, amazed]"],
+    ["Cassini", "Zonlicht maakt het stof elektrisch, als een ballon op je haar.", "[elegant, warm, amused]"],
+    ["Cassini", "Dan grijpt Saturnus het met zijn magneetveld, en glijdt het omlaag.", "[elegant, warm, dramatic]"],
+    ["Cassini", "Het regent in twee banden. Een telescoop op Hawaï zag ze gloeien.", "[elegant, warm, delighted, very lively, sing-song]", 21],
+    ["Cassini", "Met alleen die regen: driehonderd miljoen jaar. Maar ik heb meer gemeten!", "[elegant, warm, proud, mysterious]"]
+  ],
+  "explain-far-lamp": [
+    ["Voyager", "Twee keer zo ver van een lamp is vier keer zo donker.", "[slow, mysterious]"],
+    ["Voyager", "De zon staat hier negentien keer zo ver: overdag net zonsondergang!", "[slow, amazed]"],
+    ["Voyager", "Mijn camera staat vijftien seconden open, als een emmer in de regen.", "[slow, warm, chuckling, very lively, sing-song]", 21],
+    ["Voyager", "Draai ik niet mee, dan wordt een maan een streep.", "[slow, dramatic]"],
+    ["Voyager", "Daarvoor kreeg ik nieuwe software, toen ik al onderweg was.", "[slow, proud, amused]"]
+  ],
+  "explain-one-key": [
+    ["Voyager", "In negentienachtenzeventig ging mijn ontvanger stuk. De reserve is een beetje doof.", "[slow, wistful, amused]"],
+    ["Voyager", "Die hoort één toon van de duizend: een piano met één toets!", "[slow, amazed]"],
+    ["Voyager", "Wordt hij iets warmer, dan verschuift die toon. Net een gitaar!", "[slow, chuckling]"],
+    ["Voyager", "En de aarde beweegt. Dat verandert jouw toon, als bij een ambulance.", "[slow, curious]"],
+    ["Voyager", "Dus schuiven ze een toon langs me, tot ik antwoord geef.", "[slow, proud, warm]"]
+  ],
+  "wubbo-age": [
+    ["Wubbo", "Je paspoort heeft nog één lege regel. Hoe oud ben je?", "[curious, playful]"],
+    ["Wubbo", "Precies goed voor deze reis!", "[delighted, warm]"],
+    ["Wubbo", "Dan vertel ik hoe het echt zit! Te lang? Tik me aan!", "[excited, mischievous]"]
+  ],
   "lesson-neptune": [
     ["Wubbo", "Uranus bewoog niet zoals het hoorde. Iets in de verte trok eraan! In Frankrijk rekende Urbain Le Verrier uit waar dat moest zijn. John Couch Adams deed dat in Engeland ook. In achttienzesenveertig richtte Johann Galle zijn telescoop op die plek. Dezelfde nacht nog vond hij een nieuwe planeet! Sindsdien is Neptunus pas één keer rond de zon geweest. Dat duurde honderdvijfenzestig jaar.", "[lively, curious]"],
     ["Wubbo", "Op Neptunus kan het harder waaien dan tweeduizend kilometer per uur. Dat is vier keer zo snel als in de zwaarste tornado op aarde! Waar komt die wind vandaan? De zon staat zo ver weg dat ze negenhonderd keer minder licht geeft dan bij ons. Maar Neptunus is vanbinnen warm. Hij geeft ruim twee keer zoveel warmte af als hij krijgt. Misschien jaagt dat de wind aan.", "[amazed, lively]"],
@@ -271,7 +354,8 @@
     ["Wubbo", "De grote maan Triton draait de verkeerde kant op om Neptunus. Geen andere grote maan doet dat! We denken dat Triton ooit zelf om de zon vloog, net als Pluto, tot Neptunus hem ving. Het is er min tweehonderdvijfendertig graden, en toch gebeurt er iets. Voyager twee zag donkere fonteinen van gas en stof, acht kilometer hoog. Over ruim drie miljard jaar komt Triton te dichtbij en breekt hij.", "[amazed, lively]"],
     ["Wubbo", "In augustus negentiennegenentachtig scheerde Voyager twee over de wolken van Neptunus, twaalf jaar na zijn vertrek. Het was de laatste planeet op zijn weg. Sindsdien is er niemand meer geweest. Daarna gingen zijn camera's uit, om stroom te sparen. Maar hij vliegt nog steeds, ver voorbij alle planeten. Zijn berichten zijn zo'n twintig uur onderweg. Een paar van zijn instrumenten luisteren nog.", "[softly, warm, a bit sad]"],
     ["Wubbo", "Onze Neptunus is felblauw. Zo zagen oude foto's eruit, maar die waren te blauw gemaakt. In het echt is hij bleek, bijna net als Uranus! Bliksem? Voyager twee hoorde die met zijn radio, maar niemand heeft hem ooit gezien. En onze reus was veel te groot. Maar op een berg in de mist kun je er echt een tegenkomen. Zo'n reus heet een Brockenspook.", "[honest, amused]"],
-    ["Wubbo", "Onweert het? Blijf binnen, en tel na elke flits. Drie tellen is één kilometer. Komt het onweer dichterbij, of trekt het weg? Maak je eigen reus. Ga in een donkere kamer tussen een zaklamp en de muur staan, en loop naar de zaklamp toe. Wat gebeurt er met je schaduw? Nu weet je hoe die van ons zo groot werd!", "[playful, curious]"]
+    ["Wubbo", "Onweert het? Blijf binnen, en tel na elke flits. Drie tellen is één kilometer. Komt het onweer dichterbij, of trekt het weg? Maak je eigen reus. Ga in een donkere kamer tussen een zaklamp en de muur staan, en loop naar de zaklamp toe. Wat gebeurt er met je schaduw? Nu weet je hoe die van ons zo groot werd!", "[playful, curious]"],
+    ["Wubbo", "Gemeten: Neptunus geeft ruim twee keer zoveel warmte af als hij krijgt. En Triton draait de verkeerde kant op. Uitgepuzzeld: dat Triton gevangen is. Een maan die met zijn planeet ontstaat, draait met hem mee. Nog een raadsel: waarom verdwijnen de donkere stormen? En waarom heeft Uranus, bijna een tweeling, zo weinig eigen warmte?", "[curious, lively]"]
   ],
   "lesson-uranus": [
     ["Wubbo", "Uranus is vier keer zo breed als de aarde. Hij staat zo ver weg dat zonlicht er ruim tweeënhalf uur over doet. In januari negentienzesentachtig schoot de ruimtesonde Voyager twee erlangs. Hij maakte zijn beste foto's op één dag! Daarop stonden elf nieuwe manen en twee nieuwe ringen. Daarna vloog hij door naar Neptunus. Niemand is ooit teruggegaan.", "[warm, proud]"],
@@ -280,7 +364,8 @@
     ["Wubbo", "Toen Voyager twee langskwam, was de helft van elke maan donker. Dus hebben we alleen van de andere helft goede kaarten. Daar is ook het enorme klif van Miranda. Jaren later bekeek Ted Stryk de oude foto's nog eens, en vond een paar vage vormen. Er was wat licht van Uranus op de donkere kant gevallen. Nu schijnt daar de zon. Maar er is niemand om foto's te maken!", "[softly, mysterious]"],
     ["Wubbo", "Uranus heet een ijsreus. Maar dat ijs is een hete, dikke soep van water, ammoniak en methaan. Alles erboven drukt zo hard dat er diamanten in kunnen ontstaan! Niemand kan er gaan kijken. Dus schoten onderzoekers met een sterke laser op een stukje plastic, om het net zo hard te persen. Heel even zaten er piepkleine diamantjes in. En de wolken van Uranus? Die ruiken naar rotte eieren.", "[amazed, lively]"],
     ["Wubbo", "Diep in Uranus is het ongeveer zo heet als aan de buitenkant van de zon. Ons dek zou meteen geplet worden. En de grote botsing duurde dagen, geen seconden. De val op Miranda is net zo langzaam als in het echt. Maar naar beneden duurt twaalf minuten, en wij haalden je na een halve minuut terug. En de bergen op de andere helft? Die hebben wij niet verzonnen. Dat was jij!", "[honest, amused]"],
-    ["Wubbo", "Prik een satéprikker door een sinaasappel en zet er een stip naast: de pool. Loop daarmee om een lamp, en laat de prikker steeds naar dezelfde muur wijzen. Wanneer is de stip in het licht? In een heel donkere nacht kun je Uranus net zien. Met een verrekijker en sterrenkaart lukt het beter. Teken de sterren eromheen, en kijk over een maand weer. Wat is er verschoven?", "[playful, curious]"]
+    ["Wubbo", "Prik een satéprikker door een sinaasappel en zet er een stip naast: de pool. Loop daarmee om een lamp, en laat de prikker steeds naar dezelfde muur wijzen. Wanneer is de stip in het licht? In een heel donkere nacht kun je Uranus net zien. Met een verrekijker en sterrenkaart lukt het beter. Teken de sterren eromheen, en kijk over een maand weer. Wat is er verschoven?", "[playful, curious]"],
+    ["Wubbo", "Gemeten: Uranus ligt op zijn kant, met zijn ringen en zijn manen. Uitgepuzzeld: dat een andere wereld hem heeft omgegooid. Dat lukt op de computer. Of trok een grote maan hem langzaam om? Nog een raadsel: regent het echt diamanten? En wat is er op de andere helft van zijn manen? Daarvoor moet er iemand terug!", "[playful, amazed]"]
   ],
   "lesson-saturn": [
     ["Wubbo", "Saturnus is een bol van gas, negen keer zo breed als de aarde. Hij is zo licht dat hij zou drijven, als je een bad kon vinden dat groot genoeg is! De ruimtesonde Cassini vloog er dertien jaar omheen. In tweeduizend zeventien was de brandstof bijna op. Toen dook hij expres Saturnus in. Zo kan hij nooit op een maan vallen waar misschien iets leeft.", "[warm, proud]"],
@@ -289,7 +374,8 @@
     ["Wubbo", "Enceladus is wit omdat het er altijd sneeuwt. Uit vier lange scheuren spuit water, en dat bevriest. Een deel valt terug als sneeuw. Wat te hard gaat, komt nooit meer terug en wordt ring E. Cassini vloog dwars door de fonteinen en proefde het ijs. Het was zout! Er zit dus een zee onder de sneeuw, met bouwstenen voor leven erin. Zou er iets wonen? Dat weet nog niemand.", "[softly, mysterious]"],
     ["Wubbo", "Titan is de enige maan met een dikke laag lucht. Het regent er, en er zijn rivieren en meren. Maar bij honderdnegenenzeventig graden onder nul is water zo hard als steen. De regen is vloeibaar methaan. Christiaan Huygens uit Den Haag ontdekte Titan in zestienvijfenvijftig. De lander met zijn naam kwam er driehonderdvijftig jaar later neer. En in tweeduizend vierendertig komt er een drone rondvliegen: Dragonfly.", "[amazed, proud]"],
     ["Wubbo", "Gooi je op Enceladus een sneeuwbal recht omhoog, dan komt hij zo hoog als de Eiffeltoren. Pas na ruim twee minuten is hij terug! Die van ons is veel sneller. Surfen op de ringen kan ook niet: de brokken zweven los, dus je valt er zo doorheen. Een zwarte vlek duurt vele miljoenen jaren. En de harp? In de ruimte hoor je niets. Wij maakten tonen van de snelheid van het ijs.", "[honest, amused]"],
-    ["Wubbo", "Leg een stukje zwart en een stukje wit papier op ijs, in de zon of onder een lamp. Waar smelt het ijs het eerst? Nu weet je hoe Japetus aan zijn zwarte helft komt! En zoek Saturnus aan de avondhemel: een gelige stip die niet twinkelt. Met een telescoop zie je zijn ringen. Galilei dacht dat het twee manen waren. Christiaan Huygens begreep het als eerste.", "[playful, curious]"]
+    ["Wubbo", "Leg een stukje zwart en een stukje wit papier op ijs, in de zon of onder een lamp. Waar smelt het ijs het eerst? Nu weet je hoe Japetus aan zijn zwarte helft komt! En zoek Saturnus aan de avondhemel: een gelige stip die niet twinkelt. Met een telescoop zie je zijn ringen. Galilei dacht dat het twee manen waren. Christiaan Huygens begreep het als eerste.", "[playful, curious]"],
+    ["Wubbo", "Gemeten: de ringen verliezen ijs. In tweeduizend zeventien vloog Cassini tussen de ringen en Saturnus door, en ving wat op. Uitgepuzzeld: dat ze over honderd miljoen jaar weg kunnen zijn. Maar alleen als het zo blijft regenen. Nog een raadsel: hoe oud zijn ze? Ze zijn zo schoon dat ze jong lijken. Maar misschien blijft stof er gewoon niet op plakken.", "[warm, curious]"]
   ],
   "lesson-jupiter": [
     ["Wubbo", "Jupiter is de grootste planeet van allemaal. Er passen elf aardes naast elkaar in. Alle andere planeten samen wegen nog niet half zo veel als hij! In tweeduizend zestien kwam de ruimtesonde Juno om de planeet heen vliegen. Ze is genoemd naar een godin die dwars door de wolken van haar man Jupiter keek. Dat doet zij ook: ze meet wat eronder verborgen zit.", "[warm, proud]"],
@@ -298,7 +384,8 @@
     ["Wubbo", "Jupiter trekt hard aan Io, en twee andere manen trekken mee. Zo wordt Io steeds geknepen en uitgerekt. Haar grond gaat wel honderd meter op en neer! Van kneden word je warm. Dat heet getijdenwerking. Het gesteente in Io smelt ervan, en komt uit zo'n vierhonderd vulkanen. Linda Morabito zag de eerste in negentiennegenenzeventig, op een foto van Voyager één.", "[amazed, lively]"],
     ["Wubbo", "Europa wordt ook gekneed, maar zachter. Ze is bedekt met ijs, vele kilometers dik. Daaronder ligt bijna zeker een zoute zee, met twee keer zo veel water als alle zeeën op aarde! Zou daar iets kunnen leven? Leven heeft water, energie en bouwstenen nodig. Europa Clipper komt in tweeduizend dertig aan. Hij vliegt er zo'n vijftig keer langs, om uit te zoeken of er leven kan zijn.", "[mysterious, curious]"],
     ["Wubbo", "Bij Jupiter is zo veel straling dat niemand een dag op Io of Europa zou overleven. En in onze lucht zijn de manen drie keer te breed, zodat je ze kunt vinden. Niemand heeft de zee onder het ijs van Europa ooit gezien. Die van ons is dus een gok. En ons anker? Een echte ketting van honderd kilometer breekt door zijn eigen gewicht.", "[honest, amused]"],
-    ["Wubbo", "Pak een paperclip en buig hem tien keer snel heen en weer. Voel nu aan de knik. Zo wordt Io warm! En zoek Jupiter aan de avondhemel: een heldere stip die niet twinkelt. Met een verrekijker zie je er wel vier kleine stipjes naast, op een rij. Galilei zag ze in zestientien. Teken ze vanavond, en morgen nog eens. Wat is er veranderd?", "[playful, curious]"]
+    ["Wubbo", "Pak een paperclip en buig hem tien keer snel heen en weer. Voel nu aan de knik. Zo wordt Io warm! En zoek Jupiter aan de avondhemel: een heldere stip die niet twinkelt. Met een verrekijker zie je er wel vier kleine stipjes naast, op een rij. Galilei zag ze in zestientien. Teken ze vanavond, en morgen nog eens. Wat is er veranderd?", "[playful, curious]"],
+    ["Wubbo", "Gemeten: iets in de maan Europa reageert op het magneetveld van Jupiter. Dat merkte het ruimteschip Galileo. Uitgepuzzeld: dat het een zoute zee is. Zout water geleidt elektriciteit, en ijs bijna niet. Nog een raadsel: leeft daar iets? En waarom is het midden van Jupiter zo wazig? Juno vond er geen harde bol.", "[amazed, mysterious]"]
   ],
   "lesson-earth": [
     ["Wubbo", "Op vier oktober negentienzevenenvijftig lanceerde de Sovjet-Unie Spoetnik één. Het was een glimmende metalen bal van achtenvijftig centimeter breed. Hij woog vierentachtig kilo, net zoveel als een volwassen man. Iets wat om een planeet draait, heet een satelliet. De maan is er ook een, maar die heeft niemand gebouwd. Spoetnik was de eerste satelliet die mensen maakten. Nu zijn er meer dan tienduizend aan het werk.", "[warm, proud]"],
@@ -307,7 +394,8 @@
     ["Wubbo", "De raket was negenentwintig meter hoog en woog tweehonderdzevenenzestig ton. Van elke tien kilo was meer dan negen kilo brandstof en vloeibare zuurstof. Vuur heeft zuurstof nodig, en in de ruimte is geen lucht. Dus neemt een raket zijn eigen zuurstof mee. Een lege tank is alleen maar zwaar. Daarom vielen er na twee minuten vier delen af. En dat allemaal voor één bal van vierentachtig kilo.", "[amazed, lively]"],
     ["Wubbo", "Na tweeëntwintig dagen waren de batterijen leeg en stopte het gepiep. Maar Spoetnik vloog door, in totaal veertienhonderdveertig keer om de aarde. Zelfs zo hoog is er nog een heel klein beetje lucht van onze dampkring. Die remde Spoetnik af, dus kwam hij steeds lager. Op vier januari negentienachtenvijftig dook hij in dikke lucht. Hij werd zo heet dat hij verbrandde, als een vallende ster.", "[softly, warm, full of wonder]"],
     ["Wubbo", "Ons spel is niet precies zoals in negentienzevenenvijftig. Bij ons vliegt Spoetnik in veertig seconden over, maar de echte deed daar een paar minuten over. Jij vond hem met een antenne in één hand. Een goede antenne voor deze golven was ongeveer zeven meter lang. En niemand kon zo dicht bij de raket staan als jij. De hitte en het lawaai zijn daar dodelijk.", "[amused, warm]"],
-    ["Wubbo", "Gooi een bal recht vooruit, eerst zacht en dan harder. Laat hem steeds op dezelfde hoogte los. Waar landt hij elke keer? Zoek op een heldere avond het ruimtestation. Het is een felle stip die niet knippert, en die in een paar minuten overvliegt. Vraag een volwassene om Spot the Station te zoeken. Daar vertelt NASA wanneer het komt.", "[cheerful, energetic]"]
+    ["Wubbo", "Gooi een bal recht vooruit, eerst zacht en dan harder. Laat hem steeds op dezelfde hoogte los. Waar landt hij elke keer? Zoek op een heldere avond het ruimtestation. Het is een felle stip die niet knippert, en die in een paar minuten overvliegt. Vraag een volwassene om Spot the Station te zoeken. Daar vertelt NASA wanneer het komt.", "[cheerful, energetic]"],
+    ["Wubbo", "Gemeten: Spoetnik kwam elke zesennegentig minuten langs. Vloog hij voorbij, dan werd zijn piep iets lager. Uitgepuzzeld: waar hij precies vloog. Bill Guier en George Weiffenbach hadden genoeg aan die piep. Dat was het begin van G, P, S! Nog een raadsel: waar is hij verbrand? Voor zover we weten, vond niemand ooit een stukje.", "[curious, lively]"]
   ],
   "lesson-venus": [
     ["Wubbo", "Op één maart negentientweeëntachtig kwam de lander Venera dertien neer op Venus. Hij was gestuurd door de Sovjet-Unie. Gemiddeld is het daar vierhonderdvierenzestig graden: heter dan een oven, en heet genoeg om lood te smelten. Dat is vreemd. Mercurius staat veel dichter bij de zon, maar Venus is heter. En op Venus is de nacht net zo heet als de dag. Het kan dus niet alleen de zon zijn.", "[warm, amazed]"],
@@ -316,7 +404,8 @@
     ["Wubbo", "Hoe blijf je koel in een oven? Met een sterke metalen bal tegen de druk, en een dikke laag isolatie eromheen. Die houdt de hitte buiten, net als een thermosfles. En met een koude start. Zulke landers werden gekoeld tot tien graden onder nul voordat ze naar beneden gingen. Venera dertien moest tweeëndertig minuten volhouden. Hij werkte er honderdzevenentwintig!", "[lively, warm]"],
     ["Wubbo", "Venera dertien boorde in de grond. Het gesteente bleek oude lava te zijn. Dat klopt wel, want geen planeet heeft meer vulkanen dan Venus. In negentieneenennegentig maakte een ruimtesonde twee foto's van dezelfde vulkaan, met acht maanden ertussen. Pas in tweeduizenddrieëntwintig zag iemand het verschil: de opening was gegroeid. De vulkanen van Venus zijn dus waarschijnlijk nog wakker.", "[softly, mysterious]"],
     ["Wubbo", "De echte Venera dertien had zijn bescherming aan de binnenkant. In ons spel draagt hij die als kleren, zodat jij kunt kiezen. En natuurlijk kan niemand een koffer pakken voor een lander die er al staat. Zijn tweeling, Venera veertien, staat bij ons vierentwintig meter verderop. In het echt landden ze ongeveer negenhonderdvijftig kilometer uit elkaar. Ook de vulkaan was veel verder weg.", "[amused, warm]"],
-    ["Wubbo", "Pak twee ijsblokjes die even groot zijn. Leg er een op een bord. Wikkel het andere in een dikke wollen sok, en leg het ernaast. Welk blokje smelt het eerst? Raad het voordat je kijkt! En zoek Venus. Na de maan is dat het helderste licht aan de nachthemel. Soms zie je hem vlak na zonsondergang, en soms vlak voor zonsopkomst.", "[cheerful, energetic]"]
+    ["Wubbo", "Pak twee ijsblokjes die even groot zijn. Leg er een op een bord. Wikkel het andere in een dikke wollen sok, en leg het ernaast. Welk blokje smelt het eerst? Raad het voordat je kijkt! En zoek Venus. Na de maan is dat het helderste licht aan de nachthemel. Soms zie je hem vlak na zonsondergang, en soms vlak voor zonsopkomst.", "[cheerful, energetic]"],
+    ["Wubbo", "Gemeten: de hitte en de zware lucht. Een paar landers voelden allebei, tot ze stukgingen. Uitgepuzzeld: dat er nog vulkanen uitbarsten. Niemand zag het, maar op radarbeelden uit negentieneenennegentig is één opening gegroeid. Nog een raadsel: had Venus ooit zeeën? Het gas uit de vulkanen is erg droog, dus misschien niet.", "[mysterious, lively]"]
   ],
   "lesson-mercury": [
     ["Wubbo", "Op negenentwintig maart negentienvierenzeventig vloog Mariner tien langs Mercurius. Hij was de eerste ruimtesonde die daar kwam. Stoppen kon hij niet, maar hij kwam twee keer terug en maakte foto's. Er was één probleem. Elke keer scheen de zon op dezelfde kant. Meer dan de helft van de planeet bleef dus donker. Pas in tweeduizend acht zag een andere ruimtesonde, Messenger, meer van de rest.", "[warm, proud]"],
@@ -325,7 +414,8 @@
     ["Wubbo", "IJs, zo dicht bij de zon? Ja! Mercurius staat bijna precies rechtop. Daarom staat de zon bij de polen altijd laag, en in de diepe kraters schijnt hij nooit. Dat heet eeuwige schaduw. In dat donker blijft het kouder dan honderdzeventig graden onder nul. Water dat daar terechtkomt, bevriest en blijft liggen. Messenger vond ijs in kraters bij de noordpool!", "[softly, mysterious]"],
     ["Wubbo", "Recht naar Mercurius vliegen kost veel brandstof. Dus deed Mariner tien een truc. Hij vloog dicht langs Venus, en de zwaartekracht daar boog zijn baan om. Dat heet een zwaartekrachtslinger. Later raakte zijn stuurgas bijna op. Maar zonlicht duwt tegen dingen, heel zacht. Dus draaide hij zijn panelen als zeilen, en hield het licht hem recht.", "[lively, amused]"],
     ["Wubbo", "Echte kraters met ijs liggen bij de polen, en de meeste zijn kilometers breed. De onze is vijftien meter breed, zodat je kunt zien wat erin ligt. Mijn spiegel is veel te klein voor een echte. En echt ijs bevriest niet zo snel weer. Mariner tien hing nooit stil boven een krater. Bij zijn eerste bezoek raasde hij voorbij, op zevenhonderddrie kilometer hoogte.", "[amused, warm]"],
-    ["Wubbo", "Zet een diepe kom op tafel, en maak de kamer donker. Schijn er van opzij op met een zaklamp, zo laag als je kunt. Kun je de bodem verlichten? Til de lamp nu langzaam op. Wanneer lukt het? En stap op een zonnige dag van de zon in de schaduw. Is het daar iets koeler, of ijskoud? Denk aan wat Mercurius niet heeft!", "[cheerful, energetic]"]
+    ["Wubbo", "Zet een diepe kom op tafel, en maak de kamer donker. Schijn er van opzij op met een zaklamp, zo laag als je kunt. Kun je de bodem verlichten? Til de lamp nu langzaam op. Wanneer lukt het? En stap op een zonnige dag van de zon in de schaduw. Is het daar iets koeler, of ijskoud? Denk aan wat Mercurius niet heeft!", "[cheerful, energetic]"],
+    ["Wubbo", "Gemeten: de donkere kraters bij de polen kaatsen radar terug. En Messenger vond er waterstof. Uitgepuzzeld: dat er ijs in ligt. IJs kaatst net zo terug, en waterstof is de H in H twee O. Nog een raadsel: waar komt het vandaan? Kometen, ruimtestenen of Mercurius zelf? Bepi Colombo is er sinds tweeduizend zesentwintig om te kijken!", "[curious, excited]"]
   ],
   "lesson-mars": [
    [
@@ -362,7 +452,8 @@
     "Wubbo",
     "Doe zes suikerklontjes en een klein handje grind in een plastic pot met een deksel dat goed dicht zit. Schud vijf minuten, en wissel elkaar af, want je armen worden moe. Kijk nu naar de randen van de suiker. Wat is er gebeurd? En loop je langs een rivier, zoek dan een ronde steen. Hoe ver zou die gerold hebben, denk je?",
     "[cheerful, energetic]"
-   ]
+   ],
+   ["Wubbo", "Gemeten: hoe groot en hoe rond de stenen zijn. Dat deden mensen één voor één, op foto's van Curiosity. Uitgepuzzeld: hoe diep de rivier was, en hoe ver de stenen hebben gerold. Nog een raadsel: heeft er ooit iets in dat water geleefd? Curiosity vond een plek waar leven kon. Maar leven vond hij niet.", "[amazed, curious]"]
   ],
   "earth": [
    [

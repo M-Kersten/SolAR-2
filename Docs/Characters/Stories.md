@@ -118,6 +118,7 @@ Every effect is something that robot really has:
 | `listen/wubbo-saturn-places.mp3`, `lesson-saturn.mp3` | What Wubbo says at the five places around Saturn, and in its lesson. Made on 30 December 2026, and the surfing on 31 December |
 | `listen/wubbo-uranus-places.mp3`, `lesson-uranus.mp3` | What Wubbo says at the five places around Uranus, and in its lesson. Made on 30 December 2026 |
 | `listen/wubbo-neptune-places.mp3`, `lesson-neptune.mp3` | What Wubbo says in the thunderstorm and at the five places around Neptune, and in its lesson. Made on 30 December 2026 |
+| `listen/wubbo-age.mp3`, `explain-orbit.mp3`, `explain-boiling.mp3`, … `explain-one-key.mp3` | The question at the kiosk, and [the nine explanations](../Levels/explanations.md) for who is 13 or older. Made on 1 January 2027, with an eighth slide in every `lesson-….mp3` |
 | `listen/wubbo-space.mp3` | Wubbo names the next planet, seven times |
 | `listen/wubbo-help.mp3`, `wubbo-visit.mp3`, `wubbo-later.mp3`, `wubbo-chat.mp3`, `wubbo-earth-places.mp3`, `wubbo-listen.mp3`, `wubbo-mars.mp3`, `wubbo-river.mp3`, `curiosity-river.mp3`, `wubbo-venus-places.mp3`, `wubbo-far-places.mp3` | The 239 lines that were only text in the game until 25 December 2026 |
 | `listen/how-robotic.mp3` | Curiosity and then Venera, four times each: as recorded, less robotic (0.55), as chosen (0.8), more robotic (1) |
@@ -248,7 +249,10 @@ The faces are the ones he already has in the game.
 
 | Moment | Wubbo says | Face |
 |---|---|---|
-| After "Hi, I'm Wubbo, your travel guide!" | Welcome to Wubbo's Tours, little astronaut! | Happy |
+| With a new passport, after "Hi, I'm Wubbo, your travel guide!" | Your passport has one empty line. How old are you? | Thinking |
+| Up to 12 | Just right for this trip! | Happy |
+| 13 and older | Then I'll tell you how it really works! Too long? Tap me! | Wink |
+| Then | Welcome to Wubbo's Tours, little astronaut! | Happy |
 | | There are eight planets to see. And we get out, too! | Happy |
 | | I know the way to every planet. Really! | Wink |
 | | At every stop you get a stamp in your passport. | Happy |
