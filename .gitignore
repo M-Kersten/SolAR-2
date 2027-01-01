@@ -60,3 +60,6 @@ crashlytics-build.properties
 
 .DS_Store
 .DS_Store?
+
+# Python writes these next to the scripts in Docs
+__pycache__/
