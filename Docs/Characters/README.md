@@ -30,6 +30,8 @@ On every planet the player meets one character.
 
 Most of them are also the spacecraft to find in [the planets as places](../Planets/README.md). Two are different: that page has Pioneer 10 at Jupiter and Pioneer 11 at Saturn. Those two look the same, so Juno and Cassini took their place.
 
+**At the end of the game everybody is together,** as figures of starlight in the night sky. Those are the same models with the same moods: see [The way home](../Trips/Home/README.md).
+
 ## Meeting them
 
 **Nobody waits at the landing place.** Everybody hangs out somewhere, and the player goes there to meet them. From the landing place you see the character small in the distance, busy with its own thing. Point at it, and the robot asks if you want to go there. Then it is about 3 metres away.
@@ -72,6 +74,31 @@ The parts:
 | `Neighbor` in the settings of a planet | Its name and what the robot says about it. It points at a `LandmarkInfo`, not at the character, or the pictures would always be in memory |
 | `CharacterView` | What all of them share: moods, looking at the player, blinking, springs. `CuriosityView` and `SpacecraftView` decide when to tell which story |
 
+### How Wubbo moves and talks
+
+| What | How | Where |
+|---|---|---|
+| His eyes follow his voice | They get larger and wider with every word, from the loudness of the recording | `RobotVoice`, `MascotFaceView`, `VoiceLoudness` |
+| He talks with his hands | Gestures that take turns, for as long as the line lasts. Never with a hand that the player has to point at | `RobotGestures` |
+| He looks at what he talks about | At the player, then for a moment at the thing or at who is talking. When he waits for an answer he looks at the player most of the time | `RobotAttention` |
+| He sees the hand that comes | When the player reaches for him he looks at that hand and stays where he is | `RobotAttention`, `RetrobotView` |
+| He is glad | When the player takes his hand he tilts his head 11 degrees and makes a very small jump | `RobotHead`, `RobotFlight` |
+| He does not fly past the face of somebody who is talking | Then he crosses low, .36 m under the eyes of the player | `RobotOnPlanetView` |
+| He stays calm close to the player | He flies around them with the poster of a planet at about 45 degrees per second, and halfway he passes .7 m lower. Within 1.5 m of the player he stays below 2.5 m/s, and he always starts from rest | `PlanetPosterView`, `PropTweenExtensions.DOFlyCalmly` |
+| He lets go of nothing that he brings | When the player selects a planet or leaves while he holds the stamp or the settings box, he goes on with that first | `BotController` |
+| Where he hangs, it gets a bit darker under him | `ContactShadeView`, also under Curiosity and Venera | The prefabs |
+
+**His flame knows where it is.** A `SurroundingsView` on the root of a place says `Air`, `Cold`, `Vacuum` or `Water`. Without one it is air.
+
+| Surroundings | The flame |
+|---|---|
+| `Air` | Blue heart, a white tail, and a few little clouds of steam that stay behind and are gone in half a second |
+| `Cold` | More steam, that stays longer |
+| `Vacuum` | Dim and wide, as real rockets have it, and no steam |
+| `Water` | No flame. He blows bubbles |
+
+In the room of the player he never leaves steam behind.
+
 ### The text file of a character
 
 Change a mood or a story here, without touching code.
@@ -81,6 +108,7 @@ Change a mood or a story here, without touching code.
 Neck: Body 34 14          these parts turn towards the player, at most 34 degrees aside and 14 up or down
 Eyes: EyeL 14, EyeR 14    and the eyes do the rest, at most 14 degrees
 Springs: Lid 9 .6         how quickly a part moves, and how little it bounces (1 = not at all)
+Temper: Breath 2.3, Nod 1.2    seconds for one breath (3.7 for most), and how much it nods while it talks. Depth is how deep it breathes
 
 [Stories]
 Welcome: Surprised .8, Hello 4.5, Curious 8-12    moods, with their time in seconds. 8-12 is a different time every time
@@ -100,8 +128,20 @@ Hello: Looks, Lid -25 0 0, PupilWide=70, Swing=8, ~Ear1 0 0 18
 | `Looks`, `Looks=Eye` | Looks at the player, with all eyes or only this one |
 | `PupilWide=70`, `PupilSmall=100` | The size of the pupil |
 | `Spin=48` | Turns all the time, in degrees per second |
+| `Bursts=2.6` | The swinging comes and goes: a few times, and then a rest, together 2.6 seconds. For waving and laughing |
+| `Quick` | All parts start at once and without a run-up. For a fright, and for a mood that a game counts the seconds of |
+| `Still` | Holds its breath and only looks at the player. For a photo |
 
-`SpacecraftView` knows the stories `Alone`, `Welcome`, `Stay`, `Meet`, `Act` and `Hide`. A mistake in the file gives an error that names the word it stumbles over.
+What nobody has to write down, because everybody does it (`CharacterView`, `CharacterJoint`):
+
+- **No two parts start together.** The eyes go first, the neck .05 s later, and then every part a bit after the one it hangs on.
+- **A large turn has a run-up:** first a bit the other way, 3 to 5 degrees.
+- **It breathes,** half a degree in its neck and one in its arms. Its eyes make up for that, so they stay on the player.
+- **It talks with its body.** It nods .12 s before a loud word, at most 4 degrees, and its lamp goes along. That follows the recording: see [the voices](Stories.md).
+- **It listens.** When Wubbo or somebody else talks it looks at them for 1 to 2 seconds, then back at the player, and blinks in between.
+- **It notices** when the player looks at it again after 7 seconds: wide pupils, head up.
+
+`SpacecraftView` knows the stories `Alone`, `Welcome`, `Stay`, `Meet`, `Act` and `Hide`. `Stay` can also have more versions, and they take turns. A mistake in the file gives an error that names the word it stumbles over.
 
 ## Curiosity
 
@@ -136,6 +176,8 @@ Good to know:
 
 - The import makes the model twice as big, so that it has the size of the real rover.
 - Its wheels stand on the bumps of that one spot, with the angles saved in `MarsSurface.prefab`. When it moves to another place, the wheels, the bogies and the drill have to be fitted again.
+- **It faces the stones and the player.** At every stop along the river its nose points at the stones, and the player stands 24 degrees beside that, so they see its face, its badge and its arm. Until 28 December 2026 it stood with its back to them. The heaps of sand around its wheels belong to this place and this direction: who turns it, makes the ground again with `build_ground.py`.
+- Its mast can turn 165 degrees, like the real one, so it can also follow a player who walks around it.
 - The moods `Sleep` and `Stone` from `poses.txt` are not used yet, and it makes no sound.
 
 ### Numbers
@@ -166,6 +208,8 @@ Always on its way to somewhere else, and always back again: it flew past Mercury
 | Dish | Points and nods | The antenna for Earth |
 
 Changed on purpose: the parasol stands on a stick above its head, the telescopes are much bigger, and they turn apart. On the real one they moved together.
+
+**Its game is [Light in the dark](../Trips/Mercury/README.md).** The player shines sunlight into the crater, and Mariner takes a photo of what they find. It looks where the light goes: any game can ask that of a character with `SpacecraftView.LookAt`. The cord with the photos hangs from its body and not from its wings, because those move, and then a photo hung in front of its eyes.
 
 ## Venera 13
 
@@ -198,6 +242,8 @@ The first of all of them. It does not know what a visitor is. The lid goes up a 
 | Four antennas | Are its ears and arms | The antennas that sent the beep |
 | Two lamps | Are its eyes | Made up |
 
+**Its story is [the launch](../Trips/Earth/launch.md).** Inside the nose of the rocket its antennas lie flat along its body, in the mood `Fold`. When it is free they spring open.
+
 Changed on purpose: the real one had no camera, no lamps to look with, and never opened. **Tell the player that**, for example: "I could not see anything. I could only say beep."
 
 ## Juno
@@ -214,6 +260,8 @@ Named after the goddess who could look through the clouds of Jupiter. It turns s
 | Skirt | Goes up when it dances, and closes around it in danger | Three wings with solar cells |
 | Three passengers | Ride along | Small figures of Jupiter, Juno and Galileo |
 
+**Its game is [Hold still!](../Trips/Jupiter/README.md)** It takes a photo of the player and Wubbo, strip by strip, while it turns around. For that it has a mood of its own, `Photo`: looking straight ahead, or the photo would be crooked.
+
 Changed on purpose: the vault sits on a neck, the camera is much bigger and in the vault, each wing has three panels, and the figures stand outside.
 
 ## Cassini and Huygens
@@ -228,6 +276,8 @@ Goes first through the rings, with its dish in front, and looks over the edge. L
 | Two eyes | Look over the shield, or hide behind it | One wide camera and one that sees far |
 | Golden coat | Shines | Blankets of thin plastic against heat, cold and small stones. It is not gold |
 | Huygens | Peeps, jumps, hides | The lander that went to the moon Titan |
+
+**Their game is [Ring rain](../Trips/Saturn/README.md).** Ice falls out of the rings, and Cassini is the roof of an umbrella that the player holds. For that it has three moods of its own. On the pole its back is to the player: `Umbrella` keeps its head low, so you can see past it, and lets Huygens look back at you. `UmbrellaHit` is when ice falls in its dish, and `Bow` is when it forgets that the dish is full of snow.
 
 Changed on purpose: the cameras sit on a neck that slides, and Huygens has an eye and never leaves. In real life it landed on Titan in January 2005. A good question for the player: "Where is Huygens now?"
 
@@ -244,6 +294,10 @@ The only one that was ever at Uranus and at Neptune, so the player meets it twic
 | Dish | Stands behind its head and turns to a sound | The antenna for Earth |
 | Golden record | On its chest | The record with greetings in 55 languages |
 | Tail | Hangs down | Three nuclear batteries |
+
+**Its game at Uranus is [Turn along](../Trips/Uranus/README.md).** You point at a moon, and Voyager turns along with its whole body to take a photo. For that it has one mood of its own: `Photo` keeps its head still and looks through the camera.
+
+**Its game at Neptune is [Can you hear me?](../Trips/Neptune/README.md).** It flies far away and looks the other way, and you call it with a ship's horn. Later its golden record comes off its chest, and you lay your hand on the back. So the record is a real thing there, with a holder of three hooks, and not a part of the paint any more.
 
 Changed on purpose: the head is bigger and on the middle of the body, and the record is in front. The horn is not an ear. It is a bit deaf because one of its two receivers is broken.
 

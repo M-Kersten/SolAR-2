@@ -2,7 +2,7 @@
 
 What the [characters](README.md) and Wubbo, the travel guide, tell the player, how they sound, and how one story leads to the next.
 
-**The whole story is in the game since 25 December 2026:** all eight planets and the way home. What is different from this page is under [In the game now](#in-the-game-now). How a player keeps the overview is in [One question, eight stops](../Story/README.md). Everybody has a chosen voice and every line is recorded, except the one real word of Sputnik at the very end. Start with [the whole trip](Voices/listen/whole-trip.mp3), 11 minutes.
+**The whole story is in the game since 25 December 2026:** all eight planets and the way home. What is different from this page is under [In the game now](#in-the-game-now). How a player keeps the overview is in [One question, eight stops](../Story/README.md). Everybody has a chosen voice, and every line is recorded except [the newest 33](#how-they-are-made) and the one real word of Sputnik at the very end. Start with [the whole trip](Voices/listen/whole-trip.mp3), 11 minutes.
 
 ## The story in short
 
@@ -112,6 +112,12 @@ Every effect is something that robot really has:
 | `listen/wubbo-….mp3` | The same story, one file per stop. Also his name, and his two short ones on Earth |
 | `listen/cast.mp3` | Wubbo, Curiosity, Venera, Mariner, Juno, Cassini, Huygens, Voyager: one line each |
 | `listen/venus-game.mp3`, `venus-mercury.mp3` | What Wubbo and Venera say in the suitcase game. Made on 25 December 2026 |
+| `listen/mercury-game.mp3`, `jupiter-game.mp3`, `saturn-game.mp3`, `uranus-game.mp3`, `birth.mp3`, `way-home.mp3` | What everybody says in those four games, when the planets are born, and at the end. Made on 26 December 2026 |
+| `listen/wubbo-mercury-places.mp3` | What Wubbo says at the five places in the distance on Mercury. Made on 29 December 2026 |
+| `listen/wubbo-jupiter-places.mp3`, `lesson-jupiter.mp3` | What Wubbo says at the six places around Jupiter, and in its lesson. Made on 29 December 2026 |
+| `listen/wubbo-saturn-places.mp3`, `lesson-saturn.mp3` | What Wubbo says at the five places around Saturn, and in its lesson. Made on 30 December 2026, and the surfing on 31 December |
+| `listen/wubbo-uranus-places.mp3`, `lesson-uranus.mp3` | What Wubbo says at the five places around Uranus, and in its lesson. Made on 30 December 2026 |
+| `listen/wubbo-neptune-places.mp3`, `lesson-neptune.mp3` | What Wubbo says in the thunderstorm and at the five places around Neptune, and in its lesson. Made on 30 December 2026 |
 | `listen/wubbo-space.mp3` | Wubbo names the next planet, seven times |
 | `listen/wubbo-help.mp3`, `wubbo-visit.mp3`, `wubbo-later.mp3`, `wubbo-chat.mp3`, `wubbo-earth-places.mp3`, `wubbo-listen.mp3`, `wubbo-mars.mp3`, `wubbo-river.mp3`, `curiosity-river.mp3`, `wubbo-venus-places.mp3`, `wubbo-far-places.mp3` | The 239 lines that were only text in the game until 25 December 2026 |
 | `listen/how-robotic.mp3` | Curiosity and then Venera, four times each: as recorded, less robotic (0.55), as chosen (0.8), more robotic (1) |
@@ -136,9 +142,17 @@ python3 Docs/Characters/Voices/build_voices.py words
 python3 Docs/Characters/Voices/to_unity.py do
 ```
 
-The first records only lines that are new or changed, and costs credits. The second is free and takes about half a minute. The third lets ElevenLabs write down what it hears, and tells where that is not the line; it costs a few credits. The fourth puts every voice in the game, at the line with the same words, and tells which lines have no voice. It is free, and without `do` it only tells what it would change. Three lines are cut from longer ones, so nobody had to record them: run `cut_voices.py` when one of those recordings changes.
+The first records only lines that are new or changed, and costs credits. The second is free and takes about half a minute. The third lets ElevenLabs write down what it hears, and tells where that is not the line; it costs a few credits. The fourth puts every voice in the game, at the line with the same words, and tells which lines have no voice. It skips a line that is not recorded yet. It is free, and without `do` it only tells what it would change. Seven lines are cut from longer ones, so nobody had to record them: run `cut_voices.py` when one of those recordings changes.
 
-**Every line in the game has a voice since 25 December 2026:** all 407, asked for by the user. The last 239 are the help, the games, the places, the chats and Curiosity's part of the river game. 36 of them say the name of a planet: Unity chooses the right one (`PlanetVoices` of a `DialogItem`). When a line says something else than what is written, like "seventy" for 70, `written` in `lines.json` has both. Everybody is 0.8 robotic, which the user chose by ear. Another number after `effects` makes everybody less or more robotic.
+After that, measure how loud they are, or the new ones talk without moving their eyes:
+
+```bash
+python3 Docs/Characters/Voices/bake_loudness.py
+```
+
+That makes `Assets/Resources/VoiceLoudness.bytes` (20 values per second, 55 KB for 534 voices). The game can't look into a compressed sound. The eyes of Wubbo, the lamps of the others and all nods follow it.
+
+**Every line that was in the game on 25 December 2026 has a voice,** asked for by the user. On 26 December 76 were added, also asked for: the games of Mercury, Jupiter, Saturn and Uranus, the birth of the planets, the way home, and five helping sentences that changed. On 27 December the 18 lines of the game at Neptune and the 15 of the launch of Sputnik followed, asked for as well. On 28 December Wubbo got three more, to explain how the planets are born. That makes 512. The last 239 of 25 December are the help, the games, the places, the chats and Curiosity's part of the river game. 36 of them say the name of a planet: Unity chooses the right one (`PlanetVoices` of a `DialogItem`). When a line says something else than what is written, like "seventy" for 70, `written` in `lines.json` has both. Everybody is 0.8 robotic, which the user chose by ear. Another number after `effects` makes everybody less or more robotic.
 
 **Watch out:**
 
@@ -179,7 +193,7 @@ In `lines.json` every voice can have its own `model`. A voice that talks too fas
 - **Venera changed from Alexey to Stanislav,** chosen by the user on 24 December 2026, with the same story in both voices to compare. Alexey speaks almost on one tone (3.2), whatever the mood or setting. Stanislav talks fast, so he has a `pace` of 0.9. `shortlist/Venera-story.mp3` has both, Stanislav still without the slower pace. The lines of Alexey are in `shortlist/venera-alexey/`.
 - **Cassini is calm.** She got a livelier setting, which helped a little (5 to 6.3). Her sad lines may be calm.
 - **Huygens speaks a little slower** (`pace` 0.9), because the words went by too fast.
-- **For the Americans a mood is a tag in `lines.json`,** such as `[happy, proud]`. A sad tag makes a line flat, so quiet lines have a tag such as `[slow, sighing]`.
+- **For the Americans a mood is a tag in `lines.json`,** such as `[happy, proud]`. A sad tag makes a line flat, so quiet lines have a tag such as `[slow, sighing]`. A tag to whisper makes it flat too.
 - **The recordings of the Russian voices have a rumble** that you hardly hear, the most with Alexey. It can hide the melody from the robot effect. The script takes it away (`clean`).
 - **Cassini and Huygens say two lines together** (`Both` in `lines.json`). Huygens is softer there, or you cannot follow it. The game has to play two sounds at once for this.
 
@@ -187,6 +201,9 @@ In `lines.json` every voice can have its own `model`. A voice that talks too fas
 
 - **All his 47 lines are recorded.** On Uranus he has lines for a player who points at something, but no answers yet to what they point at.
 - **Every line should go up and down by at least 7.5 semitones.** Four calm lines are just below that, also after more takes: 6.8 to 7.4. `python3 build_voices.py check` measures this for free. A line that says FLAT gets another number at the end of its row in `lines.json`: that gives another take.
+- **A cry in the sentence before it makes an English line lively.** With "Wow! He could not believe his eyes! He jumped high in the air and cried out, thrilled:" half of the lines reached 7.7 or more. With "his voice jumping with excitement" that was 6.2. For a slide of a lesson: "She asked how it ended. He shouted with excitement, his voice jumping up and down:". Found on 30 December 2026, at Saturn.
+- **In Dutch, `[cheering]` adds a cheer that nobody wrote,** such as "Jeej!". `[overjoyed, proud]` doesn't. When there is a silence after it, you can cut the cheer off, and that is free.
+- **Speech-to-text sometimes skips a number.** Before you pay for another take, let it listen again and look at the time of every word: a gap means that Wubbo did say it.
 - **His robot effect gives back the highs and lows** that it takes away (`sing` in `build_voices.py`).
 - **At a question his voice goes up.** Check that by ear.
 
@@ -220,7 +237,7 @@ Each step comes from the robot they meet there.
 | Jupiter | Is a little scared of the dark, and says so | The whole world said hi to Juno together | Hold his hand | Close to you |
 | Saturn | Asks what he worries about | Cassini let go of Huygens | | Close to you |
 | Uranus | Lets the player be the guide | Nobody made a poster of it | Show him around | Behind you |
-| Neptune | Gets his answer: far away is not gone | Voyager was silent for two weeks, and came back | | Beside you |
+| Neptune | Gets his answer: far away is not gone | Voyager was silent for two weeks, and came back | Put your hand next to his, in gold | Beside you |
 | Earth again | Is a real guide now | Everybody | Ring the bell for a new trip | Beside you |
 
 ### What he says
@@ -231,7 +248,14 @@ The faces are the ones he already has in the game.
 
 | Moment | Wubbo says | Face |
 |---|---|---|
-| After "Hi, I'm Wubbo, your travel guide!" | I know the way to every planet. Really! | Wink |
+| After "Hi, I'm Wubbo, your travel guide!" | Welcome to Wubbo's Tours, little astronaut! | Happy |
+| | There are eight planets to see. And we get out, too! | Happy |
+| | I know the way to every planet. Really! | Wink |
+| | At every stop you get a stamp in your passport. | Happy |
+| | Look around! Point at something, and I'll tell you more. | Happy |
+| When the player points at something | Eight lines, see [the kiosk](../UI/kiosk/README.md#the-travel-agency-around-it) | |
+| When the player rings again | Ring it again! I never get tired of that sound. | Happy |
+| On a later visit | There you are again, little astronaut! Shall we go on? | Happy |
 | When they leave for Mars | Ready? I am. I think. | Thinking |
 
 **Mars: the secret.** After Curiosity's story about its birthday, on the way back to base camp.
@@ -350,11 +374,30 @@ His last line answers his first one.
 | Wubbo | It says: hello, I was the first one up here. | |
 | Sputnik | Beep beep! | Beep |
 | Wubbo | That was in 1957. It is as big as a beach ball. | |
+| | *Here comes [the launch](#the-launch), and the rest is told in space* | |
 | Sputnik | Beep... beep... | Sad |
 | Wubbo | After 22 days its batteries were empty. Silence. | |
 | Sputnik | Beep? | Curious |
 | Wubbo | It asks: "Did anybody come after me?" | |
 | Wubbo | Let's ask on Mars. Somebody there writes beeps! | |
+
+### The launch
+
+In the game since 26 December 2026: [the launch of Sputnik](../Trips/Earth/launch.md). Wubbo says everything. These lines have a voice since 27 December 2026.
+
+| Moment | Wubbo says |
+|---|---|
+| In the meadow | How does a beach ball get into space? Come along! |
+| The clock turns back | Back to the night it left: 4 October 1957! |
+| The rocket on the steppe | Sputnik sits in the top. Nearly all the rest is fuel! |
+| The box | You may launch it! First turn the key. |
+| The key is turned | All lamps are on. Now the big button! |
+| Counting down | Five! Four! Three! Two! One! |
+| The rocket leans | One engine was late, so it leaned. Phew! |
+| The cross in the sky | Four parts are empty. They fall off! |
+| It is a star now | Five minutes later it was in space. |
+| Sputnik is free | All that fire, for one small ball. |
+| Who wants to see it again | Once more? Back we go! |
 
 **Short ones**
 
@@ -444,12 +487,31 @@ His last line answers his first one.
 | To the next | Juno used my trick with Earth, to get to Jupiter. | Sail |
 | To the next | It's a long way out. Say hi from me! | Hello |
 
-**Short ones**
+**In the game [Light in the dark](../Trips/Mercury/README.md)**, since 26 December 2026. It comes right after the flake of paint. The first and the eleventh sentence were short stories before. [Hear the whole game](Voices/listen/mercury-game.mp3).
 
-| Name | Says | Mood |
-|---|---|---|
-| The same side | Three visits, and every time the same side was lit! | Both |
-| The parasol | It's 430 degrees in the Sun. At night, minus 180! | Hot |
+| Moment | Who | Says | Mood |
+|---|---|---|---|
+| Before the game | Mariner | Three visits, and every time the same side was lit! | Both |
+| | Mariner | So I never saw what's in that dark hole. | Curious |
+| Wubbo takes out his mirror | Wubbo | The Sun can't get in there. Shall we help it? | |
+| | Wubbo | Take my mirror. I always use it for my hair! | |
+| | Wubbo | You caught some sunlight! Shine it into the dark. | |
+| The flake | Mariner | That's no star. That's my own flake of paint! | Surprised |
+| The rock | Mariner | A rock rolled down here. Look at its track! | Curious |
+| | Wubbo | There's no wind here, so that track just stays. | |
+| The ice | Mariner | White? That's ice! Here, so close to the Sun! | Surprised |
+| | Mariner | The Sun never gets in there. So it's always ice cold. | Curious |
+| | Mariner | It's 430 degrees in the Sun. At night, minus 180! | Hot |
+| Light on the ice | Wubbo | It turns to steam! Quick, shine somewhere else! | |
+| | Wubbo | Phew! In the dark it freezes again. | |
+| Light on Mariner | Mariner | Hey, that's hot! Good thing I brought a parasol! | Hot |
+| Light where it is light | Wubbo | The Sun already shines there. Try the dark part! | |
+| Nothing found for a while | Wubbo | Something twinkles down there. Shine on it! | |
+| After the game | Mariner | Three photos! Now I know what was in the dark. | Happy |
+| | Mariner | BepiColombo flies here now. I'll show it your photos! | Hello |
+| | Wubbo | Can I have my mirror back? My hair is a mess! | |
+
+**At the five places in the distance on Mercury**, since 29 December 2026, Wubbo has 33 lines: [what you do there](../Trips/Mercury/README.md). They have a voice in both languages since the same day. [Hear them](Voices/listen/wubbo-mercury-places.mp3).
 
 ## 5. Jupiter: Juno
 
@@ -463,6 +525,28 @@ His last line answers his first one.
 | Juno | They all sent the same beeps, very slowly: H, I. | Look |
 | Juno | And I picked it up! Nobody had done that before. | Surprised |
 | Juno | Imagine that. The whole world, saying one little word. | Happy |
+
+**In the game [Hold still!](../Trips/Jupiter/README.md)**, since 26 December 2026. It comes right after "one little word". [Hear the whole game](Voices/listen/jupiter-game.mp3).
+
+| Moment | Who | Says | Mood |
+|---|---|---|---|
+| The question | Wubbo | Juno, will you take a photo of us? | |
+| | Wubbo | I've never had a real holiday photo! | |
+| | Juno | Sure! I turn around, and take it strip by strip. | Happy |
+| | Juno | My light comes past you once. Hold still! | Happy |
+| He jumped at the thunder | Wubbo | Is that me? I look like chewing gum! | |
+| | Juno | You moved! Every strip is another moment. | Happy |
+| His hand | Wubbo | That was the thunder. Will you hold my hand? | |
+| Nobody took it | Wubbo | I'll try it with my eyes closed. | |
+| | Juno | Here I come. Nobody move! | Happy |
+| The player let go | Wubbo | Oops, I jumped again. Once more! | |
+| The player moved | Juno | This time you moved! Once more? | |
+| Hand in hand | Wubbo | Look! That's you, and that's me. At Jupiter! | |
+| | Wubbo | My first real holiday photo! | |
+| The last one | Juno | One more? Now wave to everybody at home! | Hello |
+| | Wubbo | Ha! How many arms do we have? | |
+| | Juno | I'll radio them home. That takes 45 minutes! | Hello |
+| Pointing at Juno later | Juno | Another photo? Here comes my light! | Happy |
 
 | Moment | Juno says | Mood |
 |---|---|---|
@@ -480,6 +564,8 @@ His last line answers his first one.
 | The broken eye | It took a while, but I could see again. Just in time! | Look |
 | The name | Jupiter hid behind clouds. Juno, the goddess, looked right through them. | Look |
 
+**At the six places around Jupiter**, since 29 December 2026, Wubbo has 27 lines: [what he says there](../Trips/Jupiter/places.md#what-wubbo-says). They have a voice in both languages since the same day, and so has the lesson about Jupiter. [Hear the places](Voices/listen/wubbo-jupiter-places.mp3), or [the lesson](Voices/listen/lesson-jupiter.mp3).
+
 ## 6. Saturn: Cassini and Huygens
 
 **The jump.** They tell it together, and Huygens can't wait.
@@ -494,6 +580,32 @@ His last line answers his first one.
 | Huygens | Then my parachute opened. And I landed between round pebbles! | Surprised |
 | Cassini | I listened until I could not hear you any more. | Sad |
 | Huygens | The real me is still there. Here I ride along! | Happy |
+
+**In the game [Ring rain](../Trips/Saturn/README.md)**, since 26 December 2026. It comes right after the jump.
+
+| Moment | Who | Says | Mood |
+|---|---|---|---|
+| It starts | Huygens | Uh-oh. It's starting to rain! | Surprised |
+| | Wubbo | Rain? In space? | |
+| | Cassini | Ice, from the rings! Quick, I'll be your umbrella! | Shield |
+| The handle | Wubbo | I have a handle for that! Take it! | |
+| Nobody took it | Cassini | Never mind, I can do it by myself. Watch! | Shield |
+| Cassini is the roof | Cassini | Perfetto! Point me at the ice, and we stay dry! | Umbrella |
+| | Huygens | Hear that? The ice sings on the dish! | Umbrella |
+| It rains on Wubbo | Wubbo | Brrr! Point the umbrella at the ice, over there! | |
+| The large pieces | Cassini | Watch out, big ones! Point me at them! | Umbrella |
+| The first one is in the dish | Huygens | Got it! What a keeper! | Umbrella |
+| One falls on Wubbo | Wubbo | Brrr! Snow on my head! | |
+| Another one | Wubbo | I'm turning into a snowman! | |
+| As big as a house | Huygens | Oh no. That one is as big as a house! | Umbrella |
+| | Cassini | Too big for my umbrella. But it will miss us! | Umbrella |
+| It is over | Wubbo | Not one flake on me! | |
+| It is over, and he is white | Wubbo | Brrr. But what an umbrella! | |
+| Cassini bows, and its dish was full of snow | Cassini | Oops! Scusi, Wubbo! | Surprised |
+| After the game | Huygens | A swimming pool full falls out every half hour! | Happy |
+| | Cassini | In 100 million years the rings may be gone. | Together |
+| | Wubbo | Then we're just in time to see them. | |
+| Pointing at Cassini later | Cassini | More ice is coming! Will you hold me again? | Happy |
 
 | Moment | Who | Says | Mood |
 |---|---|---|---|
@@ -512,6 +624,8 @@ His last line answers his first one.
 | The last dive | Cassini: Its moons may have life. I didn't want to bother it. | Curious |
 | Two microphones | Huygens: I had a microphone too, just like Venera! | Happy |
 
+**At the five places around Saturn**, since 29 December 2026, Wubbo has 31 lines: [what he says there](../Trips/Saturn/places.md#what-wubbo-says). They have a voice in both languages since 30 December, and so has the lesson about Saturn. The eight lines about surfing on the rings and one slide are from 31 December. [Hear the places](Voices/listen/wubbo-saturn-places.mp3), or [the lesson](Voices/listen/lesson-saturn.mp3).
+
 ## 7. Uranus: Voyager 2
 
 **The photo in the dark.** It has not heard the player come in.
@@ -524,6 +638,27 @@ His last line answers his first one.
 | Voyager | So I turned along with it. All of me, very slowly. | Story |
 | Voyager | That's how you take a picture here. With your whole body. | Happy |
 | Voyager | Nobody was here before me. And nobody has come since. | Home |
+
+**In the game [Turn along](../Trips/Uranus/README.md)**, since 26 December 2026. It is in the middle of the story above: the game begins after "every photo would be blurred", and its last part is behind the planet. The lines with a star are new. [Hear the whole game](Voices/listen/uranus-game.mp3).
+
+| Moment | Who | Says | Mood |
+|---|---|---|---|
+| The first photo has a stripe | Wubbo | Is that a moon? It looks like a noodle. * | |
+| | Voyager | So I turned along with it. All of me, very slowly. | Story |
+| The moon waits | Voyager | Point at the moon. I'll turn wherever you point. * | Hello |
+| While you follow | Wubbo | I'm holding my breath. I don't even have any! * | |
+| You pointed somewhere else | Voyager | A bit blurred. It comes round once more. * | Pardon |
+| The photo is good | Voyager | That's Miranda. As if somebody glued it together. * | Happy |
+| | Voyager | That's how you take a picture here. With your whole body. | Happy |
+| To the dark side | Voyager | One more. The most beautiful one is behind Uranus. * | Hello |
+| It is dark | Wubbo | Where did the Sun go? * | |
+| | Voyager | It's behind Uranus now. Only here the dust lights up. * | Story |
+| | Voyager | Follow that little moon, Cordelia. All the way round. * | Happy |
+| All rings are lit | Voyager | This one took me 96 seconds. * | Story |
+| | Voyager | Nobody was here before me. And nobody has come since. | Home |
+| | Wubbo | Then we are number two and number three! | |
+| He unrolls a poster | Wubbo | And now I have a poster of Uranus. You made it! * | |
+| Pointing at Voyager later | Voyager | Once more? Point at the moon! * | Happy |
 
 | Moment | Voyager says | Mood |
 |---|---|---|
@@ -539,6 +674,8 @@ His last line answers his first one.
 | Lying down | Uranus lies on its side. Perhaps something big knocked it over. | Story |
 | A short visit | Cassini stayed at Saturn for 13 years. I only flew past. | Happy |
 
+**At the five places around Uranus**, since 29 December 2026, Wubbo has 36 lines: [what he says there](../Trips/Uranus/places.md#what-wubbo-says). They have a voice in both languages since 30 December 2026, and so has the lesson about Uranus. [Hear the places](Voices/listen/wubbo-uranus-places.mp3), or [the lesson](Voices/listen/lesson-uranus.mp3).
+
 ## 8. Neptune: Voyager 2
 
 **The shout.** Behind it is only the dark.
@@ -552,6 +689,32 @@ His last line answers his first one.
 | Voyager | So a big dish in Australia shouted, as loud as it could. | Pardon |
 | Voyager | That shout took more than 18 hours to reach me. | Story |
 | Voyager | And I turned back. G'day, Earth! I'm still here. | Happy |
+
+**In the game [Can you hear me?](../Trips/Neptune/README.md)**, since 26 December 2026. Voyager plays the shout with the player, so the game begins after "more than 18 hours", and "I turned back" is its end. After the greeting for Sputnik it asks for the player's hand. The lines with a star are new. They have a voice since 27 December 2026.
+
+| Moment | Who | Says | Mood |
+|---|---|---|---|
+| It wants to do it again | Voyager | You be the dish! I'll look away, and you call me. * | Hello |
+| | Voyager | I hear only one note. When I light up, you have it. * | Curious |
+| It is far away | Wubbo | Voyager! Hello! * | |
+| Nothing happens | Wubbo | Too soft. The dish had radio, but we have the wind! * | |
+| The horn is on the rail | Wubbo | Point at the handle and slide it up and down. * | |
+| The first light | Wubbo | It lights up! Hold still! * | |
+| It hears the first note | Voyager | Pardon? Was that the wind? * | Pardon |
+| It comes closer | Wubbo | Voyager got a bit colder. That changes the note! * | |
+| It hears the second one | Voyager | Is somebody there? Speak up! * | Pardon |
+| | Wubbo | One more note, and then all three at once! * | |
+| Your note is too low | Wubbo | That was for whales. Higher! * | |
+| Your note is too high | Wubbo | That was for mosquitoes. Lower! * | |
+| After the big shout | Voyager | And I turned back. G'day, Earth! I'm still here. | Happy |
+| | Voyager | Twice a week they look for my note. Just like you! * | Story |
+| After the greeting | Voyager | You take my greeting home. May I take your hand along? * | Curious |
+| The back of the record | Voyager | Put it on the back. There is still room. * | Curious |
+| Your hand is in the gold | Wubbo | Me too? Really? * | |
+| His hand too | Voyager | Now you both come along. For a billion years! * | Happy |
+| Pointing at Voyager later | Voyager | Once more? I'm looking away! * | Hello |
+
+**In the thunderstorm and at the five scary places around Neptune**, since 30 December 2026, Wubbo has 56 lines: [what he says there](../Trips/Neptune/places.md#what-wubbo-says). It is the end of his own story about being afraid: "I was scared, and I went anyway. That's courage!" They have a voice in both languages since the same day, and so has the lesson about Neptune. [Hear the places](Voices/listen/wubbo-neptune-places.mp3), or [the lesson](Voices/listen/lesson-neptune.mp3).
 
 | Moment | Voyager says | Mood |
 |---|---|---|
@@ -571,6 +734,8 @@ His last line answers his first one.
 
 The kiosk hands out a last ticket: home. Sputnik is waiting, with its lid almost shut.
 
+Since 26 December 2026 everybody gets a place in the night sky while they answer: [The way home](../Trips/Home/README.md).
+
 | Who | Says | Mood |
 |---|---|---|
 | Wubbo | We asked everybody. Listen. | |
@@ -582,10 +747,16 @@ The kiosk hands out a last ticket: home. Sputnik is waiting, with its lid almost
 | Voyager | I came after you, and I'm still going. | Surprised |
 | Sputnik | ... | Peep |
 | Sputnik | Privet! | Hello |
+| Wubbo | There is still one place up there. Point at it! * | Curious |
+| Wubbo | That's you! Wave, and they all wave back. * | Hello |
+| Wubbo | Eight planets. And only this one has you on it. | Happy |
+| Wubbo | Wubbo Ockels told children: you are astronauts too. | Curious |
+| Wubbo | Astronauts of spaceship Earth. | Happy |
+| Wubbo | Where to now? This time I really know the way. | Happy |
 
-In this table the mood is Sputnik's: it opens a little more with every voice.
+In this table the mood is Sputnik's: it opens a little more with every voice. The two lines with a star are the newest ones. [Hear the way home](Voices/listen/way-home.mp3).
 
-The player knows that word: Venera taught it on the third trip. Wubbo does not translate it. Then the passport opens on its last page, the line from 1957 to now, with the empty space "Who is next?".
+The player knows the word "Privet!": Venera taught it on the third trip. Wubbo does not translate it. Then everybody beeps back, and the passport opens on its first page, where the last line says "Who is next?". After that the player gets the last place in the sky, and stars fall when they wave.
 
 ## Who talks about whom
 
@@ -616,6 +787,7 @@ Everybody also has an answer for Sputnik.
 
 - **The jungle on Venus** is what a famous scientist thought in 1918, and many stories after him. Nobody could see through the clouds.
 - **"Number two and three" at Uranus:** in reality nobody has been there since Voyager 2.
+- **Nobody can add a hand to the golden record.** It has been on its way since 1977. There is a picture of a hand on the real one: an X-ray.
 - **The rock called Ockels** is really between Mars and Jupiter, but far too small and too far away to see.
 
 **Better not to say:**
@@ -639,11 +811,11 @@ Everybody also has an answer for Sputnik.
 | Pointing at Mariner again | One short story every time: sailing on sunlight, the clouds of Venus (only after Venus), Mercury in front of the Sun (only after Mars), the same side, the parasol |
 
 | On the way to Jupiter | Wubbo tells who he is named after, and that a rock called Ockels flies around here |
-| On Jupiter | "On my poster it was this big." On the night side he is a little scared and asks for the player's hand. You stand there hand in hand, and then Juno tells about the slowest hello |
+| On Jupiter | "On my poster it was this big." On the night side he is a little scared and asks for the player's hand. You stand there hand in hand, and then Juno tells about the slowest hello. After that it takes a photo of the two of you, and he gets his first real holiday photo |
 | On Saturn | Cassini and Huygens tell about the jump together. Wubbo asks what happens to you two after the trip, and Huygens answers |
-| On Uranus | Wubbo has no poster, so the player is the guide. Voyager tells about the photo in the dark |
-| On Neptune | "Dark again. But I'm not scared any more." Voyager tells about the shout, and gives a greeting for Sputnik |
-| The way home | Wubbo names Earth. In the meadow the old radio starts by itself, Sputnik comes down and hears all the answers from the radio. Then it says "Privet!" |
+| On Uranus | Wubbo has no poster, so the player is the guide. Voyager tells about the photo in the dark, and you make two of them together. At the end he has a poster, with your photo on it |
+| On Neptune | "Dark again. But I'm not scared any more." Voyager tells about the shout, and you play it together with a ship's horn. It gives a greeting for Sputnik, and takes the line around your hand along on its golden record |
+| The way home | Wubbo names Earth. In the meadow the old radio starts by itself and Sputnik comes down. It becomes night, and everybody answers from their own place among the stars. Then Sputnik says "Privet!", and the player gets a place too. After that, [one page](../Trips/Home/README.md#the-page-after-it) explains the next trip |
 | Pointing at them again | One short story every time, as on Mercury |
 
 **Different from the story above:**
@@ -656,7 +828,7 @@ Everybody also has an answer for Sputnik.
 
 ### How to put in the next story
 
-Mercury and further have a story and no minigame. A new one works in the same way, without new code:
+A story without a game needs no new code. A game in the middle of a story does: see [Mercury](../Trips/Mercury/README.md#in-the-game).
 
 | Part | Where |
 |---|---|

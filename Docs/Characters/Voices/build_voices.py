@@ -4,8 +4,12 @@
     python3 build_voices.py effects [0-1]    makes the robot voices in robot/ and the scenes in listen/ from raw/ (free). The number is how robotic, .8 when you leave it out
     python3 build_voices.py check            tells which recordings sound flat (free). Give those another "take" in lines.json
     python3 build_voices.py words            lets ElevenLabs write down what it hears, and tells where that is not the line (costs a few credits)
+
+Another language has its own folder with its own lines.json, raw/, robot/ and listen/. Put its code in front:
+    python3 build_voices.py nl speak
 """
 import hashlib
+import io
 import json
 import os
 import re
@@ -24,7 +28,12 @@ RATE, SIZE, HOP, BANDS = 44100, 1024, 256, 32
 # How robotic everybody is: 0 is as recorded. Chosen by ear on 24 December 2026, between .55 and 1
 CHOSEN = .8
 WINDOW = np.hanning(SIZE + 1)[:-1]
-INFO = json.load(open(os.path.join(HERE, "lines.json")))
+# The language of this run, and the folder with its lines and recordings
+if len(sys.argv) > 1 and len(sys.argv[1]) == 2:
+    os.environ["VOICE_LANGUAGE"] = sys.argv.pop(1)  # in the environment, because the helper processes read this file again
+LANGUAGE = os.environ.get("VOICE_LANGUAGE", "en")
+DATA = HERE if LANGUAGE == "en" else os.path.join(HERE, LANGUAGE)
+INFO = json.load(open(os.path.join(DATA, "lines.json")))
 
 # What each robot sounds like. Every effect is something it really has: a thick hull, an old radio, a slow turn.
 #   pitch   semitones up or down, the size of its body   robot  how much of the voice is the buzzing tone
@@ -64,7 +73,7 @@ def all_lines():
 
 def speak(item):
     name, (who, text, *more) = item
-    voice, out = INFO["voices"][who], os.path.join(HERE, "raw", name + ".mp3")
+    voice, out = INFO["voices"][who], os.path.join(DATA, "raw", name + ".mp3")
     if os.path.exists(out):
         return 0
     # Eleven v4 makes foreign accents native, so a voice with a real accent needs "model": "eleven_multilingual_v2" and no tag
@@ -73,7 +82,9 @@ def speak(item):
     tag, before = (mood, "") if mood.startswith("[") else (voice["tag"], mood)
     body = json.dumps(dict(text=f"{tag} {text}".strip(), model_id=voice.get("model", "eleven_v4"), seed=more[1] if len(more) > 1 else 7,
                            voice_settings=dict(stability=voice["stability"], similarity_boost=voice.get("similarity", .75), **({"style": voice["style"]} if "style" in voice else {})),
-                           **({"previous_text": before} if before else {})))
+                           **({"previous_text": before} if before else {}),
+                           # Eleven v2 hears for itself which language it is
+                           **({"language_code": LANGUAGE} if LANGUAGE != "en" and "model" not in voice else {})))
     # The key goes in through stdin, so that it is not in the list of processes
     result = subprocess.run(["curl", "-sS", "-K", "-", "-m", "90", "-X", "POST", "-H", "Content-Type: application/json", "--data-raw", body,
                              "-o", out + ".part", "-w", "%{http_code} %header{character-cost}",
@@ -261,7 +272,7 @@ def save(path, sound):
 
 def save_mp3(name, parts, gap=.45):
     sound = np.concatenate([np.pad(part, (0, int(gap * RATE))) for part in parts])
-    path = os.path.join(HERE, "listen", name + ".wav")
+    path = os.path.join(DATA, "listen", name + ".wav")
     save(path, sound)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-b:a", "160k", path[:-3] + "mp3"], check=True)
     os.remove(path)
@@ -277,13 +288,27 @@ def at_once(first, second):
     return level_out(first + .42 * np.pad(second, (0, len(first) - len(second))))
 
 
+def together(names):
+    """The sound file of a line for the game. With two names: two robots who say the same words at the same time, as one sound."""
+    sounds = [open(os.path.join(DATA, "robot", name + ".wav"), "rb").read() for name in names]
+    if len(sounds) == 1:
+        return sounds[0]
+    result = io.BytesIO()
+    with wave.open(result, "wb") as file:
+        file.setnchannels(1)
+        file.setsampwidth(2)
+        file.setframerate(RATE)
+        file.writeframes((np.clip(at_once(*(np.frombuffer(sound[44:], "<i2") / 32767 for sound in sounds)), -1, 1) * 32767).astype("<i2").tobytes())
+    return result.getvalue()
+
+
 def effects(how_robotic):
     names = all_lines()
     with ProcessPoolExecutor(4) as pool:
-        made = dict(zip(names, pool.map(robot, [who for who, *_ in names.values()], [os.path.join(HERE, "raw", name + ".mp3") for name in names],
+        made = dict(zip(names, pool.map(robot, [who for who, *_ in names.values()], [os.path.join(DATA, "raw", name + ".mp3") for name in names],
                                         [how_robotic] * len(names))))
     for name, sound in made.items():
-        save(os.path.join(HERE, "robot", name + ".wav"), sound)
+        save(os.path.join(DATA, "robot", name + ".wav"), sound)
 
     def play(who, *line):
         if who == "Sputnik":
@@ -314,7 +339,7 @@ def compare():
     parts = []
     for name, (who, text, *_) in all_lines().items():
         if text in ("Oh! A visitor! Do you want to see a rock?", "Privet! That is how we say hi in Russian."):
-            path = os.path.join(HERE, "raw", name + ".mp3")
+            path = os.path.join(DATA, "raw", name + ".mp3")
             parts.append(fade(level_out(load(path, 0))))
             parts += [robot(who, path, amount) for amount in (.55, CHOSEN, 1)]
     save_mp3("how-robotic", parts, .8)
@@ -347,7 +372,7 @@ def up_and_down(sound):
 
 
 def melody_of(name, who):
-    return up_and_down(level_out(load(os.path.join(HERE, "raw", name + ".mp3"), 0, INFO["voices"][who].get("pace", 1), ROBOTS[who].get("clean", 0))))
+    return up_and_down(level_out(load(os.path.join(DATA, "raw", name + ".mp3"), 0, INFO["voices"][who].get("pace", 1), ROBOTS[INFO["voices"][who].get("robot", who)].get("clean", 0))))
 
 
 def check(enough=7.5):
@@ -359,13 +384,13 @@ def check(enough=7.5):
 
 # ---- words ----
 
-HEARD = os.path.join(HERE, "raw", "words.json")
+HEARD = os.path.join(DATA, "raw", "words.json")
 
 
 def listen(name):
     """What a machine hears in a recording. That finds words that are missing, wrong or said twice."""
-    result = subprocess.run(["curl", "-sS", "-K", "-", "-m", "90", "--form-string", "model_id=scribe_v2", "--form-string", "language_code=en",
-                             "-F", f"file=@{os.path.join(HERE, 'raw', name + '.mp3')}", "https://api.elevenlabs.io/v1/speech-to-text"],
+    result = subprocess.run(["curl", "-sS", "-K", "-", "-m", "90", "--form-string", "model_id=scribe_v2", "--form-string", f"language_code={LANGUAGE}",
+                             "-F", f"file=@{os.path.join(DATA, 'raw', name + '.mp3')}", "https://api.elevenlabs.io/v1/speech-to-text"],
                             input=f'header = "xi-api-key: {os.environ["ELEVENLABS_API_KEY"]}"', capture_output=True, text=True)
     answer = json.loads(result.stdout or "{}")
     if "text" not in answer:
@@ -383,7 +408,7 @@ def words():
         json.dump(heard, file, indent=1, ensure_ascii=False)
 
     def plain(text):
-        return re.sub(r"[^a-z0-9 ]", "", text.lower().replace("-", " ")).split()
+        return re.sub(r"[^a-zà-ÿ0-9 ]", "", text.lower().replace("-", " ")).split()
 
     for name, (_, text, *_) in lines.items():
         if name in heard and plain(heard[name]) != plain(text):
@@ -393,12 +418,13 @@ def words():
 if __name__ == "__main__":
     job = sys.argv[1] if len(sys.argv) > 1 else ""
     if job == "speak":
-        os.makedirs(os.path.join(HERE, "raw"), exist_ok=True)
+        os.makedirs(os.path.join(DATA, "raw"), exist_ok=True)
         with ThreadPoolExecutor(3) as pool:
             print("credits used:", sum(pool.map(speak, all_lines().items())))
     elif job == "effects":
         effects(float(sys.argv[2]) if len(sys.argv) > 2 else CHOSEN)
-        compare()
+        if LANGUAGE == "en":
+            compare()
     elif job == "check":
         check()
     elif job == "words":

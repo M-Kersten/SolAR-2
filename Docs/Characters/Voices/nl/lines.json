@@ -1,0 +1,3871 @@
+{
+ "voices": {
+  "Wubbo": {
+   "id": "Jn7U4vF8ZkmjZIZRn4Uk",
+   "name": "John",
+   "tag": "",
+   "stability": 0.5,
+   "similarity": 0.8,
+   "pace": 0.95
+  },
+  "Curiosity": {
+   "id": "eBvoGh8YGJn1xokno71w",
+   "name": "Halley",
+   "tag": "",
+   "stability": 0.5,
+   "similarity": 0.8
+  },
+  "Venera": {
+   "id": "ogi2DyUAKJb7CEdqqvlU",
+   "name": "Stanislav",
+   "tag": "",
+   "stability": 0.5,
+   "similarity": 0.8,
+   "pace": 0.95
+  },
+  "Mariner": {
+   "id": "Dnd9VXpAjEGXiRGBf1O6",
+   "name": "Parker",
+   "tag": "",
+   "stability": 0.5,
+   "similarity": 0.8
+  },
+  "Juno": {
+   "id": "DLsHlh26Ugcm6ELvS0qi",
+   "name": "Ms. Walker",
+   "tag": "",
+   "stability": 0.5,
+   "similarity": 0.8
+  },
+  "Cassini": {
+   "id": "NeTWyxKL7qMefrZEowed",
+   "name": "Silvia",
+   "tag": "",
+   "stability": 0.5,
+   "similarity": 0.8
+  },
+  "Huygens": {
+   "id": "7qdUFMklKPaaAVMsBTBt",
+   "name": "Roos",
+   "tag": "",
+   "stability": 0.5,
+   "similarity": 0.8,
+   "pace": 0.95
+  },
+  "Voyager": {
+   "id": "NOpBlnGInO9m6vDvFkFC",
+   "name": "Spuds Oxley",
+   "tag": "",
+   "stability": 0.5,
+   "similarity": 0.8
+  }
+ },
+ "written": {
+  "Spoetnik vertrok in negentienzevenenvijftig. Hij weet alleen wat ze toen dachten.": "Spoetnik vertrok in 1957. Hij weet alleen wat ze toen dachten.",
+  "Pfoe! eenentwintighonderd kilometer per uur. Zelf gemeten!": "Pfoe! 2100 kilometer per uur. Zelf gemeten!",
+  "Voyager twee hoorde hier bliksem. Maar niemand heeft het ooit gezien!": "Voyager 2 hoorde hier bliksem. Maar niemand heeft het ooit gezien!",
+  "Min tweehonderdvijfendertig graden! Leg je warme hand eens op dat ijs.": "Min 235 graden! Leg je warme hand eens op dat ijs.",
+  "Voyager twee zag er minstens vier. Niemand is hier ooit geland!": "Voyager 2 zag er minstens vier. Niemand is hier ooit geland!",
+  "Wil je een dag zien die vierentachtig jaar duurt?": "Wil je een dag zien die 84 jaar duurt?",
+  "Dit is de noordpool. De zon kwam hier op in tweeduizend zeven!": "Dit is de noordpool. De zon kwam hier op in 2007!",
+  "Dat stuurwiel is één jaar hier: vierentachtig bij ons. Draai het terug!": "Dat stuurwiel is één jaar hier: 84 bij ons. Draai het terug!",
+  "Negentienzevenenvijftig! Daar is Spoetnik. Hier was dat pas gistermiddag.": "1957! Daar is Spoetnik. Hier was dat pas gistermiddag.",
+  "In tweeduizend vijftig gaat de zon onder. Hoe oud ben jij dan?": "In 2050 gaat de zon onder. Hoe oud ben jij dan?",
+  "Dat maantje is maar acht kilometer, en het trekt deze hele golf!": "Dat maantje is maar 8 kilometer, en het trekt deze hele golf!",
+  "Alles vliegt hier zestigduizend kilometer per uur. En wij dus ook!": "Alles vliegt hier 60.000 kilometer per uur. En wij dus ook!",
+  "Dat is de echte Huygens! Sinds tweeduizend vijf staat hij hier.": "Dat is de echte Huygens! Sinds 2005 staat hij hier.",
+  "Messenger maakte dat gat, toen zijn brandstof op was.": "MESSENGER maakte dat gat, toen zijn brandstof op was.",
+  "Io heeft zo'n vierhonderd vulkanen. Geen andere wereld spuugt zo veel!": "Io heeft zo'n 400 vulkanen. Geen andere wereld spuugt zo veel!",
+  "Europa Clipper is hier in tweeduizend dertig, en zoekt uit of er leven kan zijn.": "Europa Clipper is hier in 2030, en zoekt uit of er leven kan zijn.",
+  "In negentienvijfennegentig viel hier een sonde in. Die hield het maar een uur vol!": "In 1995 viel hier een sonde in. Die hield het maar een uur vol!",
+  "Het licht is vijfenveertig minuten onderweg. Je ziet dus het verleden!": "Het licht is 45 minuten onderweg. Je ziet dus het verleden!",
+  "In zestienzesenzeventig leek Io te laat. Zo ontdekten ze: licht heeft tijd nodig!": "In 1676 leek Io te laat. Zo ontdekten ze: licht heeft tijd nodig!",
+  "Dat was in negentienzevenenvijftig. Hij is zo groot als een strandbal.": "Dat was in 1957. Hij is zo groot als een strandbal.",
+  "Na tweeëntwintig dagen waren zijn batterijen leeg. Stilte.": "Na 22 dagen waren zijn batterijen leeg. Stilte.",
+  "Hij was de eerste Nederlander in de ruimte, in negentienvijfentachtig.": "Hij was de eerste Nederlander in de ruimte, in 1985.",
+  "Ze bouwden me voor tweeëndertig minuten. Ik hield het twee uur vol!": "Ze bouwden me voor 32 minuten. Ik hield het twee uur vol!",
+  "Ik heb een tweelingzus. Venera veertien landde vier dagen na mij.": "Ik heb een tweelingzus. Venera 14 landde vier dagen na mij.",
+  "Mariner tien vloog over mijn wolken en zag nooit de grond.": "Mariner 10 vloog over mijn wolken en zag nooit de grond.",
+  "In de zon is het vierhonderddertig graden. 's Nachts min honderdtachtig!": "In de zon is het 430 graden. 's Nachts min 180!",
+  "De truc van Mariner? Ja! De aarde gaf me een zwaai, in tweeduizenddertien.": "De truc van Mariner? Ja! De aarde gaf me een zwaai, in 2013.",
+  "Curiosity en ik vertrokken van hetzelfde platform, in tweeduizendelf.": "Curiosity en ik vertrokken van hetzelfde platform, in 2011.",
+  "De winden gaan hier zo'n drieduizend kilometer diep.": "De winden gaan hier zo'n 3.000 kilometer diep.",
+  "Met Kerstmis tweeduizendvier liet ik los.": "Met Kerstmis 2004 liet ik los.",
+  "Maar drieduizend? Hier gaan de winden zo'n negenduizend kilometer diep.": "Maar 3.000? Hier gaan de winden zo'n 9.000 kilometer diep.",
+  "Voyager twee vloog hier langs. Toen kwam zijn nek vast te zitten.": "Voyager 2 vloog hier langs. Toen kwam zijn nek vast te zitten.",
+  "Cassini bleef dertien jaar bij Saturnus. Ik vloog er alleen langs.": "Cassini bleef 13 jaar bij Saturnus. Ik vloog er alleen langs.",
+  "In tweeduizenddrieëntwintig kreeg ik van thuis een verkeerde opdracht.": "In 2023 kreeg ik van thuis een verkeerde opdracht.",
+  "Die schreeuw was meer dan achttien uur naar mij onderweg.": "Die schreeuw was meer dan 18 uur naar mij onderweg.",
+  "Ik heb groeten bij me in vijfenvijftig talen. Deze is voor Spoetnik.": "Ik heb groeten bij me in 55 talen. Deze is voor Spoetnik.",
+  "Ga nu naar huis. Daar wacht iemand al sinds negentienzevenenvijftig.": "Ga nu naar huis. Daar wacht iemand al sinds 1957.",
+  "Dit is Venera dertien. Die komt uit de Sovjet-Unie.": "Dit is Venera 13. Die komt uit de Sovjet-Unie.",
+  "Oef! De lucht duwt hier negenentachtig keer zo hard als op aarde.": "Oef! De lucht duwt hier 89 keer zo hard als op aarde.",
+  "Dat zijn er tweeëndertig! Meer verwachtte niemand.": "Dat zijn er 32! Meer verwachtte niemand.",
+  "Twee uur en zeven minuten! Net als in negentientweeëntachtig.": "Twee uur en zeven minuten! Net als in 1982.",
+  "Mariner tien nam ook een parasol mee naar Mercurius.": "Mariner 10 nam ook een parasol mee naar Mercurius.",
+  "Volgende halte: Mercurius! Daar wacht Mariner tien op ons.": "Volgende halte: Mercurius! Daar wacht Mariner 10 op ons.",
+  "Iemand ontdekte Uranus vanuit zijn tuin, in zeventieneenentachtig!": "Iemand ontdekte Uranus vanuit zijn tuin, in 1781!",
+  "Zullen we naar beneden gaan? Het is avond, in negentienzevenenvijftig.": "Zullen we naar beneden gaan? Het is avond, in 1957.",
+  "Hier beneden is het negentienzevenenvijftig. Ik hoor iemand piepen!": "Hier beneden is het 1957. Ik hoor iemand piepen!",
+  "Voyager een! Dit bericht was een hele dag onderweg.": "Voyager 1! Dit bericht was een hele dag onderweg.",
+  "Deze schotel is zeventig meter breed. Zo hoort hij heel zachte stemmen.": "Deze schotel is 70 meter breed. Zo hoort hij heel zachte stemmen.",
+  "Zesennegentig minuten later. Hoor je hem?": "96 minuten later. Hoor je hem?",
+  "In zesennegentig minuten om de hele aarde!": "In 96 minuten om de hele aarde!",
+  "Curiosity landde in tweeduizendtwaalf op Mars. Ze is zo groot als een auto!": "Curiosity landde in 2012 op Mars. Ze is zo groot als een auto!",
+  "Venera dertien is hard aan het werk. Zullen we langsgaan?": "Venera 13 is hard aan het werk. Zullen we langsgaan?",
+  "Kijk, daar is Venera dertien! Wijs ernaar.": "Kijk, daar is Venera 13! Wijs ernaar.",
+  "Vierenvijftig kilometer hoog, en maar dertig graden! Wijs naar het ballonnetje.": "54 kilometer hoog, en maar 30 graden! Wijs naar het ballonnetje.",
+  "Zie je die witte? De eerste ballon op een andere planeet, in negentienvijfentachtig!": "Zie je die witte? De eerste ballon op een andere planeet, in 1985!",
+  "De echte zijn vijfentwintig kilometer breed! Wie heeft er zoveel stroop?": "De echte zijn 25 kilometer breed! Wie heeft er zoveel stroop?",
+  "Sneeuw, bij driehonderdtachtig graden? Wijs naar de bal, dan gaan we bouwen!": "Sneeuw, bij 380 graden? Wijs naar de bal, dan gaan we bouwen!",
+  "Het is Venera veertien, de tweelingzus! Ze slaapt. Wijs naar haar.": "Het is Venera 14, de tweelingzus! Ze slaapt. Wijs naar haar.",
+  "Ze landde vier dagen na Venera dertien, en werkte zevenenvijftig minuten.": "Ze landde vier dagen na Venera 13, en werkte 57 minuten.",
+  "In negentieneenennegentig veranderde een vulkaan op Venus van vorm. Hij was wakker!": "In 1991 veranderde een vulkaan op Venus van vorm. Hij was wakker!",
+  "Iemand zag dat pas in tweeduizenddrieëntwintig, op oude foto's. Kijk altijd twee keer!": "Iemand zag dat pas in 2023, op oude foto's. Kijk altijd twee keer!",
+  "Mariner tien hangt boven die krater! Zullen we hallo zeggen?": "Mariner 10 hangt boven die krater! Zullen we hallo zeggen?",
+  "Kijk, daar is Mariner tien! Wijs ernaar.": "Kijk, daar is Mariner 10! Wijs ernaar.",
+  "Mariner tien kwam drie keer langs. Hij stuurde op zonlicht!": "Mariner 10 kwam drie keer langs. Hij stuurde op zonlicht!",
+  "Ik zie Voyager twee daar beneden! Zullen we dichterbij vliegen?": "Ik zie Voyager 2 daar beneden! Zullen we dichterbij vliegen?",
+  "Kijk, daar is Voyager twee! Wijs ernaar.": "Kijk, daar is Voyager 2! Wijs ernaar.",
+  "Alleen Voyager twee is hier ooit geweest, in negentienzesentachtig!": "Alleen Voyager 2 is hier ooit geweest, in 1986!",
+  "Daar is Voyager twee, bij een donkere storm! Zullen we gaan?": "Daar is Voyager 2, bij een donkere storm! Zullen we gaan?",
+  "Voyager twee zag hier een storm, zo groot als de aarde!": "Voyager 2 zag hier een storm, zo groot als de aarde!",
+  "Daar is Voyager twee weer! Wijs ernaar.": "Daar is Voyager 2 weer! Wijs ernaar.",
+  "Voyager twee was hier in negentiennegenentachtig. Hij stuurt nog steeds berichten!": "Voyager 2 was hier in 1989. Hij stuurt nog steeds berichten!",
+  "Ik stuur ze per radio naar huis. Dat duurt vijfenveertig minuten!": "Ik stuur ze per radio naar huis. Dat duurt 45 minuten!",
+  "Over honderd miljoen jaar zijn de ringen misschien weg.": "Over 100 miljoen jaar zijn de ringen misschien weg.",
+  "Deze duurde zesennegentig seconden.": "Deze duurde 96 seconden.",
+  "Terug naar de avond dat hij vertrok: vier oktober negentienzevenenvijftig!": "Terug naar de avond dat hij vertrok: 4 oktober 1957!",
+  "Het is morsecode voor J, P, L. Daar hebben ze haar gebouwd.": "Het is morsecode voor J P L. Daar hebben ze haar gebouwd.",
+  "Lood smelt bij driehonderdzevenentwintig graden. Hier is het vierhonderdvierenzestig, dag en nacht!": "Lood smelt bij 327 °C. Hier is het 464, dag en nacht!",
+  "Mercurius: overdag vierhonderddertig graden, en helemaal geen lucht.": "Mercurius: overdag 430 °C, en helemaal geen lucht.",
+  "Waarom? Dat vragen we aan Venera dertien.": "Waarom? Dat vragen we aan Venera 13.",
+  "Wij kwamen ná jou, en we zijn op Venus geland.": "Wij kwamen na jou, en we zijn op Venus geland.",
+  "Wij kwamen ná jou, en we kwamen samen.": "Wij kwamen na jou, en we kwamen samen."
+ },
+ "together": {
+  "wubbo-journey": [
+   "wubbo-kiosk",
+   "secret",
+   "wubbo-venus",
+   "wubbo-mercury",
+   "wubbo-asteroid",
+   "wubbo-jupiter",
+   "wubbo-saturn",
+   "wubbo-uranus",
+   "wubbo-neptune",
+   "wubbo-home"
+  ],
+  "whole-trip": [
+   "wubbo-kiosk:1-1",
+   "travel-agency:1-2",
+   "wubbo-kiosk:2-2",
+   "travel-agency:3-4",
+   "earth",
+   "wubbo-kiosk:4",
+   "mars",
+   "secret:4",
+   "wubbo-venus:1-4",
+   "venus",
+   "wubbo-venus:6",
+   "mercury",
+   "wubbo-mercury",
+   "wubbo-asteroid",
+   "wubbo-jupiter:1-1",
+   "jupiter",
+   "wubbo-jupiter:3",
+   "saturn:1-8",
+   "wubbo-saturn",
+   "saturn:9",
+   "wubbo-uranus:1-3",
+   "uranus:1-6",
+   "wubbo-uranus:5",
+   "uranus:7",
+   "wubbo-neptune:1-1",
+   "neptune",
+   "wubbo-neptune:3",
+   "ending",
+   "wubbo-home:3"
+  ]
+ },
+ "scenes": {
+  "next-trip": [
+   ["Wubbo", "Op de volgende reis ben jij de gids!", "[proud, festive]"],
+   ["Wubbo", "Spoetnik vertrok in negentienzevenenvijftig. Hij weet alleen wat ze toen dachten.", "[amused, confiding]"],
+   ["Wubbo", "Spoetnik zegt: op Mars kun je buiten thee drinken!", "[playful, trying not to laugh]"],
+   ["Wubbo", "Jij moet hem laten zien hoe het echt zit.", "[warm, encouraging]"],
+   ["Wubbo", "Ik moet nog inpakken voor die reis. Hij komt binnenkort!", "[amused, cheerful]"]
+  ],
+  "next-trip-ideas": [
+   ["Wubbo", "Spoetnik wil mee! Wijs het plekje naast jou aan.", "[delighted, calling out]"],
+   ["Wubbo", "Wijs een planeet aan. Ik vertaal wat Spoetnik denkt!", "[curious, energetic]"],
+   ["Wubbo", "Spoetnik zegt: de helft van Mercurius ziet nooit de zon!", "[amazed, amused]"],
+   ["Wubbo", "Spoetnik zegt: op Venus is een zee van bubbeltjeswater!", "[laughing, amused]"],
+   ["Wubbo", "Spoetnik zegt: de rode vlek op Jupiter is een drijvend eiland!", "[amazed, excited]"],
+   ["Wubbo", "Spoetnik zegt: alleen Saturnus heeft ringen!", "[mischievous, amused]"],
+   ["Wubbo", "Spoetnik zegt: Uranus heeft vijf manen, en meer niet!", "[mock serious, amused]"],
+   ["Wubbo", "Spoetnik zegt: Neptunus is te koud voor stormen!", "[shivering, amused]"]
+  ],
+  "wubbo-neptune-places": [
+    ["Wubbo", "Nou ja... een klein beetje dan.", "[small, shaky voice, funny]"],
+    ["Wubbo", "Blijf dicht bij me! Ik bedoel... ik blijf dicht bij jou.", "[nervous, then sweet]"],
+    ["Wubbo", "De laatste planeet heeft vijf enge plekken. Durf je?", "[mysterious, building suspense] [playful]", 11],
+    ["Wubbo", "Daar waait de hardste wind van allemaal. Durf je erin?", "[daring, excited]"],
+    ["Wubbo", "Ik meet even de wind. Er kan niets misgaan!", "[cheerful, overconfident]"],
+    ["Wubbo", "Aaaaah! Trek me binnen!", "[terrified scream, voice cracking]", 12],
+    ["Wubbo", "Pak het touw! Trek, hand over hand!", "[screaming with excitement]", 22],
+    ["Wubbo", "Hou vast! Nog een windvlaag!", "[shouting, frightened]"],
+    ["Wubbo", "Bijna! Niet loslaten!", "[shouting, hopeful]"],
+    ["Wubbo", "Pfoe! eenentwintighonderd kilometer per uur. Zelf gemeten!", "[out of breath, relieved, then proud]"],
+    ["Wubbo", "Dat is ruim twee keer zo snel als een vliegtuig!", "[impressed]"],
+    ["Wubbo", "De zon is hier zwak. Waarom dan zoveel wind? Niemand weet het!", "[wondering]"],
+    ["Wubbo", "Diep in die wolken flitst het. Durf je te kijken?", "[mischievous, eager]", 13],
+    ["Wubbo", "Bliksem! Tel mee tot je de donder hoort.", "[hushed, tense]"],
+    ["Wubbo", "Eén... twee... drie...", "[tense, each number higher than the last]", 12],
+    ["Wubbo", "Drie tellen. Nog een keer!", "[nervous, excited]"],
+    ["Wubbo", "Eén...", "[whispering, tense]"],
+    ["Wubbo", "Daar staat iemand! In de wolken!", "[amazed, curious]", 8],
+    ["Wubbo", "Hij komt dichterbij! Hij heeft een helm op!", "[surprised, curious, lively]", 8],
+    ["Wubbo", "Misschien is hij aardig. Durf je te zwaaien?", "[nervous laugh] [sweetly]", 12],
+    ["Wubbo", "Hij zwaait terug! Wacht... dat is JOUW schaduw!", "[amazed, then laughing with relief]"],
+    ["Wubbo", "Ik zwaai, en hij zwaait terug! Het is gewoon onze schaduw!", "[amazed, then laughing with relief]"],
+    ["Wubbo", "Ik hou de lamp vast. Maak een gekke schaduw!", "[playful, giggling]", 8],
+    ["Wubbo", "Zwaaide JIJ daar net? O... dat was ik.", "[suspicious whisper, then embarrassed]"],
+    ["Wubbo", "Voyager twee hoorde hier bliksem. Maar niemand heeft het ooit gezien!", "[mysterious]"],
+    ["Wubbo", "Op een berg in de mist kun je jouw reus ook tegenkomen!", "[warm, amused]"],
+    ["Wubbo", "Triton draait de verkeerde kant op! Durf je te landen?", "[curious, daring]"],
+    ["Wubbo", "Min tweehonderdvijfendertig graden! Leg je warme hand eens op dat ijs.", "[shivering, curious]"],
+    ["Wubbo", "O jee. Hoorde je dat?", "[gasps] [nervous]", 12],
+    ["Wubbo", "Er beweegt iets. Vlak onder ons!", "[frightened whisper]"],
+    ["Wubbo", "Wauw! Acht kilometer hoog!", "[shouting with joy]"],
+    ["Wubbo", "Zwarte sneeuw! En ik was net schoon.", "[surprised, then dry]"],
+    ["Wubbo", "Een paar graden warmer, en het ijs wordt gas. Boem!", "[impressed]"],
+    ["Wubbo", "Voyager twee zag er minstens vier. Niemand is hier ooit geland!", "[wondering]"],
+    ["Wubbo", "Ooit breekt deze maan in stukken. Durf je te kijken?", "[mysterious, lively]", 13],
+    ["Wubbo", "Triton kruipt naar Neptunus toe. Pak de planeet, en trek!", "[mysterious, eager]"],
+    ["Wubbo", "Dat was een miljard jaar! Ga door!", "[amazed, eager]"],
+    ["Wubbo", "Hoor je de grond kreunen? Neptunus trekt aan ons!", "[nervous]"],
+    ["Wubbo", "Hij breekt! Hou me vast!", "[gasps] [shrieking]", 21],
+    ["Wubbo", "O... Een hele maan is een ring geworden.", "[breathless with wonder]", 13],
+    ["Wubbo", "Dit gebeurt echt, over ruim drie miljard jaar. Denken we.", "[softly, impressed]"],
+    ["Wubbo", "Dan heeft Neptunus ringen zoals Saturnus. Wie zal ze zien?", "[dreamy, wondering]"],
+    ["Wubbo", "Achter Neptunus is het donkerder dan waar ook. Durf je?", "[hushed, serious]"],
+    ["Wubbo", "Daar gaat de zon. Nu hebben we alleen onze lampen nog.", "[a little scared, expressive]", 13],
+    ["Wubbo", "Doe jij deze lantaarn uit? Ik blijf vlak naast je.", "[gentle, expressive, loving]", 11],
+    ["Wubbo", "Sst. Wacht maar. Je ogen moeten even wennen.", "[whispering]"],
+    ["Wubbo", "Daar! Een ring! Die zie je alleen in het donker.", "[whispering, amazed]"],
+    ["Wubbo", "De lichte stukjes hebben namen. Eén heet Moed. Zoek het maar!", "[whispering, eager]"],
+    ["Wubbo", "Dat stukje heet Broederschap.", "[delighted, warm]", 11],
+    ["Wubbo", "En dat heet Gelijkheid.", "[cheerful, warm]", 11],
+    ["Wubbo", "Dit was Vrijheid. Die zie je haast niet meer.", "[disappointed, moved]", 12],
+    ["Wubbo", "Hier hoort Moed te zijn. Die is weg! Niemand weet precies waarom.", "[puzzled, softly]"],
+    ["Wubbo", "Volgens mij heb jij hem nu.", "[very warm, tender, softly]"],
+    ["Wubbo", "Ik was bang, en ik ging toch. Dat is moed!", "[proud, moved]"],
+    ["Wubbo", "Die ring bestaat echt. Zoek thuis maar op: Courage!", "[warm, eager]"],
+    ["Wubbo", "Jij durfde alles! Nu ben ik nergens meer bang voor. Bijna nergens.", "[cheering, then sheepish]"]
+  ],
+  "lesson-neptune": [
+    ["Wubbo", "Uranus bewoog niet zoals het hoorde. Iets in de verte trok eraan! In Frankrijk rekende Urbain Le Verrier uit waar dat moest zijn. John Couch Adams deed dat in Engeland ook. In achttienzesenveertig richtte Johann Galle zijn telescoop op die plek. Dezelfde nacht nog vond hij een nieuwe planeet! Sindsdien is Neptunus pas één keer rond de zon geweest. Dat duurde honderdvijfenzestig jaar.", "[lively, curious]"],
+    ["Wubbo", "Op Neptunus kan het harder waaien dan tweeduizend kilometer per uur. Dat is vier keer zo snel als in de zwaarste tornado op aarde! Waar komt die wind vandaan? De zon staat zo ver weg dat ze negenhonderd keer minder licht geeft dan bij ons. Maar Neptunus is vanbinnen warm. Hij geeft ruim twee keer zoveel warmte af als hij krijgt. Misschien jaagt dat de wind aan.", "[amazed, lively]"],
+    ["Wubbo", "In negentiennegenentachtig fotografeerde Voyager twee een donkere storm, zo groot als de aarde. De rode storm op Jupiter raast al meer dan honderdvijftig jaar. Hoe oud zou deze worden? Vijf jaar later keek de Hubble-telescoop nog eens. De storm was weg! Sindsdien kwamen en gingen er nieuwe donkere stormen. De meeste duren maar een paar jaar. Niemand weet precies waarom ze verdwijnen.", "[mysterious, surprised]"],
+    ["Wubbo", "De grote maan Triton draait de verkeerde kant op om Neptunus. Geen andere grote maan doet dat! We denken dat Triton ooit zelf om de zon vloog, net als Pluto, tot Neptunus hem ving. Het is er min tweehonderdvijfendertig graden, en toch gebeurt er iets. Voyager twee zag donkere fonteinen van gas en stof, acht kilometer hoog. Over ruim drie miljard jaar komt Triton te dichtbij en breekt hij.", "[amazed, lively]"],
+    ["Wubbo", "In augustus negentiennegenentachtig scheerde Voyager twee over de wolken van Neptunus, twaalf jaar na zijn vertrek. Het was de laatste planeet op zijn weg. Sindsdien is er niemand meer geweest. Daarna gingen zijn camera's uit, om stroom te sparen. Maar hij vliegt nog steeds, ver voorbij alle planeten. Zijn berichten zijn zo'n twintig uur onderweg. Een paar van zijn instrumenten luisteren nog.", "[softly, warm, a bit sad]"],
+    ["Wubbo", "Onze Neptunus is felblauw. Zo zagen oude foto's eruit, maar die waren te blauw gemaakt. In het echt is hij bleek, bijna net als Uranus! Bliksem? Voyager twee hoorde die met zijn radio, maar niemand heeft hem ooit gezien. En onze reus was veel te groot. Maar op een berg in de mist kun je er echt een tegenkomen. Zo'n reus heet een Brockenspook.", "[honest, amused]"],
+    ["Wubbo", "Onweert het? Blijf binnen, en tel na elke flits. Drie tellen is één kilometer. Komt het onweer dichterbij, of trekt het weg? Maak je eigen reus. Ga in een donkere kamer tussen een zaklamp en de muur staan, en loop naar de zaklamp toe. Wat gebeurt er met je schaduw? Nu weet je hoe die van ons zo groot werd!", "[playful, curious]"]
+  ],
+  "lesson-uranus": [
+    ["Wubbo", "Uranus is vier keer zo breed als de aarde. Hij staat zo ver weg dat zonlicht er ruim tweeënhalf uur over doet. In januari negentienzesentachtig schoot de ruimtesonde Voyager twee erlangs. Hij maakte zijn beste foto's op één dag! Daarop stonden elf nieuwe manen en twee nieuwe ringen. Daarna vloog hij door naar Neptunus. Niemand is ooit teruggegaan.", "[warm, proud]"],
+    ["Wubbo", "William Herschel en zijn zus Caroline waren muzikanten. Thuis maakten ze telescopen. In zeventieneenentachtig keek William in de achtertuin naar de sterren. Eén daarvan bleek een planeet te zijn! In negentienzevenenzeventig wilden onderzoekers zien hoe Uranus voor een ster langs schoof. Maar de ster knipperde al voordat Uranus er was, en daarna weer. Zo vonden ze de ringen.", "[lively, curious]"],
+    ["Wubbo", "Andere planeten draaien als een tol. Uranus rolt op zijn kant om de zon. We denken dat er ooit een andere wereld tegenaan botste, minstens twee keer zo zwaar als de aarde. Daardoor is het op de polen tweeënveertig jaar dag, en dan tweeënveertig jaar nacht! Samen is dat één jaar op Uranus: vierentachtig van onze jaren. Op de noordpool kwam de zon op in tweeduizend zeven.", "[amazed]"],
+    ["Wubbo", "Toen Voyager twee langskwam, was de helft van elke maan donker. Dus hebben we alleen van de andere helft goede kaarten. Daar is ook het enorme klif van Miranda. Jaren later bekeek Ted Stryk de oude foto's nog eens, en vond een paar vage vormen. Er was wat licht van Uranus op de donkere kant gevallen. Nu schijnt daar de zon. Maar er is niemand om foto's te maken!", "[softly, mysterious]"],
+    ["Wubbo", "Uranus heet een ijsreus. Maar dat ijs is een hete, dikke soep van water, ammoniak en methaan. Alles erboven drukt zo hard dat er diamanten in kunnen ontstaan! Niemand kan er gaan kijken. Dus schoten onderzoekers met een sterke laser op een stukje plastic, om het net zo hard te persen. Heel even zaten er piepkleine diamantjes in. En de wolken van Uranus? Die ruiken naar rotte eieren.", "[amazed, lively]"],
+    ["Wubbo", "Diep in Uranus is het ongeveer zo heet als aan de buitenkant van de zon. Ons dek zou meteen geplet worden. En de grote botsing duurde dagen, geen seconden. De val op Miranda is net zo langzaam als in het echt. Maar naar beneden duurt twaalf minuten, en wij haalden je na een halve minuut terug. En de bergen op de andere helft? Die hebben wij niet verzonnen. Dat was jij!", "[honest, amused]"],
+    ["Wubbo", "Prik een satéprikker door een sinaasappel en zet er een stip naast: de pool. Loop daarmee om een lamp, en laat de prikker steeds naar dezelfde muur wijzen. Wanneer is de stip in het licht? In een heel donkere nacht kun je Uranus net zien. Met een verrekijker en sterrenkaart lukt het beter. Teken de sterren eromheen, en kijk over een maand weer. Wat is er verschoven?", "[playful, curious]"]
+  ],
+  "lesson-saturn": [
+    ["Wubbo", "Saturnus is een bol van gas, negen keer zo breed als de aarde. Hij is zo licht dat hij zou drijven, als je een bad kon vinden dat groot genoeg is! De ruimtesonde Cassini vloog er dertien jaar omheen. In tweeduizend zeventien was de brandstof bijna op. Toen dook hij expres Saturnus in. Zo kan hij nooit op een maan vallen waar misschien iets leeft.", "[warm, proud]"],
+    ["Wubbo", "De ringen zijn niet één schijf. Het zijn miljarden brokken ijs. Sommige zijn zo klein als een zandkorrel, andere zo groot als een huis. En elk brok draait in zijn eigen baan om Saturnus. De ringen zijn heel breed, maar op de meeste plekken maar zo'n tien meter dik. Maak je ze zo dun als papier, dan zijn ze nog steeds bijna drie kilometer breed!", "[amazed]"],
+    ["Wubbo", "De maan Daphnis is maar acht kilometer breed. Hij vliegt door een smalle spleet in de ringen, en zijn zwaartekracht trekt aan het ijs. Zo ontstaan de golven die je zag. Mimas doet het van ver weg. Aan de rand van de donkere ring gaat het ijs twee keer rond terwijl Mimas één keer rondgaat. Zo krijgt het steeds op dezelfde plek een rukje. Dat heet resonantie.", "[lively, curious]"],
+    ["Wubbo", "Enceladus is wit omdat het er altijd sneeuwt. Uit vier lange scheuren spuit water, en dat bevriest. Een deel valt terug als sneeuw. Wat te hard gaat, komt nooit meer terug en wordt ring E. Cassini vloog dwars door de fonteinen en proefde het ijs. Het was zout! Er zit dus een zee onder de sneeuw, met bouwstenen voor leven erin. Zou er iets wonen? Dat weet nog niemand.", "[softly, mysterious]"],
+    ["Wubbo", "Titan is de enige maan met een dikke laag lucht. Het regent er, en er zijn rivieren en meren. Maar bij honderdnegenenzeventig graden onder nul is water zo hard als steen. De regen is vloeibaar methaan. Christiaan Huygens uit Den Haag ontdekte Titan in zestienvijfenvijftig. De lander met zijn naam kwam er driehonderdvijftig jaar later neer. En in tweeduizend vierendertig komt er een drone rondvliegen: Dragonfly.", "[amazed, proud]"],
+    ["Wubbo", "Gooi je op Enceladus een sneeuwbal recht omhoog, dan komt hij zo hoog als de Eiffeltoren. Pas na ruim twee minuten is hij terug! Die van ons is veel sneller. Surfen op de ringen kan ook niet: de brokken zweven los, dus je valt er zo doorheen. Een zwarte vlek duurt vele miljoenen jaren. En de harp? In de ruimte hoor je niets. Wij maakten tonen van de snelheid van het ijs.", "[honest, amused]"],
+    ["Wubbo", "Leg een stukje zwart en een stukje wit papier op ijs, in de zon of onder een lamp. Waar smelt het ijs het eerst? Nu weet je hoe Japetus aan zijn zwarte helft komt! En zoek Saturnus aan de avondhemel: een gelige stip die niet twinkelt. Met een telescoop zie je zijn ringen. Galilei dacht dat het twee manen waren. Christiaan Huygens begreep het als eerste.", "[playful, curious]"]
+  ],
+  "lesson-jupiter": [
+    ["Wubbo", "Jupiter is de grootste planeet van allemaal. Er passen elf aardes naast elkaar in. Alle andere planeten samen wegen nog niet half zo veel als hij! In tweeduizend zestien kwam de ruimtesonde Juno om de planeet heen vliegen. Ze is genoemd naar een godin die dwars door de wolken van haar man Jupiter keek. Dat doet zij ook: ze meet wat eronder verborgen zit.", "[warm, proud]"],
+    ["Wubbo", "Juno draait twee keer per minuut rond, als een trage tol. Zo blijft ze recht, zonder brandstof. Maar hoe maak je een foto als je steeds draait? Haar camera, JunoCam, kijkt door een smalle spleet. Terwijl Juno draait, vangt hij strook na strook. Op aarde maken mensen daar één foto van. Iedereen mag meehelpen: de stroken staan op internet!", "[lively, curious]"],
+    ["Wubbo", "Jupiter is een gasreus. Hij bestaat vooral uit waterstof en helium, net als de zon. Als je erin valt, wordt het gas steeds dikker en heter, tot het op vloeistof lijkt. Grond kom je nooit tegen. In negentienvijfennegentig probeerde de sonde van Galileo het. Hij viel aan een parachute door de wolken en bleef achtenvijftig minuten meten. Toen werd het te heet, en zweeg zijn radio.", "[mysterious, tense]"],
+    ["Wubbo", "Jupiter trekt hard aan Io, en twee andere manen trekken mee. Zo wordt Io steeds geknepen en uitgerekt. Haar grond gaat wel honderd meter op en neer! Van kneden word je warm. Dat heet getijdenwerking. Het gesteente in Io smelt ervan, en komt uit zo'n vierhonderd vulkanen. Linda Morabito zag de eerste in negentiennegenenzeventig, op een foto van Voyager één.", "[amazed, lively]"],
+    ["Wubbo", "Europa wordt ook gekneed, maar zachter. Ze is bedekt met ijs, vele kilometers dik. Daaronder ligt bijna zeker een zoute zee, met twee keer zo veel water als alle zeeën op aarde! Zou daar iets kunnen leven? Leven heeft water, energie en bouwstenen nodig. Europa Clipper komt in tweeduizend dertig aan. Hij vliegt er zo'n vijftig keer langs, om uit te zoeken of er leven kan zijn.", "[mysterious, curious]"],
+    ["Wubbo", "Bij Jupiter is zo veel straling dat niemand een dag op Io of Europa zou overleven. En in onze lucht zijn de manen drie keer te breed, zodat je ze kunt vinden. Niemand heeft de zee onder het ijs van Europa ooit gezien. Die van ons is dus een gok. En ons anker? Een echte ketting van honderd kilometer breekt door zijn eigen gewicht.", "[honest, amused]"],
+    ["Wubbo", "Pak een paperclip en buig hem tien keer snel heen en weer. Voel nu aan de knik. Zo wordt Io warm! En zoek Jupiter aan de avondhemel: een heldere stip die niet twinkelt. Met een verrekijker zie je er wel vier kleine stipjes naast, op een rij. Galilei zag ze in zestientien. Teken ze vanavond, en morgen nog eens. Wat is er veranderd?", "[playful, curious]"]
+  ],
+  "lesson-earth": [
+    ["Wubbo", "Op vier oktober negentienzevenenvijftig lanceerde de Sovjet-Unie Spoetnik één. Het was een glimmende metalen bal van achtenvijftig centimeter breed. Hij woog vierentachtig kilo, net zoveel als een volwassen man. Iets wat om een planeet draait, heet een satelliet. De maan is er ook een, maar die heeft niemand gebouwd. Spoetnik was de eerste satelliet die mensen maakten. Nu zijn er meer dan tienduizend aan het werk.", "[warm, proud]"],
+    ["Wubbo", "Waarom valt Spoetnik niet naar beneden? Hij valt wel, de hele tijd! Maar hij vliegt ook heel hard: bijna acht kilometer per seconde. Gooi een bal, en hij landt een stukje verderop. Gooi harder, en hij komt verder. Klim nu tot boven de lucht, en gooi zo hard dat de grond net zo snel wegbuigt als de bal valt. Dan landt hij nooit. Hij is in een baan om de aarde.", "[curious, amused]"],
+    ["Wubbo", "In Spoetnik zat een kleine radiozender met batterijen. Die gebruikte maar één watt, minder dan een gewone lamp. Toch hoorden mensen over de hele wereld hem op hun eigen radio. De aarde houdt de meeste van die radiogolven tegen. Dus hoorde je Spoetnik als hij boven je vloog, en daarna werd het stil. Een rondje om de aarde duurde zesennegentig minuten.", "[lively, warm]"],
+    ["Wubbo", "De raket was negenentwintig meter hoog en woog tweehonderdzevenenzestig ton. Van elke tien kilo was meer dan negen kilo brandstof en vloeibare zuurstof. Vuur heeft zuurstof nodig, en in de ruimte is geen lucht. Dus neemt een raket zijn eigen zuurstof mee. Een lege tank is alleen maar zwaar. Daarom vielen er na twee minuten vier delen af. En dat allemaal voor één bal van vierentachtig kilo.", "[amazed, lively]"],
+    ["Wubbo", "Na tweeëntwintig dagen waren de batterijen leeg en stopte het gepiep. Maar Spoetnik vloog door, in totaal veertienhonderdveertig keer om de aarde. Zelfs zo hoog is er nog een heel klein beetje lucht van onze dampkring. Die remde Spoetnik af, dus kwam hij steeds lager. Op vier januari negentienachtenvijftig dook hij in dikke lucht. Hij werd zo heet dat hij verbrandde, als een vallende ster.", "[softly, warm, full of wonder]"],
+    ["Wubbo", "Ons spel is niet precies zoals in negentienzevenenvijftig. Bij ons vliegt Spoetnik in veertig seconden over, maar de echte deed daar een paar minuten over. Jij vond hem met een antenne in één hand. Een goede antenne voor deze golven was ongeveer zeven meter lang. En niemand kon zo dicht bij de raket staan als jij. De hitte en het lawaai zijn daar dodelijk.", "[amused, warm]"],
+    ["Wubbo", "Gooi een bal recht vooruit, eerst zacht en dan harder. Laat hem steeds op dezelfde hoogte los. Waar landt hij elke keer? Zoek op een heldere avond het ruimtestation. Het is een felle stip die niet knippert, en die in een paar minuten overvliegt. Vraag een volwassene om Spot the Station te zoeken. Daar vertelt NASA wanneer het komt.", "[cheerful, energetic]"]
+  ],
+  "lesson-venus": [
+    ["Wubbo", "Op één maart negentientweeëntachtig kwam de lander Venera dertien neer op Venus. Hij was gestuurd door de Sovjet-Unie. Gemiddeld is het daar vierhonderdvierenzestig graden: heter dan een oven, en heet genoeg om lood te smelten. Dat is vreemd. Mercurius staat veel dichter bij de zon, maar Venus is heter. En op Venus is de nacht net zo heet als de dag. Het kan dus niet alleen de zon zijn.", "[warm, amazed]"],
+    ["Wubbo", "Zonlicht verwarmt de grond van Venus. De grond geeft die warmte weer af, maar ze kan bijna niet weg. De lucht is bijna helemaal koolstofdioxide, en dat gas houdt warmte vast. Dat heet het broeikaseffect. De aarde heeft het ook, en we hebben het nodig: anders was het meeste water hier ijs. Maar Venus heeft er veel te veel van.", "[curious, amused]"],
+    ["Wubbo", "Lucht weegt iets. Alle lucht boven je drukt op je, maar daar ben je aan gewend. Dat heet luchtdruk. Venus heeft zo veel lucht dat die ongeveer negentig keer zo hard drukt. Om dat op aarde te voelen, moet je bijna negenhonderd meter diep de zee in duiken. Zo diep is nog nooit een duiker geweest. Twee Eiffeltorens op elkaar zouden daar nog onder water staan.", "[amazed, lively]"],
+    ["Wubbo", "Hoe blijf je koel in een oven? Met een sterke metalen bal tegen de druk, en een dikke laag isolatie eromheen. Die houdt de hitte buiten, net als een thermosfles. En met een koude start. Zulke landers werden gekoeld tot tien graden onder nul voordat ze naar beneden gingen. Venera dertien moest tweeëndertig minuten volhouden. Hij werkte er honderdzevenentwintig!", "[lively, warm]"],
+    ["Wubbo", "Venera dertien boorde in de grond. Het gesteente bleek oude lava te zijn. Dat klopt wel, want geen planeet heeft meer vulkanen dan Venus. In negentieneenennegentig maakte een ruimtesonde twee foto's van dezelfde vulkaan, met acht maanden ertussen. Pas in tweeduizenddrieëntwintig zag iemand het verschil: de opening was gegroeid. De vulkanen van Venus zijn dus waarschijnlijk nog wakker.", "[softly, mysterious]"],
+    ["Wubbo", "De echte Venera dertien had zijn bescherming aan de binnenkant. In ons spel draagt hij die als kleren, zodat jij kunt kiezen. En natuurlijk kan niemand een koffer pakken voor een lander die er al staat. Zijn tweeling, Venera veertien, staat bij ons vierentwintig meter verderop. In het echt landden ze ongeveer negenhonderdvijftig kilometer uit elkaar. Ook de vulkaan was veel verder weg.", "[amused, warm]"],
+    ["Wubbo", "Pak twee ijsblokjes die even groot zijn. Leg er een op een bord. Wikkel het andere in een dikke wollen sok, en leg het ernaast. Welk blokje smelt het eerst? Raad het voordat je kijkt! En zoek Venus. Na de maan is dat het helderste licht aan de nachthemel. Soms zie je hem vlak na zonsondergang, en soms vlak voor zonsopkomst.", "[cheerful, energetic]"]
+  ],
+  "lesson-mercury": [
+    ["Wubbo", "Op negenentwintig maart negentienvierenzeventig vloog Mariner tien langs Mercurius. Hij was de eerste ruimtesonde die daar kwam. Stoppen kon hij niet, maar hij kwam twee keer terug en maakte foto's. Er was één probleem. Elke keer scheen de zon op dezelfde kant. Meer dan de helft van de planeet bleef dus donker. Pas in tweeduizend acht zag een andere ruimtesonde, Messenger, meer van de rest.", "[warm, proud]"],
+    ["Wubbo", "Overdag wordt het op Mercurius wel vierhonderddertig graden. 's Nachts zakt het tot honderdtachtig graden onder nul. Geen enkele andere planeet heeft zo'n groot verschil. Dat komt doordat Mercurius bijna geen atmosfeer heeft. Lucht is als een deken: ze houdt warmte vast, en de wind neemt die mee. Zonder die deken vliegt de warmte zo de ruimte in als de zon ondergaat.", "[amazed, lively]"],
+    ["Wubbo", "Een jaar op Mercurius is kort: één keer om de zon duurt achtentachtig aardse dagen. Maar de planeet draait heel langzaam. Van zonsopkomst tot zonsopkomst duurt honderdzesenzeventig dagen. Eén dag duurt daar dus twee jaar! Mariner tien kwam elke honderdzesenzeventig dagen terug. Dan was het op Mercurius weer even laat. Daarom zag hij elke keer dezelfde kant in het licht.", "[amused, curious]"],
+    ["Wubbo", "IJs, zo dicht bij de zon? Ja! Mercurius staat bijna precies rechtop. Daarom staat de zon bij de polen altijd laag, en in de diepe kraters schijnt hij nooit. Dat heet eeuwige schaduw. In dat donker blijft het kouder dan honderdzeventig graden onder nul. Water dat daar terechtkomt, bevriest en blijft liggen. Messenger vond ijs in kraters bij de noordpool!", "[softly, mysterious]"],
+    ["Wubbo", "Recht naar Mercurius vliegen kost veel brandstof. Dus deed Mariner tien een truc. Hij vloog dicht langs Venus, en de zwaartekracht daar boog zijn baan om. Dat heet een zwaartekrachtslinger. Later raakte zijn stuurgas bijna op. Maar zonlicht duwt tegen dingen, heel zacht. Dus draaide hij zijn panelen als zeilen, en hield het licht hem recht.", "[lively, amused]"],
+    ["Wubbo", "Echte kraters met ijs liggen bij de polen, en de meeste zijn kilometers breed. De onze is vijftien meter breed, zodat je kunt zien wat erin ligt. Mijn spiegel is veel te klein voor een echte. En echt ijs bevriest niet zo snel weer. Mariner tien hing nooit stil boven een krater. Bij zijn eerste bezoek raasde hij voorbij, op zevenhonderddrie kilometer hoogte.", "[amused, warm]"],
+    ["Wubbo", "Zet een diepe kom op tafel, en maak de kamer donker. Schijn er van opzij op met een zaklamp, zo laag als je kunt. Kun je de bodem verlichten? Til de lamp nu langzaam op. Wanneer lukt het? En stap op een zonnige dag van de zon in de schaduw. Is het daar iets koeler, of ijskoud? Denk aan wat Mercurius niet heeft!", "[cheerful, energetic]"]
+  ],
+  "lesson-mars": [
+   [
+    "Wubbo",
+    "In september tweeduizendtwaalf reed de marsrover Curiosity door de krater Gale op Mars. Zijn camera zag gebroken platen steen met gladde, ronde kiezels erin. Geologen, mensen die gesteente bestuderen, herkenden dat meteen. Op aarde vind je het waar vroeger een rivier stroomde. Nog nooit had iemand op Mars het grind van een oude beek gezien.",
+    "[warm, full of wonder]"
+   ],
+   [
+    "Wubbo",
+    "Een steen die van een rots afbreekt, heeft scherpe randen. Rolt een rivier hem mee, dan botst hij tegen andere stenen, en bij elke botsing gaat er een klein stukje af. Hoe langer de reis, hoe ronder de steen. De stenen in de krater Gale hebben minstens een paar kilometer gerold. Later plakten het zand en de kiezels aan elkaar tot hard gesteente. Dat heet conglomeraat.",
+    "[lively, warm]"
+   ],
+   [
+    "Wubbo",
+    "Op Mars zijn enorme stofstormen. Kan de wind deze stenen hebben verplaatst? Nee: sommige zijn zo groot als een golfbal, en dat is te groot voor de wind. Het moet water zijn geweest. Aan de stenen zie je zelfs hoe de rivier stroomde: ongeveer een meter per seconde, zo snel als rustig wandelen. Het water kwam tot boven je enkels, maar niet tot je heupen.",
+    "[curious, amused]"
+   ],
+   [
+    "Wubbo",
+    "Het water kwam van de rand van de krater, door een dal dat Peace Vallis heet. Beneden stroomde het langzamer en liet het zijn stenen vallen, in de vorm van een waaier. Verderop vond Curiosity moddersteen: dunne laagjes modder die in stil water naar de bodem zakten. Er was dus ook een meer. Dat was allemaal meer dan drie miljard jaar geleden.",
+    "[warm, amazed]"
+   ],
+   [
+    "Wubbo",
+    "Lang geleden had Mars veel meer lucht. Maar van de zon vliegen altijd piepkleine deeltjes weg. Dat is de zonnewind, en die nam beetje bij beetje de meeste lucht van Mars mee de ruimte in. Nu drukt de lucht op Mars meer dan honderd keer zo zwak als op aarde. Een plas zou al snel verkoken of bevriezen. Het meeste water dat over is, is ijs.",
+    "[softly, mysterious]"
+   ],
+   [
+    "Wubbo",
+    "Ons spel is niet precies zoals de echte Mars. De echte ronde stenen zijn tot ongeveer vier centimeter groot. Die van ons zijn tot veertien centimeter, zodat je ze goed kunt zien. De rivier en het meer waren er niet één middag, maar heel lang, meer dan drie miljard jaar geleden. En de straal van Curiosity's echte laser is onzichtbaar.",
+    "[amused, warm]"
+   ],
+   [
+    "Wubbo",
+    "Doe zes suikerklontjes en een klein handje grind in een plastic pot met een deksel dat goed dicht zit. Schud vijf minuten, en wissel elkaar af, want je armen worden moe. Kijk nu naar de randen van de suiker. Wat is er gebeurd? En loop je langs een rivier, zoek dan een ronde steen. Hoe ver zou die gerold hebben, denk je?",
+    "[cheerful, energetic]"
+   ]
+  ],
+  "earth": [
+   [
+    "Sputnik",
+    "beep"
+   ],
+   [
+    "Wubbo",
+    "Hij zegt: hallo, ik was hier als eerste.",
+    "[amused, cheerful, expressive, full of emotion]",
+    22
+   ],
+   [
+    "Sputnik",
+    "beepbeep"
+   ],
+   [
+    "Wubbo",
+    "Dat was in negentienzevenenvijftig. Hij is zo groot als een strandbal.",
+    "[amazed, cheerful]"
+   ],
+   [
+    "Sputnik",
+    "sad"
+   ],
+   [
+    "Wubbo",
+    "Na tweeëntwintig dagen waren zijn batterijen leeg. Stilte.",
+    "[softly, warm, very lively, sing-song]",
+    21
+   ],
+   [
+    "Sputnik",
+    "question"
+   ],
+   [
+    "Wubbo",
+    "Hij vraagt: \"Is er na mij nog iemand gekomen?\"",
+    "[excited, curious]"
+   ],
+   [
+    "Wubbo",
+    "Laten we het op Mars vragen. Daar schrijft iemand piepjes!",
+    "[calling out, cheerful]"
+   ]
+  ],
+  "mars": [
+   [
+    "Curiosity",
+    "O! Bezoek! Wil je een steen zien?",
+    "[soft]"
+   ],
+   [
+    "Curiosity",
+    "Een meisje uit Kansas bedacht mijn naam. Ze was twaalf.",
+    "[soft, very lively, sing-song]",
+    21
+   ],
+   [
+    "Curiosity",
+    "Voor ik vertrok, schreef ze haar eigen naam op mij.",
+    "[soft, very lively, sing-song]",
+    21
+   ],
+   [
+    "Curiosity",
+    "Na één jaar hier neuriede ik Happy Birthday. Voor mezelf.",
+    "[playful, a little shy, very lively, sing-song]",
+    21
+   ],
+   [
+    "Curiosity",
+    "Er was niemand om mee te zingen. Dus fijn dat je er bent!",
+    "[soft, very lively, sing-song]",
+    21
+   ],
+   [
+    "Curiosity",
+    "Het is een goede naam: nieuwsgierigheid. Ik stop bij elke steen.",
+    "[soft]"
+   ],
+   [
+    "Curiosity",
+    "Piepjes? Mijn wielen schrijven piepjes in het zand. Punten en strepen!",
+    "[soft]"
+   ],
+   [
+    "Curiosity",
+    "Zeg tegen Spoetnik: ik kwam na jou, en ik rij nog steeds.",
+    "[happy, proud]"
+   ],
+   [
+    "Curiosity",
+    "Een van mijn instrumenten is Russisch. Het zoekt water onder de grond.",
+    "[soft, very lively, sing-song]",
+    21
+   ],
+   [
+    "Curiosity",
+    "Venera spreekt Russisch. Vraag eens of er water is op Venus!",
+    "[soft, very lively, sing-song]",
+    21
+   ]
+  ],
+  "secret": [
+   [
+    "Curiosity",
+    "Na één jaar hier neuriede ik Happy Birthday. Voor mezelf.",
+    "[playful, a little shy, very lively, sing-song]",
+    21
+   ],
+   [
+    "Curiosity",
+    "Er was niemand om mee te zingen. Dus fijn dat je er bent!",
+    "[soft, very lively, sing-song]",
+    21
+   ],
+   [
+    "Pause",
+    0.9
+   ],
+   [
+    "Wubbo",
+    "Mag ik je een geheim vertellen?",
+    "[whispering, excited]"
+   ],
+   [
+    "Wubbo",
+    "Ik ben hier nog nooit geweest. Ik ben nog nergens geweest.",
+    "[giggly, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Ik ken alleen de posters in mijn kiosk.",
+    "[amused, very lively, sing-song]",
+    21
+   ],
+   [
+    "Wubbo",
+    "Een gids mag alleen weg met een reiziger.",
+    "[energetic]"
+   ],
+   [
+    "Wubbo",
+    "En toen drukte jij op mijn bel!",
+    "[shouting, cheerful]"
+   ],
+   [
+    "Pause",
+    1.2
+   ],
+   [
+    "Wubbo",
+    "Deze is van mij. Wil jij hem stempelen?",
+    "[proud, hopeful]"
+   ],
+   [
+    "Pause",
+    1.2
+   ],
+   [
+    "Wubbo",
+    "Mijn eerste stempel! Net als die van jou.",
+    "[overjoyed, cheerful]"
+   ]
+  ],
+  "wubbo-kiosk": [
+   [
+    "Wubbo",
+    "Hoi, ik ben Wubbo, je reisgids!",
+    "[calling out, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Ik weet de weg naar elke planeet. Echt waar!",
+    "[proud, cheerful]"
+   ],
+   [
+    "Pause",
+    1.2
+   ],
+   [
+    "Wubbo",
+    "Klaar? Ik wel. Denk ik.",
+    "[excited, a little scared]"
+   ]
+  ],
+  "travel-agency": [
+   [
+    "Wubbo",
+    "Welkom bij Wubbo's Reizen, kleine astronaut!",
+    "[warm, proud, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Er zijn acht planeten te zien. En we stappen ook echt uit!",
+    "[excited, enthusiastic]"
+   ],
+   [
+    "Wubbo",
+    "Bij elke halte krijg je een stempel in je paspoort.",
+    "[cheerful, explaining something nice]"
+   ],
+   [
+    "Wubbo",
+    "Kijk rond! Wijs iets aan, dan vertel ik er meer over.",
+    "[inviting, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Daar ben je weer, kleine astronaut! Gaan we verder?",
+    "[overjoyed, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Doe nog eens! Van dat geluid krijg ik nooit genoeg.",
+    "[giggling, delighted]"
+   ],
+   [
+    "Wubbo",
+    "Mijn posters! Daar kijk ik elke dag naar.",
+    "[proud, dreamy]"
+   ],
+   [
+    "Wubbo",
+    "Onze hele reis! Acht haltes, en voor het eten thuis.",
+    "[proud, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Allemaal gelezen. Die over Saturnus wel tien keer!",
+    "[proud, laughing]"
+   ],
+   [
+    "Wubbo",
+    "Op vakantie naar Venus! Lekker warm, staat erin.",
+    "[dreamy, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Echte maansteen! Dat staat op het kaartje.",
+    "[very sure of himself, proud]"
+   ],
+   [
+    "Wubbo",
+    "Mercurius is het snelst. En Neptunus beweegt bijna niet!",
+    "[amazed, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Mijn koffer! Nog zo goed als nieuw. Gek, hè?",
+    "[laughing, a little caught out]"
+   ],
+   [
+    "Wubbo",
+    "Dit is Varen. Die past op de winkel als wij weg zijn.",
+    "[fond, cheerful]"
+   ]
+  ],
+  "first-lesson": [
+   [
+    "Wubbo",
+    "Deze foto hoort erbij. Er zit een verhaal achter!",
+    "[warm, a little secretive, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Druk erop, dan laat ik je meer zien.",
+    "[inviting, excited]"
+   ],
+   [
+    "Wubbo",
+    "Elke planeet heeft er een. Genoeg gezien? Druk op Klaar.",
+    "[cheerful, explaining something nice]"
+   ],
+   [
+    "Wubbo",
+    "Hij blijft hier zitten, in je paspoort.",
+    "[warm, content]"
+   ]
+  ],
+  "wubbo-name": [
+   [
+    "Wubbo",
+    "Ik ben genoemd naar een astronaut: Wubbo Ockels.",
+    "[proud, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Hij was de eerste Nederlander in de ruimte, in negentienvijfentachtig.",
+    "[proud, cheerful]"
+   ]
+  ],
+  "wubbo-venus": [
+   [
+    "Wubbo",
+    "Op mijn poster staat: een warme, natte jungle!",
+    "[calling out, cheerful]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Wubbo",
+    "O. Heter dan een oven. Mijn poster had het mis.",
+    "[surprised]"
+   ],
+   [
+    "Wubbo",
+    "Lang geleden dachten mensen dat echt.",
+    "[amused, thoughtful]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Wubbo",
+    "Vanaf nu kijk ik eerst. En dan pas praat ik.",
+    "[amused]"
+   ]
+  ],
+  "wubbo-mercury": [
+   [
+    "Wubbo",
+    "Mariner volgde een schilfer verf. En toch kwam hij hier!",
+    "[excited, amused]"
+   ],
+   [
+    "Wubbo",
+    "Dus na een foutje is je reis nog niet voorbij.",
+    "[surprised, relieved]"
+   ],
+   [
+    "Pause",
+    1.2
+   ],
+   [
+    "Wubbo",
+    "Even pauze, of verder? Het mag allebei.",
+    "[warm, curious]"
+   ]
+  ],
+  "wubbo-asteroid": [
+   [
+    "Wubbo",
+    "Ergens hier vliegt een rotsblok dat Ockels heet.",
+    "[whispering, excited]"
+   ],
+   [
+    "Wubbo",
+    "Dat heet net zo als mijn astronaut!",
+    "[cheerful]"
+   ]
+  ],
+  "wubbo-jupiter": [
+   [
+    "Wubbo",
+    "Op mijn poster was hij maar zó groot.",
+    "[amazed]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Wubbo",
+    "Ik ben een beetje bang. Jij ook?",
+    "[a little scared, whispering, expressive, full of emotion]",
+    22
+   ],
+   [
+    "Wubbo",
+    "Geef je me een hand? Dan kijken we samen.",
+    "[hopeful, warm]"
+   ],
+   [
+    "Pause",
+    1.2
+   ],
+   [
+    "Wubbo",
+    "Wauw! Dat zie je niet op een poster.",
+    "[shouting, cheerful]"
+   ]
+  ],
+  "wubbo-saturn": [
+   [
+    "Wubbo",
+    "Ze vlogen zeven jaar samen. Toen liet Cassini los.",
+    "[thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Wat gebeurt er met ons als de reis voorbij is?",
+    "[curious]"
+   ],
+   [
+    "Pause",
+    0.8
+   ],
+   [
+    "Huygens",
+    "Cassini liet los, maar bleef de hele weg naar me luisteren!",
+    "[childlike, cheerful, cheerful]"
+   ],
+   [
+    "Pause",
+    0.8
+   ],
+   [
+    "Wubbo",
+    "Hm. Daar moet ik over nadenken.",
+    "[curious]"
+   ]
+  ],
+  "wubbo-uranus": [
+   [
+    "Wubbo",
+    "Hier heb ik geen poster van. Wees jij de gids maar!",
+    "[amused, calling out]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Wubbo",
+    "Wat zie je? Ik kijk met je mee.",
+    "[curious]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Wubbo",
+    "Dan zijn wij nummer twee en nummer drie!",
+    "[overjoyed, surprised]"
+   ]
+  ],
+  "wubbo-neptune": [
+   [
+    "Wubbo",
+    "Weer donker. Maar ik ben niet bang meer.",
+    "[proud, surprised]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Wubbo",
+    "Twee weken stilte, en Voyager kwam terug.",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "Zo ver weg is dus iets anders dan weg.",
+    "[warm, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Heb je me nodig? Druk dan gewoon op de bel.",
+    "[amused, warm]"
+   ]
+  ],
+  "wubbo-home": [
+   [
+    "Wubbo",
+    "We hebben het iedereen gevraagd. Luister.",
+    "[softly, very lively, sing-song]",
+    21
+   ],
+   [
+    "Pause",
+    1.5
+   ],
+   [
+    "Wubbo",
+    "Acht planeten. En alleen op deze woon jij.",
+    "[warm]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Wubbo",
+    "Wubbo Ockels zei tegen kinderen: jullie zijn ook astronauten.",
+    "[thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Astronauten van ruimteschip aarde.",
+    "[proud, amazed]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Wubbo",
+    "Waar gaan we nu heen? Deze keer weet ik echt de weg.",
+    "[amused, energetic]"
+   ]
+  ],
+  "venus": [
+   [
+    "Venera",
+    "Privet! Zo zeggen wij hoi in het Russisch.",
+    "[deep, calm, cheerful]"
+   ],
+   [
+    "Venera",
+    "Ze bouwden me voor tweeëndertig minuten. Ik hield het twee uur vol!",
+    "[deep, calm, proud, relieved]"
+   ],
+   [
+    "Venera",
+    "Ik heb een tweelingzus. Venera veertien landde vier dagen na mij.",
+    "[deep, calm]"
+   ],
+   [
+    "Venera",
+    "We droegen allebei een kapje over ons oog.",
+    "[deep, calm, amused, thoughtful, very lively, sing-song]",
+    21
+   ],
+   [
+    "Venera",
+    "Mijn tweelingzus liet haar kapje vallen, en voelde toen aan de grond.",
+    "[deep, calm, very lively, sing-song]",
+    21
+   ],
+   [
+    "Venera",
+    "En waar drukte die arm op? Op haar eigen kapje!",
+    "[deep, calm, mysterious, curious]"
+   ],
+   [
+    "Venera",
+    "Dus we weten precies hoe hard een kapje is.",
+    "[deep, calm, deadpan, very lively, sing-song]",
+    21
+   ],
+   [
+    "Venera",
+    "Dat gepiep! Dat ken ik. Wij komen uit hetzelfde land.",
+    "[deep, calm, surprised]"
+   ],
+   [
+    "Venera",
+    "Vraagt Curiosity om water? Hier? Het is heter dan in een oven!",
+    "[deep, calm]"
+   ],
+   [
+    "Venera",
+    "Zeg tegen Spoetnik: wij kwamen na jou, en we zijn op Venus geland.",
+    "[deep, calm, proud]"
+   ],
+   [
+    "Venera",
+    "Mariner tien vloog over mijn wolken en zag nooit de grond.",
+    "[deep, calm, calling out]"
+   ],
+   [
+    "Venera",
+    "Ga naar Mercurius. Doe de groeten van onder de wolken.",
+    "[deep, calm, calling out, warm]"
+   ]
+  ],
+  "venus-short": [
+   [
+    "Venera",
+    "Ik had microfoons. Weet je wat ik hoorde? Wind.",
+    "[deep, calm, mysterious, cheerful]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Venera",
+    "Curiosity boorde in oude modder. Mijn steen was ooit gesmolten!",
+    "[deep, calm]"
+   ]
+  ],
+  "mercury": [
+   [
+    "Mariner",
+    "Hallo daar! Ik kan niet stoppen, ik kom alleen even langs!",
+    "[fast, cheerful]"
+   ],
+   [
+    "Mariner",
+    "Hier vind ik de weg door naar één ster te kijken.",
+    "[fast, cheerful]"
+   ],
+   [
+    "Mariner",
+    "Op een dag begon mijn ster te bewegen. Dus ging ik erachteraan.",
+    "[amazed, fast]"
+   ],
+   [
+    "Mariner",
+    "Het was geen ster. Het was een schilfer van mijn eigen verf!",
+    "[laughing, amazed]"
+   ],
+   [
+    "Mariner",
+    "Mijn gas om te sturen raakte op. Dus zeilde ik op zonlicht.",
+    "[dramatic, proud]"
+   ],
+   [
+    "Mariner",
+    "Het licht duwde tegen mijn vleugels, zachtjes, de hele tijd.",
+    "[amazed]"
+   ],
+   [
+    "Mariner",
+    "Zo zag ik Mercurius drie keer.",
+    "[proud, cheerful]"
+   ],
+   [
+    "Mariner",
+    "Venera heeft gelijk. Ik zag van Venus alleen maar wolken!",
+    "[laughing]"
+   ],
+   [
+    "Mariner",
+    "Zeg tegen Spoetnik: ik kwam na jou, en ik zag twee planeten!",
+    "[happy, proud]"
+   ],
+   [
+    "Mariner",
+    "Juno deed mijn truc met de aarde, om bij Jupiter te komen.",
+    "[fast, cheerful]"
+   ],
+   [
+    "Mariner",
+    "Het is nog ver. Doe ze de groeten van mij!",
+    "[cheerful, calling out]"
+   ]
+  ],
+  "mercury-short": [
+   [
+    "Mariner",
+    "Drie keer langs, en steeds was dezelfde kant verlicht!",
+    "[amused, surprised]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Mariner",
+    "In de zon is het vierhonderddertig graden. 's Nachts min honderdtachtig!",
+    "[amazed, fast]"
+   ]
+  ],
+  "jupiter": [
+   [
+    "Juno",
+    "Howdy! Let maar niet op mij, ik draai altijd rondjes.",
+    "[warm, grand]"
+   ],
+   [
+    "Juno",
+    "Op weg hierheen vloog ik nog één keer langs de aarde.",
+    "[warm, grand]"
+   ],
+   [
+    "Juno",
+    "Mensen met radio's wilden me gedag zeggen.",
+    "[warm, delighted]"
+   ],
+   [
+    "Juno",
+    "Ze stuurden allemaal dezelfde piepjes, heel langzaam: H, I.",
+    "[warm, telling a secret]"
+   ],
+   [
+    "Juno",
+    "En ik ving het op! Dat had nog nooit iemand gedaan.",
+    "[proud, delighted]"
+   ],
+   [
+    "Juno",
+    "Stel je voor. De hele wereld zei samen één klein woordje.",
+    "[warm, full of wonder]"
+   ],
+   [
+    "Juno",
+    "De truc van Mariner? Ja! De aarde gaf me een zwaai, in tweeduizenddertien.",
+    "[laughing, warm]"
+   ],
+   [
+    "Juno",
+    "Curiosity en ik vertrokken van hetzelfde platform, in tweeduizendelf.",
+    "[warm, grand]"
+   ],
+   [
+    "Juno",
+    "Zeg tegen Spoetnik: ik kwam na jou, en mensen piepen nog steeds.",
+    "[warm, happy]"
+   ],
+   [
+    "Juno",
+    "De winden gaan hier zo'n drieduizend kilometer diep.",
+    "[grand, impressed]"
+   ],
+   [
+    "Juno",
+    "Vraag Cassini hoe diep ze gaan op Saturnus.",
+    "[warm, curious]"
+   ]
+  ],
+  "jupiter-short": [
+   [
+    "Juno",
+    "De straling verpestte mijn foto's. Dus zetten ze mijn kachel hoger!",
+    "[dramatic, amused]"
+   ],
+   [
+    "Juno",
+    "Het duurde even, maar ik kon weer zien. Net op tijd!",
+    "[relieved, happy]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Juno",
+    "Jupiter verstopte zich achter wolken. De godin Juno keek erdoorheen.",
+    "[grand, mysterious]"
+   ]
+  ],
+  "saturn": [
+   [
+    "Cassini",
+    "Ciao! Kom maar dichterbij. Maar pas op voor het ijs.",
+    "[elegant, warm, joyful, calling out]"
+   ],
+   [
+    "Huygens",
+    "Hoi! Vertel ze over mijn sprong! Vertel het!",
+    "[childlike, cheerful, squealing with joy, excited]"
+   ],
+   [
+    "Cassini",
+    "Ik heb deze kleine zeven jaar lang gedragen.",
+    "[elegant, warm]"
+   ],
+   [
+    "Cassini",
+    "Met Kerstmis tweeduizendvier liet ik los.",
+    "[elegant, warm, softly, thoughtful, very lively, sing-song]",
+    21
+   ],
+   [
+    "Huygens",
+    "Ik sliep bijna drie weken, de hele weg naar Titan.",
+    "[childlike, cheerful, giggly]"
+   ],
+   [
+    "Huygens",
+    "Toen ging mijn parachute open. En ik landde tussen ronde kiezels!",
+    "[childlike, cheerful, squealing with joy, excited]"
+   ],
+   [
+    "Cassini",
+    "Ik luisterde tot ik je niet meer kon horen.",
+    "[elegant, warm, softly, very lively, sing-song]",
+    21
+   ],
+   [
+    "Huygens",
+    "De echte ik ligt daar nog. Hier reis ik mee!",
+    "[childlike, cheerful, calling out, cheerful]"
+   ],
+   [
+    "Cassini",
+    "Maar drieduizend? Hier gaan de winden zo'n negenduizend kilometer diep.",
+    "[elegant, warm, amused]"
+   ],
+   [
+    "Huygens",
+    "Een beek op Mars? Mijn kiezels leken ook wel een beek!",
+    "[childlike, cheerful, breathless, amazed]"
+   ],
+   [
+    "Cassini",
+    "De truc van Mariner? Vier keer gedaan. Twee keer bij Venus!",
+    "[elegant, warm, proud, cheerful]"
+   ],
+   [
+    "Both",
+    [
+     "Cassini",
+     "Zeg tegen Spoetnik: wij kwamen na jou, en we kwamen samen.",
+     "[elegant, warm, joyful, warm]"
+    ],
+    [
+     "Huygens",
+     "Zeg tegen Spoetnik: wij kwamen na jou, en we kwamen samen.",
+     "[childlike, cheerful, shouting, overjoyed]"
+    ]
+   ],
+   [
+    "Cassini",
+    "Voyager twee vloog hier langs. Toen kwam zijn nek vast te zitten.",
+    "[elegant, warm, a little scared, thoughtful]"
+   ],
+   [
+    "Huygens",
+    "Praat maar hard! Voyager is een beetje doof.",
+    "[childlike, cheerful, giggly, calling out]"
+   ]
+  ],
+  "saturn-short": [
+   [
+    "Cassini",
+    "Mijn brandstof was bijna op. Dus dook ik Saturnus in.",
+    "[elegant, warm, energetic, thoughtful]"
+   ],
+   [
+    "Cassini",
+    "Op zijn manen is misschien leven. Dat wilde ik niet storen.",
+    "[elegant, warm, warm, thoughtful, very lively, sing-song]",
+    21
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Huygens",
+    "Ik had ook een microfoon, net als Venera!",
+    "[childlike, cheerful, shouting, proud]"
+   ]
+  ],
+  "uranus": [
+   [
+    "Voyager",
+    "Pardon? Praat eens wat harder. Eén van mijn oren is kapot.",
+    "[slow, old]"
+   ],
+   [
+    "Voyager",
+    "Het is hier donker. Een foto duurt lang.",
+    "[slow, mysterious]"
+   ],
+   [
+    "Voyager",
+    "Maar ik vloog zo snel dat elke foto bewogen zou zijn.",
+    "[slow, dramatic]"
+   ],
+   [
+    "Voyager",
+    "Dus draaide ik met hem mee. Helemaal, en heel langzaam.",
+    "[slow, proud]"
+   ],
+   [
+    "Voyager",
+    "Zo maak je hier een foto. Met je hele lijf.",
+    "[slow, chuckling]"
+   ],
+   [
+    "Voyager",
+    "Niemand was hier vóór mij. En na mij kwam er ook niemand.",
+    "[slow, wistful]"
+   ],
+   [
+    "Voyager",
+    "Ja, mijn nek zat vast. Hij draait weer. Rustig aan, graag.",
+    "[slow, grumpy]"
+   ],
+   [
+    "Voyager",
+    "De truc van Mariner? Zo kwam ik hier, van planeet naar planeet.",
+    "[slow, amused]"
+   ],
+   [
+    "Voyager",
+    "Sputnik? Dat vertel ik je bij Neptunus. Het is een lang verhaal.",
+    "[slow, chuckling]"
+   ],
+   [
+    "Voyager",
+    "Ik deed er drieënhalf jaar over. Jij bent sneller.",
+    "[slow, amused]"
+   ]
+  ],
+  "uranus-short": [
+   [
+    "Voyager",
+    "Uranus ligt op zijn kant. Misschien is hij ooit omgestoten.",
+    "[slow, mysterious]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Voyager",
+    "Cassini bleef dertien jaar bij Saturnus. Ik vloog er alleen langs.",
+    "[slow, amused]"
+   ]
+  ],
+  "neptune": [
+   [
+    "Voyager",
+    "Daar ben je! Ik zei toch dat het ver was.",
+    "[happy, surprised]"
+   ],
+   [
+    "Voyager",
+    "In tweeduizenddrieëntwintig kreeg ik van thuis een verkeerde opdracht.",
+    "[slow, dramatic]"
+   ],
+   [
+    "Voyager",
+    "Ik keek weg van de aarde. Maar een heel klein beetje.",
+    "[slow, sheepish]"
+   ],
+   [
+    "Voyager",
+    "Toen was het stil. Twee weken lang misten we elkaar.",
+    "[slow, sighing, very lively, sing-song]",
+    21
+   ],
+   [
+    "Voyager",
+    "Dus schreeuwde een grote schotel in Australië, zo hard hij kon.",
+    "[excited storyteller]"
+   ],
+   [
+    "Voyager",
+    "Die schreeuw was meer dan achttien uur naar mij onderweg.",
+    "[slow, amazed]"
+   ],
+   [
+    "Voyager",
+    "En ik draaide terug. G'day, aarde! Ik ben er nog.",
+    "[overjoyed, shouting, expressive, full of emotion]",
+    22
+   ],
+   [
+    "Voyager",
+    "Zeg tegen Spoetnik: ik kwam na jou, en ik ben nog steeds onderweg.",
+    "[slow, proud]"
+   ],
+   [
+    "Voyager",
+    "Ik heb groeten bij me in vijfenvijftig talen. Deze is voor Spoetnik.",
+    "[slow, warm]"
+   ],
+   [
+    "Voyager",
+    "Zdravstvuyte! Neem je die voor me mee naar huis?",
+    "[warm, hopeful]"
+   ],
+   [
+    "Voyager",
+    "Ga nu naar huis. Daar wacht iemand al sinds negentienzevenenvijftig.",
+    "[slow, warm, very lively, sing-song]",
+    21
+   ]
+  ],
+  "neptune-short": [
+   [
+    "Voyager",
+    "Op mijn plaat zegt een jongen van zes hallo, namens alle kinderen.",
+    "[slow, fond]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Voyager",
+    "Er is nog maar één schotel op aarde die mij kan roepen.",
+    "[slow, amused]"
+   ]
+  ],
+  "ending": [
+   [
+    "Wubbo",
+    "We hebben het iedereen gevraagd. Luister.",
+    "[softly, very lively, sing-song]",
+    21
+   ],
+   [
+    "Pause",
+    1.2
+   ],
+   [
+    "Curiosity",
+    "Ik kwam na jou, en ik rij nog steeds.",
+    "[happy, proud]"
+   ],
+   [
+    "Venera",
+    "Wij kwamen ná jou, en we zijn op Venus geland.",
+    "[deep, calm, proud]"
+   ],
+   [
+    "Mariner",
+    "Ik kwam na jou, en ik zag twee planeten!",
+    "[happy, proud]"
+   ],
+   [
+    "Juno",
+    "Ik kwam na jou, en mensen piepen nog steeds.",
+    "[warm, happy]"
+   ],
+   [
+    "Both",
+    [
+     "Cassini",
+     "Wij kwamen ná jou, en we kwamen samen.",
+     "[proud and warm, playful, expressive, full of emotion]",
+     22
+    ],
+    [
+     "Huygens",
+     "Wij kwamen ná jou, en we kwamen samen.",
+     "[proud and warm, playful, very lively, sing-song]",
+     21
+    ]
+   ],
+   [
+    "Voyager",
+    "Ik kwam na jou, en ik ben nog steeds onderweg.",
+    "[slow, proud]"
+   ],
+   [
+    "Pause",
+    1.5
+   ]
+  ],
+  "cast": [
+   [
+    "Wubbo",
+    "Laten we het op Mars vragen. Daar schrijft iemand piepjes!",
+    "[calling out, cheerful]"
+   ],
+   [
+    "Curiosity",
+    "O! Bezoek! Wil je een steen zien?",
+    "[soft]"
+   ],
+   [
+    "Venera",
+    "Privet! Zo zeggen wij hoi in het Russisch.",
+    "[deep, calm, cheerful]"
+   ],
+   [
+    "Mariner",
+    "Hallo daar! Ik kan niet stoppen, ik kom alleen even langs!",
+    "[fast, cheerful]"
+   ],
+   [
+    "Juno",
+    "Howdy! Let maar niet op mij, ik draai altijd rondjes.",
+    "[warm, grand]"
+   ],
+   [
+    "Cassini",
+    "Ciao! Kom maar dichterbij. Maar pas op voor het ijs.",
+    "[elegant, warm, joyful, calling out]"
+   ],
+   [
+    "Huygens",
+    "Hoi! Vertel ze over mijn sprong! Vertel het!",
+    "[childlike, cheerful, squealing with joy, excited]"
+   ],
+   [
+    "Voyager",
+    "Pardon? Praat eens wat harder. Eén van mijn oren is kapot.",
+    "[slow, old]"
+   ]
+  ],
+  "venus-game": [
+   [
+    "Wubbo",
+    "Dit is Venera dertien. Die komt uit de Sovjet-Unie.",
+    "[excited, proud]"
+   ],
+   [
+    "Wubbo",
+    "Deze raket is van lood. Pak hem en hou hem voor je.",
+    "[amused]"
+   ],
+   [
+    "Wubbo",
+    "Curiosity vraagt: is hier water?",
+    "[energetic, curious]"
+   ],
+   [
+    "Venera",
+    "Kun jij mijn koffer net zo goed inpakken als zij?",
+    "[deep, calm, amused, curious, expressive, full of emotion]",
+    22
+   ],
+   [
+    "Venera",
+    "Kies drie dingen voor mij.",
+    "[deep, calm, grand]"
+   ],
+   [
+    "Wubbo",
+    "Wat helpt tegen hete lucht van alle kanten?",
+    "[curious, thoughtful]"
+   ],
+   [
+    "Venera",
+    "Daar ga ik. Let op de klok!",
+    "[deep, calm, shouting]"
+   ],
+   [
+    "Venera",
+    "Oef! De lucht duwt hier negenentachtig keer zo hard als op aarde.",
+    "[deep, calm, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Venera heeft iets sterks om zich heen nodig.",
+    "[calling out, cheerful]"
+   ],
+   [
+    "Venera",
+    "Pfoe! Die ventilator blaast hete lucht op me, als een oven.",
+    "[deep, calm, breathless, amused]"
+   ],
+   [
+    "Wubbo",
+    "Probeer iets anders.",
+    "[cheerful, very lively, sing-song]",
+    21
+   ],
+   [
+    "Venera",
+    "De hitte komt van de lucht om me heen, niet van de zon.",
+    "[deep, calm, amused, thoughtful]"
+   ],
+   [
+    "Venera",
+    "Goudfolie werkt alleen in de ruimte. Hier komt de hete lucht erbij.",
+    "[deep, calm, thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Bijna! Probeer iets anders.",
+    "[cheerful]"
+   ],
+   [
+    "Venera",
+    "Drie is alles wat ik kan dragen! Geef er eerst een terug.",
+    "[deep, calm, amused]"
+   ],
+   [
+    "Venera",
+    "Dat zijn er tweeëndertig! Meer verwachtte niemand.",
+    "[deep, calm, shouting, surprised]"
+   ],
+   [
+    "Venera",
+    "Twee uur en zeven minuten! Net als in negentientweeëntachtig.",
+    "[deep, calm, overjoyed, proud]"
+   ],
+   [
+    "Wubbo",
+    "Een sterke bol, een dikke deken en een koude start.",
+    "[amazed, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Dikke lucht houdt de warmte vast, als een deken om de planeet.",
+    "[amazed, surprised]"
+   ],
+   [
+    "Venera",
+    "Jij kunt echt inpakken. Mijn stempel is voor jou!",
+    "[deep, calm, warm]"
+   ],
+   [
+    "Wubbo",
+    "De kleine Spoetnik vraagt: is er na mij nog iemand gekomen?",
+    "[excited, curious]"
+   ]
+  ],
+  "venus-mercury": [
+   [
+    "Venera",
+    "Nog eentje? Mijn vriend vliegt naar Mercurius, dicht bij de zon.",
+    "[deep, calm, amused]"
+   ],
+   [
+    "Venera",
+    "Daar is geen lucht, alleen felle zon. Kies er twee dingen voor.",
+    "[deep, calm, thoughtful]"
+   ],
+   [
+    "Venera",
+    "Te zwaar! Daar is geen lucht, dus er duwt niets.",
+    "[deep, calm, amused, relieved]"
+   ],
+   [
+    "Wubbo",
+    "Wat houdt het zonlicht tegen?",
+    "[calling out]"
+   ],
+   [
+    "Venera",
+    "Die zuigt het zonlicht op. Iets moet het juist tegenhouden.",
+    "[deep, calm, warm, thoughtful]"
+   ],
+   [
+    "Venera",
+    "Dat helpt tot het smelt. De zon blijft schijnen.",
+    "[deep, calm, deadpan, very lively, sing-song]",
+    21
+   ],
+   [
+    "Venera",
+    "Daar is geen lucht. Een ventilator heeft niets om te blazen!",
+    "[deep, calm, excited, amused]"
+   ],
+   [
+    "Venera",
+    "Meer dan twee gaat niet! Geef er eerst een terug.",
+    "[deep, calm, amused]"
+   ],
+   [
+    "Venera",
+    "Ja! Zonder hete lucht om je heen helpt schaduw echt.",
+    "[deep, calm, overjoyed, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Mariner tien nam ook een parasol mee naar Mercurius.",
+    "[cheerful]"
+   ]
+  ],
+  "wubbo-space": [
+   [
+    "Wubbo",
+    "Zullen we met de aarde beginnen? Ik weet de weg!",
+    "[cheerful, curious]"
+   ],
+   [
+    "Wubbo",
+    "Volgende halte: Venus! Op mijn poster is het een warme jungle.",
+    "[softly, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Volgende halte: Mercurius! Daar wacht Mariner tien op ons.",
+    "[calling out]"
+   ],
+   [
+    "Wubbo",
+    "Volgende halte: Jupiter! De grootste planeet van allemaal.",
+    "[shouting, amazed]"
+   ],
+   [
+    "Wubbo",
+    "Volgende halte: Saturnus! Zoek de ringen.",
+    "[calling out, cheerful, expressive, full of emotion]",
+    22
+   ],
+   [
+    "Wubbo",
+    "Volgende halte: Uranus! Daar heb ik geen poster van.",
+    "[surprised, curious]"
+   ],
+   [
+    "Wubbo",
+    "Laatste halte: Neptunus! Geen planeet is verder van de zon.",
+    "[amazed]"
+   ]
+  ],
+  "wubbo-help": [
+   [
+    "Wubbo",
+    "Pak de zon en zet hem waar je wilt",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Pak hem met twee handen om hem groter te maken. Handig, hè!",
+    "[thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Goed gedaan! Wijs naar een planeet, dan vliegen we er samen heen.",
+    "[energetic, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Zoek je de kaart of het menu? Druk op de menuknop van je linkercontroller. Of kijk in je linkerhand en knijp.",
+    "[warm, thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Psst! Wijs naar de bel en hou je hand stil!",
+    "[whispering, amused]"
+   ],
+   [
+    "Wubbo",
+    "Wijs naar de zon, hou stil, en beweeg dan je hand!",
+    "[energetic]"
+   ],
+   [
+    "Wubbo",
+    "Eerst de aarde, dan Mars. Wijs naar Ontdek, en we gaan!",
+    "[overjoyed]"
+   ],
+   [
+    "Wubbo",
+    "Volg mijn pijl, en wijs naar wat je vindt!",
+    "[excited, playful]"
+   ],
+   [
+    "Wubbo",
+    "Wijs naar een steen. Curiosity schiet hem schoon!",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Goed gedaan! Onze eerste halte is de aarde. Wijs ernaar!",
+    "[overjoyed, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Wijs naar \"Naar de ruimte\". Mars wacht op ons!",
+    "[wistful, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Volgende halte: Mars! Kun jij hem vinden?",
+    "[curious]"
+   ],
+   [
+    "Wubbo",
+    "Wijs naar \"Naar de ruimte\". We vliegen naar huis!",
+    "[calling out, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Twee stempels! Tijd om naar huis te vliegen.",
+    "[proud, cheerful]"
+   ]
+  ],
+  "wubbo-visit": [
+   [
+    "Wubbo",
+    "Op naar Mercurius!",
+    "[shouting, excited, expressive, full of emotion]",
+    22
+   ],
+   [
+    "Wubbo",
+    "Op naar Venus!",
+    "[shouting, excited]"
+   ],
+   [
+    "Wubbo",
+    "Op naar de aarde!",
+    "[shouting, excited, very lively, sing-song]",
+    21
+   ],
+   [
+    "Wubbo",
+    "Op naar Mars!",
+    "[shouting, excited, very lively, sing-song]",
+    21
+   ],
+   [
+    "Wubbo",
+    "Op naar Jupiter!",
+    "[shouting, excited, very lively, sing-song]",
+    21
+   ],
+   [
+    "Wubbo",
+    "Op naar Saturnus!",
+    "[shouting, excited]"
+   ],
+   [
+    "Wubbo",
+    "Op naar Uranus!",
+    "[shouting, excited, very lively, sing-song]",
+    21
+   ],
+   [
+    "Wubbo",
+    "Op naar Neptunus!",
+    "[shouting, excited]"
+   ]
+  ],
+  "wubbo-later": [
+   [
+    "Wubbo",
+    "Mars komt later. Eerst vliegen we naar de aarde!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Venus komt later. Eerst vliegen we naar de aarde!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Mercurius komt later. Eerst vliegen we naar de aarde!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Jupiter komt later. Eerst vliegen we naar de aarde!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Saturnus komt later. Eerst vliegen we naar de aarde!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Uranus komt later. Eerst vliegen we naar de aarde!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Neptunus komt later. Eerst vliegen we naar de aarde!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Venus komt later. Eerst vliegen we naar Mars!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Mercurius komt later. Eerst vliegen we naar Mars!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Jupiter komt later. Eerst vliegen we naar Mars!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Saturnus komt later. Eerst vliegen we naar Mars!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Uranus komt later. Eerst vliegen we naar Mars!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Neptunus komt later. Eerst vliegen we naar Mars!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Mercurius komt later. Eerst vliegen we naar Venus!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Jupiter komt later. Eerst vliegen we naar Venus!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Saturnus komt later. Eerst vliegen we naar Venus!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Uranus komt later. Eerst vliegen we naar Venus!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Neptunus komt later. Eerst vliegen we naar Venus!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Jupiter komt later. Eerst vliegen we naar Mercurius!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Saturnus komt later. Eerst vliegen we naar Mercurius!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Uranus komt later. Eerst vliegen we naar Mercurius!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Neptunus komt later. Eerst vliegen we naar Mercurius!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Saturnus komt later. Eerst vliegen we naar Jupiter!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Uranus komt later. Eerst vliegen we naar Jupiter!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Neptunus komt later. Eerst vliegen we naar Jupiter!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Uranus komt later. Eerst vliegen we naar Saturnus!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Neptunus komt later. Eerst vliegen we naar Saturnus!",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Neptunus komt later. Eerst vliegen we naar Uranus!",
+    "[energetic, warm]"
+   ]
+  ],
+  "wubbo-chat": [
+   [
+    "Wubbo",
+    "We zijn bij alle planeten geweest! Waar gaan we nog eens heen?",
+    "[overjoyed, proud]"
+   ],
+   [
+    "Wubbo",
+    "Mensen hebben op één andere wereld gestaan: de maan!",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "De aarde is vooral zee. Wij wonen op de droge stukjes!",
+    "[giggly, thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Jupiter heeft een maan die groter is dan Mercurius!",
+    "[mysterious, thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "In Jupiter passen meer dan duizend aardes!",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "We hebben hier alles gezien! Zullen we verder vliegen?",
+    "[energetic, curious]"
+   ],
+   [
+    "Wubbo",
+    "Iemand hier heeft je hulp nodig. Kijk eens rond!",
+    "[curious]"
+   ],
+   [
+    "Wubbo",
+    "Het zand is rood omdat het vol roest zit!",
+    "[cheerful, thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "De hoogste vulkaan van alle planeten staat op Mars!",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "'s Nachts is het hier kouder dan op de Zuidpool.",
+    "[amazed, a little scared]"
+   ],
+   [
+    "Wubbo",
+    "Mercurius is de kleinste planeet, en de snelste!",
+    "[calling out]"
+   ],
+   [
+    "Wubbo",
+    "Eén maan vliegt hier de verkeerde kant op: Triton!",
+    "[excited, amused]"
+   ],
+   [
+    "Wubbo",
+    "Neptunus werd gevonden met sommen, nog voor iemand hem zag.",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "Saturnus is zo licht dat hij in bad zou blijven drijven!",
+    "[excited, amused]"
+   ],
+   [
+    "Wubbo",
+    "Op de meeste plekken zijn de ringen maar tien meter dik.",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "Zonlicht doet er acht minuten over om bij de aarde te komen!",
+    "[surprised]"
+   ],
+   [
+    "Wubbo",
+    "Alle planeten vliegen dezelfde kant op om de zon.",
+    "[cheerful, thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Iemand ontdekte Uranus vanuit zijn tuin, in zeventieneenentachtig!",
+    "[amused]"
+   ],
+   [
+    "Wubbo",
+    "Uranus heeft ook ringen. Ze zijn zo donker als steenkool.",
+    "[whispering, excited]"
+   ],
+   [
+    "Wubbo",
+    "Vanaf huis gezien is Venus de helderste planeet aan de hemel.",
+    "[softly, warm]"
+   ],
+   [
+    "Wubbo",
+    "Hier komt de zon op in het westen!",
+    "[surprised, curious]"
+   ],
+   [
+    "Wubbo",
+    "Wij zijn hier. En dat is de volgende!",
+    "[cheerful]"
+   ]
+  ],
+  "wubbo-earth-places": [
+   [
+    "Wubbo",
+    "Kijk naar beneden: dat is thuis!",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Zullen we weer omhoog vliegen?",
+    "[energetic, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Zullen we naar beneden gaan? Het is avond, in negentienzevenenvijftig.",
+    "[excited, mysterious]"
+   ],
+   [
+    "Wubbo",
+    "Hier beneden is het negentienzevenenvijftig. Ik hoor iemand piepen!",
+    "[excited, surprised]"
+   ],
+   [
+    "Wubbo",
+    "Daar verstopt zich iemand! Wijs ernaar.",
+    "[whispering, excited]"
+   ],
+   [
+    "Wubbo",
+    "De allereerste satelliet. Hij had geen ogen, hij zei alleen piep!",
+    "[proud, softly, very lively, sing-song]",
+    21
+   ],
+   [
+    "Wubbo",
+    "Daar knippert iemand met een lampje! Zullen we erheen?",
+    "[curious, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Dit reuzenoor luistert naar de ruimte. Wijs naar een lichtje!",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "Een bericht van Mars! Zo bellen robots daar naar huis.",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Voyager een! Dit bericht was een hele dag onderweg.",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "Deze schotel is zeventig meter breed. Zo hoort hij heel zachte stemmen.",
+    "[whispering, amazed]"
+   ],
+   [
+    "Wubbo",
+    "Draait de aarde weg? Dan luistert er een schotel in een ander land.",
+    "[warm, thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Zie je dat groene licht? Zullen we gaan kijken?",
+    "[curious]"
+   ],
+   [
+    "Wubbo",
+    "Brrr, koud hier! Wijs naar het licht in de lucht.",
+    "[amused, calling out]"
+   ],
+   [
+    "Wubbo",
+    "De zon blaast piepkleine deeltjes naar ons. Onze lucht gloeit groen!",
+    "[thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "De aarde is een reuzenmagneet. Die stuurt ze naar de polen.",
+    "[thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Daar is de maan! Zullen we erop gaan staan?",
+    "[overjoyed, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "We staan op de maan! Wijs naar de hamer en de veer.",
+    "[shouting, amused]"
+   ],
+   [
+    "Wubbo",
+    "Tegelijk! Hier is geen lucht die de veer afremt.",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Wijs naar de zilveren tent! Die luistert naar de grond.",
+    "[softly, mysterious, very lively, sing-song]",
+    21
+   ],
+   [
+    "Wubbo",
+    "Een steen uit de ruimte! Zonder lucht verbrandt hij niet.",
+    "[amazed, lively]"
+   ],
+   [
+    "Wubbo",
+    "Je hoort niets, maar de hele maan trilt. Zie je het stof?",
+    "[softly, mysterious, very lively, sing-song]",
+    21
+   ],
+   [
+    "Wubbo",
+    "Wijs nu naar de spiegels. Die zijn voor een laser!",
+    "[cheerful, energetic]"
+   ],
+   [
+    "Wubbo",
+    "Iemand op aarde schijnt met een laser naar ons. Wacht maar...",
+    "[softly, mysterious, very lively, sing-song]",
+    21
+   ],
+   [
+    "Wubbo",
+    "Heen en terug in tweeënhalve seconde!",
+    "[lively, amused]"
+   ],
+   [
+    "Wubbo",
+    "Zo weten we op de millimeter hoe ver de maan weg is!",
+    "[warm, proud]"
+   ],
+   [
+    "Wubbo",
+    "Kijk omhoog: de aarde gaat hier nooit onder. Ze draait alleen.",
+    "[softly, warm, full of wonder]"
+   ],
+   [
+    "Wubbo",
+    "Geen lucht, dus ook geen wind. Voetstappen blijven miljoenen jaren!",
+    "[proud, amazed]"
+   ],
+   [
+    "Wubbo",
+    "Daar beneden glinstert de zee! Zullen we erin duiken?",
+    "[playful, curious]"
+   ],
+   [
+    "Wubbo",
+    "We zijn onder de zee! Wijs naar de vissen.",
+    "[calling out, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Vissen hebben ook zuurstof nodig. Wie maakt die? Wijs naar het gras!",
+    "[curious, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Met zonlicht maakt het gras zuurstof. Zie je de belletjes?",
+    "[delighted, softly]"
+   ],
+   [
+    "Wubbo",
+    "Piepkleine zeeplantjes maken bijna de helft van alle nieuwe zuurstof!",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "Pak de lamp. Dan zie je wat de zee verstopt!",
+    "[playful, mysterious]"
+   ],
+   [
+    "Wubbo",
+    "Diep water slokt rood licht op. Schijn eens op de rotsen!",
+    "[excited]"
+   ],
+   [
+    "Wubbo",
+    "Daar zijn ze: rood en oranje! De zee had ze alleen verstopt.",
+    "[overjoyed, amazed]"
+   ],
+   [
+    "Wubbo",
+    "Meer dan twee derde van de aarde is bedekt met water!",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "Geen andere planeet heeft zo'n zee. Mars is zijn water kwijt!",
+    "[thoughtful, full of wonder]"
+   ],
+   [
+    "Wubbo",
+    "Je hebt elke geheime plek op aarde gevonden! Wat een ontdekker!",
+    "[overjoyed, cheerful]"
+   ]
+  ],
+  "wubbo-listen": [
+   [
+    "Wubbo",
+    "Volg het gepiep. Harder is dichterbij!",
+    "[whispering, excited]"
+   ],
+   [
+    "Wubbo",
+    "Dat stipje is zijn raket. Die maakt geen geluid!",
+    "[amused]"
+   ],
+   [
+    "Wubbo",
+    "Daar! Dat is Spoetnik, de eerste satelliet.",
+    "[shouting, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Hij is weg! Waar komt hij terug?",
+    "[curious]"
+   ],
+   [
+    "Wubbo",
+    "Nu vliegt hij om de hele aarde heen...",
+    "[amazed, softly]"
+   ],
+   [
+    "Wubbo",
+    "Zesennegentig minuten later. Hoor je hem?",
+    "[excited, hopeful, expressive, full of emotion]",
+    22
+   ],
+   [
+    "Wubbo",
+    "Te laat! Maar wacht, hij komt weer langs.",
+    "[startled, then hopeful, expressive, full of emotion]",
+    22
+   ],
+   [
+    "Wubbo",
+    "In zesennegentig minuten om de hele aarde!",
+    "[overjoyed, cheerful]"
+   ]
+  ],
+  "wubbo-mars": [
+   [
+    "Wubbo",
+    "Dit is Mars, de rode planeet!",
+    "[grand, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Zullen we teruggaan naar het basiskamp?",
+    "[warm, curious]"
+   ],
+   [
+    "Wubbo",
+    "Terug in het basiskamp! Waar gaan we nu heen?",
+    "[curious]"
+   ],
+   [
+    "Wubbo",
+    "Zullen we bij Curiosity gaan kijken, de marsrover?",
+    "[excited, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Curiosity landde in tweeduizendtwaalf op Mars. Ze is zo groot als een auto!",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "De rivier ging die kant op. Zullen we hem volgen?",
+    "[curious]"
+   ],
+   [
+    "Wubbo",
+    "Curiosity is meegereden! Wat liet de rivier hier achter?",
+    "[curious]"
+   ],
+   [
+    "Wubbo",
+    "Hier houdt de rivier op. Curiosity is er ook!",
+    "[breathless, calling out, very lively, sing-song]",
+    21
+   ],
+   [
+    "Wubbo",
+    "Zullen we die rotsen gaan bekijken?",
+    "[curious]"
+   ],
+   [
+    "Wubbo",
+    "Zand in de wind slijpt de rotsen op Mars heel langzaam uit.",
+    "[amazed, thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Daar danst een toren van stof! Zullen we dichterbij gaan?",
+    "[excited, a little scared]"
+   ],
+   [
+    "Wubbo",
+    "Een stofhoos! Wijs ernaar. Misschien komt hij naar je toe.",
+    "[shouting, excited]"
+   ],
+   [
+    "Wubbo",
+    "Vanaf die rots zie je alles. Zullen we naar boven gaan?",
+    "[curious]"
+   ],
+   [
+    "Wubbo",
+    "Wat een uitzicht! Wijs naar een steen en gooi hem omlaag.",
+    "[shouting, amazed]"
+   ],
+   [
+    "Wubbo",
+    "Ik zie iets oranje met wits! Zullen we gaan kijken?",
+    "[curious]"
+   ],
+   [
+    "Wubbo",
+    "De parachute van Curiosity! Wijs ernaar, en wacht op de wind.",
+    "[surprised, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Daar schittert iets! Wat zou het zijn? Zullen we gaan kijken?",
+    "[excited, mysterious]"
+   ],
+   [
+    "Wubbo",
+    "Deze steen glimt! Wijs ernaar, en zie waar hij vandaan kwam.",
+    "[amused]"
+   ]
+  ],
+  "wubbo-river": [
+   [
+    "Wubbo",
+    "In deze beker zit koud water. Pak hem en let op!",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Het kookt, maar het is ijskoud!",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "De lucht is hier te dun. Water kookt, bevriest en is weg.",
+    "[amazed, thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Mars is groot! Kijk goed rond, en wijs naar wat je leuk vindt.",
+    "[calling out, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Nu dus geen rivieren. Maar lang geleden? Vraag het aan Curiosity!",
+    "[surprised, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Zullen we Curiosity helpen de verdwenen rivier te vinden?",
+    "[energetic, warm]"
+   ],
+   [
+    "Wubbo",
+    "Welke is door water gemaakt?",
+    "[mysterious, curious]"
+   ],
+   [
+    "Wubbo",
+    "Ze zijn te zwaar voor de wind. Een rivier heeft ze gerold.",
+    "[surprised]"
+   ],
+   [
+    "Wubbo",
+    "Kijk! Meer dan drie miljard jaar geleden stroomde hier een rivier.",
+    "[shouting, amazed]"
+   ],
+   [
+    "Wubbo",
+    "Er waren wél rivieren op Mars, lang geleden.",
+    "[amazed, softly]"
+   ],
+   [
+    "Wubbo",
+    "Welke kiezels rolden het verst?",
+    "[mysterious, curious]"
+   ],
+   [
+    "Wubbo",
+    "Dit water kwam dus van ver, uit de bergen.",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "En daar gaat hij! Maar waar bleef al dat water?",
+    "[amused, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Welke is modder uit een stil meer?",
+    "[mysterious, curious]"
+   ],
+   [
+    "Wubbo",
+    "We hebben het gevonden. In deze krater lag een groot meer!",
+    "[overjoyed, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Kijk naar de zon. Op Mars is de avond blauw!",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Haar wiel drukt punten en strepen af. Zijn dat piepjes?",
+    "[curious]"
+   ],
+   [
+    "Wubbo",
+    "Wijs naar Curiosity voor haar verhaal, of ga terug de ruimte in.",
+    "[warm, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Voelde je dat? Nauwelijks! De lucht is hier heel dun.",
+    "[amused, surprised]"
+   ],
+   [
+    "Wubbo",
+    "De grond wordt warm, de lucht stijgt op en begint te draaien.",
+    "[cheerful, thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Hij viel uit de ruimte, en hij is van ijzer!",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Curiosity vond er ook zo een. Hij was twee meter breed!",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "Kijk, de rivier en het meer! Die hebben we samen gevonden.",
+    "[proud, warm]"
+   ],
+   [
+    "Wubbo",
+    "Stenen vliegen hier twee keer zo ver! Mars trekt minder hard.",
+    "[shouting, amazed]"
+   ],
+   [
+    "Wubbo",
+    "Zie je die lange bocht? Wat zou die gemaakt hebben? Vraag Curiosity!",
+    "[curious, mysterious]"
+   ],
+   [
+    "Wubbo",
+    "De wind beweegt hem nog steeds. Een satelliet zag dat uit de ruimte!",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "Hij is breder dan een bus lang is. Curiosity was zwaar!",
+    "[amazed, relieved]"
+   ],
+   [
+    "Wubbo",
+    "Je hebt hier alles gezien. Je bent een echte ontdekker!",
+    "[overjoyed, proud]"
+   ]
+  ],
+  "curiosity-river": [
+   [
+    "Curiosity",
+    "Ik volg een rivier die verdwaald is. Alleen zijn stenen liggen er nog.",
+    "[curious, a little mysterious]"
+   ],
+   [
+    "Curiosity",
+    "Dat is goed. Wijs naar mij als je verder wilt.",
+    "[warm, friendly]"
+   ],
+   [
+    "Curiosity",
+    "Drie stoffige stenen! Wijs er een aan. Ik blaas het stof eraf.",
+    "[excited]"
+   ],
+   [
+    "Curiosity",
+    "Gaatjes, overal. Net een spons!",
+    "[amazed, playful]"
+   ],
+   [
+    "Curiosity",
+    "Schuine laagjes zand. Mooi!",
+    "[delighted]"
+   ],
+   [
+    "Curiosity",
+    "Kiezels! Ronde, aan elkaar geplakt.",
+    "[excited, surprised]"
+   ],
+   [
+    "Curiosity",
+    "Die gaatjes waren gasbellen. Dit was hete lava!",
+    "[kind, excited]"
+   ],
+   [
+    "Curiosity",
+    "De wind blies dit zand tot een duin. Zonder water.",
+    "[kind, cheerful]"
+   ],
+   [
+    "Curiosity",
+    "Ja! Stenen die in water rollen, worden rond.",
+    "[overjoyed]"
+   ],
+   [
+    "Curiosity",
+    "Nog meer rivierstenen! Wijs ernaar, dan maak ik ze schoon.",
+    "[excited]"
+   ],
+   [
+    "Curiosity",
+    "Zo rond als eieren!",
+    "[delighted, giggling]"
+   ],
+   [
+    "Curiosity",
+    "Au! Scherpe randen.",
+    "[startled, playful]"
+   ],
+   [
+    "Curiosity",
+    "De randen zijn een beetje rond.",
+    "[curious, thoughtful]"
+   ],
+   [
+    "Curiosity",
+    "Ja! Hoe langer ze rollen, hoe ronder ze worden.",
+    "[overjoyed]"
+   ],
+   [
+    "Curiosity",
+    "Scherpe randen! Deze braken hier vlakbij af.",
+    "[kind, curious]"
+   ],
+   [
+    "Curiosity",
+    "Die rolden een stukje. Zoek nog rondere!",
+    "[encouraging, cheerful]"
+   ],
+   [
+    "Curiosity",
+    "Hier stopt de rivier. Wat was dit voor plek? Stenen poetsen!",
+    "[curious, excited]"
+   ],
+   [
+    "Curiosity",
+    "Schuine laagjes. Die ken ik!",
+    "[proud, playful]"
+   ],
+   [
+    "Curiosity",
+    "Zo dun en plat! Net de bladzijden van een boek.",
+    "[amazed]"
+   ],
+   [
+    "Curiosity",
+    "Weer ronde kiezels!",
+    "[happy, surprised]"
+   ],
+   [
+    "Curiosity",
+    "Weer schuine laagjes. Dat was een duin, gemaakt door de wind.",
+    "[kind, cheerful]"
+   ],
+   [
+    "Curiosity",
+    "Ja! Modder zakt langzaam in stil water, laagje op laagje.",
+    "[overjoyed, full of wonder]"
+   ],
+   [
+    "Curiosity",
+    "Kiezels zijn zwaar. De rivier liet ze vallen vóór het meer.",
+    "[kind, explaining]"
+   ],
+   [
+    "Curiosity",
+    "Wacht, ik boor een gaatje. Rood vanbuiten, maar grijs vanbinnen!",
+    "[excited, amazed]"
+   ],
+   [
+    "Curiosity",
+    "Je hebt mijn rivier gevonden! Dit is mijn eigen stempel.",
+    "[touched, very happy]"
+   ]
+  ],
+  "wubbo-venus-places": [
+   [
+    "Wubbo",
+    "Venera dertien is hard aan het werk. Zullen we langsgaan?",
+    "[curious, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Kijk, daar is Venera dertien! Wijs ernaar.",
+    "[calling out]"
+   ],
+   [
+    "Wubbo",
+    "Er is hier nog meer te zien. Kijk goed rond!",
+    "[excited, warm]"
+   ],
+   [
+    "Wubbo",
+    "Onze ballon staat klaar! Zullen we naar de wolken vliegen?",
+    "[excited, curious]"
+   ],
+   [
+    "Wubbo",
+    "Vierenvijftig kilometer hoog, en maar dertig graden! Wijs naar het ballonnetje.",
+    "[relieved, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Hij vliegt op gewone lucht van thuis! Die van Venus is veel zwaarder.",
+    "[cheerful, thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Zie je die witte? De eerste ballon op een andere planeet, in negentienvijfentachtig!",
+    "[proud, amazed]"
+   ],
+   [
+    "Wubbo",
+    "Zijn dat pannenkoeken? Nu krijg ik honger. Zullen we gaan kijken?",
+    "[playful, curious]"
+   ],
+   [
+    "Wubbo",
+    "Uit deze scheur komt dikke lava. Wijs ernaar!",
+    "[excited]"
+   ],
+   [
+    "Wubbo",
+    "Deze lava is zo dik als beslag, dus wordt hij rond.",
+    "[amused, thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "De echte zijn vijfentwintig kilometer breed! Wie heeft er zoveel stroop?",
+    "[excited, amused]"
+   ],
+   [
+    "Wubbo",
+    "Die berg heeft een zilveren top! Zullen we hem beklimmen?",
+    "[curious]"
+   ],
+   [
+    "Wubbo",
+    "Sneeuw, bij driehonderdtachtig graden? Wijs naar de bal, dan gaan we bouwen!",
+    "[amused]"
+   ],
+   [
+    "Wubbo",
+    "Dit is geen ijs. Het is waarschijnlijk metaal dat hierboven bevriest.",
+    "[amazed, curious]"
+   ],
+   [
+    "Wubbo",
+    "Een sneeuwpop die nooit smelt! Hij wacht op je.",
+    "[warm, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Daar staat iemand! Zullen we hallo zeggen?",
+    "[surprised, curious]"
+   ],
+   [
+    "Wubbo",
+    "Het is Venera veertien, de tweelingzus! Ze slaapt. Wijs naar haar.",
+    "[whispering, excited]"
+   ],
+   [
+    "Wubbo",
+    "Ze wil voelen hoe hard Venus is. Maar dat is haar kapje!",
+    "[excited, amused]"
+   ],
+   [
+    "Wubbo",
+    "Ze landde vier dagen na Venera dertien, en werkte zevenenvijftig minuten.",
+    "[shivering]"
+   ],
+   [
+    "Wubbo",
+    "Die berg gloeit! Zullen we omhoog klimmen en erin kijken?",
+    "[amazed, a little scared]"
+   ],
+   [
+    "Wubbo",
+    "Een heel meer van lava! Wijs ernaar, als je durft.",
+    "[breathless, amused]"
+   ],
+   [
+    "Wubbo",
+    "In negentieneenennegentig veranderde een vulkaan op Venus van vorm. Hij was wakker!",
+    "[thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Iemand zag dat pas in tweeduizenddrieëntwintig, op oude foto's. Kijk altijd twee keer!",
+    "[amused, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Vijf plekken, en niemand is gesmolten! Je bent een echte ontdekker.",
+    "[overjoyed, amused]"
+   ]
+  ],
+  "wubbo-mercury-places": [
+   ["Wubbo", "Daar komt de zon twee keer op! Zullen we kijken?", "[mysterious, curious]"],
+   ["Wubbo", "Het einde van een heel lange nacht. Steek je hand op!", "[whispering, excited]"],
+   ["Wubbo", "Zie je die blauwe stip? Dat is de aarde. Met de maan!", "[warm, amazed]"],
+   ["Wubbo", "Hij stopt! Is hij verlegen?", "[surprised, amused]"],
+   ["Wubbo", "Hij gaat weer onder! Deed jij dat?", "[shocked, amused]"],
+   ["Wubbo", "Mercurius vliegt nu zo snel dat de zon terug lijkt te gaan.", "[thoughtful, excited]"],
+   ["Wubbo", "De zon blijft nu drie maanden op. Heb je zonnebrand bij je?", "[amused, playful]"],
+   ["Wubbo", "Die wand is hoger dan de Eiffeltoren. Zullen we erheen?", "[amazed, a little scared]"],
+   ["Wubbo", "Tijd voor de lunch! Wijs naar mijn broodtrommel.", "[cheerful, playful]"],
+   ["Wubbo", "Een appel! Maar hier is geen lucht. Let op zijn schil.", "[cheerful, mysterious]"],
+   ["Wubbo", "Het langste klif hier is bijna duizend kilometer lang. Wat een rimpel!", "[amazed, amused]"],
+   ["Wubbo", "Dat deed Mercurius ook. Hij koelde af, kromp en kreeg rimpels.", "[excited, thoughtful]"],
+   ["Wubbo", "Dit klif is een rimpel. Geleerden denken: Mercurius krimpt nog steeds!", "[mysterious, cheerful]"],
+   ["Wubbo", "Die krater is bijna wit! Zullen we erin kijken?", "[amazed, curious]"],
+   ["Wubbo", "Alles zit vol gaten! Wijs naar je schaduw.", "[surprised, amused]"],
+   ["Wubbo", "Maak een gekke schaduw! Drie, twee, één...", "[playful, excited]"],
+   ["Wubbo", "Nu wachten we honderdduizend jaar. Heel snel!", "[deadpan, amused]"],
+   ["Wubbo", "Stap opzij! De zon at de grond op, maar niet je schaduw.", "[amazed, excited]"],
+   ["Wubbo", "Iets in deze steen verandert in gas, denken geleerden.", "[thoughtful, curious]"],
+   ["Wubbo", "Zo krijgt de grond gaten. Die kennen we alleen van Mercurius!", "[proud, cheerful]"],
+   ["Wubbo", "Zwarte rots! Zie je die donkere muur? Zullen we gaan?", "[mysterious, curious]"],
+   ["Wubbo", "Zwarte stenen, een lichte steen... Pak een zwarte!", "[thoughtful, playful]"],
+   ["Wubbo", "Hij schrijft! Teken iets op de lichte steen.", "[surprised, cheerful]"],
+   ["Wubbo", "Helemaal schoon! Plek voor een nieuwe tekening.", "[cheerful, warm]"],
+   ["Wubbo", "Dit is waarschijnlijk grafiet, net als in je potlood.", "[surprised, thoughtful]"],
+   ["Wubbo", "Geen wind, geen regen. Wat je hier tekent, blijft heel lang staan.", "[warm, soft]"],
+   ["Wubbo", "Kraters heten hier naar kunstenaars. Rembrandt heeft er ook een!", "[proud, amused]"],
+   ["Wubbo", "Daar maakte een ruimteschip een gat. Zullen we kijken?", "[surprised, curious]"],
+   ["Wubbo", "Een wit gat! Wijs naar de grond en maak er ook een!", "[excited, playful]"],
+   ["Wubbo", "Wauw, een ruimtesteen! Nieuwe gaten zijn wit, oude worden grijs.", "[breathless, amazed]"],
+   ["Wubbo", "Messenger maakte dat gat, toen zijn brandstof op was.", "[warm, thoughtful]"],
+   ["Wubbo", "Maar eerst maakte hij foto's van heel Mercurius. Vier jaar lang!", "[proud, cheerful]"],
+   ["Wubbo", "Vijf plekken op één ochtend! Een ochtend duurt hier zes weken.", "[overjoyed, amused]"]
+  ],
+  "wubbo-jupiter-places": [
+    ["Wubbo", "Die gele bol is de maan Io. Zullen we erop landen?", "[curious, eager]"],
+    ["Wubbo", "We zijn op Io! Pak dat kleine maantje en knijp erin.", "[amazed, playful]"],
+    ["Wubbo", "Het wordt warm! Blijf knijpen!", "[excited]"],
+    ["Wubbo", "Zo kneedt Jupiter Io, de hele dag. Daarom smelt ze vanbinnen!", "[impressed]"],
+    ["Wubbo", "Io heeft zo'n vierhonderd vulkanen. Geen andere wereld spuugt zo veel!", "[amused, proud]"],
+    ["Wubbo", "Die witte maan is Europa. Ze zit onder het ijs! Zullen we gaan?", "[curious, eager]"],
+    ["Wubbo", "We staan op ijs van kilometers dik! Wijs naar het ijs.", "[amazed]"],
+    ["Wubbo", "Jupiter trekt ook aan Europa, en dan barst het ijs.", "[impressed]"],
+    ["Wubbo", "Onder ons ligt bijna zeker een zee, met meer water dan op aarde!", "[mysterious, excited]"],
+    ["Wubbo", "Die spleet gaat helemaal naar de zee. Duiken we erin?", "[daring, excited]"],
+    ["Wubbo", "Hier is nog nooit iemand geweest! Wijs naar de sneeuw in het water.", "[amazed, excited]"],
+    ["Wubbo", "Leeft hier iets? Niemand weet het! Teken een dier in het water.", "[curious, playful]"],
+    ["Wubbo", "Water, energie en bouwstenen: misschien is hier alles voor leven!", "[hopeful]"],
+    ["Wubbo", "Europa Clipper is hier in tweeduizend dertig, en zoekt uit of er leven kan zijn.", "[proud]"],
+    ["Wubbo", "Die kloof gaat dieper en dieper. Zullen we kijken waar hij ophoudt?", "[curious, a little scared]"],
+    ["Wubbo", "Nog steeds geen grond! Pak de hendel, en laat het anker vallen.", "[surprised, playful]"],
+    ["Wubbo", "Honderd kilometer ketting, en nog steeds geen grond!", "[astonished]"],
+    ["Wubbo", "Dieper wordt het gas dikker en heter, tot het vloeibaar is.", "[impressed]"],
+    ["Wubbo", "In negentienvijfennegentig viel hier een sonde in. Die hield het maar een uur vol!", "[amazed]"],
+    ["Wubbo", "Rood licht, boven de noordpool! Zullen we erheen varen?", "[curious, eager]"],
+    ["Wubbo", "Negen stormen dicht bij elkaar! Wijs nu naar Io, in de lucht.", "[amazed]"],
+    ["Wubbo", "Wat de vulkanen van Io uitspugen, valt op de pool. Dan gloeit het!", "[impressed]"],
+    ["Wubbo", "Niemand had deze stormen ooit gezien, tot Juno eroverheen vloog.", "[proud, full of wonder]"],
+    ["Wubbo", "Zie je die blauwe ster? Dat is de aarde! Wijs ernaar.", "[touched, amazed]"],
+    ["Wubbo", "Het licht is vijfenveertig minuten onderweg. Je ziet dus het verleden!", "[mysterious]"],
+    ["Wubbo", "In zestienzesenzeventig leek Io te laat. Zo ontdekten ze: licht heeft tijd nodig!", "[clever, amused]"],
+    ["Wubbo", "Je hebt elk geheim van Jupiter gevonden! Wat een ontdekker!", "[overjoyed, proud]", 21]
+  ],
+  "wubbo-saturn-places": [
+    ["Wubbo", "Zie je die donkere streep in de ringen? Gaan we kijken?", "[curious, eager]"],
+    ["Wubbo", "Een maantje! Het trekt golven door het ijs. Pak de plank!", "[amazed, eager]"],
+    ["Wubbo", "Kijk, jouw spoor zit nog in de ring!", "[delighted]"],
+    ["Wubbo", "Daar komt de golf! Leun opzij, dan sturen we.", "[excited, laughing]"],
+    ["Wubbo", "Hou je hand eens in het ijs!", "[daring, laughing]"],
+    ["Wubbo", "Joehoe! Een tunnel van ijs!", "[cheering]"],
+    ["Wubbo", "Dat maantje is maar acht kilometer, en het trekt deze hele golf!", "[impressed, excited]"],
+    ["Wubbo", "Alles vliegt hier zestigduizend kilometer per uur. En wij dus ook!", "[amazed, proud]"],
+    ["Wubbo", "De golf volgt de maan. Het ijs gaat alleen op en neer!", "[clever, happy]"],
+    ["Wubbo", "Dat witte stipje is Enceladus, zo wit als sneeuw. Landen we er?", "[curious, eager]"],
+    ["Wubbo", "Fonteinen, uit de sneeuw! Pak een sneeuwbal, en gooi hem omhoog.", "[amazed, playful]"],
+    ["Wubbo", "Wat hoog! Alles weegt hier bijna niets.", "[impressed]"],
+    ["Wubbo", "Hé! Hij komt terug!", "[startled, laughing]"],
+    ["Wubbo", "De fonteinen zijn veel sneller. Een deel komt nooit meer terug!", "[impressed]"],
+    ["Wubbo", "Dat ijs wordt een ring. Eén maantje maakt een hele ring!", "[amazed, proud]"],
+    ["Wubbo", "Die oranje bol is Titan. Het regent er zelfs! Zullen we gaan?", "[curious, eager]"],
+    ["Wubbo", "Ik doe vleugels aan! Fladder met je armen, dan vlieg ik.", "[playful, excited]"],
+    ["Wubbo", "Ik vlieg! En mijn motor is uit!", "[cheering]"],
+    ["Wubbo", "Dikke lucht, en je weegt weinig: met vleugels kon jij hier vliegen!", "[impressed]"],
+    ["Wubbo", "Het regent methaan. Dat is het gas waar mensen op koken!", "[amused, amazed]"],
+    ["Wubbo", "Dat is de echte Huygens! Sinds tweeduizend vijf staat hij hier.", "[softly, proud]"],
+    ["Wubbo", "Die maan is half zwart, half wit. Zullen we kijken waarom?", "[curious]"],
+    ["Wubbo", "Zwart stof, wit ijs! Strooi eens wat stof op het ijs.", "[curious, playful]"],
+    ["Wubbo", "Kijk, jouw vlek groeit! Zwart wordt warm in de zon.", "[amazed]"],
+    ["Wubbo", "Het warme ijs vervliegt, en landt weer waar het koud is.", "[impressed]"],
+    ["Wubbo", "Het stof komt van een andere maan, Phoebe. Het valt nog steeds.", "[mysterious]"],
+    ["Wubbo", "Vliegen we over de noordpool? Dan zie je alle ringen!", "[daring, excited]"],
+    ["Wubbo", "De ringen lijken wel een harp! Strijk er eens overheen.", "[amazed, very lively, sing-song]", 21],
+    ["Wubbo", "Dicht bij Saturnus gaat het ijs sneller. Dus klinkt het hoger!", "[clever, happy]"],
+    ["Wubbo", "De donkere ring is bijna leeg. Dat komt door de maan Mimas!", "[mysterious]"],
+    ["Wubbo", "Je hebt elk geheim van Saturnus gevonden! Wat een ontdekker!", "[overjoyed, proud]", 21]
+  ],
+  "wubbo-uranus-places": [
+    ["Wubbo", "Wil je een dag zien die vierentachtig jaar duurt?", "[playful, mysterious]"],
+    ["Wubbo", "Dit is de noordpool. De zon kwam hier op in tweeduizend zeven!", "[amazed]"],
+    ["Wubbo", "Dat stuurwiel is één jaar hier: vierentachtig bij ons. Draai het terug!", "[excited, eager]"],
+    ["Wubbo", "Zag je dat? Voyager! De enige bezoeker, en alweer weg.", "[surprised]"],
+    ["Wubbo", "Negentienzevenenvijftig! Daar is Spoetnik. Hier was dat pas gistermiddag.", "[amazed, happy]"],
+    ["Wubbo", "Dit moet nog gebeuren! Wie komt er voor het donker wordt?", "[curious, hopeful]"],
+    ["Wubbo", "Hoera voor Spoetnik! Precies één jaar oud!", "[cheering]"],
+    ["Wubbo", "In tweeduizend vijftig gaat de zon onder. Hoe oud ben jij dan?", "[softly, curious]"],
+    ["Wubbo", "Iedereen die we ontmoetten, vloog in dit ene jaar!", "[impressed]"],
+    ["Wubbo", "In jaren van Uranus ben jij nog nul. Ik ook!", "[amused, very lively, sing-song]", 21],
+    ["Wubbo", "Waarom ligt hij op zijn kant? Kom, terug in de tijd!", "[curious, eager]"],
+    ["Wubbo", "Vier miljard jaar geleden stond Uranus nog rechtop! Denken we.", "[amazed]"],
+    ["Wubbo", "Er komt een wereld aanvliegen! Wijs aan waar hij Uranus raakt.", "[excited]"],
+    ["Wubbo", "Pas op! Bukken!", "[shouting, playful]", 21],
+    ["Wubbo", "Hij staat nog! Mik nu eens hoog, of laag.", "[amused]"],
+    ["Wubbo", "Raak! Hij valt om!", "[cheering]"],
+    ["Wubbo", "Hij kwam nooit meer overeind. Zijn ringen en manen gingen mee.", "[impressed]"],
+    ["Wubbo", "Er was natuurlijk niemand bij. Maar zo is het gegaan, denken we.", "[amused, softly]"],
+    ["Wubbo", "Het ruikt hier naar rotte eieren! Zullen we dieper gaan?", "[disgusted, amused]"],
+    ["Wubbo", "Misschien regent het hier diamanten! Hou je hand maar op.", "[amazed, very lively, sing-song]", 21],
+    ["Wubbo", "Hebbes! Hou hem nu eens bij de lantaarn.", "[delighted]"],
+    ["Wubbo", "Alles boven ons drukt zo hard dat er diamant ontstaat. Misschien!", "[impressed]"],
+    ["Wubbo", "Niemand kon ooit kijken. Maar in een lab lukte het, met lasers!", "[proud]"],
+    ["Wubbo", "Dat maantje heeft een enorm klif! Zullen we over de rand kijken?", "[curious, daring]"],
+    ["Wubbo", "Twintig kilometer diep! Handen omhoog, dan laat ons dek los.", "[amazed, a little scared]"],
+    ["Wubbo", "Aaaaah! O. Is dit alles?", "[screaming, then puzzled]"],
+    ["Wubbo", "Nog twaalf minuten, dan zijn we beneden. Kopje thee?", "[dry, amused]"],
+    ["Wubbo", "Miranda is zo klein dat ze nauwelijks trekt. We vallen als veertjes!", "[amused]"],
+    ["Wubbo", "Voyager heeft er één keer goed naar gekeken. Daarna kwam niemand meer.", "[softly, wondering]"],
+    ["Wubbo", "Van de andere helft bestaat geen goede kaart. Gaan we kijken?", "[mysterious, eager]"],
+    ["Wubbo", "Hier houdt onze kaart op. Het was donker toen Voyager langskwam!", "[amazed]"],
+    ["Wubbo", "Wat is hier? Jij mag het zeggen! Teken bergen met je hand.", "[playful, inviting]"],
+    ["Wubbo", "Nu schijnt hier de zon. Een goed moment om terug te komen!", "[amazed, hopeful]"],
+    ["Wubbo", "Zo ziet het eruit, tot er iemand gaat kijken.", "[proud]"],
+    ["Wubbo", "Misschien ben jij dat wel. Dan weet je of het klopt!", "[warm, hopeful]"],
+    ["Wubbo", "Jij hebt meer van Uranus gezien dan wie dan ook. Ontdekker!", "[cheering]"]
+  ],
+  "wubbo-far-places": [
+   [
+    "Wubbo",
+    "Een enorme zon in een zwarte lucht!",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "Zullen we teruglopen?",
+    "[warm, curious]"
+   ],
+   [
+    "Wubbo",
+    "Mariner tien hangt boven die krater! Zullen we hallo zeggen?",
+    "[excited, curious]"
+   ],
+   [
+    "Wubbo",
+    "Een steen uit de ruimte maakte dit gat. Val er niet in!",
+    "[amused]"
+   ],
+   [
+    "Wubbo",
+    "Kijk, daar is Mariner tien! Wijs ernaar.",
+    "[shouting, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Mariner tien kwam drie keer langs. Hij stuurde op zonlicht!",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "Alleen maar wolken, geen grond!",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Zullen we de schaduw van een maan in varen?",
+    "[mysterious, curious]"
+   ],
+   [
+    "Wubbo",
+    "De maan Io staat voor de zon! Haar schaduw raast voorbij.",
+    "[breathless, surprised, expressive, full of emotion]",
+    22
+   ],
+   [
+    "Wubbo",
+    "Kijk, daar is Juno! Wijs naar haar.",
+    "[shouting, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Juno kijkt dwars door de wolken heen. Ze draait de hele tijd!",
+    "[amused]"
+   ],
+   [
+    "Wubbo",
+    "Ik zie Juno aan de nachtkant! Zullen we erheen gaan?",
+    "[excited, a little scared]"
+   ],
+   [
+    "Wubbo",
+    "Een nacht op Jupiter duurt maar vijf uur. Kijk, bliksem!",
+    "[shouting, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Zullen we terugvaren naar de rode storm?",
+    "[energetic, curious]"
+   ],
+   [
+    "Wubbo",
+    "Deze storm is breder dan de hele aarde!",
+    "[shouting, amazed]"
+   ],
+   [
+    "Wubbo",
+    "De ringen zijn brokken ijs!",
+    "[surprised]"
+   ],
+   [
+    "Wubbo",
+    "Kijk, daar is Cassini! Wijs ernaar.",
+    "[shouting, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Cassini vloog tussen Saturnus en de ringen door, schild vooruit!",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "Daar is Cassini! Zullen we hallo gaan zeggen?",
+    "[excited, curious]"
+   ],
+   [
+    "Wubbo",
+    "We zijn tussen Saturnus en zijn ringen. Cassini dook hier doorheen!",
+    "[breathless, amazed, very lively, sing-song]",
+    21
+   ],
+   [
+    "Wubbo",
+    "Zullen we de ringen weer in varen?",
+    "[softly, energetic, very lively, sing-song, very lively, sing-song]",
+    21
+   ],
+   [
+    "Wubbo",
+    "Uranus ligt op zijn kant!",
+    "[amused]"
+   ],
+   [
+    "Wubbo",
+    "Ik zie Voyager twee daar beneden! Zullen we dichterbij vliegen?",
+    "[excited, curious]"
+   ],
+   [
+    "Wubbo",
+    "Zo dichtbij! Hier is geen grond, alleen maar wolken.",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "Kijk, daar is Voyager twee! Wijs ernaar.",
+    "[shouting, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Alleen Voyager twee is hier ooit geweest, in negentienzesentachtig!",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Nergens waait het zo hard als hier!",
+    "[shouting]"
+   ],
+   [
+    "Wubbo",
+    "Zullen we terugvaren naar de witte wolken?",
+    "[cheerful, curious]"
+   ],
+   [
+    "Wubbo",
+    "Daar is Voyager twee, bij een donkere storm! Zullen we gaan?",
+    "[excited, curious]"
+   ],
+   [
+    "Wubbo",
+    "Voyager twee zag hier een storm, zo groot als de aarde!",
+    "[amazed, thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Daar is Voyager twee weer! Wijs ernaar.",
+    "[overjoyed, surprised]"
+   ],
+   [
+    "Wubbo",
+    "Voyager twee was hier in negentiennegenentachtig. Hij stuurt nog steeds berichten!",
+    "[proud]"
+   ]
+  ],
+  "birth": [
+   [
+    "Wubbo",
+    "Kijk! Het begon allemaal met stof.",
+    "[breathless, amazed]"
+   ],
+   [
+    "Wubbo",
+    "Het draaide steeds sneller, tot het zo plat was als een pannenkoek!",
+    "[giggly, dizzy, speeding up]"
+   ],
+   [
+    "Wubbo",
+    "Stof plakt aan stof. Zo worden planeten geboren!",
+    "[amazed, excited]"
+   ],
+   [
+    "Wubbo",
+    "Dicht bij de zon blijven ze klein. Ver weg worden het reuzen!",
+    "[in awe, excited]"
+   ],
+   [
+    "Wubbo",
+    "Wauw! In het echt duurde dat miljoenen jaren!",
+    "[shouting, breathless]"
+   ]
+  ],
+  "mercury-game": [
+   [
+    "Mariner",
+    "Dus heb ik nooit gezien wat er in dat donkere gat zit.",
+    "[curious, wistful]"
+   ],
+   [
+    "Wubbo",
+    "De zon kan er niet bij. Zullen we haar helpen?",
+    "[cheerful, curious]"
+   ],
+   [
+    "Wubbo",
+    "Neem mijn spiegel. Die gebruik ik altijd voor mijn haar!",
+    "[giggly, proud]"
+   ],
+   [
+    "Wubbo",
+    "Je hebt zonlicht gevangen! Schijn ermee in het donker.",
+    "[overjoyed, cheerful]"
+   ],
+   [
+    "Mariner",
+    "Dat is geen ster. Dat is mijn eigen verfschilfer!",
+    "[laughing, amazed]"
+   ],
+   [
+    "Mariner",
+    "Hier rolde een steen naar beneden. Kijk, zijn spoor!",
+    "[excited, fast]"
+   ],
+   [
+    "Wubbo",
+    "Hier waait het niet, dus dat spoor blijft gewoon liggen.",
+    "[amazed, thoughtful]"
+   ],
+   [
+    "Mariner",
+    "Wit? Dat is ijs! En dat zo dicht bij de zon!",
+    "[amazed]"
+   ],
+   [
+    "Mariner",
+    "De zon komt daar nooit. Dus is het er altijd ijskoud.",
+    "[amazed, laughing]"
+   ],
+   [
+    "Wubbo",
+    "Het verdampt! Snel, schijn ergens anders!",
+    "[amused, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Pfoe! In het donker bevriest het weer.",
+    "[relieved, cheerful]"
+   ],
+   [
+    "Mariner",
+    "Hé, dat is heet! Gelukkig heb ik een parasol bij me!",
+    "[startled, laughing]"
+   ],
+   [
+    "Wubbo",
+    "Daar schijnt de zon al. Probeer het donkere stuk!",
+    "[warm, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Daar beneden glinstert iets. Schijn erop!",
+    "[excited, calling out]"
+   ],
+   [
+    "Mariner",
+    "Drie foto's! Nu weet ik wat er in het donker zat.",
+    "[happy, proud]"
+   ],
+   [
+    "Mariner",
+    "Nu vliegt BepiColombo hier. Ik laat hem jouw foto's zien!",
+    "[cheerful, excited]"
+   ],
+   [
+    "Wubbo",
+    "Mag ik mijn spiegel terug? Mijn haar zit voor geen meter!",
+    "[cheerful]"
+   ]
+  ],
+  "jupiter-game": [
+   [
+    "Wubbo",
+    "Juno, wil jij een foto van ons maken?",
+    "[joyful, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Ik heb nog nooit een echte vakantiefoto gehad!",
+    "[overjoyed, wistful]"
+   ],
+   [
+    "Juno",
+    "Tuurlijk! Ik draai rond, en maak hem strook voor strook.",
+    "[warm, delighted]"
+   ],
+   [
+    "Juno",
+    "Mijn licht komt één keer langs. Hou stil!",
+    "[warm, playful]"
+   ],
+   [
+    "Wubbo",
+    "Ben ik dat? Ik lijk wel kauwgom!",
+    "[excited, amused]"
+   ],
+   [
+    "Juno",
+    "Je bewoog! Elke strook is een ander moment.",
+    "[laughing, warm]"
+   ],
+   [
+    "Wubbo",
+    "Dat was de donder. Hou je mijn hand vast?",
+    "[warm, curious]"
+   ],
+   [
+    "Wubbo",
+    "Ik probeer het met mijn ogen dicht.",
+    "[proud]"
+   ],
+   [
+    "Juno",
+    "Daar kom ik. Niemand bewegen!",
+    "[playful, dramatic]"
+   ],
+   [
+    "Wubbo",
+    "Oeps, ik sprong weer op. Nog een keer!",
+    "[giggly, cheerful]"
+   ],
+   [
+    "Juno",
+    "Deze keer bewoog jij! Nog eens?",
+    "[laughing, warm]"
+   ],
+   [
+    "Wubbo",
+    "Kijk! Dat ben jij, en dat ben ik. Bij Jupiter!",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Mijn eerste echte vakantiefoto!",
+    "[cheerful]"
+   ],
+   [
+    "Juno",
+    "Nog eentje? Zwaai nu naar iedereen thuis!",
+    "[happy, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Ha! Hoeveel armen hebben wij?",
+    "[excited, amused]"
+   ],
+   [
+    "Juno",
+    "Ik stuur ze per radio naar huis. Dat duurt vijfenveertig minuten!",
+    "[delighted, warm, sing-song]"
+   ],
+   [
+    "Juno",
+    "Nog een foto? Daar komt mijn licht!",
+    "[delighted, playful]"
+   ]
+  ],
+  "saturn-game": [
+   [
+    "Huygens",
+    "O jee. Het begint te regenen!",
+    "[childlike, cheerful, giggly, a little scared]"
+   ],
+   [
+    "Wubbo",
+    "Regen? In de ruimte?",
+    "[amazed, curious]"
+   ],
+   [
+    "Cassini",
+    "IJs, uit de ringen! Snel, ik ben jullie paraplu!",
+    "[elegant, warm, shouting, excited]"
+   ],
+   [
+    "Wubbo",
+    "Daar heb ik een handvat voor! Pak maar!",
+    "[shouting, proud]"
+   ],
+   [
+    "Cassini",
+    "Geeft niks, ik kan het ook zelf. Kijk maar!",
+    "[elegant, warm, joyful, amused]"
+   ],
+   [
+    "Cassini",
+    "Perfetto! Richt me op het ijs, dan blijven we droog!",
+    "[elegant, warm, amused, calling out]"
+   ],
+   [
+    "Huygens",
+    "Hoor je dat? Het ijs zingt op de schotel!",
+    "[childlike, cheerful, squealing with joy, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Brrr! Richt de paraplu op het ijs, daar!",
+    "[a little scared, shivering]"
+   ],
+   [
+    "Cassini",
+    "Kijk uit, grote brokken! Richt mij erop!",
+    "[elegant, warm, excited, calling out]"
+   ],
+   [
+    "Huygens",
+    "Hebbes! Wat een keeper!",
+    "[childlike, cheerful, overjoyed, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Brrr! Sneeuw op mijn hoofd!",
+    "[squealing with joy, breathless]"
+   ],
+   [
+    "Wubbo",
+    "Ik word een sneeuwpop!",
+    "[amused]"
+   ],
+   [
+    "Huygens",
+    "O nee. Die is zo groot als een huis!",
+    "[childlike, cheerful, amazed]"
+   ],
+   [
+    "Cassini",
+    "Te groot voor mijn paraplu. Maar hij mist ons!",
+    "[elegant, warm, amused, relieved]"
+   ],
+   [
+    "Wubbo",
+    "Geen vlokje op mij!",
+    "[proud]"
+   ],
+   [
+    "Wubbo",
+    "Brrr. Maar wat een paraplu!",
+    "[amazed]"
+   ],
+   [
+    "Cassini",
+    "Oeps! Scusi, Wubbo!",
+    "[elegant, warm, joyful, excited]"
+   ],
+   [
+    "Huygens",
+    "Elk halfuur valt er een zwembad vol naar beneden!",
+    "[childlike, cheerful, shouting, breathless]"
+   ],
+   [
+    "Cassini",
+    "Over honderd miljoen jaar zijn de ringen misschien weg.",
+    "[elegant, warm]"
+   ],
+   [
+    "Wubbo",
+    "Dan zijn we nog net op tijd om ze te zien.",
+    "[amused, amazed]"
+   ],
+   [
+    "Cassini",
+    "Er komt meer ijs! Hou je me nog een keer vast?",
+    "[surprised, then pleading playfully]",
+    41
+   ]
+  ],
+  "uranus-game": [
+   [
+    "Voyager",
+    "Maar ik vloog zo snel dat elke foto bewogen zou zijn.",
+    "[slow, dramatic]"
+   ],
+   [
+    "Wubbo",
+    "Is dat een maan? Het lijkt wel een sliert spaghetti.",
+    "[excited, amused]"
+   ],
+   [
+    "Voyager",
+    "Dus draaide ik met hem mee. Helemaal, en heel langzaam.",
+    "[slow, proud]"
+   ],
+   [
+    "Voyager",
+    "Wijs naar de maan. Ik draai mee met waar jij wijst.",
+    "[slow, warm, inviting]"
+   ],
+   [
+    "Wubbo",
+    "Ik hou mijn adem in. En ik heb niet eens adem!",
+    "[shouting, breathless]"
+   ],
+   [
+    "Voyager",
+    "Een beetje bewogen. Hij komt nog een keer langs.",
+    "[slow, friendly chuckle]"
+   ],
+   [
+    "Voyager",
+    "Dat is Miranda. Alsof iemand haar aan elkaar heeft gelijmd.",
+    "[slow, amazed, amused]"
+   ],
+   [
+    "Voyager",
+    "Zo maak je hier een foto. Met je hele lijf.",
+    "[slow, chuckling]"
+   ],
+   [
+    "Voyager",
+    "Nog eentje. De mooiste zit achter Uranus.",
+    "[slow, mysterious, excited]"
+   ],
+   [
+    "Wubbo",
+    "Waar is de zon gebleven?",
+    "[surprised, curious]"
+   ],
+   [
+    "Voyager",
+    "De zon zit nu achter Uranus. Alleen hier licht het stof op.",
+    "[slow, mysterious]"
+   ],
+   [
+    "Voyager",
+    "Volg dat maantje, Cordelia. Helemaal rond.",
+    "[slow, excited]"
+   ],
+   [
+    "Voyager",
+    "Deze duurde zesennegentig seconden.",
+    "[slow, proud]"
+   ],
+   [
+    "Voyager",
+    "Niemand was hier vóór mij. En na mij kwam er ook niemand.",
+    "[slow, wistful]"
+   ],
+   [
+    "Wubbo",
+    "Dan zijn wij nummer twee en nummer drie!",
+    "[overjoyed, surprised]"
+   ],
+   [
+    "Wubbo",
+    "En nu heb ik een poster van Uranus. Door jou gemaakt!",
+    "[overjoyed, excited, very lively, sing-song]",
+    21
+   ],
+   [
+    "Voyager",
+    "Nog een keer? Wijs naar de maan!",
+    "[warm, eager]"
+   ]
+  ],
+  "way-home": [
+   [
+    "Wubbo",
+    "We hebben het iedereen gevraagd. Luister.",
+    "[softly, very lively, sing-song]",
+    21
+   ],
+   [
+    "Pause",
+    1.2
+   ],
+   [
+    "Curiosity",
+    "Ik kwam na jou, en ik rij nog steeds.",
+    "[happy, proud]"
+   ],
+   [
+    "Venera",
+    "Wij kwamen ná jou, en we zijn op Venus geland.",
+    "[deep, calm, proud]"
+   ],
+   [
+    "Mariner",
+    "Ik kwam na jou, en ik zag twee planeten!",
+    "[happy, proud]"
+   ],
+   [
+    "Juno",
+    "Ik kwam na jou, en mensen piepen nog steeds.",
+    "[warm, happy]"
+   ],
+   [
+    "Both",
+    [
+     "Cassini",
+     "Wij kwamen ná jou, en we kwamen samen.",
+     "[proud and warm, playful, expressive, full of emotion]",
+     22
+    ],
+    [
+     "Huygens",
+     "Wij kwamen ná jou, en we kwamen samen.",
+     "[proud and warm, playful, very lively, sing-song]",
+     21
+    ]
+   ],
+   [
+    "Voyager",
+    "Ik kwam na jou, en ik ben nog steeds onderweg.",
+    "[slow, proud]"
+   ],
+   [
+    "Pause",
+    2
+   ],
+   [
+    "Wubbo",
+    "Daarboven is nog één plekje vrij. Wijs ernaar!",
+    "[excited, calling out]"
+   ],
+   [
+    "Pause",
+    2
+   ],
+   [
+    "Wubbo",
+    "Dat ben jij! Zwaai, en ze zwaaien allemaal terug.",
+    "[overjoyed, excited]"
+   ],
+   [
+    "Pause",
+    2.5
+   ],
+   [
+    "Wubbo",
+    "Acht planeten. En alleen op deze woon jij.",
+    "[warm]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Wubbo",
+    "Wubbo Ockels zei tegen kinderen: jullie zijn ook astronauten.",
+    "[thoughtful]"
+   ],
+   [
+    "Wubbo",
+    "Astronauten van ruimteschip aarde.",
+    "[proud, amazed]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Wubbo",
+    "Waar gaan we nu heen? Deze keer weet ik echt de weg.",
+    "[amused, energetic]"
+   ]
+  ],
+  "launch": [
+   [
+    "Sputnik",
+    "beepbeep"
+   ],
+   [
+    "Wubbo",
+    "Dat was in negentienzevenenvijftig. Hij is zo groot als een strandbal.",
+    "[amazed, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Hoe komt een strandbal in de ruimte? Kom mee!",
+    "[surprised, energetic]"
+   ],
+   [
+    "Wubbo",
+    "Terug naar de avond dat hij vertrok: vier oktober negentienzevenenvijftig!",
+    "[shouting, amused]"
+   ],
+   [
+    "Pause",
+    1.5
+   ],
+   [
+    "Wubbo",
+    "Spoetnik zit in de top. Bijna al de rest is brandstof!",
+    "[breathless, amazed]"
+   ],
+   [
+    "Wubbo",
+    "Jij mag hem lanceren! Draai eerst de sleutel om.",
+    "[squealing with joy, breathless]"
+   ],
+   [
+    "Wubbo",
+    "Alle lampjes zijn aan. Nu de grote knop!",
+    "[excited, calling out]"
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Wubbo",
+    "Vijf!",
+    "[excited, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Vier!",
+    "[excited, calling out]",
+    21
+   ],
+   [
+    "Wubbo",
+    "Drie!",
+    "[excited, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Twee!",
+    "[excited, calling out]",
+    22
+   ],
+   [
+    "Wubbo",
+    "Eén!",
+    "[excited, calling out]"
+   ],
+   [
+    "Pause",
+    2
+   ],
+   [
+    "Wubbo",
+    "Eén motor was te laat, dus helde hij over. Pfoe!",
+    "[amused, relieved]"
+   ],
+   [
+    "Wubbo",
+    "Vier delen zijn leeg. Ze vallen eraf!",
+    "[shouting, very lively, sing-song]",
+    21
+   ],
+   [
+    "Pause",
+    1
+   ],
+   [
+    "Wubbo",
+    "Vijf minuten later was hij in de ruimte.",
+    "[amazed, softly, very lively, sing-song]",
+    21
+   ],
+   [
+    "Wubbo",
+    "Al dat vuur, voor zo'n klein balletje.",
+    "[softly, cheerful]"
+   ],
+   [
+    "Sputnik",
+    "sad"
+   ],
+   [
+    "Wubbo",
+    "Na tweeëntwintig dagen waren zijn batterijen leeg. Stilte.",
+    "[softly, warm, very lively, sing-song]",
+    21
+   ],
+   [
+    "Sputnik",
+    "question"
+   ],
+   [
+    "Wubbo",
+    "Hij vraagt: \"Is er na mij nog iemand gekomen?\"",
+    "[excited, curious]"
+   ],
+   [
+    "Wubbo",
+    "Nog een keer? Terug dan maar!",
+    "[overjoyed, cheerful]"
+   ]
+  ],
+  "neptune-game": [
+   [
+    "Voyager",
+    "Die schreeuw was meer dan achttien uur naar mij onderweg.",
+    "[slow, amazed]"
+   ],
+   [
+    "Voyager",
+    "Jij bent de schotel! Ik kijk weg, en jij roept me.",
+    "[slow, playful]"
+   ],
+   [
+    "Wubbo",
+    "Voyager! Hallo!",
+    "[shouting, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Te zacht. De schotel had radio, maar wij hebben de wind!",
+    "[surprised, calling out]"
+   ],
+   [
+    "Voyager",
+    "Ik hoor maar één toon. Als ik oplicht, heb je hem.",
+    "[slow, mysterious, friendly]"
+   ],
+   [
+    "Wubbo",
+    "Wijs naar de hendel en schuif hem omhoog en omlaag.",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Hij licht op! Hou vast!",
+    "[gasps, shouting with joy, very lively, sing-song]",
+    21
+   ],
+   [
+    "Voyager",
+    "Pardon? Was dat de wind?",
+    "[slow, puzzled, hard of hearing]"
+   ],
+   [
+    "Wubbo",
+    "Voyager werd een beetje kouder. Dan verandert de toon!",
+    "[surprised, curious]"
+   ],
+   [
+    "Voyager",
+    "Is daar iemand? Praat eens harder!",
+    "[slow, curious, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Nog één toon, en dan alle drie tegelijk!",
+    "[excited, calling out]"
+   ],
+   [
+    "Wubbo",
+    "Die was voor walvissen. Hoger!",
+    "[excited, amused]"
+   ],
+   [
+    "Wubbo",
+    "Die was voor muggen. Lager!",
+    "[squealing with joy, excited]"
+   ],
+   [
+    "Voyager",
+    "En ik draaide terug. G'day, aarde! Ik ben er nog.",
+    "[overjoyed, shouting, expressive, full of emotion]",
+    22
+   ],
+   [
+    "Voyager",
+    "Twee keer per week zoeken ze mijn toon. Net als jij!",
+    "[slow, amazed, proud]"
+   ],
+   [
+    "Wubbo",
+    "Zo ver weg is dus iets anders dan weg.",
+    "[warm, cheerful]"
+   ],
+   [
+    "Voyager",
+    "Ik heb groeten bij me in vijfenvijftig talen. Deze is voor Spoetnik.",
+    "[slow, warm]"
+   ],
+   [
+    "Voyager",
+    "Zdravstvuyte! Neem je die voor me mee naar huis?",
+    "[warm, hopeful]"
+   ],
+   [
+    "Voyager",
+    "Neem jij mijn groet mee naar huis? Mag ik dan jouw hand meenemen?",
+    "[slow, warm, gentle]"
+   ],
+   [
+    "Voyager",
+    "Leg hem op de achterkant. Daar is nog plaats.",
+    "[slow, warm, inviting]"
+   ],
+   [
+    "Wubbo",
+    "Ik ook? Echt?",
+    "[hopeful, curious]"
+   ],
+   [
+    "Voyager",
+    "Nu reizen jullie allebei mee. Een miljard jaar lang!",
+    "[slow, proud, overjoyed]"
+   ],
+   [
+    "Voyager",
+    "Nog een keer? Ik kijk weg!",
+    "[playful, eager]"
+   ]
+  ],
+  "rest": [
+   [
+    "Wubbo",
+    "Is dat een goede plek?",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Pak de antenne. Wijs ernaar!",
+    "[excited, curious]"
+   ],
+   [
+    "Wubbo",
+    "Volg mijn pijl naar de aarde. Wijs ernaar!",
+    "[excited, playful]"
+   ],
+   [
+    "Wubbo",
+    "Tijd om naar huis te vliegen.",
+    "[proud, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Volg mijn pijl naar Mars. Wijs ernaar!",
+    "[excited, playful]"
+   ],
+   [
+    "Wubbo",
+    "Zullen we verder vliegen?",
+    "[energetic, cheerful]"
+   ],
+   [
+    "Mariner",
+    "Curiosity zag Mercurius voor de zon langs gaan.",
+    "[excited, fast]"
+   ],
+   [
+    "Mariner",
+    "Vanaf Mars is het een stipje!",
+    "[fast, cheerful, very lively, sing-song]",
+    21
+   ],
+   [
+    "Mariner",
+    "Onthoud die truc!",
+    "[fast, cheerful]"
+   ],
+   [
+    "Mariner",
+    "Venus trok me mee en slingerde me hierheen.",
+    "[excited, fast]"
+   ],
+   [
+    "Wubbo",
+    "Het is morsecode voor J, P, L. Daar hebben ze haar gebouwd.",
+    "[curious, cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Lood smelt bij driehonderdzevenentwintig graden. Hier is het vierhonderdvierenzestig, dag en nacht!",
+    "[cheerful]"
+   ],
+   [
+    "Wubbo",
+    "Mercurius: overdag vierhonderddertig graden, en helemaal geen lucht.",
+    "[amazed]"
+   ],
+   [
+    "Wubbo",
+    "Waarom? Dat vragen we aan Venera dertien.",
+    "[excited, curious]"
+   ]
+  ]
+ }
+}
